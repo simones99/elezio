@@ -28,6 +28,29 @@ test('la home porta alla pagina del tema', async ({ page }) => {
   await expect(page).toHaveURL('/temi/sanita/');
 });
 
+// #95: l'ordine è quello di temi.yaml (Fisco, Sanità, Ambiente), non quello
+// alfabetico di getCollection (Ambiente, Fisco, Sanità).
+test("la home elenca e numera i temi nell'ordine di temi.yaml", async ({ page }) => {
+  await page.goto('/');
+  const temi = page.locator('.temi li');
+  await expect(temi).toHaveCount(3);
+  await expect(temi.nth(0)).toContainText('01');
+  await expect(temi.nth(0)).toContainText('Fisco e conti pubblici');
+  await expect(temi.nth(1)).toContainText('02');
+  await expect(temi.nth(1)).toContainText('Sanità');
+  await expect(temi.nth(2)).toContainText('03');
+  await expect(temi.nth(2)).toContainText('Ambiente ed energia');
+});
+
+test("la pagina tema dice la posizione del tema nell'ordine di temi.yaml", async ({ page }) => {
+  await page.goto('/temi/fisco/');
+  await expect(page.getByText('Tema 1 di 3')).toBeVisible();
+  await page.goto('/temi/sanita/');
+  await expect(page.getByText('Tema 2 di 3')).toBeVisible();
+  await page.goto('/temi/ambiente/');
+  await expect(page.getByText('Tema 3 di 3')).toBeVisible();
+});
+
 test('la pagina tema mostra le schede pubblicate, non le bozze', async ({ page }) => {
   await page.goto('/temi/sanita/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sanità');

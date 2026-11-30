@@ -1,10 +1,10 @@
 ---
 // Home provvisoria: solo l'indice dei temi. La home con copertina, promessa e
 // quiz è il ticket #53.
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { temiInOrdine } from '../lib/temi';
 
-const temi = await getCollection('temi');
+const temi = await temiInOrdine();
 ---
 
 <Base descrizione="I programmi elettorali per tema, con la citazione alla lettera e la pagina del documento ufficiale.">
