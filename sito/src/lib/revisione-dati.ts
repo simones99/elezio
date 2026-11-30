@@ -2,23 +2,8 @@
 // bozze comprese, nell'ordine in cui il revisore le apre. Solo per le pagine
 // in `src/revisione/`, che esistono solo con `astro dev` e ELEZIO_BOZZE=1.
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { cartellaContenuti } from './cartella-contenuti.mjs';
 import { citazioneMostrata, ETICHETTA_TIPO, type CitazioneMostrata, type Fonte, type Partito } from './dati';
-
-/**
- * Gli id dei temi nell'ordine di `temi.yaml`. `getCollection('temi')` li
- * restituisce in ordine alfabetico, quindi l'ordine si legge dal file.
- */
-function ordineDeiTemi(attesi: number): Map<string, number> {
-  const testo = readFileSync(join(cartellaContenuti(), 'temi.yaml'), 'utf8');
-  const id = [...testo.matchAll(/^- id: *([a-z0-9-]+) *$/gm)].map((m) => m[1]!);
-  if (id.length !== attesi) {
-    throw new Error(`temi.yaml: trovati ${id.length} "- id:" a inizio riga, ma la collezione ha ${attesi} temi`);
-  }
-  return new Map(id.map((t, i) => [t, i]));
-}
+import { temiInOrdine } from './temi';
 
 type Tema = CollectionEntry<'temi'>['data'];
 
@@ -55,11 +40,11 @@ export async function fontiInRevisione(): Promise<FonteInRevisione[]> {
     getCollection('fonti'),
     getCollection('schede'),
     getCollection('partiti'),
-    getCollection('temi'),
+    temiInOrdine(),
   ]);
   const partitoDa = new Map(partiti.map((p) => [p.id, p.data]));
   const fonteDa = new Map(fonti.map((f) => [f.id, f.data]));
-  const ordineTema = ordineDeiTemi(temi.length);
+  const ordineTema = new Map(temi.map((t, i) => [t.id, i]));
   const temaDa = new Map(temi.map((t) => [t.id, t.data]));
 
   const partito = (id: string, dove: string) => {
