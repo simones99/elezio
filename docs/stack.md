@@ -34,6 +34,8 @@ elezio/
 
 Astro legge `../contenuti` con i loader `glob` e `file` del content layer; nessun dato pubblicato vive in `sito/`, che ha solo i contenuti inventati dei test (`tests/contenuti-prova/`). I contrassegni stanno accanto ai file dei partiti, in `contenuti/partiti/loghi/`, e il campo `logo` li indica con un percorso relativo (`./loghi/m5s.png`): la build fallisce se il file manca.
 
+`getCollection('temi')` restituisce i temi in ordine alfabetico di id, non nell'ordine di `temi.yaml`. Le pagine li prendono da `temiInOrdine()` (`src/lib/temi.ts`), che segue l'ordine del file: lo legge `astro.config.mjs` e lo passa come costante `__ORDINE_TEMI__`, perché dentro il bundle della build il percorso dei contenuti non si ricava ([#95](https://github.com/simones99/elezio/issues/95)). In sviluppo un cambio di ordine si vede riavviando il server.
+
 Con la variabile `ELEZIO_CONTENUTI` (percorso relativo a `sito/`) il sito si costruisce da un'altra cartella, con build e cache separate (`dist-prova/`, `node_modules/.astro-prova/`). La usano i test: `tests/contenuti-prova/` ha tre partiti inventati con una scheda verificata, una assente e una bozza, casi che i contenuti veri non hanno ancora.
 
 ## Strumenti e versioni
