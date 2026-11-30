@@ -336,6 +336,21 @@ Per il 2022, una PR per documento fonte (6 PR, fino a 36 schede per l'accordo di
 
 Non corregge lo stile della sintesi a meno che sia sbagliata. Budget: circa 10 minuti per scheda, 108 schede 2022, circa 18 ore. Il tempo del controllo delle posizioni assenti non è ancora misurato ([#61](https://github.com/simones99/elezio/issues/61)): si misura in #47.
 
+### Strumento di revisione
+
+Le bozze si leggono dal sito in locale, invece che da YAML e terminale ([#66](https://github.com/simones99/elezio/issues/66)). Da `sito/`:
+
+```
+ELEZIO_BOZZE=1 pnpm dev                 # bash
+$env:ELEZIO_BOZZE='1'; pnpm dev         # PowerShell
+```
+
+e poi si apre `http://localhost:4321/revisione/`. L'indice elenca i documenti fonte con il conto di schede, bozze, verificate e assenti. La pagina di un documento (`/revisione/<fonte>/`) elenca le sue schede nell'ordine di revisione: tema per tema nell'ordine di `temi.yaml`, e dentro il tema i partiti nell'ordine della fonte, così le tre schede del centrodestra sullo stesso tema stanno vicine. Le posizioni assenti sono in evidenza. La pagina di una scheda mostra stato, file da modificare, titolo, sintesi, citazioni con sotto-questione, documento e pagina, `note`, `bozza_da` e la checklist qui sopra, con i link a precedente e successiva. Il numero di pagina di ogni citazione è un link che apre il PDF ufficiale a quella pagina (`#page=`, come sul sito). Per una posizione assente la pagina ricorda il passo 4 con il comando `pipeline passaggi` già compilato e il percorso del testo estratto nel repo privato.
+
+Lo strumento non scrive nei contenuti: il revisore porta la scheda a `verificata` modificando il file, con `verificata_il` e `revisore`. Il server di sviluppo vede la modifica: basta ricaricare la pagina.
+
+Le pagine esistono solo con `astro dev` e `ELEZIO_BOZZE=1`: le aggiunge l'integrazione in `sito/src/lib/revisione.mjs`, e stanno in `sito/src/revisione/`, fuori da `src/pages/`. In ogni build, anche con la variabile impostata, non ci sono. `tests/revisione.spec.ts` lo verifica sulla build dei contenuti di prova, che i test fanno con `ELEZIO_BOZZE=1`. Astro accetta un solo server di sviluppo per progetto: per lanciare i test bisogna prima fermare quello della revisione.
+
 ## Fase 2 (programmi 2027)
 
 `pipeline acquisisci --elezione 2027` legge il JSON della sezione Elezioni trasparenti del Ministero, riconosce i partiti in perimetro tramite `alias` del file partito, scarica, calcola hash, archivia, crea il YAML della fonte in bozza e lancia estrazione e OCR. Poi `pipeline classifica` e `pipeline bozze` senza intervento. L'umano conferma i YAML delle fonti e revisiona.
