@@ -1,4 +1,6 @@
-# Due temi copiati da contenuti/temi.yaml, per i contenuti di prova dei test.
+# Tre temi copiati da contenuti/temi.yaml, per i contenuti di prova dei test.
+# Ambiente sta dopo Sanità come nel file vero: il sito deve seguire l'ordine
+# del file, non quello alfabetico (tests/smoke.spec.ts, #95).
 
 - id: fisco
   nome: Fisco e conti pubblici
@@ -33,4 +35,21 @@
   altrove:
     - Non autosufficienza e assistenza domiciliare (famiglia)
     - Fine vita (giustizia)
+
+- id: ambiente
+  nome: Ambiente ed energia
+  definizione: Clima, fonti di energia, bollette, suolo e acqua.
+  sotto_questioni:
+    - Rinnovabili
+    - Nucleare
+    - Gas, bollette e autosufficienza energetica
+    - Clima e Green Deal
+    - Suolo, acqua e dissesto idrogeologico
+  dentro:
+    - Ritorno al nucleare
+    - Caro bollette e prezzo dell'energia
+    - Comunità energetiche
+  altrove:
+    - Trasporto pubblico e ferrovie (casa)
+    - Incentivi fiscali per l'efficienza energetica (fisco)
 
