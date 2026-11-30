@@ -1,0 +1,37 @@
+---
+// Cornice delle pagine di revisione (#66): avviso che sono locali e mostrano bozze.
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  titolo: string;
+}
+
+const { titolo } = Astro.props;
+---
+
+<Base titolo={`${titolo} · revisione`} descrizione="Strumento di revisione delle bozze, solo in locale." percorso="Revisione">
+  <p class="avviso meta">
+    Strumento di revisione, solo in locale: mostra le bozze. <a href="/revisione/">Tutti i documenti</a>
+  </p>
+  <slot />
+</Base>
+
+<style>
+  .avviso {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0 16px;
+    padding: 0 var(--gutter);
+    background: var(--inchiostro);
+    color: var(--carta);
+  }
+
+  .avviso a {
+    color: var(--carta);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

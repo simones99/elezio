@@ -10,10 +10,11 @@ import { estremi, etichetta } from './pagina';
 /** Elezione mostrata dal sito. Cambia quando arrivano le schede 2027. */
 export const ELEZIONE = 2022;
 
-type Fonte = CollectionEntry<'fonti'>['data'];
-type Partito = CollectionEntry<'partiti'>['data'];
+export type Fonte = CollectionEntry<'fonti'>['data'];
+export type Partito = CollectionEntry<'partiti'>['data'];
+type Citazione = CollectionEntry<'schede'>['data']['citazioni'][number];
 
-const ETICHETTA_TIPO: Record<Fonte['tipo'], string> = {
+export const ETICHETTA_TIPO: Record<Fonte['tipo'], string> = {
   programma: 'Programma depositato',
   programma_esteso: 'Programma esteso',
   accordo_coalizione: 'Accordo di coalizione',
@@ -51,6 +52,19 @@ export interface SchedaMostrata {
   /** Documento fonte da aprire per controllare un'assenza. */
   documentoDaAprire: { url: string } | undefined;
   entry: CollectionEntry<'schede'>;
+}
+
+/**
+ * Documento e pagina di una citazione, con il link al PDF ufficiale aperto
+ * alla prima pagina citata. `sigle` sono quelle dei partiti della fonte.
+ */
+export function citazioneMostrata(c: Citazione, fonte: Fonte, sigle: string): CitazioneMostrata {
+  return {
+    testo: c.testo,
+    documento: `${ETICHETTA_TIPO_BREVE[fonte.tipo]} ${sigle} ${fonte.elezione}`,
+    pagina: etichetta(c.pagina),
+    href: `${fonte.url}#page=${estremi(c.pagina)[0]}`,
+  };
 }
 
 const senzaRipetizioni = <T,>(valori: T[]) => [...new Set(valori)];
@@ -109,12 +123,7 @@ export async function schedeDelTema(tema: string): Promise<SchedaMostrata[]> {
       citazioni: scheda.citazioni.map((c, i) => {
         const fonte = fontiCitate[i]!;
         const sigle = fonte.partiti.map((id) => partitoInPerimetro(id).sigla).join(' - ');
-        return {
-          testo: c.testo,
-          documento: `${ETICHETTA_TIPO_BREVE[fonte.tipo]} ${sigle} ${fonte.elezione}`,
-          pagina: etichetta(c.pagina),
-          href: `${fonte.url}#page=${estremi(c.pagina)[0]}`,
-        };
+        return citazioneMostrata(c, fonte, sigle);
       }),
       documentoDaAprire: documentoDaAprire && { url: documentoDaAprire.url },
       entry,

@@ -1,0 +1,269 @@
+---
+// Una scheda in revisione (#66): tutto quello che serve per la checklist di
+// docs/pipeline.md senza aprire YAML e terminale. Lo strumento non scrive nei
+// contenuti: il revisore porta la scheda a verificata modificando il file.
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import { ETICHETTA_STATO, fontiInRevisione, type FonteInRevisione, type SchedaInRevisione } from '../lib/revisione-dati';
+import Revisione from './Revisione.astro';
+
+export const getStaticPaths = (async () => {
+  const fonti = await fontiInRevisione();
+  return fonti.flatMap((voce) =>
+    voce.schede.map((scheda, i) => ({
+      params: { fonte: voce.fonte.id, partito: scheda.entry.data.partito, tema: scheda.entry.data.tema },
+      props: { voce, scheda, numero: i + 1, precedente: voce.schede[i - 1], successiva: voce.schede[i + 1] },
+    })),
+  );
+}) satisfies GetStaticPaths;
+
+interface Props {
+  voce: FonteInRevisione;
+  scheda: SchedaInRevisione;
+  numero: number;
+  precedente: SchedaInRevisione | undefined;
+  successiva: SchedaInRevisione | undefined;
+}
+
+const { voce, scheda, numero, precedente, successiva } = Astro.props;
+const { fonte } = voce;
+const dati = scheda.entry.data;
+const assente = dati.posizione === 'assente';
+const { Content } = await render(scheda.entry);
+const comandoPassaggi = `pipeline passaggi --fonte ${fonte.id} --tema ${dati.tema}`;
+const data = (d: Date) => d.toISOString().slice(0, 10);
+---
+
+<Revisione titolo={`${scheda.partito.sigla} · ${scheda.tema.nome}`}>
+  <nav class="scorri meta" aria-label="Schede del documento">
+    <a href={voce.href}>{fonte.id} · {numero} di {voce.schede.length}</a>
+    <span>
+      {precedente && <a href={precedente.href} rel="prev">Precedente</a>}
+      {successiva && <a href={successiva.href} rel="next">Successiva</a>}
+    </span>
+  </nav>
+
+  <article class="scheda">
+    <p class="meta">{scheda.partito.nome} · {scheda.tema.nome} · {dati.elezione}</p>
+    <p class="meta etichette">
+      <span class:list={{ evidenza: assente }}>{assente ? 'Posizione assente' : 'Posizione dichiarata'}</span>
+      <span class="evidenza">{ETICHETTA_STATO[dati.stato]}</span>
+      <span>Aggiornata il {data(dati.aggiornata_il)}</span>
+    </p>
+    <p class="file">File: <code>{scheda.file}</code></p>
+
+    {
+      assente ? (
+        <section class="assente" aria-labelledby="controllo">
+          <h1 id="controllo">Posizione assente: controlla a mano</h1>
+          <p>Passo 4 della checklist. Prima di confermare l'assenza:</p>
+          <ol>
+            <li>
+              lancia <code>{comandoPassaggi}</code> e guarda i passaggi assegnati al tema e quelli scartati, dal punteggio più alto;
+            </li>
+            <li>
+              cerca il tema nel testo estratto, <code>{fonte.testo_estratto}</code> nel repo privato, e nel{' '}
+              <a href={fonte.url}>PDF ufficiale</a>;
+            </li>
+            <li>segna quanti minuti ci metti: il tempo medio va in <code>docs/pipeline.md</code> (#47).</li>
+          </ol>
+        </section>
+      ) : (
+        <>
+          <h1 class="titolo">{dati.titolo}</h1>
+          <div class="sintesi">
+            <Content />
+          </div>
+        </>
+      )
+    }
+
+    {
+      scheda.citazioni.length > 0 && (
+        <section aria-labelledby="citazioni">
+          <h2 id="citazioni" class="meta">
+            {scheda.citazioni.length} {scheda.citazioni.length === 1 ? 'citazione' : 'citazioni'}
+          </h2>
+          {scheda.citazioni.map((c) => (
+            <figure class="citazione">
+              {c.sottoQuestione && <p class="meta">{c.sottoQuestione}</p>}
+              <blockquote>«{c.testo}»</blockquote>
+              <figcaption class="meta rif">
+                <span>{c.documento}</span>
+                <a href={c.href}>{c.pagina}</a>
+              </figcaption>
+            </figure>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      dati.note && (
+        <section aria-labelledby="note">
+          <h2 id="note" class="meta">Note</h2>
+          <p class="note">{dati.note}</p>
+        </section>
+      )
+    }
+
+    {
+      dati.bozza_da && (
+        <section aria-labelledby="bozza-da">
+          <h2 id="bozza-da" class="meta">Bozza da</h2>
+          <p>
+            Modello <code>{dati.bozza_da.modello}</code>, prompt <code>{dati.bozza_da.prompt}</code>
+          </p>
+        </section>
+      )
+    }
+
+    <section aria-labelledby="checklist" class="checklist">
+      <h2 id="checklist" class="meta">Checklist (docs/pipeline.md, Revisione)</h2>
+      <ol>
+        <li>Apri il PDF alla pagina citata: la citazione esiste e non è fuori contesto.</li>
+        <li>La sintesi non aggiunge nulla oltre le citazioni.</li>
+        <li>Il tema è giusto secondo gli esempi dentro/altrove.</li>
+        <li class:list={{ evidenza: assente }}>Se la posizione è assente, il controllo a mano qui sopra, cronometrato.</li>
+        <li>
+          Nel file porta <code>stato</code> a <code>verificata</code> con <code>verificata_il</code> e <code>revisore</code>,
+          oppure lascia la bozza con una nota.
+        </li>
+      </ol>
+    </section>
+  </article>
+</Revisione>
+
+<style>
+  .scorri {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 16px;
+    padding: 0 var(--gutter);
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .scorri span {
+    display: flex;
+    gap: 16px;
+  }
+
+  .scorri a {
+    color: var(--inchiostro);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .scheda {
+    padding: 28px var(--gutter) 64px;
+    max-width: calc(62ch + 2 * var(--gutter));
+  }
+
+  .etichette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: 6px;
+  }
+
+  .evidenza {
+    color: var(--inchiostro);
+    font-weight: 700;
+  }
+
+  .file {
+    margin-top: 8px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .titolo,
+  .assente h1 {
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: 22px;
+    line-height: 1.22;
+    margin-top: 18px;
+    text-wrap: balance;
+  }
+
+  .sintesi {
+    margin-top: 10px;
+  }
+
+  .sintesi :global(p + p) {
+    margin-top: 0.6em;
+  }
+
+  .assente {
+    background: var(--pietra-2);
+    padding: 4px 18px 18px;
+    margin-top: 18px;
+  }
+
+  .assente p,
+  .assente ol {
+    margin-top: 10px;
+  }
+
+  section {
+    margin-top: 28px;
+  }
+
+  ol {
+    padding-left: 1.4em;
+  }
+
+  li + li {
+    margin-top: 6px;
+  }
+
+  code {
+    overflow-wrap: anywhere;
+  }
+
+  .citazione {
+    background: var(--pietra-2);
+    padding: 14px 18px;
+    margin-top: 12px;
+  }
+
+  .citazione blockquote {
+    margin-top: 4px;
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-wrap: break-word;
+  }
+
+  .rif {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .rif a {
+    color: var(--inchiostro);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -12px;
+    padding-inline: 4px;
+    margin-inline-end: -4px;
+  }
+
+  .note {
+    margin-top: 8px;
+    white-space: pre-line;
+    font-size: 15px;
+  }
+
+  .checklist {
+    border-top: 1px solid var(--linea);
+    padding-top: 16px;
+    font-size: 15px;
+  }
+</style>

@@ -1,0 +1,137 @@
+---
+// Vista di un documento fonte (#66): le sue schede nell'ordine di revisione,
+// con stato e posizione; le posizioni assenti sono in evidenza perché vanno
+// controllate a mano (docs/pipeline.md, checklist, passo 4).
+import type { GetStaticPaths } from 'astro';
+import { conteggi, ETICHETTA_STATO, fontiInRevisione, type FonteInRevisione } from '../lib/revisione-dati';
+import Revisione from './Revisione.astro';
+
+export const getStaticPaths = (async () => {
+  const fonti = await fontiInRevisione();
+  return fonti.map((voce) => ({ params: { fonte: voce.fonte.id }, props: { voce } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  voce: FonteInRevisione;
+}
+
+const { fonte, tipo, schede } = Astro.props.voce;
+const n = conteggi(schede);
+---
+
+<Revisione titolo={fonte.id}>
+  <div class="capo">
+    <p class="meta">{fonte.id} · {tipo} · {fonte.elezione} · {fonte.pagine} pagine</p>
+    <h1>{fonte.titolo}</h1>
+    <p class="conti">
+      {n.totale} schede · {n.bozze} bozze · {n.verificate} verificate ·
+      <strong>{n.assenti} assenti</strong>
+    </p>
+    <p><a class="link-caps" href={fonte.url}>Apri il PDF ufficiale</a></p>
+  </div>
+
+  {
+    schede.length > 0 ? (
+      <ol class="elenco">
+        {schede.map((s, i) => {
+          const assente = s.entry.data.posizione === 'assente';
+          return (
+            <li class:list={{ assente }}>
+              <span class="numero meta">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <a class="nome" href={s.href}>
+                  {s.tema.nome} · {s.partito.sigla}
+                </a>
+                <p class="meta etichette">
+                  <span class:list={['posizione', { evidenza: assente }]}>{assente ? 'Assente: controlla a mano' : 'Dichiarata'}</span>
+                  <span class:list={['stato', s.entry.data.stato]}>{ETICHETTA_STATO[s.entry.data.stato]}</span>
+                </p>
+                {!assente && <p class="titolo">{s.entry.data.titolo}</p>}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    ) : (
+      <p class="vuoto">Nessuna scheda per i partiti di questo documento.</p>
+    )
+  }
+</Revisione>
+
+<style>
+  .capo {
+    padding: 32px var(--gutter) 8px;
+  }
+
+  h1 {
+    margin-top: 8px;
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: 26px;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .conti {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+
+  .capo .link-caps {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .elenco {
+    padding: 16px var(--gutter) 64px;
+  }
+
+  .elenco li {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 10px;
+    padding: 6px 0 14px;
+    border-top: 1px solid var(--linea);
+  }
+
+  .elenco li.assente {
+    background: var(--pietra-2);
+    padding-inline: 8px;
+  }
+
+  .numero {
+    padding-top: 14px;
+  }
+
+  .nome {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    font-size: 17px;
+  }
+
+  .etichette {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+
+  .evidenza,
+  .stato.verificata {
+    color: var(--inchiostro);
+    font-weight: 700;
+  }
+
+  .titolo {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--inchiostro-2);
+  }
+
+  .vuoto {
+    margin: 24px var(--gutter) 64px;
+    color: var(--inchiostro-2);
+  }
+</style>
