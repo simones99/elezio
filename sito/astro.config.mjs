@@ -1,11 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { cartellaContenuti, contenutiDiProva } from './src/lib/cartella-contenuti.mjs';
+import { ordineDeiTemi } from './src/lib/ordine-temi.mjs';
 
 // Con ELEZIO_CONTENUTI il sito si costruisce da un'altra cartella (i contenuti
 // di prova dei test): build e cache vanno in cartelle separate, così le due
 // build non si mescolano.
-const prova = contenutiDiProva(cartellaContenuti());
+const contenuti = cartellaContenuti();
+const prova = contenutiDiProva(contenuti);
 
 export default defineConfig({
   site: 'https://elezio.pages.dev',
@@ -13,4 +15,9 @@ export default defineConfig({
   outDir: prova ? './dist-prova' : './dist',
   cacheDir: prova ? './node_modules/.astro-prova' : './node_modules/.astro',
   devToolbar: { enabled: false },
+  vite: {
+    // L'ordine dei temi di temi.yaml per src/lib/temi.ts (#95). In sviluppo
+    // un cambio di ordine si vede riavviando il server.
+    define: { __ORDINE_TEMI__: JSON.stringify(ordineDeiTemi(contenuti)) },
+  },
 });

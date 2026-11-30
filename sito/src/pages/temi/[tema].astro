@@ -3,13 +3,14 @@
 // dei partiti in ordine alfabetico. Mappa "chi parla di cosa", copertina e
 // azione verso il confronto arrivano con #45 e #48.
 import type { GetStaticPaths } from 'astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import Scheda from '../../components/Scheda.astro';
 import Base from '../../layouts/Base.astro';
 import { schedeDelTema } from '../../lib/dati';
+import { temiInOrdine } from '../../lib/temi';
 
 export const getStaticPaths = (async () => {
-  const temi = await getCollection('temi');
+  const temi = await temiInOrdine();
   return temi.map((tema, i) => ({
     params: { tema: tema.id },
     props: { tema, numero: i + 1, totale: temi.length },
