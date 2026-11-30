@@ -1,6 +1,7 @@
 # Tre temi copiati da contenuti/temi.yaml, per i contenuti di prova dei test.
-# Ambiente sta dopo Sanità come nel file vero: il sito deve seguire l'ordine
-# del file, non quello alfabetico (tests/smoke.spec.ts, #95).
+# Ambiente sta dopo Sanità come nel file vero: il sito e lo strumento di
+# revisione devono seguire l'ordine del file, non quello alfabetico
+# (tests/smoke.spec.ts e tests/revisione.spec.ts, #95).
 
 - id: fisco
   nome: Fisco e conti pubblici

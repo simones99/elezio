@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import { cartellaContenuti, contenutiDiProva } from './src/lib/cartella-contenuti.mjs';
 import { ordineDeiTemi } from './src/lib/ordine-temi.mjs';
+import { strumentoRevisione } from './src/lib/revisione.mjs';
 
 // Con ELEZIO_CONTENUTI il sito si costruisce da un'altra cartella (i contenuti
 // di prova dei test): build e cache vanno in cartelle separate, così le due
@@ -15,6 +16,8 @@ export default defineConfig({
   outDir: prova ? './dist-prova' : './dist',
   cacheDir: prova ? './node_modules/.astro-prova' : './node_modules/.astro',
   devToolbar: { enabled: false },
+  // Le bozze solo con `astro dev` e ELEZIO_BOZZE=1 (#66, docs/pipeline.md).
+  integrations: [strumentoRevisione()],
   vite: {
     // L'ordine dei temi di temi.yaml per src/lib/temi.ts (#95). In sviluppo
     // un cambio di ordine si vede riavviando il server.

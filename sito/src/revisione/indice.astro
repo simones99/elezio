@@ -1,0 +1,77 @@
+---
+// Indice della revisione (#66): i documenti fonte con il conto delle schede.
+import { conteggi, fontiInRevisione } from '../lib/revisione-dati';
+import Revisione from './Revisione.astro';
+
+const fonti = await fontiInRevisione();
+---
+
+<Revisione titolo="Documenti">
+  <div class="capo">
+    <h1>Revisione</h1>
+    <p class="nota">Una PR per documento fonte. Checklist in <code>docs/pipeline.md</code>, sezione Revisione.</p>
+  </div>
+
+  <ol class="elenco">
+    {
+      fonti.map(({ fonte, tipo, href, schede }) => {
+        const n = conteggi(schede);
+        return (
+          <li>
+            <a class="nome" href={href}>
+              {fonte.titolo}
+            </a>
+            <p class="meta">
+              {fonte.id} · {tipo} · {fonte.elezione}
+            </p>
+            <p class="conti">
+              {n.totale} schede · {n.bozze} bozze · {n.verificate} verificate · {n.assenti} assenti
+            </p>
+          </li>
+        );
+      })
+    }
+  </ol>
+</Revisione>
+
+<style>
+  .capo {
+    padding: 32px var(--gutter) 8px;
+  }
+
+  h1 {
+    font-family: var(--capitali);
+    font-weight: 500;
+    font-size: clamp(40px, 10vw, 72px);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .nota {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--inchiostro-2);
+  }
+
+  .elenco {
+    padding: 24px var(--gutter) 64px;
+  }
+
+  .elenco li {
+    padding: 8px 0 18px;
+    border-top: 1px solid var(--linea);
+  }
+
+  .nome {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  .conti {
+    margin-top: 4px;
+    font-size: 15px;
+  }
+</style>

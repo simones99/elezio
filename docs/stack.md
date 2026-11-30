@@ -27,8 +27,10 @@ elezio/
     │   ├── vendor/open-election-compass.umd.min.js   # self-hostato, versione fissata
     │   ├── _headers                                 # CSP e header per Cloudflare Pages
     │   └── fonts/                                   # Cinzel e Archivo, con le licenze OFL
+    ├── src/revisione/                               # strumento di revisione, solo con astro dev e ELEZIO_BOZZE=1
     └── tests/
         ├── smoke.spec.ts
+        ├── revisione.spec.ts
         └── contenuti-prova/                         # contenuti finti per il test di fumo
 ```
 
@@ -37,6 +39,8 @@ Astro legge `../contenuti` con i loader `glob` e `file` del content layer; nessu
 `getCollection('temi')` restituisce i temi in ordine alfabetico di id, non nell'ordine di `temi.yaml`. Le pagine li prendono da `temiInOrdine()` (`src/lib/temi.ts`), che segue l'ordine del file: lo legge `astro.config.mjs` e lo passa come costante `__ORDINE_TEMI__`, perché dentro il bundle della build il percorso dei contenuti non si ricava ([#95](https://github.com/simones99/elezio/issues/95)). In sviluppo un cambio di ordine si vede riavviando il server.
 
 Con la variabile `ELEZIO_CONTENUTI` (percorso relativo a `sito/`) il sito si costruisce da un'altra cartella, con build e cache separate (`dist-prova/`, `node_modules/.astro-prova/`). La usano i test: `tests/contenuti-prova/` ha tre partiti inventati con una scheda verificata, una assente e una bozza, casi che i contenuti veri non hanno ancora.
+
+Con `ELEZIO_BOZZE=1` e `pnpm dev` il sito in locale ha anche le pagine `/revisione/`, che mostrano le bozze al revisore. Non esistono in nessuna build, anche con la variabile impostata. Uso in [pipeline.md](pipeline.md#strumento-di-revisione).
 
 ## Strumenti e versioni
 
