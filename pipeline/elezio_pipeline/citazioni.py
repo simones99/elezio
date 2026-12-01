@@ -90,14 +90,21 @@ def verifica_citazione(pagine, pagina, testo):
                  dettaglio=_dove_si_stacca(cercata, provate))
 
 
+def _dentro_una_parola(testo, i):
+    """Se in `testo[i]` una parola continua: lettera o cifra, non spazio né punteggiatura."""
+    return i < len(testo) and PAROLA.match(testo, i) is not None
+
+
 def _punto_di_distacco(parole, provate):
     """(parole iniziali in comune, testo della finestra, dove riprende il testo).
 
     La parte iniziale più lunga della citazione che sta di fila in una finestra può
     comparire in più punti, specie se è corta: «fino a» del PD sta sia in «fino a quando»
-    sia in «fino ad un massimo», quello giusto. Si prende il punto dove il testo che segue
-    somiglia di più, a parità di lunghezza, al resto della citazione. Se lì la citazione finisce a
-    metà di una parola del testo, si torna all'ultima parola intera (#101).
+    sia in «fino ad un massimo», quello giusto. Si prende il punto dove il testo, da lì in
+    avanti, ha più parole in comune con la citazione, nello stesso ordine; a parità, quello
+    dove la parte in comune finisce con una parola intera del testo (review della PR #103).
+    Se nel punto scelto la citazione finisce a metà di una parola del testo, come «a» in
+    «ad», si torna all'ultima parola intera (#101).
     """
     k = 0
     for *_, t in provate:
@@ -106,21 +113,37 @@ def _punto_di_distacco(parole, provate):
     if k == 0:
         return 0, "", 0
     inizio = " ".join(parole[:k])
-    resto = " " + " ".join(parole[k:k + PAROLE_DETTAGLIO])
+    lunghezza = len(" ".join(parole))
     migliore = None
     for *_, t in provate:
         i = t.find(inizio)
         while i >= 0:
             fine = i + len(inizio)
-            punti = SequenceMatcher(None, resto, t[fine:fine + len(resto)], autojunk=False).ratio()
-            if migliore is None or punti > migliore[0]:
-                migliore = (punti, t, fine)
+            seguito = t[i:i + 2 * lunghezza].split()[:len(parole)]
+            chiave = (SequenceMatcher(None, parole, seguito, autojunk=False).ratio(),
+                      not _dentro_una_parola(t, fine))
+            if migliore is None or chiave > migliore[0]:
+                migliore = (chiave, t, fine)
             i = t.find(inizio, i + 1)
     _, t, fine = migliore
-    if fine < len(t) and t[fine] != " ":
+    if _dentro_una_parola(t, fine):
         k -= 1
         fine = t.rfind(" ", 0, fine)
     return k, t, fine
+
+
+def _nomi_pagine(numeri):
+    """«di pagina 6», «delle pagine 14-16», «delle pagine 4 e 6»: solo le pagine provate."""
+    serie = []
+    for n in numeri:
+        if serie and n == serie[-1][1] + 1:
+            serie[-1][1] = n
+        else:
+            serie.append([n, n])
+    nomi = [str(a) if a == b else f"{a}-{b}" for a, b in serie]
+    if len(numeri) == 1:
+        return f"di pagina {nomi[0]}"
+    return "delle pagine " + (nomi[0] if len(nomi) == 1 else ", ".join(nomi[:-1]) + " e " + nomi[-1])
 
 
 def _dove_si_stacca(cercata, provate):
@@ -131,14 +154,16 @@ def _dove_si_stacca(cercata, provate):
     """
     if not provate:
         return ""
-    numeri = sorted({n for a, b, _ in provate for n in range(a, b + 1)})
-    dove = f"di pagina {numeri[0]}" if len(numeri) == 1 else f"delle pagine {numeri[0]}-{numeri[-1]}"
+    dove = _nomi_pagine(sorted({n for a, b, _ in provate for n in range(a, b + 1)}))
     nel_testo = {p for *_, t in provate for p in PAROLA.findall(t)}
     mancanti = list(dict.fromkeys(p for p in PAROLA.findall(cercata) if p not in nel_testo))
     if len(mancanti) == 1:
         return f"la parola «{mancanti[0]}» non c'è nel testo {dove}"
     if mancanti:
-        return f"le parole {', '.join(f'«{p}»' for p in mancanti)} non ci sono nel testo {dove}"
+        elenco = ", ".join(f"«{p}»" for p in mancanti[:PAROLE_DETTAGLIO])
+        if len(mancanti) > PAROLE_DETTAGLIO:
+            elenco += f" e altre {len(mancanti) - PAROLE_DETTAGLIO}"
+        return f"le parole {elenco} non ci sono nel testo {dove}"
     parole = cercata.split(" ")
     k, testo, fine = _punto_di_distacco(parole, provate)
     if k == 0:

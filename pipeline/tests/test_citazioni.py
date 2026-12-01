@@ -183,6 +183,39 @@ def test_dettaglio_si_ferma_a_una_parola_intera_del_testo():
                                "poi il testo dice «ad un massimo di 1.350 KWh a famiglia»")
 
 
+def test_dettaglio_la_punteggiatura_dopo_una_parola_non_la_toglie():
+    # la virgola dopo «Italia» non è metà di una parola: la citazione coincide fino a «Italia» (review #103)
+    pagine = pagine_del_testo("=== pagina 1 ===\nl'Italia, Paese delle meraviglie\n")
+    esito = verifica_citazione(pagine, 1, "Italia Paese delle meraviglie")
+    assert esito.dettaglio == ("la citazione coincide con il testo fino a «Italia», "
+                               "poi il testo dice «, Paese delle meraviglie»")
+    pagine = pagine_del_testo("=== pagina 1 ===\nIl nostro Paese, l'Italia\n")
+    esito = verifica_citazione(pagine, 1, "Il nostro Paese l'Italia")
+    assert esito.dettaglio == "la citazione coincide con il testo fino a «Il nostro Paese», poi il testo dice «, l'Italia»"
+
+
+def test_dettaglio_preferisce_il_punto_che_coincide_per_piu_parole_intere():
+    # «per la scuola pubblica» coincide parola per parola nel primo punto; nel secondo
+    # «pubblica» è solo l'inizio di «pubblicata» (review #103)
+    pagine = pagine_del_testo("=== pagina 1 ===\nper la scuola pubblica e privata. "
+                              "Poi per la scuola pubblicata stanotte, tanto\n")
+    esito = verifica_citazione(pagine, 1, "per la scuola pubblica tanto")
+    assert esito.dettaglio == ("la citazione coincide con il testo fino a «per la scuola pubblica», "
+                               "poi il testo dice «e privata. Poi per la scuola pubblicata stanotte, …»")
+
+
+def test_dettaglio_nomina_al_piu_otto_parole_mancanti():
+    esito = verifica_citazione(PAGINE, 7, "Plus de ressources pour les urgences dans chaque ville et village")
+    assert esito.dettaglio == ("le parole «Plus», «de», «ressources», «pour», «les», «urgences», «dans», «chaque» "
+                               "e altre 3 non ci sono nel testo delle pagine 6-7")
+
+
+def test_dettaglio_nomina_solo_le_pagine_provate():
+    # la pagina 5 indicata non c'è: si provano la 4 e la 6, non «le pagine 4-6» (review #103)
+    pagine = pagine_del_testo("=== pagina 4 ===\nprima\n=== pagina 6 ===\ndopo\n")
+    assert verifica_citazione(pagine, 5, "q").dettaglio == "la parola «q» non c'è nel testo delle pagine 4 e 6"
+
+
 def test_dettaglio_quando_differisce_gia_la_prima_parola():
     esito = verifica_citazione(PAGINE, 7, "(Più risorse per i pronto soccorso.")
     assert esito.dettaglio == "la citazione non coincide con il testo delle pagine 6-7 già dalla prima parola, «(Più»"
