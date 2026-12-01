@@ -70,9 +70,20 @@ def _errori_campi(f, corpo):
             e.append("posizione assente con titolo")
         if f.get("citazioni"):
             e.append("posizione assente con citazioni")
+    if "note" in f and not _a_frasi(str(f["note"])):
+        e.append("note non è a frasi: iniziale maiuscola e punto finale (docs/schema-scheda.md)")
     if not corpo:
         e.append("manca la sintesi nel corpo")
     return e
+
+
+FINE_FRASE = (".", "!", "?")
+
+
+def _a_frasi(note):
+    """Lo stile delle note (#93): frasi, non frammenti in minuscolo uniti da «; »."""
+    note = note.strip()
+    return note[:1].isupper() and note.endswith(FINE_FRASE)
 
 
 def _errori_percorso(f, p, temi):
