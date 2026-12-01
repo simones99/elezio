@@ -132,6 +132,10 @@ _Avoid_: log, traccia
 Il controllo che ogni citazione esista alla lettera, come sequenza contigua, nel testo estratto della fonte indicata e alla pagina indicata. Una citazione che non passa non entra in una scheda. Non dipende da nessun modello.
 _Avoid_: validazione, fact-check
 
+**Citazioni sovrapposte**:
+Due citazioni di schede diverse dello stesso partito che hanno in comune almeno 8 parole di fila: lo stesso testo del documento fonte è citato in due temi, contro la regola "ogni proposta un solo tema". `pipeline verifica` le segnala con un avviso, che non fa fallire la verifica; il revisore sceglie il tema. Non sono due passaggi: il passaggio è il paragrafo della classificazione, e due citazioni sovrapposte possono venire dallo stesso passaggio o da passaggi diversi.
+_Avoid_: stesso passaggio in più temi, citazione duplicata
+
 **Correzione OCR**:
 Una parola o un breve tratto del testo estratto che l'OCR ha letto male, corretto dal revisore guardando il PDF. Si registra con pagina, testo dell'OCR, testo corretto, revisore e data, in un file accanto al testo estratto, e la pipeline la riapplica a ogni nuova estrazione. Si corregge il testo estratto, mai la citazione, così la verifica delle citazioni resta esatta. È un documento di lavoro, non pubblico.
 _Avoid_: registro delle correzioni (è quello pubblico delle schede), errata, patch dell'OCR
