@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 from openai import OpenAIError
 
-from . import bozze, classifica, config, estrai, fonti, ocr, schede, valuta
+from . import bozze, classifica, config, correzioni_ocr, estrai, fonti, ocr, schede, valuta
 from .llm import TettoSuperato
 
 
@@ -50,6 +50,12 @@ def _percorso_passaggi(cfg, fonte):
 def _leggi_passaggi(percorso):
     with open(percorso, encoding="utf-8") as f:
         return [json.loads(r) for r in f if r.strip()]
+
+
+def _scrivi_passaggi(percorso, passaggi):
+    righe = [json.dumps(p, ensure_ascii=False) + "\n" for p in passaggi]
+    with open(percorso, "w", encoding="utf-8") as f:
+        f.writelines(righe)
 
 
 def _registra(cfg, nome, log):
@@ -222,6 +228,13 @@ def _estrai(args, cfg):
         righe = estrai.leggi_righe(pdf)
         testo = estrai.testo_con_pagine(righe)
         passaggi = estrai.segmenta(righe, args.fonte)
+    passaggi = [{"id": p.id, "pagina": p.pagina, "pagina_fine": p.pagina_fine,
+                 "sezione": p.sezione, "testo": p.testo} for p in passaggi]
+    # le correzioni OCR si riapplicano prima di scrivere: un nuovo OCR non le perde (#91)
+    corretti = _applica_correzioni_ocr(args.fonte, base, y, testo, passaggi)
+    if corretti is None:
+        return 1
+    testo, passaggi, _ = corretti
     uscita = base / y["testo_estratto"]
     uscita.parent.mkdir(parents=True, exist_ok=True)
     uscita.write_text(testo, encoding="utf-8")
@@ -233,11 +246,45 @@ def _estrai(args, cfg):
     if copia:
         print(f"classificazione precedente conservata in {copia.relative_to(lavoro).as_posix()}; "
               "rilancia pipeline classifica")
-    with open(lavoro / "passaggi.jsonl", "w", encoding="utf-8") as f:
-        for p in passaggi:
-            f.write(json.dumps({"id": p.id, "pagina": p.pagina, "pagina_fine": p.pagina_fine,
-                                "sezione": p.sezione, "testo": p.testo}, ensure_ascii=False) + "\n")
+    _scrivi_passaggi(lavoro / "passaggi.jsonl", passaggi)
     print(f"{y['testo_estratto']}: {len(testo.split())} parole, {len(passaggi)} passaggi")
+
+
+def _applica_correzioni_ocr(fonte, base, y, testo, passaggi):
+    """(testo, passaggi, numero di correzioni) con le correzioni OCR della fonte, o None dopo
+    aver stampato perché non si applicano: in quel caso il chiamante non scrive nulla."""
+    try:
+        correzioni = correzioni_ocr.leggi(correzioni_ocr.percorso(base, y))
+        testo, passaggi, avvisi = correzioni_ocr.applica(testo, passaggi, correzioni)
+    except correzioni_ocr.CorrezioneImpossibile as e:
+        print(f"{fonte}: {e}; testo estratto e passaggi non modificati, aggiorna le correzioni OCR")
+        return None
+    for a in avvisi:
+        print(f"{fonte}: {a}")
+    return testo, passaggi, len(correzioni)
+
+
+def _correggi_ocr(args, cfg):
+    y = fonti.leggi(args.fonte)
+    base = fonti.cartella_fonti(cfg)
+    file_correzioni = correzioni_ocr.percorso(base, y)
+    if not file_correzioni.exists():
+        print(f"{args.fonte}: nessuna correzione OCR ({file_correzioni.name}), niente da fare")
+        return 0
+    percorso_passaggi = _percorso_passaggi(cfg, args.fonte)
+    if not percorso_passaggi.exists():
+        print(f"{args.fonte}: mancano i passaggi, lancia prima pipeline estrai")
+        return 1
+    percorso_testo = base / y["testo_estratto"]
+    corretti = _applica_correzioni_ocr(args.fonte, base, y, percorso_testo.read_text(encoding="utf-8"),
+                                       _leggi_passaggi(percorso_passaggi))
+    if corretti is None:
+        return 1
+    testo, passaggi, n = corretti
+    percorso_testo.write_text(testo, encoding="utf-8")
+    _scrivi_passaggi(percorso_passaggi, passaggi)
+    print(f"{args.fonte}: {n} correzioni OCR applicate al testo estratto e ai passaggi")
+    return 0
 
 
 def _verifica(args, cfg):
@@ -270,6 +317,8 @@ def main(argv=None):
     a.add_argument("--copia-di", help="fonte di cui questo PDF è un'altra copia depositata")
     e = sub.add_parser("estrai", help="passi 2-4: testo estratto con pagine e passaggi")
     e.add_argument("--fonte", required=True)
+    r = sub.add_parser("correggi-ocr", help="per il revisore: applica le correzioni OCR al testo estratto e ai passaggi")
+    r.add_argument("--fonte", required=True)
     sub.add_parser("verifica", help="passo 9: YAML delle fonti, schede e citazioni")
     v = sub.add_parser("valuta-classificatore", help="precisione e richiamo sul campione d'oro")
     v.add_argument("--modelli", help="id separati da virgola (default: ELEZIO_MODELLO_CLASSIFICAZIONE)")
@@ -288,7 +337,7 @@ def main(argv=None):
     args = p.parse_args(argv)
     cfg = config.carica()
     comandi = {"valuta-classificatore": _valuta_classificatore, "classifica": _classifica,
-               "acquisisci": _acquisisci, "estrai": _estrai, "verifica": _verifica,
+               "acquisisci": _acquisisci, "estrai": _estrai, "correggi-ocr": _correggi_ocr, "verifica": _verifica,
                "passaggi": _passaggi, "bozze": _bozze}
     return comandi[args.comando](args, cfg)
 

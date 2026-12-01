@@ -23,9 +23,10 @@ Senza endpoint LLM configurato i passi 5 e 6 non partono e le schede si scrivono
 ```
 pipeline acquisisci --elezione 2027          # legge il JSON di Elezioni trasparenti, scarica i programmi dei partiti in perimetro
 pipeline acquisisci --url <url> --fonte <id> --partiti <slug,...> --elezione <anno> [--tipo <tipo>] [--copia-di <fonte>]
-pipeline estrai --fonte <id>                 # passi 2-4: testo nativo oppure OCR, poi passaggi
+pipeline estrai --fonte <id>                 # passi 2-4: testo nativo oppure OCR, poi passaggi; riapplica le correzioni OCR
 pipeline classifica --fonte <id>             # passo 5
 pipeline passaggi --fonte <id> --tema <slug> # per il revisore: passaggi assegnati al tema e possibili perdite
+pipeline correggi-ocr --fonte <id>           # per il revisore: applica le correzioni OCR a testo estratto e passaggi
 pipeline bozze --fonte <id,...|tutte> --tema <slug,...|tutti> [--rigenera]   # passi 6-7
 pipeline verifica                            # passo 9: YAML delle fonti, schede e citazioni; in CI con #41
 pipeline valuta-classificatore               # precisione e richiamo sul campione d'oro
@@ -317,22 +318,44 @@ Le due colonne sono misure automatiche sugli 11 temi oltre Sanità. Un passaggio
 - **La sintesi prende frasi del documento che non cita.** Trovato in revisione in 12 schede, contando una volta quelle di Azione e IV. AVS Imprese ha sei affermazioni senza citazione (fiscalità europea, delocalizzazioni, appalti, canapa, Patente del Cibo, settori strategici); AVS Scuola il «3% del PIL» e «abrogando le norme»; AVS Casa l'«alta velocità» in Val Susa; AVS Europa il Patto di Stabilità, ora tolto dalla sintesi; Azione-IV Europa la «svolta federale», le «riforme dei Trattati» e il «budget comune», e in misura minore Giustizia, Lavoro, Fisco e Casa; +Europa Immigrazione il voto a maggioranza qualificata. Due sintesi cambiano il senso: PD Famiglia sul congedo di maternità, PD Scuola che promette la gratuità di trasporto e libri senza la condizione dell'ISEE. La regola violata: «Ogni cosa che scrivi deve essere sostenuta da una citazione». Ogni scheda ha una nota per il revisore, tranne Giustizia, Lavoro, Fisco e Casa di Azione-IV, dove il caso è minore.
 - **Lo stesso passaggio finisce in più temi**, contro `temi.yaml` («Ogni proposta appartiene a un solo tema»). La tassazione negativa di Azione-IV è in Famiglia, Fisco e Lavoro; il fondo europeo per l'energia di M5S in Ambiente, Europa e Fisco; il 5G di +Europa in Casa e Imprese; il Patto di Stabilità del PD e il debito verde di AVS in Europa e Fisco. Fuori dalla misura, il numero chiuso di AVS è sia in Scuola sia in Sanità. Alcuni sono casi di confine, che la regola dello strumento in `temi.yaml` risolve: va scelto un tema solo.
 - **Sotto-questione scelta perché la più vicina**, mentre il prompt chiede `altro`. Tre casi in revisione: in Azione-IV Lavoro sotto «Salario minimo», in AVS Europa il disarmo sotto «Difesa europea», in +Europa Lavoro il personale sanitario sotto «Sicurezza sul lavoro». Non è misurata in automatico.
-- **Errori OCR nelle citazioni.** In +Europa «ed. fuori sede» (per «cd.») e nel PD «bloccchi navali» (per «blocchi»), segnalati nelle note di Istituzioni e di Immigrazione. «S Egidio», nella stessa scheda del PD, non è un errore OCR: il PDF lo scrive così. Il caso più grave è stato Istituzioni di +Europa, descritto sopra. Come correggerli senza far fallire `pipeline verifica` si decide in #91.
+- **Errori OCR nelle citazioni.** In +Europa «ed. fuori sede» (per «cd.») e nel PD «bloccchi navali» (per «blocchi»), segnalati nelle note di Istituzioni e di Immigrazione. «S Egidio», nella stessa scheda del PD, non è un errore OCR: il PDF lo scrive così. Il caso più grave è stato Istituzioni di +Europa, descritto sopra. Si correggono nel testo estratto con le correzioni OCR, non nella citazione ([#91](https://github.com/simones99/elezio/issues/91), sezione [Correzioni OCR](#correzioni-ocr)).
 - **Citazioni che non sostengono nessuna frase della sintesi, e frammenti senza verbo presentati come proposte**, per esempio «il tempo libero nel doposcuola» in Scuola del PD. Trovati in revisione, non contati.
 
 ## Verifica delle citazioni
 
-Sottostringa esatta dopo normalizzazione di entrambi i lati: spazi e a capo collassati, virgolette e apostrofi tipografici unificati, trattini di sillabazione a fine riga rimossi, trattini unificati. Maiuscole e accenti restano come sono. Una citazione è un passaggio contiguo: niente `[...]`; due pezzi sono due citazioni. La ricerca avviene nella pagina indicata, con tolleranza di una pagina in più o in meno per gli errori di impaginazione dell'OCR: in quel caso la pagina viene corretta. Il revisore corregge a mano gli errori OCR dentro le citazioni, non nell'intero testo estratto.
+Sottostringa esatta dopo normalizzazione di entrambi i lati: spazi e a capo collassati, virgolette e apostrofi tipografici unificati, trattini di sillabazione a fine riga rimossi, trattini unificati. Maiuscole e accenti restano come sono. Una citazione è un passaggio contiguo: niente `[...]`; due pezzi sono due citazioni. La ricerca avviene nella pagina indicata, con tolleranza di una pagina in più o in meno per gli errori di impaginazione dell'OCR: in quel caso la pagina viene corretta. La verifica vale per ogni scheda, in ogni stato: un errore OCR dentro una citazione non si corregge nella citazione, che non passerebbe più, ma nel testo estratto, con una correzione OCR.
+
+### Correzioni OCR
+
+Deciso in [#91](https://github.com/simones99/elezio/issues/91). Quando una citazione contiene un errore dell'OCR (per esempio «bloccchi navali» per «blocchi navali»), il revisore corregge il **testo estratto** in `elezio-fonti`, non la citazione, e registra la correzione in `testo/<fonte>.correzioni-ocr.yaml`, accanto al testo:
+
+```yaml
+- pagina: 22
+  ocr: bloccchi navali        # copiato dal testo estratto, così com'è
+  corretto: blocchi navali    # come lo scrive il PDF
+  revisore: simones99
+  data: 2026-12-01
+```
+
+`pipeline correggi-ocr --fonte <id>` applica le correzioni al testo estratto e ai passaggi della stessa pagina. Non cambia gli id dei passaggi, non tocca la classificazione e non rifà l'OCR. Si può rilanciare: una correzione già applicata si salta. Si ferma senza scrivere nulla se una correzione non si può applicare: la pagina non esiste, il testo `ocr` compare più di una volta nella pagina (si allunga finché è unico) oppure non compare né compare già il testo `corretto`. Il testo `ocr` si copia dal testo estratto, non dalla citazione: deve stare su una riga, perché il confronto è esatto e non normalizza gli a capo. Nei passaggi vale lo stesso controllo, contando anche i passaggi a cavallo di due pagine, che contengono il testo dell'altra. Se il testo `ocr` non è nei passaggi, perché la segmentazione ha unito una riga o una sillabazione che il testo estratto tiene separate, il comando corregge il testo estratto e lo dice in un avviso: i passaggi servono solo a classificazione e bozze, la verifica legge il testo estratto. `pipeline estrai` riapplica le correzioni dopo ogni nuova estrazione, così un OCR rifatto non le perde. Se una non si applica più, si ferma prima di scrivere testo e passaggi e chiede di aggiornare il file; le pagine OCR appena lette restano comunque nella cache, così non si ripagano.
+
+Perché qui e non nella citazione: la copia canonica è il PDF con il suo hash, e l'`hash` del YAML della fonte è quello del PDF, non del testo. Il testo estratto è un artefatto di lavoro. Correggerne l'OCR parola per parola, con una traccia per ogni correzione, non è riscrivere il documento. In cambio la verifica resta una sottostringa esatta, lo schema della scheda non cambia e la citazione pubblicata è identica al testo che la CI controlla. Le altre due strade del ticket sono state scartate:
+- **un campo con il testo OCR originale nella citazione**: cambia lo schema e la verifica, e bisogna definire cosa sia una «piccola differenza»;
+- **una tabella di correzioni applicata solo dal sito**: la scheda nel repo terrebbe le parole sbagliate.
+
+Le correzioni OCR non vanno confuse con il registro delle correzioni, che è pubblico e riguarda le schede dopo la pubblicazione ([GLOSSARY.md](../GLOSSARY.md)).
 
 ## Revisione
 
 Per il 2022, una PR per documento fonte (6 PR, fino a 36 schede per l'accordo di centrodestra). Dal 2027, una PR per tema con tutti i partiti disponibili e le 2 affermazioni del quiz del tema (vedi [playbook-fase-2.md](playbook-fase-2.md)). Per ogni scheda il revisore:
 
-1. apre il PDF alla pagina citata e conferma che la citazione esiste e non è fuori contesto;
+1. apre il PDF alla pagina citata e conferma che la citazione esiste e non è fuori contesto; se la citazione ha un errore OCR, lo corregge con una [correzione OCR](#correzioni-ocr) e lancia `pipeline correggi-ocr`, poi riscrive la citazione con il testo corretto;
 2. conferma che la sintesi non aggiunge nulla oltre le citazioni;
 3. conferma il tema secondo gli esempi dentro/altrove;
 4. se la posizione è assente, controlla con `pipeline passaggi` i passaggi assegnati e quelli scartati, cerca il tema nel testo estratto e segna quanto tempo ci mette;
 5. porta `stato` a `verificata`, oppure lascia bozza con una nota.
+
+Con una correzione OCR le PR sono due, e l'ordine conta: la CI legge `elezio-fonti` dal ramo di default, quindi prima si unisce in `elezio-fonti` la PR con il testo corretto e il file delle correzioni, poi quella di `elezio` con la citazione corretta. Nell'ordine inverso il job «verifica delle citazioni» fallisce.
 
 Non corregge lo stile della sintesi a meno che sia sbagliata. Budget: circa 10 minuti per scheda, 108 schede 2022, circa 18 ore. Il tempo del controllo delle posizioni assenti non è ancora misurato ([#61](https://github.com/simones99/elezio/issues/61)): si misura in #47.
 
@@ -373,6 +396,7 @@ Stima per il 2022, rifatta con le misure: 72 coppie, 6 fonti per 12 temi, tra 1,
 elezio-fonti/
 ├── pdf/<fonte>.pdf
 ├── testo/<fonte>.txt              # testo estratto con marcatori di pagina
+├── testo/<fonte>.correzioni-ocr.yaml  # correzioni OCR del revisore, riapplicate da pipeline estrai
 ├── lavoro/<fonte>/ocr/p<NNN>.md     # uscita dell'OCR, una pagina per file (Markdown di Mistral OCR o testo di Tesseract)
 ├── lavoro/<fonte>/ocr/motore.txt    # motore che ha prodotto le pagine
 ├── lavoro/<fonte>/ocr-log.jsonl     # usage e costo di ogni pagina
