@@ -2,7 +2,9 @@
 
 Il modello restituisce JSON e la pipeline scrive i file (ADR 0005). Una citazione
 che non passa la verifica non entra mai in una scheda: si scarta, il modello
-riprova una volta e se fallisce ancora il problema finisce nelle note.
+riprova una volta e se fallisce ancora il problema finisce nelle note. Lo stesso
+vale per i numeri, le sigle e i nomi propri della sintesi che nessuna citazione
+contiene (#92).
 """
 
 import datetime
@@ -10,7 +12,7 @@ import json
 
 import yaml
 
-from . import classifica, fonti, schede
+from . import classifica, config, fonti, schede, sostegno
 from .citazioni import pagine_del_testo, verifica_citazione
 from .config import PIPELINE
 from .llm import ClienteLLM
@@ -93,6 +95,32 @@ def _controlla_citazioni(risposta, pagine):
     return valide, problemi
 
 
+def _controlla_sintesi(risposta, valide, esclusi):
+    """Il difetto della sintesi senza citazione, o None (#92). Senza citazioni valide non si
+    controlla: il difetto delle citazioni basta e la nota elencherebbe tutta la sintesi."""
+    if not valide:
+        return None
+    mancanti = sostegno.non_sostenuti([risposta["titolo"], risposta["sintesi"]],
+                                      [c["testo"] for c in valide], esclusi)
+    if not mancanti:
+        return None
+    return ("nella sintesi o nel titolo ci sono numeri, sigle o nomi che nessuna citazione contiene: "
+            + ", ".join(f"«{t}»" for t in mancanti))
+
+
+def _esclusi(tema):
+    """Ciò che il controllo della sintesi non conta: nomi e sigle dei partiti
+    (contenuti/partiti), parole del tema e delle sue sotto-questioni."""
+    partiti = []
+    for p in sorted((config.contenuti() / "partiti").glob("*.yaml")):
+        try:
+            y = yaml.safe_load(p.read_text(encoding="utf-8"))
+        except (OSError, yaml.YAMLError):
+            y = None
+        partiti.append(y if isinstance(y, dict) else {"id": p.stem})
+    return sostegno.esclusi(tema, partiti)
+
+
 def _chiedi(llm, messaggi, tema):
     """(risposta, da registrare): se non è JSON la risposta è None e si registra il testo grezzo."""
     try:
@@ -109,7 +137,7 @@ def _correzione(risposta, difetti):
             {"role": "user", "content": testo}]
 
 
-def _esamina(risposta, pagine):
+def _esamina(risposta, pagine, esclusi):
     """(difetti, citazioni valide). I difetti sono quelli da far correggere al modello."""
     difetto = "la risposta non è JSON valido" if risposta is None else _difetto_struttura(risposta)
     if difetto:
@@ -117,7 +145,8 @@ def _esamina(risposta, pagine):
     if risposta["posizione"] == "assente":
         return [], []
     valide, problemi = _controlla_citazioni(risposta, pagine)
-    return problemi, valide
+    sintesi = _controlla_sintesi(risposta, valide, esclusi)
+    return problemi + ([sintesi] if sintesi else []), valide
 
 
 def _genera(llm, tema, passaggi, pagine):
@@ -125,12 +154,13 @@ def _genera(llm, tema, passaggi, pagine):
 
     La risposta scartata è il JSON della prima risposta, o il suo testo grezzo se non era JSON."""
     messaggi = _messaggi(tema, passaggi)
+    esclusi = _esclusi(tema)
     risposta, scartata = _chiedi(llm, messaggi, tema)
-    difetti, valide = _esamina(risposta, pagine)
+    difetti, valide = _esamina(risposta, pagine, esclusi)
     if not difetti:
         return risposta, None, valide, []
     risposta, _ = _chiedi(llm, messaggi + _correzione(risposta, difetti), tema)
-    difetti, valide = _esamina(risposta, pagine)
+    difetti, valide = _esamina(risposta, pagine, esclusi)
     if risposta is None or _difetto_struttura(risposta):
         raise BozzaImpossibile(f"risposta del modello non valida anche al secondo tentativo: {difetti[0]}")
     note = list(difetti)

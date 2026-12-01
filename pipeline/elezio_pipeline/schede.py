@@ -6,10 +6,12 @@ tornano negli schemi zod del sito.
 """
 
 import datetime
+import itertools
+from typing import NamedTuple
 
 import yaml
 
-from . import config
+from . import config, sostegno
 from .citazioni import pagine_del_testo, verifica_citazione
 
 MAX_PAROLE_CITAZIONI = 300
@@ -166,3 +168,47 @@ def verifica(temi, fonti_yaml, fonti_dir):
         if e:
             esito[p.relative_to(base).as_posix()] = e
     return esito
+
+
+class _Citata(NamedTuple):
+    """Una citazione di una scheda, con il tema della scheda: un lato di un avviso."""
+    tema: str
+    pagina: int | str | None
+    testo: str
+
+
+def _inizio(testo, parole=12):
+    """Le prime `parole` parole del testo, con «…» se continua."""
+    p = str(testo).split()
+    return " ".join(p[:parole]) + (" …" if len(p) > parole else "")
+
+
+def citazioni_sovrapposte():
+    """Avvisi sulle citazioni sovrapposte in temi diversi dello stesso partito (#92):
+    righe da stampare, che non fanno fallire la verifica.
+
+    Due citazioni di schede diverse dello stesso partito e della stessa elezione sono
+    sovrapposte quando hanno almeno `sostegno.PAROLE_DI_FILA` parole di fila in comune:
+    lo stesso testo del documento fonte è citato in due temi. Le schede contano in ogni
+    stato. I partiti di una fonte condivisa hanno le stesse citazioni: la coppia si dice
+    una volta sola, con tutti i partiti.
+    """
+    gruppi = {}
+    for p in sorted(cartella().glob("*/*/*.md")):
+        try:
+            f, _ = leggi(p)
+        except (ValueError, yaml.YAMLError):
+            continue  # lo dice già la verifica
+        citate = [(_Citata(p.stem, c.get("pagina"), str(c.get("testo") or "")),
+                   sostegno.sequenze(str(c.get("testo") or "")))
+                  for c in f.get("citazioni") or [] if isinstance(c, dict)]
+        gruppi.setdefault((p.parent.parent.name, p.parent.name), []).append(citate)
+    trovate = {}
+    for (elezione, partito), schede_del_partito in gruppi.items():
+        for cit_a, cit_b in itertools.combinations(schede_del_partito, 2):
+            for (a, seq_a), (b, seq_b) in itertools.product(cit_a, cit_b):
+                if seq_a & seq_b:
+                    trovate.setdefault((elezione, a, b), []).append(partito)
+    return [f"{elezione}/{', '.join(partiti)}: citazioni sovrapposte in {a.tema} (pagina {a.pagina}) "
+            f"e in {b.tema} (pagina {b.pagina}): «{_inizio(a.testo)}»"
+            for (elezione, a, b), partiti in trovate.items()]
