@@ -143,6 +143,16 @@ def test_pagina_adiacente_viene_corretta_nella_scheda(progetto, modello):
     assert fronte["citazioni"][0]["pagina"] == 2
 
 
+def test_citazione_a_cavallo_di_due_pagine_entra_nella_scheda_con_l_intervallo(progetto, modello):
+    _classificati(progetto)
+    a_cavallo = "Uno psicologo di base in ogni distretto. Riforma dell'Irpef"  # fine di pagina 2, inizio di 3
+    modello.risposte.append(_dichiarata((2, a_cavallo)))
+    assert not _bozze()
+    assert len(modello.richieste) == 1  # nessun secondo tentativo: la citazione non è stata scartata
+    fronte, _ = progetto.leggi_scheda()
+    assert fronte["citazioni"][0]["pagina"] == "2-3"
+
+
 def test_citazione_falsa_si_scarta_e_il_modello_riprova_una_volta(progetto, modello):
     _classificati(progetto)
     modello.risposte += [_dichiarata((2, CITAZIONE_VERA), (2, INVENTATA)),

@@ -66,8 +66,11 @@ def verifica_citazione(pagine, pagina, testo):
     if not cercata:
         return Esito(False, motivo="citazione vuota")
     prima, ultima = estremi
-    for scarto in (0, -1, 1):
-        a, b = prima + scarto, ultima + scarto
+    # nell'ordine: la finestra indicata, la stessa spostata di una pagina indietro e avanti,
+    # poi allargata di una pagina, prima alla successiva e poi alla precedente (#90)
+    finestre = [(prima, ultima), (prima - 1, ultima - 1), (prima + 1, ultima + 1),
+                (prima, ultima + 1), (prima - 1, ultima)]
+    for a, b in finestre:
         if not all(n in pagine for n in range(a, b + 1)):
             continue
         if cercata in normalizza("\n".join(pagine[n] for n in range(a, b + 1))):

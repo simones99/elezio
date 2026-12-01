@@ -78,7 +78,35 @@ def test_la_pagina_indicata_vince_sulle_adiacenti():
 def test_intervallo_cerca_a_cavallo_delle_pagine():
     pagine = pagine_del_testo("=== pagina 12 ===\nuna frase che\n=== pagina 13 ===\ncontinua dopo\n")
     assert verifica_citazione(pagine, "12-13", "una frase che continua dopo").pagina == "12-13"
-    assert not verifica_citazione(pagine, 12, "una frase che continua dopo").ok
+
+
+def test_pagina_singola_si_allarga_alla_successiva_e_diventa_intervallo():
+    pagine = pagine_del_testo("=== pagina 12 ===\nuna frase che\n=== pagina 13 ===\ncontinua dopo\n")
+    esito = verifica_citazione(pagine, 12, "una frase che continua dopo")
+    assert esito.ok
+    assert esito.pagina == "12-13"
+
+
+def test_pagina_singola_si_allarga_alla_precedente():
+    pagine = pagine_del_testo("=== pagina 12 ===\nuna frase che\n=== pagina 13 ===\ncontinua dopo\n")
+    assert verifica_citazione(pagine, 13, "una frase che continua dopo").pagina == "12-13"
+
+
+def test_parola_sillabata_al_cambio_pagina():
+    pagine = pagine_del_testo("=== pagina 2 ===\nil personale sani-\n\n=== pagina 3 ===\ntario pubblico\n")
+    assert verifica_citazione(pagine, 2, "il personale sanitario pubblico").pagina == "2-3"
+
+
+def test_si_allarga_solo_quando_spostare_non_basta():
+    pagine = pagine_del_testo("=== pagina 1 ===\nprima\n=== pagina 2 ===\nfrase intera\n=== pagina 3 ===\ndopo\n")
+    assert verifica_citazione(pagine, 1, "frase intera").pagina == 2
+
+
+def test_a_cavallo_delle_due_pagine_dopo_non_passa():
+    pagine = pagine_del_testo("=== pagina 1 ===\ninizio\n=== pagina 2 ===\nuna frase che\n=== pagina 3 ===\ncontinua dopo\n")
+    esito = verifica_citazione(pagine, 1, "una frase che continua dopo")
+    assert not esito.ok
+    assert esito.motivo == "non trovata a pagina 1 né nelle adiacenti"
 
 
 def test_pagina_che_non_esiste_non_passa():
