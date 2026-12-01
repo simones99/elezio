@@ -31,7 +31,7 @@ Markdown con frontmatter YAML. Il frontmatter porta i campi strutturati, il corp
 | `revisore` | se stato ≠ bozza | stringa | Handle GitHub del revisore. |
 | `aggiornata_il` | sì | data ISO | Ultima modifica al contenuto. |
 | `bozza_da` | no | oggetto `{modello, prompt}` | Modello LLM e versione del prompt che ha generato la bozza. Pubblicato nella pagina metodologia. Assente se scritta a mano. |
-| `note` | no | stringa | Note interne del revisore. Non pubblicate. |
+| `note` | no | stringa | Note interne del revisore e della pipeline. Non pubblicate. Sono frasi, con iniziale maiuscola e punto finale, separate da uno spazio; ognuna comincia con un'etichetta: «Da controllare:» per un problema aperto, con il numero del ticket se c'è («Da controllare (#46):»), «Sintesi corretta a mano (#46):» e simili per una correzione. La pipeline scrive sempre «Da controllare:», senza numero. `pipeline verifica` controlla maiuscola e punto finale (#93). |
 
 Corpo del file: la sintesi, da 2 a 5 frasi in prosa semplice. Se la posizione è assente, il corpo dice che il documento fonte del partito non tratta il tema; il sito mostra lo stesso testo per tutte le schede assenti.
 
