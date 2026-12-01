@@ -485,3 +485,54 @@ def test_tema_sconosciuto_si_rifiuta(progetto, modello, capsys):
     assert main(["bozze", "--fonte", FONTE, "--tema", "inesistente"]) == 1
     assert modello.richieste == []
     assert "inesistente" in capsys.readouterr().out
+
+
+# Sintesi senza citazione (#92): numeri, sigle e nomi propri che nessuna citazione valida contiene.
+SINTESI_SCOPERTA = "Il partito propone uno psicologo di base in ogni distretto, con 500 milioni dal PNRR e la riforma Basaglia."
+
+
+def test_sintesi_senza_citazione_fa_riprovare_il_modello(progetto, modello):
+    _classificati(progetto)
+    modello.risposte += [_dichiarata((2, CITAZIONE_VERA), sintesi=SINTESI_SCOPERTA), _dichiarata((2, CITAZIONE_VERA))]
+    assert not _bozze()
+    assert len(modello.richieste) == 2
+    assert modello.richieste[1]["messages"][-1]["content"] == (
+        "La risposta non va bene:\n"
+        "- nella sintesi o nel titolo ci sono numeri, sigle o nomi che nessuna citazione contiene: "
+        "«500», «PNRR», «Basaglia»\n"
+        "Riscrivi tutta la risposta. Ogni citazione va copiata alla lettera da un solo passaggio ricevuto.")
+    fronte, corpo = progetto.leggi_scheda()
+    assert "note" not in fronte
+    assert corpo == "Il partito propone più psicologi nei distretti."
+
+
+def test_sintesi_ancora_senza_citazione_si_scrive_con_la_nota(progetto, modello):
+    _classificati(progetto)
+    modello.risposte += [_dichiarata((2, CITAZIONE_VERA), sintesi=SINTESI_SCOPERTA)] * 2
+    assert not _bozze()
+    fronte, corpo = progetto.leggi_scheda()
+    assert fronte["stato"] == "bozza"
+    assert corpo == SINTESI_SCOPERTA
+    assert fronte["note"] == ("Da controllare: nella sintesi o nel titolo ci sono numeri, sigle o nomi "
+                              "che nessuna citazione contiene: «500», «PNRR», «Basaglia».")
+
+
+def test_sintesi_sostenuta_dalle_citazioni_non_fa_riprovare(progetto, modello):
+    # PS sciolta in «personale sanitario», Sanità è il nome del tema, la maiuscola a inizio frase non conta
+    _classificati(progetto)
+    sintesi = "Sanità: più retribuzioni per il PS. Uno psicologo di base in ogni distretto."
+    modello.risposte.append(_dichiarata((2, CITAZIONE_VERA), (2, CITAZIONE_VERA_2), sintesi=sintesi))
+    assert not _bozze()
+    assert len(modello.richieste) == 1
+    assert "note" not in progetto.leggi_scheda()[0]
+
+
+def test_la_parola_della_citazione_scartata_conta_come_senza_citazione(progetto, modello):
+    # la sintesi che racconta la citazione scartata (#46): la parola resta senza appoggio
+    _classificati(progetto)
+    sintesi = "Il partito propone uno psicologo di base e uno psichiatra in ogni condominio Esselunga."
+    risposta = _dichiarata((2, CITAZIONE_VERA), (2, INVENTATA + " Esselunga"), sintesi=sintesi)
+    modello.risposte += [risposta] * 2
+    assert not _bozze()
+    note = progetto.leggi_scheda()[0]["note"]
+    assert "citazione scartata" in note and "«Esselunga»" in note
