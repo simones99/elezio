@@ -136,7 +136,7 @@ def _genera(llm, tema, passaggi, pagine):
     note = list(difetti)
     if risposta["posizione"] == "assente":
         note.append("assente solo al secondo tentativo, dopo una risposta scartata: "
-                    "controllare che la posizione non sia in realtà dichiarata")
+                    "la posizione potrebbe essere dichiarata")
     return risposta, scartata, valide, note
 
 
@@ -164,6 +164,18 @@ def _citazione(y, c):
     return d
 
 
+ETICHETTA_NOTA = "Da controllare: "
+
+
+def _frase(nota):
+    """Una nota della pipeline come frase nello stile delle note a mano (docs/schema-scheda.md).
+
+    Si applica solo qui, quando la nota entra nella scheda: il testo dei difetti va
+    anche al modello nel secondo tentativo e lì non cambia (#93).
+    """
+    return ETICHETTA_NOTA + nota + ("" if nota.endswith(schede.FINE_FRASE) else ".")
+
+
 def _fronte(partito, tema, y, posizione, titolo, citazioni, note, bozza_da):
     f = {"partito": partito, "tema": tema["id"], "elezione": y["elezione"], "posizione": posizione}
     if posizione == "dichiarata":
@@ -174,7 +186,7 @@ def _fronte(partito, tema, y, posizione, titolo, citazioni, note, bozza_da):
     if bozza_da:
         f["bozza_da"] = bozza_da
     if note:
-        f["note"] = "; ".join(note)
+        f["note"] = " ".join(_frase(n) for n in note)
     return f
 
 
@@ -318,7 +330,7 @@ def genera(lancio, fonte, tema_id, passaggi, rigenera=False):
     valide, note_sq = _sotto_questioni(valide, tema)
     note += note_sq
     if id_senza_punteggio:
-        note.append("passaggi senza il punteggio del tema, da controllare: " + ", ".join(id_senza_punteggio))
+        note.append("passaggi senza il punteggio del tema: " + ", ".join(id_senza_punteggio))
     bozza_da = {"modello": llm.modello, "prompt": PROMPT}
     record = {"bozza_da": bozza_da, "classificazione": reg, "risposta": risposta, "risposta_scartata": scartata}
     assente = risposta["posizione"] == "assente"

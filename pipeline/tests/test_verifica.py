@@ -33,6 +33,17 @@ def test_scheda_corretta_passa(progetto, capsys):
     assert "schede: ok" in uscita
 
 
+@pytest.mark.parametrize("note", [
+    "Da controllare: una citazione da rivedere.",
+    "Da controllare (#46): la citazione di pagina 3. Sintesi corretta a mano (#46): tolta una frase.",
+    "Da controllare: citazione scartata: «Uno psichiatra in ogni condominio.».",
+])
+def test_note_a_frasi_passano(progetto, capsys, note):
+    progetto.scrivi_scheda(scheda(note=note))
+    codice, uscita = _verifica(capsys)
+    assert codice == 0, uscita
+
+
 def test_senza_schede_passa(progetto, capsys):
     assert _verifica(capsys)[0] == 0
 
@@ -68,6 +79,8 @@ def test_citazione_oltre_la_pagina_adiacente_fa_fallire(progetto, capsys):
     ({"citazioni": [{"fonte": "2022-inesistente", "pagina": 2, "testo": CITAZIONE}]}, "2022-inesistente"),
     ({"citazioni": [{"fonte": FONTE, "testo": CITAZIONE}]}, "pagina"),
     ({"campo_nuovo": 1}, "campo_nuovo"),
+    ({"note": "citazione scartata; passaggi senza il punteggio del tema"}, "note non è a frasi"),
+    ({"note": "Da controllare: una citazione da rivedere"}, "note non è a frasi"),
 ])
 def test_scheda_non_valida_fa_fallire(progetto, capsys, cambi, errore):
     progetto.scrivi_scheda(scheda(**cambi), partito="prova", tema="sanita", elezione=2022)

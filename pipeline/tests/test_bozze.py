@@ -330,6 +330,36 @@ def test_nota_sul_punteggio_si_aggiunge_a_quella_delle_citazioni(progetto, model
     assert INVENTATA in note and f"{FONTE}-0004" in note
 
 
+def test_le_note_sono_frasi_con_l_etichetta_da_controllare(progetto, modello):
+    _classificati(progetto)
+    _togli_punteggio(progetto, 4, "sanita")
+    modello.risposte += [_dichiarata((2, CITAZIONE_VERA), (2, INVENTATA))] * 2
+    assert not _bozze()
+    assert progetto.leggi_scheda()[0]["note"] == (
+        "Da controllare: citazione scartata, non trovata a pagina 2 né nelle adiacenti: "
+        "«Uno psichiatra in ogni condominio.». "
+        f"Da controllare: passaggi senza il punteggio del tema: {FONTE}-0004.")
+
+
+def test_il_messaggio_di_correzione_al_modello_non_cambia_con_lo_stile_delle_note(progetto, modello):
+    _classificati(progetto)
+    modello.risposte += [_dichiarata((2, CITAZIONE_VERA), (2, INVENTATA))] * 2
+    assert not _bozze()
+    assert modello.richieste[1]["messages"][-1] == {"role": "user", "content": (
+        "La risposta non va bene:\n"
+        "- citazione scartata, non trovata a pagina 2 né nelle adiacenti: «Uno psichiatra in ogni condominio.»\n"
+        "Riscrivi tutta la risposta. Ogni citazione va copiata alla lettera da un solo passaggio ricevuto.")}
+
+
+def test_la_nota_dell_assente_al_secondo_tentativo_non_ripete_da_controllare(progetto, modello):
+    _classificati(progetto)
+    modello.risposte += [_dichiarata((2, INVENTATA)), ASSENTE]
+    assert not _bozze()
+    assert progetto.leggi_scheda()[0]["note"] == (
+        "Da controllare: assente solo al secondo tentativo, dopo una risposta scartata: "
+        "la posizione potrebbe essere dichiarata.")
+
+
 def test_passaggio_senza_il_punteggio_di_un_altro_tema_non_mette_la_nota(progetto, modello):
     _classificati(progetto)
     _togli_punteggio(progetto, 4, "fisco")
