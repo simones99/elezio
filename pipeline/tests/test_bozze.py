@@ -337,7 +337,8 @@ def test_le_note_sono_frasi_con_l_etichetta_da_controllare(progetto, modello):
     assert not _bozze()
     assert progetto.leggi_scheda()[0]["note"] == (
         "Da controllare: citazione scartata, non trovata a pagina 2 né nelle adiacenti: "
-        "«Uno psichiatra in ogni condominio.». "
+        "«Uno psichiatra in ogni condominio.»; le parole «psichiatra», «condominio» "
+        "non ci sono nel testo delle pagine 1-3. "
         f"Da controllare: passaggi senza il punteggio del tema: {FONTE}-0004.")
 
 
@@ -347,8 +348,21 @@ def test_il_messaggio_di_correzione_al_modello_non_cambia_con_lo_stile_delle_not
     assert not _bozze()
     assert modello.richieste[1]["messages"][-1] == {"role": "user", "content": (
         "La risposta non va bene:\n"
-        "- citazione scartata, non trovata a pagina 2 né nelle adiacenti: «Uno psichiatra in ogni condominio.»\n"
+        "- citazione scartata, non trovata a pagina 2 né nelle adiacenti: «Uno psichiatra in ogni condominio.»; "
+        "le parole «psichiatra», «condominio» non ci sono nel testo delle pagine 1-3\n"
         "Riscrivi tutta la risposta. Ogni citazione va copiata alla lettera da un solo passaggio ricevuto.")}
+
+
+def test_il_messaggio_di_correzione_dice_dove_la_citazione_si_stacca_dal_testo(progetto, modello):
+    # tutte le parole sono a pagina 2, ma non in fila (#101): lo sanno il modello e il revisore
+    _classificati(progetto)
+    saltata = "Uno psicologo in ogni distretto."
+    modello.risposte += [_dichiarata((2, CITAZIONE_VERA), (2, saltata))] * 2
+    assert not _bozze()
+    dettaglio = "la citazione coincide con il testo fino a «Uno psicologo», poi il testo dice «di base in ogni distretto.»"
+    assert f"«{saltata}»; {dettaglio}\n" in modello.richieste[1]["messages"][-1]["content"]
+    assert progetto.leggi_scheda()[0]["note"] == (
+        f"Da controllare: citazione scartata, non trovata a pagina 2 né nelle adiacenti: «{saltata}»; {dettaglio}.")
 
 
 def test_la_nota_dell_assente_al_secondo_tentativo_non_ripete_da_controllare(progetto, modello):
