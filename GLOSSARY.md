@@ -132,10 +132,14 @@ _Avoid_: log, traccia
 Il controllo che ogni citazione esista alla lettera, come sequenza contigua, nel testo estratto della fonte indicata e alla pagina indicata. Una citazione che non passa non entra in una scheda. Non dipende da nessun modello.
 _Avoid_: validazione, fact-check
 
+**Correzione OCR**:
+Una parola o un breve tratto del testo estratto che l'OCR ha letto male, corretto dal revisore guardando il PDF. Si registra con pagina, testo dell'OCR, testo corretto, revisore e data, in un file accanto al testo estratto, e la pipeline la riapplica a ogni nuova estrazione. Si corregge il testo estratto, mai la citazione, così la verifica delle citazioni resta esatta. È un documento di lavoro, non pubblico.
+_Avoid_: registro delle correzioni (è quello pubblico delle schede), errata, patch dell'OCR
+
 **Revisore**:
 La persona che verifica una scheda prima della pubblicazione. In v1 è il maintainer.
 _Avoid_: editor, moderatore
 
 **Registro delle correzioni**:
-L'elenco pubblico delle modifiche fatte alle schede dopo la pubblicazione, con data e motivo. Da non confondere con il registro della classificazione, che è un documento di lavoro della pipeline.
+L'elenco pubblico delle modifiche fatte alle schede dopo la pubblicazione, con data e motivo. Da non confondere con il registro della classificazione e con le correzioni OCR, che sono documenti di lavoro della pipeline.
 _Avoid_: changelog, errata
