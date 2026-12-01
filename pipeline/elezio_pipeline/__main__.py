@@ -301,10 +301,10 @@ def _verifica(args, cfg):
         for e in errori:
             print(f"{nome}: {e}")
     print(f"schede: {'errori' if errori_schede else 'ok'}, {controllo}")
-    avvisi = schede.avvisi()  # non cambiano il codice di uscita (#92)
+    avvisi = schede.citazioni_sovrapposte()  # non cambiano il codice di uscita (#92)
     for a in avvisi:
         print(f"avviso: {a}")
-    print(f"avvisi: {len(avvisi) or 'nessuno'}, passaggi citati in più temi dello stesso partito")
+    print(f"avvisi: {len(avvisi) or 'nessuno'}, citazioni sovrapposte in temi diversi dello stesso partito")
     return 1 if esito or errori_schede else 0
 
 

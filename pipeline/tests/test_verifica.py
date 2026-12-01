@@ -169,16 +169,16 @@ def test_senza_il_repo_privato_controlla_lo_schema_e_lo_dice(progetto, capsys, m
     assert _verifica(capsys)[0] == 1
 
 
-# Passaggi citati in più temi dello stesso partito (#92): un avviso, non un errore.
-PASSAGGIO = "Un fondo europeo per energia finanziato con debito comune per famiglie e imprese."
+# Citazioni sovrapposte in temi diversi dello stesso partito (#92): un avviso, non un errore.
+TESTO_CITATO = "Un fondo europeo per energia finanziato con debito comune per famiglie e imprese."
 PRIMA_PARTE = "Un fondo europeo per energia finanziato con debito comune"  # parole 1-9
 OTTO_IN_COMUNE = "fondo europeo per energia finanziato con debito comune per famiglie e imprese."  # 2-13
 SETTE_IN_COMUNE = "europeo per energia finanziato con debito comune per famiglie e imprese."  # 3-13
 
 
-def _con_il_passaggio(progetto, partiti=("prova",)):
+def _con_il_testo_citato(progetto, partiti=("prova",)):
     pagine = progetto.fonti_dir / "testo" / f"{FONTE}.txt"
-    pagine.write_text(pagine.read_text(encoding="utf-8") + PASSAGGIO + "\n", encoding="utf-8")
+    pagine.write_text(pagine.read_text(encoding="utf-8") + TESTO_CITATO + "\n", encoding="utf-8")
     fonte = progetto.contenuti / "fonti" / f"{FONTE}.yaml"
     fonte.write_text(fonte.read_text(encoding="utf-8").replace("- prova", "\n".join(f"- {p}" for p in partiti)),
                      encoding="utf-8")
@@ -188,21 +188,21 @@ def _cita(testo, pagina=3):
     return [{"fonte": FONTE, "pagina": pagina, "testo": testo}]
 
 
-def test_stesso_passaggio_in_due_temi_avvisa_senza_far_fallire(progetto, capsys):
-    _con_il_passaggio(progetto)
+def test_citazioni_sovrapposte_in_due_temi_avvisano_senza_far_fallire(progetto, capsys):
+    _con_il_testo_citato(progetto)
     progetto.scrivi_scheda(scheda(citazioni=_cita(PRIMA_PARTE)))
     progetto.scrivi_scheda(scheda(tema="fisco", stato="verificata", verificata_il=OGGI, revisore="prova",
                                   citazioni=_cita(OTTO_IN_COMUNE)))
     codice, uscita = _verifica(capsys)
     assert codice == 0, uscita
     assert "schede: ok" in uscita
-    assert ("avviso: 2022/prova: stesso passaggio citato in fisco (pagina 3) e in sanita (pagina 3): "
+    assert ("avviso: 2022/prova: citazioni sovrapposte in fisco (pagina 3) e in sanita (pagina 3): "
             "«fondo europeo per energia finanziato con debito comune per famiglie e imprese.»") in uscita
     assert "avvisi: 1," in uscita
 
 
 def test_sette_parole_in_comune_non_avvisano(progetto, capsys):
-    _con_il_passaggio(progetto)
+    _con_il_testo_citato(progetto)
     progetto.scrivi_scheda(scheda(citazioni=_cita(PRIMA_PARTE)))
     progetto.scrivi_scheda(scheda(tema="fisco", citazioni=_cita(SETTE_IN_COMUNE)))
     codice, uscita = _verifica(capsys)
@@ -211,8 +211,8 @@ def test_sette_parole_in_comune_non_avvisano(progetto, capsys):
     assert "avvisi: nessuno" in uscita
 
 
-def test_lo_stesso_passaggio_in_partiti_diversi_non_avvisa(progetto, capsys):
-    _con_il_passaggio(progetto, partiti=("prova", "altro"))
+def test_citazioni_sovrapposte_in_partiti_diversi_non_avvisano(progetto, capsys):
+    _con_il_testo_citato(progetto, partiti=("prova", "altro"))
     progetto.scrivi_scheda(scheda(citazioni=_cita(PRIMA_PARTE)))
     progetto.scrivi_scheda(scheda(partito="altro", tema="fisco", citazioni=_cita(OTTO_IN_COMUNE)))
     codice, uscita = _verifica(capsys)
@@ -221,17 +221,17 @@ def test_lo_stesso_passaggio_in_partiti_diversi_non_avvisa(progetto, capsys):
 
 
 def test_fonte_condivisa_avvisa_una_volta_con_tutti_i_partiti(progetto, capsys):
-    _con_il_passaggio(progetto, partiti=("prova", "altro"))
+    _con_il_testo_citato(progetto, partiti=("prova", "altro"))
     for partito in ("prova", "altro"):
         progetto.scrivi_scheda(scheda(partito=partito, citazioni=_cita(PRIMA_PARTE)))
         progetto.scrivi_scheda(scheda(partito=partito, tema="fisco", citazioni=_cita(OTTO_IN_COMUNE)))
     _, uscita = _verifica(capsys)
-    assert "avviso: 2022/altro, prova: stesso passaggio" in uscita
+    assert "avviso: 2022/altro, prova: citazioni sovrapposte" in uscita
     assert "avvisi: 1," in uscita
 
 
 def test_l_avviso_non_toglie_l_errore(progetto, capsys):
-    _con_il_passaggio(progetto)
+    _con_il_testo_citato(progetto)
     progetto.scrivi_scheda(scheda(citazioni=_cita(PRIMA_PARTE), titolo=None))
     progetto.scrivi_scheda(scheda(tema="fisco", citazioni=_cita(OTTO_IN_COMUNE)))
     codice, uscita = _verifica(capsys)

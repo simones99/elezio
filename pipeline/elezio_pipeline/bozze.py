@@ -109,8 +109,8 @@ def _controlla_sintesi(risposta, valide, esclusi):
 
 
 def _esclusi(tema):
-    """Le parole che il controllo della sintesi non conta: nomi del tema, delle sue
-    sotto-questioni e dei partiti (contenuti/partiti)."""
+    """Ciò che il controllo della sintesi non conta: nomi e sigle dei partiti
+    (contenuti/partiti), parole del tema e delle sue sotto-questioni."""
     partiti = []
     for p in sorted((config.contenuti() / "partiti").glob("*.yaml")):
         try:

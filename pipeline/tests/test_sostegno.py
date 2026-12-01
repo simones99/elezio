@@ -38,13 +38,26 @@ def test_non_sostenuti_una_volta_e_in_ordine():
     assert sostegno.non_sostenuti(testi, ["nessun ponte"]) == ["Stretto", "Messina", "20%"]
 
 
+PARTITI = [{"id": "pd", "nome": "Partito Democratico", "sigla": "PD"},
+           {"id": "m5s", "nome": "Movimento 5 Stelle", "sigla": "M5S"},
+           {"id": "fdi", "nome": "Fratelli d'Italia", "sigla": "FdI"}]
+
+
 def test_esclusi_tema_partiti_e_parole_comuni():
-    esclusi = sostegno.esclusi(TEMA, [{"id": "pd", "nome": "Partito Democratico", "sigla": "PD"}])
-    testi = ["Il PD vuole più Personale sanitario in Italia, con il Partito Democratico al Governo."]
+    esclusi = sostegno.esclusi(TEMA, PARTITI)
+    testi = ["Il PD vuole più Personale sanitario in Italia, con il Partito Democratico al Governo, "
+             "come il Movimento 5 Stelle e Fratelli d’Italia."]
     assert sostegno.non_sostenuti(testi, ["più medici"], esclusi) == []
 
 
-def test_in_comune_da_otto_parole():
-    testo = "Un fondo europeo per l'energia finanziato con debito comune per le famiglie"
-    assert sostegno.in_comune(testo, "europeo per l’energia, finanziato con debito comune per tutti")
-    assert not sostegno.in_comune(testo, "l'energia finanziato con debito comune per tutti")  # 7
+def test_i_partiti_si_escludono_per_nome_intero():
+    # il «5» di «Movimento 5 Stelle» non nasconde gli altri numeri, né «Fratelli» un nome
+    esclusi = sostegno.esclusi(TEMA, PARTITI)
+    testi = ["Il Movimento 5 Stelle chiede 5 miliardi per i Fratelli Bandiera e un Partito nuovo."]
+    assert sostegno.non_sostenuti(testi, ["più medici"], esclusi) == ["5", "Fratelli", "Bandiera", "Partito"]
+
+
+def test_sovrapposte_da_otto_parole():
+    testo = sostegno.sequenze("Un fondo europeo per l'energia finanziato con debito comune per le famiglie")
+    assert testo & sostegno.sequenze("europeo per l’energia, finanziato con debito comune per tutti")
+    assert not testo & sostegno.sequenze("l'energia finanziato con debito comune per tutti")  # 7
