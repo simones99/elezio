@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 from openai import OpenAIError
 
-from . import bozze, classifica, config, correzioni_ocr, estrai, fonti, ocr, schede, valuta
+from . import bozze, classifica, config, correzioni_ocr, estrai, fonti, matrice, ocr, schede, valuta
 from .llm import TettoSuperato
 
 
@@ -308,6 +308,17 @@ def _verifica(args, cfg):
     return 1 if esito or errori_schede else 0
 
 
+def _matrice(args, cfg):
+    temi = classifica.carica_temi()
+    righe, celle = matrice.calcola(temi, args.elezione)
+    if not righe:
+        print(f"nessuna riga del quiz per il {args.elezione}: nessuna fonte di tipo "
+              + ", ".join(sorted(matrice.TIPI_QUIZ)))
+        return 1
+    print(matrice.markdown(temi, args.elezione, righe, celle))
+    return 0
+
+
 def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8")  # i testi dei programmi non stanno nella codepage di Windows
     p = argparse.ArgumentParser(prog="pipeline")
@@ -338,11 +349,13 @@ def main(argv=None):
     b.add_argument("--tema", required=True, help="slug separati da virgola, oppure tutti")
     b.add_argument("--rigenera", action="store_true",
                    help="rifà anche le coppie con le schede già scritte; verificate e contestate restano intatte")
+    m = sub.add_parser("matrice", help="fattibilità del quiz: sotto-questioni per righe del quiz, dalle schede")
+    m.add_argument("--elezione", type=int, required=True)
     args = p.parse_args(argv)
     cfg = config.carica()
     comandi = {"valuta-classificatore": _valuta_classificatore, "classifica": _classifica,
                "acquisisci": _acquisisci, "estrai": _estrai, "correggi-ocr": _correggi_ocr, "verifica": _verifica,
-               "passaggi": _passaggi, "bozze": _bozze}
+               "passaggi": _passaggi, "bozze": _bozze, "matrice": _matrice}
     return comandi[args.comando](args, cfg)
 
 
