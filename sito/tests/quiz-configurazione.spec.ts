@@ -235,6 +235,37 @@ test.describe('mappatura sul JSON di Open Election Compass', () => {
     );
   });
 
+  test("le stringhe italiane di Open Election Compass sono corrette e i pulsanti dicono d'accordo, neutro, in disaccordo", () => {
+    const { overwrites } = attivo(dati()).configurazione.languages[0]!;
+    // «Selezione le parti» nel file italiano di Open Election Compass
+    expect(overwrites.elements['guide-button'].party).toBe('Seleziona i partiti');
+    // «Favorevole / Neutrale / Respinta»: le stesse parole dell'introduzione
+    expect(overwrites.algorithm.options.approve).toEqual({
+      button: "D'accordo",
+      'button-aria': "D'accordo: clicca qui se sei d'accordo con questa affermazione.",
+      badge: "D'accordo",
+      'badge-aria': "Hai risposto d'accordo a questa affermazione.",
+      status: "d'accordo",
+      'answer-aria': "Il partito '{party}' è d'accordo con questa affermazione e fornisce la seguente risposta: {answer}",
+    });
+    expect(overwrites.algorithm.options.neutral).toEqual({
+      button: 'Neutro',
+      'button-aria': 'Neutro: clicca qui per restare neutro su questa affermazione.',
+      badge: 'Neutro',
+      'badge-aria': 'Hai risposto neutro a questa affermazione.',
+      status: 'neutro',
+      'answer-aria': "Il partito '{party}' è neutro su questa affermazione e fornisce la seguente risposta: {answer}",
+    });
+    expect(overwrites.algorithm.options.reject).toEqual({
+      button: 'In disaccordo',
+      'button-aria': 'In disaccordo: clicca qui se sei in disaccordo con questa affermazione.',
+      badge: 'In disaccordo',
+      'badge-aria': 'Hai risposto in disaccordo a questa affermazione.',
+      status: 'in disaccordo',
+      'answer-aria': "Il partito '{party}' è in disaccordo con questa affermazione e fornisce la seguente risposta: {answer}",
+    });
+  });
+
   test('le affermazioni seguono ordine, con il nome del tema e le posizioni di ogni riga', () => {
     const d = dati(20);
     d.affermazioni.reverse();

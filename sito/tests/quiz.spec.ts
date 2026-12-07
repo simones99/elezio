@@ -63,7 +63,7 @@ test.describe('con JavaScript', () => {
 
     for (let i = 0; i < 24; i++) {
       const tesi = page.locator(`[data-section="thesis-${i}"]`);
-      await tesi.getByRole('checkbox', { name: /^Favorevole/ }).click();
+      await tesi.getByRole('checkbox', { name: /^D'accordo/ }).click();
     }
 
     const partiti = page.locator('[data-section="party"]');
@@ -73,7 +73,12 @@ test.describe('con JavaScript', () => {
     }
     await partiti.getByRole('button', { name: 'Fatto' }).click();
 
-    // Alfa è d'accordo 16 volte su 24, Beta 8, Gamma e Delta 12: con tutte le risposte «Favorevole»
+    // Le stringhe sbagliate del file italiano di Open Election Compass restano nello
+    // script della lingua, ma non si vedono: le sostituisce languages[].overwrites.
+    const testoVisibile = await page.locator('body').innerText();
+    expect(testoVisibile).not.toMatch(/Selezione le parti|Tinei|Favorevole|Neutrale|Respint/);
+
+    // Alfa è d'accordo 16 volte su 24, Beta 8, Gamma e Delta 12: con tutte le risposte «D'accordo»
     const risultato = page.locator('[data-section="match"]');
     await expect(risultato.getByText(FORMULA)).toBeVisible();
     const affinita = (partito: string, percentuale: number) =>
@@ -124,14 +129,17 @@ test.describe('con la CSP', () => {
 
   test("del quiz, con 'unsafe-eval', Open Election Compass funziona", async ({ page }) => {
     const errori = await conCsp(page, CSP_DEL_QUIZ);
-    await expect(page.locator('[data-section="thesis-0"]').getByRole('checkbox', { name: /^Favorevole/ })).toBeVisible();
+    const prima = page.locator('[data-section="thesis-0"]');
+    await expect(prima.getByRole('checkbox', { name: /^D'accordo/ })).toBeVisible();
+    await expect(prima.getByRole('checkbox', { name: /^Neutro/ })).toBeVisible();
+    await expect(prima.getByRole('checkbox', { name: /^In disaccordo/ })).toBeVisible();
     expect(errori).toEqual([]);
   });
 
   test("del resto del sito, senza 'unsafe-eval', Open Election Compass non parte", async ({ page }) => {
     const errori = await conCsp(page, CSP_DEL_SITO);
     await expect.poll(() => errori.join(' ')).toContain('unsafe-eval');
-    await expect(page.getByRole('checkbox', { name: /^Favorevole/ })).toHaveCount(0);
+    await expect(page.getByRole('checkbox', { name: /^D'accordo/ })).toHaveCount(0);
   });
 });
 

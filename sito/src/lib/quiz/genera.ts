@@ -34,6 +34,7 @@ export interface DatiQuiz {
 }
 
 type Testo = { it: string };
+type Opzione = Record<'button' | 'button-aria' | 'badge' | 'badge-aria' | 'status' | 'answer-aria', string>;
 type Posizione = { position: 'approve' | 'reject' | 'skip'; explanation?: Testo };
 
 export interface ConfigurazioneOEC {
@@ -44,6 +45,8 @@ export interface ConfigurazioneOEC {
     'load-from-tag': string;
     overwrites: {
       views: { home: { match: { section: { explanation: string } }; party: { section: { instruction: string } } } };
+      elements: { 'guide-button': { party: string } };
+      algorithm: { options: Record<'approve' | 'neutral' | 'reject', Opzione> };
     };
   }[];
   algorithm: 'cityblock/approve-neutral-reject';
@@ -103,6 +106,28 @@ export const FORMULA =
 const SCELTA_DEI_PARTITI =
   'Scegli almeno due partiti con cui confrontare le tue risposte. ' +
   "L'elenco è in ordine alfabetico. Partiti che danno le stesse risposte citando lo stesso documento sono una riga sola.";
+// Il file italiano di Open Election Compass resta com'è (lo SHA-256 è controllato):
+// qui si correggono «Selezione le parti» e i pulsanti «Favorevole / Neutrale /
+// Respinta», che prendono le parole dell'introduzione. Sono messaggi di vue-i18n
+// con `{party}` e `{answer}` da interpolare: niente testoPerVueI18n.
+const GUIDA_AI_PARTITI = 'Seleziona i partiti';
+const opzione = (nome: string, aria: string, partito: string): Opzione => ({
+  button: nome.charAt(0).toUpperCase() + nome.slice(1),
+  'button-aria': `${nome.charAt(0).toUpperCase() + nome.slice(1)}: ${aria}`,
+  badge: nome.charAt(0).toUpperCase() + nome.slice(1),
+  'badge-aria': `Hai risposto ${nome} a questa affermazione.`,
+  status: nome,
+  'answer-aria': `Il partito '{party}' è ${partito} e fornisce la seguente risposta: {answer}`,
+});
+const OPZIONI: Record<'approve' | 'neutral' | 'reject', Opzione> = {
+  approve: opzione("d'accordo", "clicca qui se sei d'accordo con questa affermazione.", "d'accordo con questa affermazione"),
+  neutral: opzione('neutro', 'clicca qui per restare neutro su questa affermazione.', 'neutro su questa affermazione'),
+  reject: opzione(
+    'in disaccordo',
+    'clicca qui se sei in disaccordo con questa affermazione.',
+    'in disaccordo con questa affermazione',
+  ),
+};
 const LINK_DEL_PIEDE: [string, string][] = [
   ['Metodologia', '/metodologia/'],
   ['Temi', '/'],
@@ -239,6 +264,8 @@ function configurazione(dati: DatiQuiz, elezione: number, affermazioni: Affermaz
               party: { section: { instruction: testoPerVueI18n(SCELTA_DEI_PARTITI) } },
             },
           },
+          elements: { 'guide-button': { party: GUIDA_AI_PARTITI } },
+          algorithm: { options: OPZIONI },
         },
       },
     ],

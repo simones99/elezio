@@ -8,4 +8,4 @@ Il quiz si accende solo con almeno 20 affermazioni pubblicabili, quindi qui ce n
 - Gamma e Delta citano lo stesso accordo di coalizione con le stesse risposte, quindi sono una riga sola, «Delta, Gamma»;
 - Epsilon ha solo un documento programmatico e resta fuori dal quiz, come Futuro Nazionale nel 2022.
 
-C'è anche una venticinquesima affermazione in bozza, che non deve comparire, e la prima citazione di Alfa su Fisco contiene `@ % { } | $` per provare l'escape verso vue-i18n. Con tutte le risposte «Favorevole» l'affinità è 67% per Alfa, 50% per Delta e Gamma, 33% per Beta. I file passano `pipeline verifica` (`ELEZIO_CONTENUTI=sito/tests/contenuti-quiz`, senza `elezio-fonti`).
+C'è anche una venticinquesima affermazione in bozza, che non deve comparire, e la prima citazione di Alfa su Fisco contiene `@ % { } | $` per provare l'escape verso vue-i18n. Con tutte le risposte «D'accordo» l'affinità è 67% per Alfa, 50% per Delta e Gamma, 33% per Beta. I file passano `pipeline verifica` (`ELEZIO_CONTENUTI=sito/tests/contenuti-quiz`, senza `elezio-fonti`).
