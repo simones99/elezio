@@ -67,6 +67,10 @@ const { titolo, descrizione } = Astro.props;
     margin-top: 14px;
   }
 
+  .testo :global(:is(p, ul, ol, dl) + h3) {
+    margin-top: 28px;
+  }
+
   .testo :global(h3 + :is(p, dl)) {
     margin-top: 6px;
   }
