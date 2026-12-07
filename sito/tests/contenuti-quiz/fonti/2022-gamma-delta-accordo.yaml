@@ -1,0 +1,13 @@
+# Documento inventato per i test: non esiste.
+id: 2022-gamma-delta-accordo
+titolo: Accordo di prova tra i partiti Gamma e Delta
+tipo: accordo_coalizione
+elezione: 2022
+partiti:
+- delta
+- gamma
+url: https://example.org/2022-gamma-delta-accordo.pdf
+hash: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+acquisito_il: 2026-12-07
+pagine: 30
+testo_estratto: testo/2022-gamma-delta-accordo.txt

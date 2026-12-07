@@ -1,0 +1,23 @@
+# Affermazione inventata per i test: non esiste.
+elezione: 2022
+tema: fisco
+sotto_questione: Cuneo fiscale
+ordine: 13
+testo: 'Affermazione di prova 13: una regola finta sul tema Fisco e conti pubblici.'
+risposte:
+  alfa:
+    risposta: accordo
+    citazione: proposta-13
+  beta:
+    risposta: accordo
+    citazione: proposta-13
+  gamma:
+    risposta: disaccordo
+    citazione: proposta-13
+  delta:
+    risposta: disaccordo
+    citazione: proposta-13
+stato: verificata
+verificata_il: 2026-12-07
+revisore: revisore-di-prova
+aggiornata_il: 2026-12-07

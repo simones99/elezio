@@ -1,0 +1,12 @@
+# Documento inventato per i test: non esiste.
+id: 2022-epsilon-programmatico
+titolo: Documento programmatico di prova del partito Epsilon
+tipo: documento_programmatico
+elezione: 2022
+partiti:
+- epsilon
+url: https://example.org/2022-epsilon-programmatico.pdf
+hash: eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+acquisito_il: 2026-12-07
+pagine: 30
+testo_estratto: testo/2022-epsilon-programmatico.txt

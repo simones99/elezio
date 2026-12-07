@@ -1,0 +1,24 @@
+---
+partito: alfa
+tema: istituzioni
+elezione: 2022
+posizione: dichiarata
+titolo: Titolo di prova del partito Alfa sul tema Istituzioni e riforme
+citazioni:
+- id: proposta-12
+  fonte: 2022-alfa-programma
+  pagina: 12
+  sotto_questione: Premierato e presidenzialismo
+  testo: Proposta di prova numero 12 del partito Alfa sul tema Istituzioni e riforme.
+- id: proposta-24
+  fonte: 2022-alfa-programma
+  pagina: 24
+  sotto_questione: Autonomia differenziata
+  testo: Proposta di prova numero 24 del partito Alfa sul tema Istituzioni e riforme.
+stato: verificata
+verificata_il: 2026-12-07
+revisore: revisore-di-prova
+aggiornata_il: 2026-12-07
+---
+
+Sintesi di prova del partito Alfa sul tema Istituzioni e riforme. Non esiste.
