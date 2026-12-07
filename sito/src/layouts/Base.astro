@@ -1,6 +1,7 @@
 ---
 import '../styles/tokens.css';
 import { ELEZIONE } from '../lib/dati';
+import { REPOSITORY, SEGNALAZIONE } from '../lib/progetto';
 
 interface Props {
   /** Titolo della pagina, senza il nome del sito. Vuoto per la home. */
@@ -33,6 +34,19 @@ const titoloCompleto = titolo ? `${titolo} · elezio` : 'elezio';
     <main>
       <slot />
     </main>
+    <footer class="piede">
+      <nav aria-label="Come lavora elezio">
+        <ul class="link-caps">
+          <li><a href="/metodologia/">Metodologia</a></li>
+          <li><a href="/correzioni/">Registro delle correzioni</a></li>
+          <li><a href={SEGNALAZIONE}>Segnala un errore</a></li>
+          <li><a href="/crediti/">Crediti</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href={REPOSITORY}>Codice sorgente</a></li>
+        </ul>
+      </nav>
+      <p class="nota">Sito indipendente, nessun partito lo finanzia.</p>
+    </footer>
   </body>
 </html>
 
@@ -68,5 +82,29 @@ const titoloCompleto = titolo ? `${titolo} · elezio` : 'elezio';
 
   .percorso a {
     color: var(--inchiostro);
+  }
+
+  /* piede (DESIGN.md, Home): le pagine di metodo da ogni pagina (#54) */
+  .piede {
+    padding: 28px var(--gutter) 44px;
+    border-top: 1px solid var(--linea);
+  }
+
+  .piede ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
+  }
+
+  .piede a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .piede .nota {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--inchiostro-2);
   }
 </style>

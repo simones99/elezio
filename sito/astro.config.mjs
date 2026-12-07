@@ -1,8 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { cartellaContenuti, contenutiDiProva } from './src/lib/cartella-contenuti.mjs';
+import { registroDeiContenuti } from './src/lib/correzioni.mjs';
+import { creditiDelRepository } from './src/lib/crediti.mjs';
 import { ordineDeiTemi } from './src/lib/ordine-temi.mjs';
 import { strumentoRevisione } from './src/lib/revisione.mjs';
+import { controlloSegnaposti } from './src/lib/segnaposti.mjs';
 
 // Con ELEZIO_CONTENUTI il sito si costruisce da un'altra cartella (i contenuti
 // di prova dei test): build e cache vanno in cartelle separate, così le due
@@ -17,10 +20,17 @@ export default defineConfig({
   cacheDir: prova ? './node_modules/.astro-prova' : './node_modules/.astro',
   devToolbar: { enabled: false },
   // Le bozze solo con `astro dev` e ELEZIO_BOZZE=1 (#66, docs/pipeline.md).
-  integrations: [strumentoRevisione()],
+  // I segnaposti "da compilare" elencati a ogni build, rifiutati con ELEZIO_PRODUZIONE=1 (#54).
+  integrations: [strumentoRevisione(), controlloSegnaposti()],
   vite: {
     // L'ordine dei temi di temi.yaml per src/lib/temi.ts (#95). In sviluppo
     // un cambio di ordine si vede riavviando il server.
-    define: { __ORDINE_TEMI__: JSON.stringify(ordineDeiTemi(contenuti)) },
+    // Allo stesso modo, per #54, le sezioni di CREDITS.md della pagina
+    // /crediti/ e il registro delle correzioni di /correzioni/.
+    define: {
+      __ORDINE_TEMI__: JSON.stringify(ordineDeiTemi(contenuti)),
+      __CREDITI__: JSON.stringify(creditiDelRepository()),
+      __CORREZIONI__: JSON.stringify(registroDeiContenuti(contenuti)),
+    },
   },
 });
