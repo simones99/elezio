@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { basename } from 'node:path';
 import { cartellaContenuti, contenutiDiProva } from './src/lib/cartella-contenuti.mjs';
 import { registroDeiContenuti } from './src/lib/correzioni.mjs';
 import { creditiDelRepository } from './src/lib/crediti.mjs';
@@ -8,16 +9,18 @@ import { strumentoRevisione } from './src/lib/revisione.mjs';
 import { controlloSegnaposti } from './src/lib/segnaposti.mjs';
 
 // Con ELEZIO_CONTENUTI il sito si costruisce da un'altra cartella (i contenuti
-// di prova dei test): build e cache vanno in cartelle separate, così le due
-// build non si mescolano.
+// di prova dei test): build e cache vanno in cartelle separate, una per
+// cartella di contenuti, così le build non si mescolano. `contenuti-prova` dà
+// `dist-prova`, `contenuti-quiz` dà `dist-quiz` (#50).
 const contenuti = cartellaContenuti();
 const prova = contenutiDiProva(contenuti);
+const nome = basename(contenuti).replace(/^contenuti-?/, '') || 'prova';
 
 export default defineConfig({
   site: 'https://elezio.pages.dev',
   trailingSlash: 'always',
-  outDir: prova ? './dist-prova' : './dist',
-  cacheDir: prova ? './node_modules/.astro-prova' : './node_modules/.astro',
+  outDir: prova ? `./dist-${nome}` : './dist',
+  cacheDir: prova ? `./node_modules/.astro-${nome}` : './node_modules/.astro',
   devToolbar: { enabled: false },
   // Le bozze solo con `astro dev` e ELEZIO_BOZZE=1 (#66, docs/pipeline.md).
   // I segnaposti "da compilare" elencati a ogni build, rifiutati con ELEZIO_PRODUZIONE=1 (#54).

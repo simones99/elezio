@@ -15,3 +15,5 @@
 *.woff2 binary
 # Contrassegni SVG: byte invariati, perché l'hash nel README dei loghi regga.
 contenuti/partiti/loghi/*.svg -text
+# Open Election Compass: byte invariati, perché l'hash in CREDITS.md e in tests/quiz-bundle.spec.ts regga.
+sito/public/vendor/** -text

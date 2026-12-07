@@ -1,0 +1,23 @@
+# Affermazione inventata per i test: non esiste.
+elezione: 2022
+tema: lavoro
+sotto_questione: Precariato e contratti
+ordine: 14
+testo: 'Affermazione di prova 14: una regola finta sul tema Lavoro e pensioni.'
+risposte:
+  alfa:
+    risposta: accordo
+    citazione: proposta-14
+  beta:
+    risposta: disaccordo
+    citazione: proposta-14
+  gamma:
+    risposta: accordo
+    citazione: proposta-14
+  delta:
+    risposta: accordo
+    citazione: proposta-14
+stato: verificata
+verificata_il: 2026-12-07
+revisore: revisore-di-prova
+aggiornata_il: 2026-12-07

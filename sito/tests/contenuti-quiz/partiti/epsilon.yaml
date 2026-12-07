@@ -1,0 +1,10 @@
+# Partito inventato per i test: non esiste.
+id: epsilon
+nome: Partito Epsilon di prova
+sigla: Epsilon
+logo: ./loghi/epsilon.svg
+sito: https://example.org/epsilon
+inclusione:
+  via: percentuale
+  verificata_il: 2026-12-07
+  fonte: https://example.org/risultati

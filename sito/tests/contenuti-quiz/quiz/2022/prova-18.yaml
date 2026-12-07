@@ -1,0 +1,23 @@
+# Affermazione inventata per i test: non esiste.
+elezione: 2022
+tema: famiglia
+sotto_questione: Nidi e congedi parentali
+ordine: 18
+testo: 'Affermazione di prova 18: una regola finta sul tema Famiglia, natalità e welfare.'
+risposte:
+  alfa:
+    risposta: disaccordo
+    citazione: proposta-18
+  beta:
+    risposta: disaccordo
+    citazione: proposta-18
+  gamma:
+    risposta: accordo
+    citazione: proposta-18
+  delta:
+    risposta: accordo
+    citazione: proposta-18
+stato: verificata
+verificata_il: 2026-12-07
+revisore: revisore-di-prova
+aggiornata_il: 2026-12-07
