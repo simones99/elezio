@@ -1,0 +1,13 @@
+# Registro delle correzioni: le modifiche fatte alle schede dopo la
+# pubblicazione, con data e motivo (GLOSSARY.md). Si pubblica nella pagina
+# /correzioni/ del sito. Formato in docs/schema-scheda.md, "Registro delle
+# correzioni". Una voce si aggiunge in fondo, nella stessa PR della correzione:
+#
+# - data: 2027-01-20            # giorno in cui la scheda corretta è pubblicata
+#   scheda: 2022/pd/sanita      # <elezione>/<partito>/<tema>, come il percorso in schede/
+#   motivo: >-                  # cosa era sbagliato e cosa è cambiato
+#     La sintesi diceva ...
+#   segnalazione: https://github.com/simones99/elezio/issues/123   # facoltativa
+#
+# Finché non c'è nessuna correzione il registro è la lista vuota qui sotto.
+[]

@@ -73,7 +73,7 @@ Lo schema zod rifiuta la build su campi mancanti, enum sbagliati, slug non coere
 
 ## Pagine
 
-- Home, elenco temi, pagina tema con le schede di tutti i partiti, pagina partito con le sue 12 schede, confronto, quiz, risultato del quiz (dentro Open Election Compass), metodologia, crediti, privacy.
+- Home, elenco temi, pagina tema con le schede di tutti i partiti, pagina partito con le sue 12 schede, confronto, quiz, risultato del quiz (dentro Open Election Compass), metodologia, crediti, privacy, registro delle correzioni. Il piede di ogni pagina con il layout del sito porta a metodologia, registro delle correzioni, segnalazione, crediti, privacy e codice sorgente.
 - Confronto: `/confronto/<tema>/<a>-<b>/` con gli slug in ordine alfabetico, 45 coppie per tema. Il selettore dei partiti è un'isola che cambia URL. Terzo partito: `?terzo=<slug>`, letto da un'isola che carica la scheda da `/dati/<tema>.json` (endpoint statico).
 - Quiz: `/quiz/` senza layout del sito; `<div id="open-election-compass">`, tag `<open-election-compass load-tag="#config">`, JSON inline generato in build da `src/lib/quiz/genera.ts` e stringhe italiane inline in `#lingua-it`. Il bundle è caricato solo qui. Con meno di 20 affermazioni pubblicabili (`src/lib/quiz/regole.ts`) `/quiz/` è una pagina del sito con l'avviso di sospensione, senza bundle.
 - Schede in stato `bozza` non vengono renderizzate; `contestata` sì, con avviso.

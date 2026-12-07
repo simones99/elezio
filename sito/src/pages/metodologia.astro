@@ -1,0 +1,326 @@
+---
+// Metodologia (#54). Ogni affermazione viene dai documenti del repository:
+// ADR 0003, 0004, 0005 e 0007, GLOSSARY.md, docs/pipeline.md, docs/quiz.md,
+// CONTRIBUTING.md. Due parti si generano dai contenuti: modello e prompt delle
+// schede pubblicate (`bozza_da`) e il criterio di inclusione di ogni partito.
+// Un dato che i documenti non hanno resta un segnaposto `DaCompilare`.
+import { getCollection } from 'astro:content';
+import DaCompilare from '../components/DaCompilare.astro';
+import Testo from '../layouts/Testo.astro';
+import { ELEZIONE } from '../lib/dati';
+import { CONTATTO, REPOSITORY, SEGNALAZIONE, fileNelRepository } from '../lib/progetto';
+
+const [schede, partiti, fonti] = await Promise.all([
+  getCollection('schede', (s) => s.data.stato !== 'bozza'),
+  getCollection('partiti'),
+  getCollection('fonti'),
+]);
+
+// Modello e prompt delle schede pubblicate, da `bozza_da`; senza, la scheda è scritta a mano.
+const generazioni = new Map<string, { modello: string; prompt: string; schede: number }>();
+let aMano = 0;
+for (const { data } of schede) {
+  if (!data.bozza_da) {
+    aMano += 1;
+    continue;
+  }
+  const chiave = `${data.bozza_da.modello}\n${data.bozza_da.prompt}`;
+  const voce = generazioni.get(chiave) ?? { ...data.bozza_da, schede: 0 };
+  voce.schede += 1;
+  generazioni.set(chiave, voce);
+}
+const elencoGenerazioni = [...generazioni.values()].sort((a, b) => b.schede - a.schede || a.modello.localeCompare(b.modello));
+const schedeContate = (n: number) => (n === 1 ? '1 scheda' : `${n} schede`);
+
+const giorno = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const VIA = {
+  percentuale: 'Più del 2% alle ultime elezioni politiche',
+  parlamentari: 'Almeno 5 parlamentari in carica',
+} as const;
+const elencoPartiti = partiti
+  .map((p) => ({
+    ...p.data,
+    senzaDocumento: !fonti.some((f) => f.data.elezione === ELEZIONE && f.data.partiti.includes(p.id)),
+  }))
+  .sort((a, b) => a.sigla.localeCompare(b.sigla, 'it', { sensitivity: 'base' }));
+
+const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
+---
+
+<Testo titolo="Metodologia" descrizione="Come lavora elezio: chi verifica le schede, cosa fa il modello, come si controllano le citazioni, quali partiti entrano e come funziona il quiz.">
+  <h1>Metodologia</h1>
+  <p class="apertura">
+    elezio è un progetto indipendente, mantenuto da una persona sola, con codice e dati aperti. La sua regola è una:
+    nessuna posizione attribuita a un partito senza una citazione alla lettera del suo documento, con la pagina. Questa
+    pagina spiega come viene applicata.
+  </p>
+
+  <section>
+    <h2>Chi verifica le schede</h2>
+    <p>
+      elezio ha un solo revisore: il maintainer, la persona che mantiene il progetto. Nessun comitato e nessun partito
+      approva le schede, quindi la fiducia poggia su una regola che chiunque può controllare: ogni posizione ha la sua
+      citazione, e ogni citazione porta alla pagina del documento ufficiale.
+    </p>
+    <p>Una scheda resta una bozza, fuori dal sito, finché il revisore non la verifica. Per ogni scheda il revisore:</p>
+    <ol class="punti">
+      <li>apre il PDF ufficiale alla pagina citata e controlla che la citazione ci sia e non sia presa fuori contesto;</li>
+      <li>controlla che la sintesi non aggiunga niente oltre le citazioni;</li>
+      <li>controlla che la scheda stia nel tema giusto;</li>
+      <li>
+        se il documento sembra non trattare il tema, cerca il tema a mano nel testo del documento prima di confermare
+        l'assenza.
+      </li>
+    </ol>
+    <p>
+      Solo dopo la scheda diventa verificata e compare sul sito. Se dopo la pubblicazione arriva una segnalazione, la
+      scheda diventa contestata: resta online con un avviso finché la segnalazione non è chiusa, e le affermazioni del
+      quiz che la citano escono dal quiz.
+    </p>
+  </section>
+
+  <section>
+    <h2>Il ruolo del modello</h2>
+    <p>Le bozze delle schede le prepara un modello linguistico, poi una persona le verifica.</p>
+    <ol class="punti">
+      <li>
+        Il testo viene dalla copia del programma depositata al Ministero dell'Interno. Se il PDF è una scansione, il testo
+        si ricava con un programma di riconoscimento dei caratteri (OCR) fatto per questo, mai con un modello che può
+        riscrivere le parole.
+      </li>
+      <li>Il documento si divide in paragrafi, e un primo modello assegna a ogni paragrafo i temi di cui parla.</li>
+      <li>
+        Per ogni documento e tema, un secondo modello riceve solo i paragrafi di quel tema e propone titolo, sintesi e
+        citazioni in un formato fisso. Il modello non scrive mai i file della scheda: li scrive un programma, dopo aver
+        controllato le citazioni.
+      </li>
+      <li>
+        Una citazione che non si trova nel documento si scarta. Il modello ha un secondo tentativo; se sbaglia ancora, la
+        bozza arriva al revisore con una nota che lo dice.
+      </li>
+    </ol>
+    <p>
+      Il punto debole è il primo passo: se il modello non assegna un paragrafo al suo tema, una posizione che c'è può
+      sembrare assente. Per questo il revisore controlla a mano ogni posizione assente.
+    </p>
+    <p>
+      Il modello si può cambiare, e il lavoro si può fare anche senza: allora le schede si scrivono a mano. Le
+      affermazioni del quiz e le risposte dei partiti le scrive sempre a mano il maintainer, senza modelli.
+    </p>
+  </section>
+
+  <section>
+    <h2>Modelli e prompt</h2>
+    <p>
+      Ogni scheda generata porta scritti il modello e il prompt che l'hanno prodotta. Le schede pubblicate oggi vengono
+      da:
+    </p>
+    {
+      schede.length === 0 ? (
+        <p class="nota">Nessuna scheda è ancora pubblicata.</p>
+      ) : (
+        <ul class="generazioni">
+          {elencoGenerazioni.map((g) => (
+            <li>
+              <code>{g.modello}</code> con il prompt <a href={prompt(g.prompt)}>{g.prompt}</a>: {schedeContate(g.schede)}
+            </li>
+          ))}
+          {aMano > 0 && <li>Scritte a mano: {schedeContate(aMano)}</li>}
+        </ul>
+      )
+    }
+    <p>Configurazione predefinita della pipeline, da cui nascono le bozze:</p>
+    <dl>
+      <dt>Sintesi</dt>
+      <dd>
+        <code>mistralai/mistral-large-4-0</code> (Mistral Large 4), prompt <a href={prompt('bozza-v2.md')}>bozza-v2.md</a>
+      </dd>
+      <dt>Classificazione dei paragrafi</dt>
+      <dd>
+        <code>mistralai/ministral-14b-2512</code> (Ministral 3 14B), prompt{' '}
+        <a href={prompt('classificazione-v3.md')}>classificazione-v3.md</a>, soglia 0,1
+      </dd>
+      <dt>OCR delle scansioni</dt>
+      <dd>Mistral OCR</dd>
+    </dl>
+    <p>
+      Tutti i prompt, anche quelli non più in uso, sono pubblici in{' '}
+      <a href={`${REPOSITORY}/tree/main/pipeline/prompts`}>pipeline/prompts</a>. Un prompt già usato non si modifica: se
+      cambia, diventa un file nuovo. Misure e motivi delle scelte sono in{' '}
+      <a href={fileNelRepository('docs/pipeline.md')}>docs/pipeline.md</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Verifica delle citazioni</h2>
+    <p>
+      Ogni citazione deve esistere alla lettera, come un unico pezzo di testo, nel documento e alla pagina indicati. Il
+      controllo lo fa un programma, non un modello: cerca la citazione nel testo estratto dal PDF dopo aver uniformato
+      spazi, a capo, virgolette, apostrofi e trattini. Maiuscole e accenti devono coincidere. Accetta una pagina di scarto,
+      per gli errori di impaginazione e per le citazioni a cavallo tra due pagine.
+    </p>
+    <p>
+      Il controllo gira su ogni modifica proposta al repository: se una citazione non si trova, la modifica non entra.
+      Le citazioni di una scheda non superano in tutto le 300 parole.
+    </p>
+    <p>
+      Se l'OCR ha letto male una parola, il revisore corregge il testo estratto guardando il PDF e registra la
+      correzione. La citazione resta identica al documento.
+    </p>
+  </section>
+
+  <section>
+    <h2>Documenti fonte</h2>
+    <p>
+      La fonte è la copia del programma depositata al Ministero dell'Interno, nella sezione Elezioni trasparenti. La
+      versione più lunga pubblicata dal partito sul suo sito si cita solo per i temi che la copia depositata non tratta.
+      Un partito senza programma per un'elezione può essere citato da un suo documento programmatico, e la scheda lo dice.
+    </p>
+    <p>
+      Quando più partiti hanno depositato lo stesso documento, come un accordo di coalizione, la posizione è di
+      coalizione e la scheda lo dice. I PDF non si ripubblicano: ogni citazione porta al PDF ufficiale, alla pagina
+      citata, e ogni documento è registrato con il suo indirizzo e la sua impronta (hash).
+    </p>
+  </section>
+
+  <section>
+    <h2>Temi</h2>
+    <p>
+      I contenuti sono divisi in 12 temi fissi, ognuno con una definizione e da 3 a 6 sotto-questioni, uguali per tutti i
+      partiti. Ogni proposta sta in un tema solo: nei casi dubbi decide lo strumento che cambia (la legge, la voce di
+      bilancio, l'ente che agisce), non l'obiettivo. Temi, definizioni ed esempi sono in{' '}
+      <a href={fileNelRepository('contenuti/temi.yaml')}>contenuti/temi.yaml</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Quali partiti</h2>
+    <p>
+      Un partito entra in elezio se alle ultime elezioni politiche ha preso più del 2 per cento, oppure se ha almeno 5
+      parlamentari in carica che dichiarano di farne parte al momento del rilascio. La regola non usa i sondaggi ed è la
+      stessa per tutti, senza eccezioni per nome. Per ogni partito si registra quale delle due vie lo ha incluso e quando
+      è stata verificata.
+    </p>
+    <ul class="partiti">
+      {
+        elencoPartiti.map((p) => (
+          <li>
+            <h3>
+              {p.sigla} · {p.nome}
+            </h3>
+            <dl>
+              <dt>Via</dt>
+              <dd>{VIA[p.inclusione.via]}</dd>
+              <dt>Verificata il</dt>
+              <dd>{giorno.format(p.inclusione.verificata_il)}</dd>
+            </dl>
+            <p class="link-caps">
+              <a href={p.inclusione.fonte}>Fonte del dato</a>
+            </p>
+            {p.senzaDocumento && <p class="nota">Nessun documento per le politiche {ELEZIONE}.</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Quiz</h2>
+    <p>
+      Il quiz confronta le tue risposte con quelle dei partiti su una serie di affermazioni. Ogni risposta di un partito è
+      d'accordo o in disaccordo, ed è sostenuta da una citazione della sua scheda sullo stesso tema. Un partito non
+      risponde mai «neutro»: se la sua posizione non è netta, l'affermazione si riscrive o si scarta. Un'affermazione
+      entra nel quiz solo se tutti i partiti del quiz hanno una risposta, così il silenzio di un partito non conta come
+      disaccordo.
+    </p>
+    <p>
+      Nel quiz di un'elezione entrano i partiti che hanno un programma, un programma esteso o un accordo di coalizione
+      per quell'elezione. I partiti che danno le stesse risposte su tutte le affermazioni, perché citano lo stesso
+      documento, compaiono come una riga sola.
+    </p>
+    <h3>Come si scrivono le affermazioni</h3>
+    <ol class="punti criteri">
+      <li>Una sola proposta concreta per affermazione, scritta sullo strumento che cambia, come per i temi.</li>
+      <li>Niente aggettivi che giudicano, parole cariche, doppie negazioni o «e/o».</li>
+      <li>Direzione bilanciata: essere d'accordo non coincide sempre con la stessa area politica.</li>
+      <li>
+        Nessuna affermazione su cui tutti rispondono uguale; ogni riga del quiz ha almeno 6 accordi e 6 disaccordi.
+      </li>
+      <li>Linguaggio da terza media, al massimo 20 parole.</li>
+    </ol>
+    <p>
+      Le affermazioni sono 24, due per tema su sotto-questioni diverse, in un ordine fisso che non mette mai di seguito
+      due affermazioni dello stesso tema. Le scrive il maintainer dopo che le schede del tema sono verificate.
+    </p>
+    <h3>La formula</h3>
+    <p>
+      2 punti se la tua risposta coincide con quella del partito, 1 se una delle due è neutra, 0 se sono opposte. Le
+      affermazioni che segni come importanti valgono doppio, quelle saltate non contano. L'affinità è la percentuale sul
+      massimo possibile.
+    </p>
+    <p>
+      Puoi segnare come importanti al massimo metà delle affermazioni e saltarne al massimo un quarto. Il calcolo lo fa
+      Open Election Compass, un programma open source usato senza modifiche, nel tuo browser. Il quiz è un orientamento
+      sui programmi, non un consiglio di voto.
+    </p>
+    <p>
+      elezio non raccoglie i risultati del quiz e non pubblica statistiche su come le persone rispondono. Nei 15 giorni
+      prima del voto non pubblica nessun dato sull'uso del sito.
+    </p>
+  </section>
+
+  <section>
+    <h2>Costo di generazione</h2>
+    <p>
+      Quanto è costato far preparare le bozze ai modelli, elezione per elezione. Ogni voce è una spesa fatta una volta
+      sola.
+    </p>
+    <h3>Politiche 2022</h3>
+    <dl>
+      <dt>Classificazione dei paragrafi delle fonti 2022</dt>
+      <dd>0,088 dollari</dd>
+      <dt>Bozze del tema Sanità, 9 partiti da 6 fonti</dt>
+      <dd>0,172 dollari</dd>
+      <dt>Bozze degli altri 11 temi</dt>
+      <dd>2,66 dollari, di cui 0,28 per una risposta del modello rimasta senza esito</dd>
+      <dt>OCR delle 4 fonti scansionate</dt>
+      <dd><DaCompilare>costo dell'OCR 2022 (circa 0,002 dollari a pagina)</DaCompilare></dd>
+      <dt>Totale</dt>
+      <dd><DaCompilare>totale 2022, OCR compreso</DaCompilare></dd>
+    </dl>
+    <p class="nota">
+      Non sono comprese le prove fatte per scegliere modelli e regole. Il dettaglio è in{' '}
+      <a href={fileNelRepository('docs/pipeline.md')}>docs/pipeline.md</a>, sezione Costi.
+    </p>
+  </section>
+
+  <section>
+    <h2>Segnalazioni e correzioni</h2>
+    <p>
+      Se una scheda attribuisce a un partito qualcosa che il suo documento non dice, o lo dice in modo diverso,{' '}
+      <a href={SEGNALAZIONE}>apri una segnalazione</a> su GitHub o scrivi a{' '}
+      <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a>. Vale per chiunque: lettori, giornalisti, partiti. Ogni correzione
+      pubblicata finisce nel <a href="/correzioni/">registro delle correzioni</a>, con la data e il motivo.
+    </p>
+    <p>
+      Codice, contenuti e documenti di lavoro di elezio sono pubblici nel <a href={REPOSITORY}>repository su GitHub</a>.
+    </p>
+  </section>
+</Testo>
+
+<style>
+  .generazioni li + li {
+    margin-top: 6px;
+  }
+
+  .partiti > li {
+    padding: 18px 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  .partiti a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>
