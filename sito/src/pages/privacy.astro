@@ -1,0 +1,91 @@
+---
+// Informativa privacy breve (#54), coerente con le regole decise in #4
+// (docs/research/diritti-privacy-analytics.md sul branch
+// research/diritti-privacy-analytics) e con docs/stack.md, "Header e analytics".
+import Testo from '../layouts/Testo.astro';
+import { CONTATTO } from '../lib/progetto';
+---
+
+<Testo titolo="Privacy" descrizione="Quali dati passano quando visiti elezio, chi li tratta e come: niente cookie, niente account, il quiz resta nel tuo browser.">
+  <h1>Privacy</h1>
+  <p class="apertura">
+    elezio non ha account, non usa cookie e non raccoglie le risposte del quiz. Qui trovi i pochi dati che passano
+    comunque quando visiti il sito, chi li tratta e come.
+  </p>
+  <p class="nota">Ultimo aggiornamento: 7 dicembre 2026.</p>
+
+  <section>
+    <h2>Chi è il titolare</h2>
+    <p>
+      Il titolare del trattamento è Simone Mezzabotta, che mantiene elezio. Per qualunque domanda sui tuoi dati scrivi a
+      <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Cookie</h2>
+    <p>Il sito non usa cookie. Per questo non trovi nessun banner.</p>
+  </section>
+
+  <section>
+    <h2>Statistiche di visita</h2>
+    <p>
+      Per contare le visite elezio usa GoatCounter, nella versione ospitata da goatcounter.com, che funziona senza
+      cookie. GoatCounter combina il sito, l'indirizzo IP e il browser in un codice casuale, lo tiene in memoria al
+      massimo 8 ore e non salva né l'indirizzo né il browser. Le statistiche sono conteggi per giorno, non le visite di
+      singole persone.
+    </p>
+    <p>
+      I server di GoatCounter sono di Hetzner, in Finlandia e in Germania; il gestore ha sede in Irlanda. Lo script si
+      carica dal dominio di GoatCounter, <code>gc.zgo.at</code>.
+      <a href="https://www.goatcounter.com/help/privacy">Informativa di GoatCounter</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Hosting</h2>
+    <p>
+      Il sito è ospitato da Cloudflare Pages. Come ogni servizio di hosting, Cloudflare riceve l'indirizzo IP di chi
+      visita il sito, per consegnare le pagine e per la sicurezza del servizio.
+      <a href="https://www.cloudflare.com/privacypolicy/">Informativa di Cloudflare</a>.
+    </p>
+    <p>
+      I caratteri, le immagini e gli script del sito stanno tutti su <code>elezio.pages.dev</code>: le pagine non fanno
+      richieste ad altri siti, tranne a GoatCounter.
+    </p>
+  </section>
+
+  <section>
+    <h2>Quiz</h2>
+    <p>
+      Il quiz si calcola nel tuo browser. Le risposte e il risultato non lasciano il tuo dispositivo: non arrivano né a
+      elezio né a GoatCounter. Quando finisci il quiz GoatCounter riceve solo un conteggio, per sapere quante persone
+      lo completano.
+    </p>
+  </section>
+
+  <section>
+    <h2>Link esterni e messaggi</h2>
+    <p>
+      I programmi dei partiti si aprono sul sito del Ministero dell'Interno o del partito, e le segnalazioni si aprono su
+      GitHub: lì valgono le regole di quei siti.
+    </p>
+    <p>
+      Se scrivi alla casella del progetto, su Proton Mail, il tuo indirizzo e il messaggio restano nella casella e
+      servono solo a risponderti.
+    </p>
+  </section>
+
+  <section>
+    <h2>I tuoi diritti</h2>
+    <p>
+      Puoi chiedere di vedere i dati che ti riguardano, di correggerli o di cancellarli, e puoi opporti al loro uso,
+      scrivendo a <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a>. elezio però non conserva dati con cui riconoscerti:
+      l'indirizzo IP lo ricevono Cloudflare e, per poche ore, GoatCounter.
+    </p>
+    <p>
+      Se pensi che i tuoi dati siano trattati in modo scorretto, puoi fare reclamo al
+      <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.
+    </p>
+  </section>
+</Testo>
