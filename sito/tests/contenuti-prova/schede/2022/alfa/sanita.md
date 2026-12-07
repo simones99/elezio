@@ -16,6 +16,9 @@ stato: verificata
 verificata_il: 2026-11-13
 revisore: revisore-di-prova
 aggiornata_il: 2026-11-13
+bozza_da:
+  modello: modello-di-prova
+  prompt: bozza-v2.md
 ---
 
 Il partito Alfa vuole una casa della salute in ogni quartiere, con almeno dieci medici di base. Propone un tetto di sessanta giorni per le visite programmate.
