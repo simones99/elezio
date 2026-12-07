@@ -36,7 +36,8 @@ test.describe('con JavaScript', () => {
     await expect(page.getByText('Politiche 2022').first()).toBeVisible();
     await expect(page.getByText(INTRODUZIONE)).toBeAttached();
     // le affermazioni compaiono una alla volta: la prima dice quante sono
-    await expect(page.getByText('Dichiarazione 1 / 24', { exact: false })).toBeVisible();
+    await expect(page.getByText('Affermazione 1 / 24', { exact: false })).toBeVisible();
+    await expect(page.getByText('Dichiarazione 1 / 24', { exact: false })).toHaveCount(0);
     await expect(page.getByText('Affermazione di prova 1: una regola finta sul tema Fisco e conti pubblici.')).toBeAttached();
     // la bozza resta fuori, e con lei il partito con il solo documento programmatico
     expect(await page.content()).not.toContain('Affermazione in bozza di prova');

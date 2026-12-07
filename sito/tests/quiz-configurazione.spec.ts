@@ -266,6 +266,12 @@ test.describe('mappatura sul JSON di Open Election Compass', () => {
     });
   });
 
+  test('il contatore dice «Affermazione», non «Dichiarazione»', () => {
+    const { overwrites } = attivo(dati()).configurazione.languages[0]!;
+    // messaggio di vue-i18n con {count} e {total} da interpolare
+    expect(overwrites.views.home.theses['statement-text'].thesis).toBe('Affermazione {count} / {total}');
+  });
+
   test('le affermazioni seguono ordine, con il nome del tema e le posizioni di ogni riga', () => {
     const d = dati(20);
     d.affermazioni.reverse();

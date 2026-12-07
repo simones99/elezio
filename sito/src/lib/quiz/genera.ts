@@ -44,7 +44,13 @@ export interface ConfigurazioneOEC {
     code: string;
     'load-from-tag': string;
     overwrites: {
-      views: { home: { match: { section: { explanation: string } }; party: { section: { instruction: string } } } };
+      views: {
+        home: {
+          theses: { 'statement-text': { thesis: string } };
+          match: { section: { explanation: string } };
+          party: { section: { instruction: string } };
+        };
+      };
       elements: { 'guide-button': { party: string } };
       algorithm: { options: Record<'approve' | 'neutral' | 'reject', Opzione> };
     };
@@ -111,6 +117,8 @@ const SCELTA_DEI_PARTITI =
 // Respinta», che prendono le parole dell'introduzione. Sono messaggi di vue-i18n
 // con `{party}` e `{answer}` da interpolare: niente testoPerVueI18n.
 const GUIDA_AI_PARTITI = 'Seleziona i partiti';
+// «Dichiarazione 1 / 24» nel file italiano: il quiz parla di affermazioni (GLOSSARY.md).
+const CONTATORE = 'Affermazione {count} / {total}';
 const opzione = (nome: string, aria: string, partito: string): Opzione => ({
   button: nome.charAt(0).toUpperCase() + nome.slice(1),
   'button-aria': `${nome.charAt(0).toUpperCase() + nome.slice(1)}: ${aria}`,
@@ -260,6 +268,7 @@ function configurazione(dati: DatiQuiz, elezione: number, affermazioni: Affermaz
         overwrites: {
           views: {
             home: {
+              theses: { 'statement-text': { thesis: CONTATORE } },
               match: { section: { explanation: testoPerVueI18n(FORMULA) } },
               party: { section: { instruction: testoPerVueI18n(SCELTA_DEI_PARTITI) } },
             },
