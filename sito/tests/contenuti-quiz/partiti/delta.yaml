@@ -1,0 +1,10 @@
+# Partito inventato per i test: non esiste.
+id: delta
+nome: Partito Delta di prova
+sigla: Delta
+logo: ./loghi/delta.svg
+sito: https://example.org/delta
+inclusione:
+  via: percentuale
+  verificata_il: 2026-12-07
+  fonte: https://example.org/risultati

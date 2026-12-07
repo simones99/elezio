@@ -1,0 +1,23 @@
+# Affermazione inventata per i test: non esiste.
+elezione: 2022
+tema: sanita
+sotto_questione: Finanziamento del SSN e liste d'attesa
+ordine: 4
+testo: 'Affermazione di prova 4: una regola finta sul tema Sanità.'
+risposte:
+  alfa:
+    risposta: accordo
+    citazione: proposta-4
+  beta:
+    risposta: accordo
+    citazione: proposta-4
+  gamma:
+    risposta: disaccordo
+    citazione: proposta-4
+  delta:
+    risposta: disaccordo
+    citazione: proposta-4
+stato: verificata
+verificata_il: 2026-12-07
+revisore: revisore-di-prova
+aggiornata_il: 2026-12-07

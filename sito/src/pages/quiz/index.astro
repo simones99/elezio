@@ -1,0 +1,124 @@
+---
+// Quiz di orientamento (ADR 0006, ADR 0007, docs/quiz.md). Con abbastanza
+// affermazioni pubblicabili è una pagina senza il layout del sito che monta
+// Open Election Compass self-hostato, con il JSON generato in build inline;
+// il calcolo resta nel browser e nulla viene salvato. Altrimenti è una pagina
+// del sito con l'avviso di sospensione, senza il bundle.
+import Base from '../../layouts/Base.astro';
+import { LINGUA_ITALIANA, quiz, VERSIONE_OEC } from '../../lib/quiz/dati';
+import { ID_LINGUA_ITALIANA, jsonPerScriptInline } from '../../lib/quiz/genera';
+import { REGOLE_QUIZ } from '../../lib/quiz/regole';
+
+const q = await quiz();
+const titolo = 'Quiz sui programmi';
+const descrizione = 'Confronta le tue risposte con i programmi depositati dai partiti, affermazione per affermazione.';
+---
+
+{
+  q.stato === 'attivo' ? (
+    <html lang="it">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{`${titolo} · elezio`}</title>
+        <meta name="description" content={descrizione} />
+        <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+        <link rel="stylesheet" href={`/vendor/open-election-compass-${VERSIONE_OEC}.css`} />
+      </head>
+      <body>
+        <noscript>
+          <div class="senza-script">
+            <p>Il quiz funziona solo con JavaScript attivo.</p>
+            <p>
+              <a href="/">Leggi i programmi per tema</a>
+            </p>
+          </div>
+        </noscript>
+        <div id="open-election-compass">
+          <open-election-compass load-tag="#config" />
+        </div>
+        <script is:inline type="application/json" id="config" set:html={jsonPerScriptInline(q.configurazione)} />
+        <script is:inline type="application/json" id={ID_LINGUA_ITALIANA} set:html={jsonPerScriptInline(LINGUA_ITALIANA)} />
+        <script is:inline src={`/vendor/open-election-compass-${VERSIONE_OEC}.umd.min.js`} />
+      </body>
+    </html>
+  ) : (
+    <Base titolo={titolo} descrizione={descrizione} percorso="Quiz">
+      <section class="sospeso">
+        <h1>Quiz sospeso</h1>
+        <p>
+          Il quiz si pubblica solo quando ci sono almeno {REGOLE_QUIZ.minimoAffermazioni} affermazioni verificate, ognuna
+          con la risposta di tutti i partiti sostenuta da una citazione del loro documento. Per ora non ci sono.
+        </p>
+        <a class="azione" href="/">
+          <span class="tondo" aria-hidden="true">
+            <svg viewBox="0 0 20 20">
+              <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none" />
+            </svg>
+          </span>
+          <span class="link-caps">Leggi i programmi per tema</span>
+        </a>
+      </section>
+    </Base>
+  )
+}
+
+<style>
+  .sospeso {
+    padding: 44px var(--gutter) 64px;
+  }
+
+  h1 {
+    font-family: var(--capitali);
+    font-weight: 500;
+    font-size: clamp(40px, 11vw, 88px);
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .sospeso p {
+    margin-top: 18px;
+    max-width: 52ch;
+    font-size: 17px;
+  }
+
+  .azione {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    margin-top: 28px;
+  }
+
+  .azione .link-caps {
+    border-bottom: 1px solid currentColor;
+  }
+
+  .tondo {
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--inchiostro);
+    color: var(--carta);
+    flex: none;
+  }
+
+  .tondo svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .senza-script {
+    padding: 24px 20px;
+    font-family: sans-serif;
+    font-size: 17px;
+  }
+
+  .senza-script a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

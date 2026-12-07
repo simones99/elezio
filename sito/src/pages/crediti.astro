@@ -1,0 +1,111 @@
+---
+// Crediti (#54): generati in build da CREDITS.md (src/lib/crediti.mjs), una
+// voce per riga del file. Le regole per aggiungere una voce stanno nel file.
+import Testo from '../layouts/Testo.astro';
+import { pezzi, type Sezione } from '../lib/crediti.mjs';
+import { CONTATTO, fileNelRepository } from '../lib/progetto';
+
+/** Le sezioni di CREDITS.md, lette da astro.config.mjs. */
+declare const __CREDITI__: Sezione[];
+const sezioni = __CREDITI__;
+
+const LINK = /^https?:\/\/\S+$/;
+const senzaProtocollo = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const idSezione = (titolo: string) =>
+  'crediti-' + titolo.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+
+<Testo titolo="Crediti" descrizione="Il lavoro open source, i font, le foto, i dati e i servizi su cui si regge elezio, con la loro licenza.">
+  <h1>Crediti</h1>
+  <p class="apertura">
+    elezio riusa il più possibile lavoro open source e dati pubblici. Qui c'è ogni componente riusato, cosa ne è stato
+    preso e sotto quale licenza.
+  </p>
+  <p>
+    La pagina si genera dal file <a href={fileNelRepository('CREDITS.md')}>CREDITS.md</a> del codice sorgente: una voce
+    aggiunta lì compare anche qui.
+  </p>
+  <p>
+    Il codice di elezio è sotto licenza AGPL-3.0, i contenuti scritti da elezio sotto CC BY-SA 4.0. Le citazioni dei
+    documenti dei partiti e i contrassegni restano dei rispettivi titolari.
+  </p>
+  <p>
+    Per scrivere al progetto, anche per un credito mancante o sbagliato: <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a>.
+  </p>
+
+  <dl class="stati">
+    <dt>incluso</dt>
+    <dd>è già nel codice di elezio</dd>
+    <dt>prototipo</dt>
+    <dd>è solo in un prototipo, non nel sito</dd>
+    <dt>previsto</dt>
+    <dd>è deciso ma non ancora integrato</dd>
+  </dl>
+
+  {
+    sezioni.map((sezione) => {
+      const id = idSezione(sezione.titolo);
+      const [, ...altreColonne] = sezione.colonne;
+      return (
+        <section aria-labelledby={id}>
+          <h2 id={id}>{sezione.titolo}</h2>
+          {sezione.nota && (
+            <p>
+              {pezzi(sezione.nota).map((p) => (p.codice ? <code>{p.testo}</code> : p.testo))}
+            </p>
+          )}
+          <ul class="voci">
+            {sezione.righe.map(([nome, ...valori]) => (
+              <li>
+                <h3>{nome}</h3>
+                <dl>
+                  {altreColonne.map((colonna, i) => {
+                    const valore = valori[i] ?? '';
+                    return (
+                      <>
+                        <dt>{colonna}</dt>
+                        <dd>
+                          {LINK.test(valore) ? (
+                            <a href={valore}>{senzaProtocollo(valore)}</a>
+                          ) : (
+                            pezzi(valore).map((p) => (p.codice ? <code>{p.testo}</code> : p.testo))
+                          )}
+                        </dd>
+                      </>
+                    );
+                  })}
+                </dl>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })
+  }
+</Testo>
+
+<style>
+  .stati {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 14px;
+    align-items: baseline;
+  }
+
+  .stati dd + dt {
+    margin-top: 0;
+  }
+
+  .voci li {
+    padding: 18px 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  .voci li:first-child {
+    border-top: none;
+  }
+
+  .voci a {
+    overflow-wrap: anywhere;
+  }
+</style>

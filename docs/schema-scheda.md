@@ -1,6 +1,6 @@
 # Schema dati: schede, partiti, documenti fonte, temi
 
-Ultimo aggiornamento: 13 novembre 2026 (contrassegno di un partito senza deposito, `fonte` dell'inclusione per parlamentari). Prima: 27 ottobre 2026 (temi, campi della fonte per la pipeline, `id` delle citazioni e `sigla` dei partiti per il quiz). Decisioni di fondo in [ADR 0004](adr/0004-schema-dati-della-scheda.md); termini in [GLOSSARY.md](../GLOSSARY.md). Questo file è la vista campo per campo e cambia più spesso dell'ADR.
+Ultimo aggiornamento: 7 dicembre 2026 (registro delle correzioni, #54). Prima: 13 novembre 2026 (contrassegno di un partito senza deposito, `fonte` dell'inclusione per parlamentari) e 27 ottobre 2026 (temi, campi della fonte per la pipeline, `id` delle citazioni e `sigla` dei partiti per il quiz). Decisioni di fondo in [ADR 0004](adr/0004-schema-dati-della-scheda.md); termini in [GLOSSARY.md](../GLOSSARY.md). Questo file è la vista campo per campo e cambia più spesso dell'ADR.
 
 ## Layout dei file
 
@@ -9,7 +9,8 @@ contenuti/
 ├── temi.yaml                         # i 12 temi, ordine di presentazione
 ├── partiti/<partito>.yaml            # un file per partito
 ├── fonti/<fonte>.yaml                # un file per documento fonte
-└── schede/<elezione>/<partito>/<tema>.md   # una scheda per file
+├── schede/<elezione>/<partito>/<tema>.md   # una scheda per file
+└── correzioni.yaml                   # registro delle correzioni, una lista
 ```
 
 Esempio: `contenuti/schede/2022/pd/sanita.md`. Gli identificatori nei percorsi sono gli slug stabili definiti nei file dei partiti, delle fonti e dei temi. Niente accenti né spazi negli slug.
@@ -91,6 +92,28 @@ Regola sulle fonti multiple: se il partito ha un programma depositato che copre 
 
 Lista ordinata di 12 oggetti `{id, nome, definizione, sotto_questioni, dentro, altrove}`. L'ordine nel file è l'ordine di presentazione sul sito. `sotto_questioni` è la lista fissa (3-6 voci) che guida sintesi, titolo e quiz; `dentro` e `altrove` sono esempi di proposte che rientrano nel tema e di proposte simili che stanno in un altro tema, usati come precedenti per la regola "decide lo strumento che cambia". Nomi, definizioni e confini sono decisi dal ticket [I 12 temi di v1](https://github.com/simones99/elezio/issues/5); il file è [`contenuti/temi.yaml`](../contenuti/temi.yaml).
 
+## Registro delle correzioni (`correzioni.yaml`)
+
+Deciso in [#54](https://github.com/simones99/elezio/issues/54). Una lista YAML, una voce per ogni modifica fatta a una scheda dopo la pubblicazione; si aggiunge in fondo, nella stessa PR della correzione. Il sito la pubblica in `/correzioni/`, dalla voce più recente. Finché non c'è nessuna correzione il file contiene la lista vuota `[]`, e la pagina dice che nessuna scheda è stata corretta.
+
+| Campo | Obbligatorio | Note |
+| --- | --- | --- |
+| `data` | sì | Data ISO (`2027-01-20`) del giorno in cui la scheda corretta è pubblicata. Deve esistere: `2027-02-30` non passa. |
+| `scheda` | sì | `<elezione>/<partito>/<tema>`, come il percorso in `schede/`. La scheda deve esistere. |
+| `motivo` | sì | Cosa era sbagliato e cosa è cambiato, in una o due frasi. Pubblicato. |
+| `segnalazione` | no | URL della segnalazione da cui nasce la correzione, di solito una issue. |
+
+```yaml
+- data: 2027-01-20
+  scheda: 2022/pd/sanita
+  motivo: >-
+    La sintesi presentava come proposta un aumento del Fondo sanitario già fatto
+    dal partito al governo; ora dice solo ciò che la citazione sostiene.
+  segnalazione: https://github.com/simones99/elezio/issues/123
+```
+
+Il registro non è una collezione di Astro: lo legge `astro.config.mjs` (`sito/src/lib/correzioni.mjs`) e lo passa alla pagina, perché il loader di Astro su un YAML scritto male darebbe un registro vuoto invece di fermarsi. La build si ferma se il file manca o non è una lista, se una voce ha un campo mancante, in più o scritto male, una data inesistente o una scheda che non esiste. Riguarda solo le schede: non va confuso con il registro della classificazione e con le correzioni OCR, che sono documenti di lavoro della pipeline (GLOSSARY.md).
+
 ## Vincoli verificati in build
 
 - Per ogni partito, tema ed elezione esiste al massimo una scheda; per un'elezione sono i partiti con almeno una fonte di quell'elezione per 12 temi (beta 2022: 9 partiti, 108 schede).
@@ -100,3 +123,4 @@ Lista ordinata di 12 oggetti `{id, nome, definizione, sotto_questioni, dentro, a
 - Le citazioni di una scheda non superano le 300 parole in totale.
 - Ogni partito in `partiti/` ha `inclusione` compilata; non si pubblicano schede di partiti senza inclusione.
 - Non si pubblicano schede in stato `bozza`.
+- Ogni voce del registro delle correzioni ha data valida, scheda esistente e motivo.

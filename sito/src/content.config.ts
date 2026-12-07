@@ -11,6 +11,7 @@ import { z } from 'astro/zod';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { cartellaContenuti } from './lib/cartella-contenuti.mjs';
+import { ordineDeiTemi } from './lib/ordine-temi.mjs';
 import { estremi } from './lib/pagina';
 
 const contenuti = cartellaContenuti();
@@ -160,4 +161,52 @@ const schede = defineCollection({
     }),
 });
 
-export const collections = { temi, partiti, fonti, schede };
+/** `quiz/<elezione>/<affermazione>.yaml`: l'elezione deve coincidere con la cartella. */
+function idDellAffermazione({ entry, data }: { entry: string; data: Record<string, unknown> }) {
+  const parti = entry.replace(/\.ya?ml$/, '').split('/');
+  if (parti.length !== 2) throw new Error(`${entry}: il percorso deve essere quiz/<elezione>/<affermazione>.yaml`);
+  if (String(data['elezione']) !== parti[0]) {
+    throw new Error(`${entry}: elezione "${String(data['elezione'])}" ≠ cartella "${parti[0]}"`);
+  }
+  return parti.join('/');
+}
+
+// docs/quiz.md: sintassi di Open Election Compass e di vue-i18n.
+const RISERVATI = /[[\]<>{}@|]/;
+const MASSIMO_PAROLE = 20;
+const ID_DEI_TEMI = ordineDeiTemi(contenuti);
+
+/**
+ * Affermazioni del quiz (docs/quiz.md). Gli incroci (sotto-questione del tema,
+ * citazione nella scheda, ordine, unanimità, accordi per riga) stanno in
+ * `pipeline verifica`; le regole di pubblicazione in `src/lib/quiz/regole.ts`.
+ */
+const affermazioni = defineCollection({
+  loader: glob({ pattern: '*/*.{yaml,yml}', base: cartella('quiz'), generateId: idDellAffermazione }),
+  schema: z
+    .strictObject({
+      elezione,
+      tema: slug.refine((t) => ID_DEI_TEMI.includes(t), 'tema inesistente in temi.yaml'),
+      sotto_questione: unaRiga,
+      ordine: z.number().int().min(1),
+      testo: unaRiga
+        .refine((t) => !RISERVATI.test(t), 'senza i caratteri [ ] < > { } @ |')
+        .refine((t) => t.split(/\s+/).length <= MASSIMO_PAROLE, `al massimo ${MASSIMO_PAROLE} parole`),
+      risposte: z.record(
+        slug,
+        z.strictObject({ risposta: z.enum(['accordo', 'disaccordo']), citazione: slug }),
+      ),
+      stato: z.enum(['bozza', 'verificata', 'contestata']),
+      verificata_il: data.optional(),
+      revisore: z.string().trim().min(1).optional(),
+      aggiornata_il: data,
+      note: z.string().optional(),
+    })
+    .superRefine((a, ctx) => {
+      if (a.stato === 'bozza') return;
+      if (!a.verificata_il) ctx.addIssue({ code: 'custom', path: ['verificata_il'], message: `stato ${a.stato} senza verificata_il` });
+      if (!a.revisore) ctx.addIssue({ code: 'custom', path: ['revisore'], message: `stato ${a.stato} senza revisore` });
+    }),
+});
+
+export const collections = { temi, partiti, fonti, schede, affermazioni };

@@ -1,0 +1,23 @@
+# Affermazione inventata per i test: non esiste.
+elezione: 2022
+tema: famiglia
+sotto_questione: Assegno unico e bonus natalità
+ordine: 6
+testo: 'Affermazione di prova 6: una regola finta sul tema Famiglia, natalità e welfare.'
+risposte:
+  alfa:
+    risposta: disaccordo
+    citazione: proposta-6
+  beta:
+    risposta: disaccordo
+    citazione: proposta-6
+  gamma:
+    risposta: accordo
+    citazione: proposta-6
+  delta:
+    risposta: accordo
+    citazione: proposta-6
+stato: verificata
+verificata_il: 2026-12-07
+revisore: revisore-di-prova
+aggiornata_il: 2026-12-07

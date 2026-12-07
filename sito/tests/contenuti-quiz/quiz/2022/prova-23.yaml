@@ -1,0 +1,23 @@
+# Affermazione inventata per i test: non esiste.
+elezione: 2022
+tema: europa
+sotto_questione: Israele, Palestina e Medio Oriente
+ordine: 23
+testo: 'Affermazione di prova 23: una regola finta sul tema Europa, esteri e difesa.'
+risposte:
+  alfa:
+    risposta: accordo
+    citazione: proposta-23
+  beta:
+    risposta: disaccordo
+    citazione: proposta-23
+  gamma:
+    risposta: disaccordo
+    citazione: proposta-23
+  delta:
+    risposta: disaccordo
+    citazione: proposta-23
+stato: verificata
+verificata_il: 2026-12-07
+revisore: revisore-di-prova
+aggiornata_il: 2026-12-07

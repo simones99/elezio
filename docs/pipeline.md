@@ -29,6 +29,7 @@ pipeline passaggi --fonte <id> --tema <slug> # per il revisore: passaggi assegna
 pipeline correggi-ocr --fonte <id>           # per il revisore: applica le correzioni OCR a testo estratto e passaggi
 pipeline bozze --fonte <id,...|tutte> --tema <slug,...|tutti> [--rigenera]   # passi 6-7
 pipeline verifica                            # passo 9: YAML delle fonti, schede e citazioni, più gli avvisi; in CI con #41
+pipeline matrice --elezione 2022             # fattibilità del quiz: sotto-questioni per righe del quiz, dalle schede (quiz.md)
 pipeline valuta-classificatore               # precisione e richiamo sul campione d'oro
 ```
 

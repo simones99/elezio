@@ -1,0 +1,23 @@
+# Affermazione inventata per i test: non esiste.
+elezione: 2022
+tema: immigrazione
+sotto_questione: Asilo, sbarchi e ONG
+ordine: 19
+testo: 'Affermazione di prova 19: una regola finta sul tema Immigrazione e sicurezza.'
+risposte:
+  alfa:
+    risposta: accordo
+    citazione: proposta-19
+  beta:
+    risposta: accordo
+    citazione: proposta-19
+  gamma:
+    risposta: disaccordo
+    citazione: proposta-19
+  delta:
+    risposta: disaccordo
+    citazione: proposta-19
+stato: verificata
+verificata_il: 2026-12-07
+revisore: revisore-di-prova
+aggiornata_il: 2026-12-07

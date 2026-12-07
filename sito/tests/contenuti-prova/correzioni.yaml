@@ -1,0 +1,8 @@
+# Registro delle correzioni di prova: voci inventate, come il resto della cartella.
+- data: 2026-11-20
+  scheda: 2022/alfa/sanita
+  motivo: La sintesi diceva trenta giorni di attesa massima, la citazione dice sessanta.
+  segnalazione: https://github.com/simones99/elezio/issues/9999
+- data: 2026-11-25
+  scheda: 2022/beta/sanita
+  motivo: La scheda era dichiarata con una citazione di un altro tema; il programma non tratta la sanità.
