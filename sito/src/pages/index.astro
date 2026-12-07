@@ -31,6 +31,10 @@ const temi = await temiInOrdine();
       }
     </ol>
   </nav>
+
+  <p class="quiz">
+    <a class="link-caps" href="/quiz/">Quiz sui programmi</a>
+  </p>
 </Base>
 
 <style>
@@ -58,7 +62,7 @@ const temi = await temiInOrdine();
   }
 
   nav {
-    padding: 44px var(--gutter) 64px;
+    padding: 44px var(--gutter) 32px;
   }
 
   .temi {
@@ -94,6 +98,17 @@ const temi = await temiInOrdine();
     font-size: 15px;
     color: var(--inchiostro-2);
     max-width: 52ch;
+  }
+
+  /* collegamento provvisorio: la banda del quiz in home è il ticket #53 */
+  .quiz {
+    padding: 0 var(--gutter) 64px;
+  }
+
+  .quiz a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   @media (min-width: 900px) {

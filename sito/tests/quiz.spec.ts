@@ -157,3 +157,11 @@ test('sotto le 20 affermazioni il quiz è sospeso e Open Election Compass non si
   expect(await page.locator('script[src*="open-election-compass"]').count()).toBe(0);
   expect(await page.locator('#open-election-compass').count()).toBe(0);
 });
+
+test('la home porta al quiz', async ({ page }) => {
+  await page.goto('/');
+  const link = page.getByRole('link', { name: 'Quiz sui programmi' });
+  expect((await link.boundingBox())?.height, 'area di tocco di almeno 44px').toBeGreaterThanOrEqual(44);
+  await link.click();
+  await expect(page).toHaveURL('/quiz/');
+});
