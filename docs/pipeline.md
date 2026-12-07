@@ -1,6 +1,6 @@
 # Pipeline: dal documento fonte alle schede verificate
 
-Ultimo aggiornamento: 1 dicembre 2026 (il difetto della citazione non trovata dice dove si stacca dal testo, #101; prima, controlli sulla sintesi e sulle citazioni sovrapposte in più temi, #92). Decisioni di fondo in [ADR 0005](adr/0005-pipeline-da-programma-a-schede.md); termini in [GLOSSARY.md](../GLOSSARY.md); schema dei file in [schema-scheda.md](schema-scheda.md). Questo file è la vista operativa e cambia a ogni run: modelli, prompt, comandi, costi, checklist. Deciso nel ticket [Pipeline da programma a schede verificate](https://github.com/simones99/elezio/issues/9).
+Ultimo aggiornamento: 7 dicembre 2026 (costo dell'OCR 2022 sommato dai log, #54; prima, 1 dicembre 2026: il difetto della citazione non trovata dice dove si stacca dal testo, #101; prima, controlli sulla sintesi e sulle citazioni sovrapposte in più temi, #92). Decisioni di fondo in [ADR 0005](adr/0005-pipeline-da-programma-a-schede.md); termini in [GLOSSARY.md](../GLOSSARY.md); schema dei file in [schema-scheda.md](schema-scheda.md). Questo file è la vista operativa e cambia a ogni run: modelli, prompt, comandi, costi, checklist. Deciso nel ticket [Pipeline da programma a schede verificate](https://github.com/simones99/elezio/issues/9).
 
 ## Passi
 
@@ -489,6 +489,20 @@ Misurato sulle 6 fonti 2022 (#44, 26 novembre 2026): classificazione di tutte le
 Il campione di #92, 6 coppie rilanciate con il controllo della sintesi il 1° dicembre, è costato 0,199 dollari in 8 chiamate secondo i log della pipeline (`lavoro/misure/92/rilancio/log/`). Questo conto non è ancora confrontato con l'attività di OpenRouter.
 
 Il campione di #101, le stesse 6 coppie rilanciate con il messaggio di correzione nuovo il 1° dicembre, è costato 0,196 dollari in 8 chiamate secondo i log della pipeline (`lavoro/misure/101/rilancio/log/`). Fuori dalla misura ci sono un primo rilancio interrotto: 2 chiamate su Europa di Azione-IV per 0,050 dollari, con il log in `lavoro/misure/101/fuori-misura/`, e due chiamate interrotte a metà su Imprese di AVS e Famiglia del PD, senza log. Neanche questo conto è ancora confrontato con l'attività di OpenRouter.
+
+OCR delle 4 fonti scansionate 2022, dai log `lavoro/<fonte>/ocr-log.jsonl` (somma del 7 dicembre 2026): 0,201 dollari per 96 pagine, una chiamata a pagina e nessuna ripetuta.
+
+| Fonte | Pagine | Costo in dollari |
+| --- | --- | --- |
+| `2022-avs-programma` | 38 | 0,0797 |
+| `2022-pd-programma` | 24 | 0,0504 |
+| `2022-cdx-accordo` (copia FdI, la canonica) | 19 | 0,0387 |
+| `2022-piu-europa-programma` | 15 | 0,0323 |
+| Totale | 96 | 0,2010 |
+
+Fuori dal conto ci sono le altre due copie dell'accordo di centrodestra, lette solo per scegliere la canonica (`lavoro/2022-cdx-accordo/scelta-copia/`): Lega 14 pagine e FI 18, 0,065 dollari. Fuori anche le prove di OCR del campione d'oro (#28). Questo conto non è confrontato con l'attività di OpenRouter.
+
+Costo di generazione del 2022 pubblicato nella pagina metodologia: classificazione 0,088, bozze di Sanità 0,172, bozze degli altri 11 temi 2,66, OCR 0,201, in tutto 3,12 dollari. Non comprende le prove e le misure (#44, #92, #101).
 
 Stima per il 2022, rifatta con le misure: 72 coppie, 6 fonti per 12 temi, tra 1,5 e 3,5 dollari di bozze; classificazione sotto il dollaro anche rilanciata; OCR con Mistral OCR a circa 0,002 dollari a pagina, sotto il dollaro per tutte le scansioni. Siamo sotto i 10 dollari per elezione, come stimato, spesa una tantum. La stima precedente diceva "pochi dollari" per le bozze: la misura lo conferma. I prezzi dei modelli su OpenRouter vanno letti su openrouter.ai/models al momento dell'uso: non sono riportati qui per non invecchiare.
 
