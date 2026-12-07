@@ -41,6 +41,7 @@ export interface ConfigurazioneOEC {
   languages: {
     name: string;
     code: string;
+    'load-from-tag': string;
     overwrites: {
       views: { home: { match: { section: { explanation: string } }; party: { section: { instruction: string } } } };
     };
@@ -62,6 +63,13 @@ export interface QuizAttivo {
 export interface QuizSospeso {
   stato: 'sospeso';
 }
+
+/**
+ * Il bundle porta solo le stringhe inglesi: quelle italiane del client e della
+ * UI di Open Election Compass stanno in uno script JSON con questo id, che la
+ * pagina riempie da public/vendor/.
+ */
+export const ID_LINGUA_ITALIANA = 'lingua-it';
 
 /** Le fonti che fanno di un partito un partito del quiz (docs/quiz.md). */
 const TIPI_DEL_QUIZ: Tipo[] = ['programma', 'programma_esteso', 'accordo_coalizione'];
@@ -223,6 +231,7 @@ function configurazione(dati: DatiQuiz, elezione: number, affermazioni: Affermaz
       {
         name: 'Italiano',
         code: 'it',
+        'load-from-tag': `#${ID_LINGUA_ITALIANA}`,
         overwrites: {
           views: {
             home: {

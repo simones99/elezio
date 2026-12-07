@@ -210,6 +210,8 @@ test.describe('mappatura sul JSON di Open Election Compass', () => {
     expect(c.languages).toHaveLength(1);
     expect(c.languages[0]!.name).toBe('Italiano');
     expect(c.languages[0]!.code).toBe('it');
+    // le stringhe italiane di Open Election Compass: il bundle ha solo l'inglese
+    expect(c.languages[0]!['load-from-tag']).toBe('#lingua-it');
     expect(c.introduction.text).toEqual({
       it:
         'Il quiz confronta le tue risposte con i programmi depositati per le politiche 2022. ' +
