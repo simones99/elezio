@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 from openai import OpenAIError
 
-from . import bozze, classifica, config, correzioni_ocr, estrai, fonti, matrice, ocr, schede, valuta
+from . import bozze, classifica, config, correzioni_ocr, estrai, fonti, matrice, ocr, quiz, schede, valuta
 from .llm import TettoSuperato
 
 
@@ -301,11 +301,16 @@ def _verifica(args, cfg):
         for e in errori:
             print(f"{nome}: {e}")
     print(f"schede: {'errori' if errori_schede else 'ok'}, {controllo}")
+    errori_quiz = quiz.verifica(temi, tutte)
+    for nome, errori in errori_quiz.items():
+        for e in errori:
+            print(f"{nome}: {e}")
+    print(f"quiz: {'errori' if errori_quiz else 'ok'}")
     avvisi = schede.citazioni_sovrapposte()  # non cambiano il codice di uscita (#92)
     for a in avvisi:
         print(f"avviso: {a}")
     print(f"avvisi: {len(avvisi) or 'nessuno'}, citazioni sovrapposte in temi diversi dello stesso partito")
-    return 1 if esito or errori_schede else 0
+    return 1 if esito or errori_schede or errori_quiz else 0
 
 
 def _matrice(args, cfg):
@@ -334,7 +339,7 @@ def main(argv=None):
     e.add_argument("--fonte", required=True)
     r = sub.add_parser("correggi-ocr", help="per il revisore: applica le correzioni OCR al testo estratto e ai passaggi")
     r.add_argument("--fonte", required=True)
-    sub.add_parser("verifica", help="passo 9: YAML delle fonti, schede e citazioni")
+    sub.add_parser("verifica", help="passo 9: YAML delle fonti, schede, citazioni e affermazioni del quiz")
     v = sub.add_parser("valuta-classificatore", help="precisione e richiamo sul campione d'oro")
     v.add_argument("--modelli", help="id separati da virgola (default: ELEZIO_MODELLO_CLASSIFICAZIONE)")
     v.add_argument("--campione", type=Path, default=valuta.CAMPIONE)
