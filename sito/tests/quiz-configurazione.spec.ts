@@ -8,6 +8,7 @@ import {
   type QuizAttivo,
 } from '../src/lib/quiz/genera';
 import { REGOLE_QUIZ } from '../src/lib/quiz/regole';
+import { readFileSync } from 'node:fs';
 
 // Generazione del JSON di Open Election Compass (docs/quiz.md, «Mappatura sul
 // JSON di Open Election Compass», «Regole di pubblicazione»), senza browser:
@@ -270,6 +271,35 @@ test.describe('mappatura sul JSON di Open Election Compass', () => {
     const { overwrites } = attivo(dati()).configurazione.languages[0]!;
     // messaggio di vue-i18n con {count} e {total} da interpolare
     expect(overwrites.views.home.theses['statement-text'].thesis).toBe('Affermazione {count} / {total}');
+  });
+
+  test('con le sostituzioni nessuna stringa italiana di Open Election Compass dice «dichiarazione»', () => {
+    type Messaggi = { [chiave: string]: string | Messaggi };
+    const file = new URL('../public/vendor/open-election-compass-2.0.0-alpha.5.it.json', import.meta.url);
+    const originale = JSON.parse(readFileSync(file, 'utf8')) as Messaggi;
+    // come mergeLocaleMessage di vue-i18n: le sostituzioni vincono, chiave per chiave
+    const fondi = (base: Messaggi, sopra: Messaggi): Messaggi => {
+      const uscita: Messaggi = { ...base };
+      for (const [k, v] of Object.entries(sopra)) {
+        const b = base[k];
+        uscita[k] = typeof v === 'object' && typeof b === 'object' ? fondi(b, v) : v;
+      }
+      return uscita;
+    };
+    const stringhe = (m: Messaggi, percorso = ''): [string, string][] =>
+      Object.entries(m).flatMap(([k, v]) => (typeof v === 'string' ? [[`${percorso}${k}`, v] as [string, string]] : stringhe(v, `${percorso}${k}.`)));
+    const { overwrites } = attivo(dati()).configurazione.languages[0]!;
+
+    expect(stringhe(originale).filter(([, v]) => /dichiaraz/i.test(v)).length).toBeGreaterThan(0);
+    expect(stringhe(fondi(originale, overwrites as unknown as Messaggi)).filter(([, v]) => /dichiaraz/i.test(v))).toEqual([]);
+    // plurali di vue-i18n (`|`) e interpolazioni restano sintassi, senza escape
+    expect(overwrites.views.home.theses['skip-button']['too-many-skip']).toBe(
+      'Ci sono solo poche affermazioni, non ne puoi saltare. | ' +
+        'Per favore non saltare più di 1 affermazione per ottenere un risultato significativo! | ' +
+        'Per favore non saltare più di {count} affermazioni per ottenere un risultato significativo!',
+    );
+    expect(overwrites.elements['main-navigation'].thesis).toBe('Affermazioni {count}');
+    expect(overwrites.elements['guide-button'].thesis).toBe("Procedi all'affermazione successiva");
   });
 
   test('le affermazioni seguono ordine, con il nome del tema e le posizioni di ogni riga', () => {

@@ -29,6 +29,29 @@ test.describe('con JavaScript', () => {
     return { richieste, errori };
   }
 
+  /**
+   * Il testo della pagina, anche quello nascosto (menu chiuso) e le etichette per
+   * lo screen reader, senza gli script: quello della lingua contiene il file
+   * italiano originale di Open Election Compass.
+   */
+  async function testoDellaPagina(page: Page): Promise<string> {
+    return page.evaluate(() => {
+      const parti: string[] = [];
+      const visita = (nodo: Node) => {
+        if (nodo.nodeType === Node.TEXT_NODE) parti.push(nodo.textContent ?? '');
+        if (!(nodo instanceof Element)) return;
+        if (['SCRIPT', 'STYLE', 'TEMPLATE', 'NOSCRIPT'].includes(nodo.tagName)) return;
+        for (const nome of ['aria-label', 'aria-roledescription', 'title', 'alt', 'placeholder']) {
+          const valore = nodo.getAttribute(nome);
+          if (valore) parti.push(valore);
+        }
+        nodo.childNodes.forEach(visita);
+      };
+      visita(document.body);
+      return parti.join(' ');
+    });
+  }
+
   test('carica Open Election Compass con titolo, introduzione e le 24 affermazioni pubblicabili', async ({ page }) => {
     const { errori } = osserva(page);
     await page.goto('/quiz/');
@@ -39,6 +62,7 @@ test.describe('con JavaScript', () => {
     await expect(page.getByText('Affermazione 1 / 24', { exact: false })).toBeVisible();
     await expect(page.getByText('Dichiarazione 1 / 24', { exact: false })).toHaveCount(0);
     await expect(page.getByText('Affermazione di prova 1: una regola finta sul tema Fisco e conti pubblici.')).toBeAttached();
+    expect(await testoDellaPagina(page)).not.toMatch(/dichiaraz/i);
     // la bozza resta fuori, e con lei il partito con il solo documento programmatico
     expect(await page.content()).not.toContain('Affermazione in bozza di prova');
     expect(await page.content()).not.toContain('Epsilon');
@@ -76,8 +100,6 @@ test.describe('con JavaScript', () => {
 
     // Le stringhe sbagliate del file italiano di Open Election Compass restano nello
     // script della lingua, ma non si vedono: le sostituisce languages[].overwrites.
-    const testoVisibile = await page.locator('body').innerText();
-    expect(testoVisibile).not.toMatch(/Selezione le parti|Tinei|Favorevole|Neutrale|Respint/);
 
     // Alfa è d'accordo 16 volte su 24, Beta 8, Gamma e Delta 12: con tutte le risposte «D'accordo»
     const risultato = page.locator('[data-section="match"]');
@@ -92,6 +114,12 @@ test.describe('con JavaScript', () => {
     await expect(
       page.getByText('«Scriveteci a fisco@alfa.example: aliquota al 15% {fissa} | senza $ eccezioni.» (Programma 2022, pp. 1-2)'),
     ).toBeAttached();
+
+    // Le stringhe sbagliate del file italiano di Open Election Compass restano nello
+    // script della lingua, ma non arrivano nella pagina: le sostituisce
+    // languages[].overwrites. Controllato dopo risultato e confronto.
+    await expect(page.locator('[data-section="compare"]')).toBeAttached();
+    expect(await testoDellaPagina(page)).not.toMatch(/Selezione le parti|Tinei|Favorevole|Neutrale|Respint|dichiaraz/i);
 
     // niente salvato: né cookie, né storage, né IndexedDB, né cache
     expect(await context.cookies()).toEqual([]);

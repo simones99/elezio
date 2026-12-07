@@ -5,6 +5,7 @@
 // (tests/quiz-configurazione.spec.ts). Le legge `src/lib/quiz/dati.ts`.
 // Partiti del quiz e raggruppamenti sono derivati qui: nessun file li dichiara.
 import { etichetta } from '../pagina';
+import { CORREZIONI_ITALIANO } from './italiano';
 import { REGOLE_QUIZ, type RegoleQuiz } from './regole';
 
 type Tipo = 'programma' | 'programma_esteso' | 'accordo_coalizione' | 'documento_programmatico';
@@ -34,7 +35,6 @@ export interface DatiQuiz {
 }
 
 type Testo = { it: string };
-type Opzione = Record<'button' | 'button-aria' | 'badge' | 'badge-aria' | 'status' | 'answer-aria', string>;
 type Posizione = { position: 'approve' | 'reject' | 'skip'; explanation?: Testo };
 
 export interface ConfigurazioneOEC {
@@ -43,16 +43,8 @@ export interface ConfigurazioneOEC {
     name: string;
     code: string;
     'load-from-tag': string;
-    overwrites: {
-      views: {
-        home: {
-          theses: { 'statement-text': { thesis: string } };
-          match: { section: { explanation: string } };
-          party: { section: { instruction: string } };
-        };
-      };
-      elements: { 'guide-button': { party: string } };
-      algorithm: { options: Record<'approve' | 'neutral' | 'reject', Opzione> };
+    overwrites: typeof CORREZIONI_ITALIANO & {
+      views: { home: { match: { section: { explanation: string } }; party: { section: { instruction: string } } } };
     };
   }[];
   algorithm: 'cityblock/approve-neutral-reject';
@@ -112,30 +104,6 @@ export const FORMULA =
 const SCELTA_DEI_PARTITI =
   'Scegli almeno due partiti con cui confrontare le tue risposte. ' +
   "L'elenco è in ordine alfabetico. Partiti che danno le stesse risposte citando lo stesso documento sono una riga sola.";
-// Il file italiano di Open Election Compass resta com'è (lo SHA-256 è controllato):
-// qui si correggono «Selezione le parti» e i pulsanti «Favorevole / Neutrale /
-// Respinta», che prendono le parole dell'introduzione. Sono messaggi di vue-i18n
-// con `{party}` e `{answer}` da interpolare: niente testoPerVueI18n.
-const GUIDA_AI_PARTITI = 'Seleziona i partiti';
-// «Dichiarazione 1 / 24» nel file italiano: il quiz parla di affermazioni (GLOSSARY.md).
-const CONTATORE = 'Affermazione {count} / {total}';
-const opzione = (nome: string, aria: string, partito: string): Opzione => ({
-  button: nome.charAt(0).toUpperCase() + nome.slice(1),
-  'button-aria': `${nome.charAt(0).toUpperCase() + nome.slice(1)}: ${aria}`,
-  badge: nome.charAt(0).toUpperCase() + nome.slice(1),
-  'badge-aria': `Hai risposto ${nome} a questa affermazione.`,
-  status: nome,
-  'answer-aria': `Il partito '{party}' è ${partito} e fornisce la seguente risposta: {answer}`,
-});
-const OPZIONI: Record<'approve' | 'neutral' | 'reject', Opzione> = {
-  approve: opzione("d'accordo", "clicca qui se sei d'accordo con questa affermazione.", "d'accordo con questa affermazione"),
-  neutral: opzione('neutro', 'clicca qui per restare neutro su questa affermazione.', 'neutro su questa affermazione'),
-  reject: opzione(
-    'in disaccordo',
-    'clicca qui se sei in disaccordo con questa affermazione.',
-    'in disaccordo con questa affermazione',
-  ),
-};
 const LINK_DEL_PIEDE: [string, string][] = [
   ['Metodologia', '/metodologia/'],
   ['Temi', '/'],
@@ -265,16 +233,16 @@ function configurazione(dati: DatiQuiz, elezione: number, affermazioni: Affermaz
         name: 'Italiano',
         code: 'it',
         'load-from-tag': `#${ID_LINGUA_ITALIANA}`,
+        // correzioni al file italiano (italiano.ts), più formula e scelta dei partiti
         overwrites: {
+          ...CORREZIONI_ITALIANO,
           views: {
             home: {
-              theses: { 'statement-text': { thesis: CONTATORE } },
+              ...CORREZIONI_ITALIANO.views.home,
               match: { section: { explanation: testoPerVueI18n(FORMULA) } },
               party: { section: { instruction: testoPerVueI18n(SCELTA_DEI_PARTITI) } },
             },
           },
-          elements: { 'guide-button': { party: GUIDA_AI_PARTITI } },
-          algorithm: { options: OPZIONI },
         },
       },
     ],
