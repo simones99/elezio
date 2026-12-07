@@ -1,0 +1,116 @@
+---
+// Registro delle correzioni (#54, GLOSSARY.md): le modifiche alle schede dopo
+// la pubblicazione, dalla più recente. Le voci stanno in
+// `contenuti/correzioni.yaml` (src/lib/correzioni.mjs); una voce su una scheda
+// che non esiste ferma la build.
+import { getCollection } from 'astro:content';
+import Testo from '../layouts/Testo.astro';
+import type { Correzione } from '../lib/correzioni.mjs';
+import { ELEZIONE } from '../lib/dati';
+import { CONTATTO, SEGNALAZIONE } from '../lib/progetto';
+
+/** Il registro, letto e controllato da astro.config.mjs. */
+declare const __CORREZIONI__: Correzione[];
+const voci = __CORREZIONI__;
+
+const [schede, partiti, temi] = await Promise.all([
+  getCollection('schede'),
+  getCollection('partiti'),
+  getCollection('temi'),
+]);
+const schedaDa = new Map(schede.map((s) => [s.id, s]));
+const siglaDi = new Map(partiti.map((p) => [p.id, p.data.sigla]));
+const temaDi = new Map(temi.map((t) => [t.id, t.data.nome]));
+
+const giorno = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const registro = voci
+  .map((voce) => {
+    const scheda = schedaDa.get(voce.scheda);
+    if (!scheda) throw new Error(`correzioni.yaml: la scheda ${voce.scheda} non esiste in schede/`);
+    const { partito, tema, elezione, stato } = scheda.data;
+    // Si porta alla scheda solo se la pagina del tema la mostra.
+    const pubblicata = stato !== 'bozza' && elezione === ELEZIONE;
+    return {
+      ...voce,
+      giorno: giorno.format(new Date(`${voce.data}T00:00:00Z`)),
+      dove: `${siglaDi.get(partito) ?? partito} · ${temaDi.get(tema) ?? tema} · Politiche ${elezione}`,
+      href: pubblicata ? `/temi/${tema}/#scheda-${voce.scheda.replaceAll('/', '-')}` : undefined,
+    };
+  })
+  // dalla più recente; a parità di data, prima quella scritta dopo nel file
+  .sort((a, b) => b.data.localeCompare(a.data) || b.posizione - a.posizione);
+---
+
+<Testo titolo="Registro delle correzioni" descrizione="Ogni modifica fatta a una scheda di elezio dopo la pubblicazione, con la data e il motivo.">
+  <h1>Registro delle correzioni</h1>
+  <p class="apertura">
+    Qui c'è ogni modifica fatta a una scheda dopo la pubblicazione, con la data e il motivo. Una scheda corretta in
+    silenzio non si potrebbe più controllare.
+  </p>
+  <p>
+    Se trovi un errore, <a href={SEGNALAZIONE}>apri una segnalazione</a> su GitHub o scrivi a
+    <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a>. Finché la segnalazione è aperta la scheda resta online con un avviso.
+  </p>
+
+  {
+    registro.length === 0 ? (
+      <p class="vuoto">Nessuna scheda è stata corretta dopo la pubblicazione.</p>
+    ) : (
+      <ol class="registro">
+        {registro.map((voce) => (
+          <li>
+            <p class="meta">
+              <time datetime={voce.data}>{voce.giorno}</time>
+            </p>
+            <h2>{voce.dove}</h2>
+            <p>{voce.motivo}</p>
+            <p class="azioni link-caps">
+              {voce.href && <a href={voce.href}>Vai alla scheda</a>}
+              {voce.segnalazione && <a href={voce.segnalazione}>Leggi la segnalazione</a>}
+            </p>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</Testo>
+
+<style>
+  .vuoto,
+  .registro {
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid var(--linea);
+  }
+
+  .vuoto {
+    color: var(--inchiostro-2);
+  }
+
+  .registro > li + li {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--linea);
+  }
+
+  /* dentro una voce il titolo è il punto di arrivo, non l'inizio di una sezione */
+  .registro h2 {
+    margin-top: 6px;
+    padding-top: 0;
+    border-top: none;
+    font-size: 17px;
+  }
+
+  .azioni {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
+  }
+
+  .azioni a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>
