@@ -1,0 +1,21 @@
+# Affermazione inventata per i test: non esiste.
+elezione: 2022
+tema: fisco
+sotto_questione: Evasione e riscossione
+ordine: 25
+testo: Affermazione in bozza di prova, non deve comparire nel quiz.
+risposte:
+  alfa:
+    risposta: accordo
+    citazione: proposta-25
+  beta:
+    risposta: disaccordo
+    citazione: proposta-25
+  gamma:
+    risposta: accordo
+    citazione: proposta-25
+  delta:
+    risposta: accordo
+    citazione: proposta-25
+stato: bozza
+aggiornata_il: 2026-12-07

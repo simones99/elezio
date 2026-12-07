@@ -1,0 +1,23 @@
+# Affermazione inventata per i test: non esiste.
+elezione: 2022
+tema: scuola
+sotto_questione: Docenti e stipendi
+ordine: 5
+testo: 'Affermazione di prova 5: una regola finta sul tema Scuola, università e ricerca.'
+risposte:
+  alfa:
+    risposta: accordo
+    citazione: proposta-5
+  beta:
+    risposta: disaccordo
+    citazione: proposta-5
+  gamma:
+    risposta: disaccordo
+    citazione: proposta-5
+  delta:
+    risposta: disaccordo
+    citazione: proposta-5
+stato: verificata
+verificata_il: 2026-12-07
+revisore: revisore-di-prova
+aggiornata_il: 2026-12-07

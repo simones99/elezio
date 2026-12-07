@@ -1,6 +1,6 @@
 # Quiz: affermazioni, risposte dei partiti, configurazione di Open Election Compass
 
-Ultimo aggiornamento: 28 ottobre 2026. Decisioni di fondo in [ADR 0007](adr/0007-modello-del-quiz.md); termini in [GLOSSARY.md](../GLOSSARY.md); deciso nel ticket [Modello del quiz di orientamento](https://github.com/simones99/elezio/issues/8), con il passaggio al quiz 2027 deciso nel ticket [Playbook Fase 2](https://github.com/simones99/elezio/issues/12). Questo file è la vista operativa e cambia più spesso dell'ADR.
+Ultimo aggiornamento: 7 dicembre 2026 (quiz costruito su affermazioni di prova, #50). Prima: 3 dicembre 2026. Decisioni di fondo in [ADR 0007](adr/0007-modello-del-quiz.md); termini in [GLOSSARY.md](../GLOSSARY.md); deciso nel ticket [Modello del quiz di orientamento](https://github.com/simones99/elezio/issues/8), con il passaggio al quiz 2027 deciso nel ticket [Playbook Fase 2](https://github.com/simones99/elezio/issues/12). Questo file è la vista operativa e cambia più spesso dell'ADR.
 
 ## Layout dei file
 
@@ -72,6 +72,8 @@ Un'affermazione entra nel JSON del quiz solo se:
 
 Un'affermazione `contestata`, o che cita una scheda `contestata`, resta fuori finché la segnalazione non si chiude. Se le affermazioni pubblicabili sono meno di 20, `/quiz/` non carica Open Election Compass e mostra un avviso di sospensione. Sul sito c'è solo il quiz dell'elezione più recente che ha almeno 20 affermazioni pubblicabili.
 
+La soglia di 20 e la regola 2 stanno in un punto solo, `sito/src/lib/quiz/regole.ts` (`REGOLE_QUIZ`): è il file che cambia se si sceglie il [piano di riserva](#piano-di-riserva). Con `ogniPartitoDeveRispondere: false` una risposta mancante diventa `skip`, che Open Election Compass senza patch conta zero punti su un massimo pieno: quel valore va solo insieme alla patch del bundle. Le soglie dei criteri di formulazione (accordi e disaccordi per riga, affermazioni unanimi) stanno invece in testa a `pipeline/elezio_pipeline/quiz.py`.
+
 ### Passaggio al quiz 2027
 
 Il quiz 2027 si costruisce tema per tema: le 2 affermazioni di un tema, con le risposte dei partiti, stanno nella stessa PR delle schede 2027 di quel tema e si pubblicano con il suo merge. `ordine` si riassegna a ogni PR, così resta senza buchi e senza due temi uguali di seguito. Il quiz 2027 si accende alla ventesima affermazione pubblicabile, cioè dopo circa 10 temi, e la sua accensione è il lancio pubblico ([playbook-fase-2.md](playbook-fase-2.md)).
@@ -99,11 +101,12 @@ Copertura: 24 affermazioni, 2 per tema, mai due sulla stessa sotto-questione. Or
   - `ordine` è unico e senza buchi;
   - non ci sono due affermazioni dello stesso tema di seguito né due sulla stessa sotto-questione;
   - nessuna affermazione è unanime;
-  - ogni riga ha tra 6 e 18 accordi. È il controllo automatico dei criteri 3 e 4: verifica l'equilibrio senza classificare i partiti su un asse destra-sinistra, cosa che elezio non fa.
+  - ogni riga ha almeno 6 accordi e 6 disaccordi, cioè tra 6 e 18 accordi con 24 affermazioni. È il controllo automatico dei criteri 3 e 4: verifica l'equilibrio senza classificare i partiti su un asse destra-sinistra, cosa che elezio non fa. Si conta per partito, che dà lo stesso esito che contare per riga perché i partiti di un raggruppamento hanno le stesse risposte, su tutte le affermazioni dell'elezione in qualunque stato;
+  - ogni partito che risponde è un partito del quiz di quell'elezione (Futuro Nazionale non può rispondere nel 2022).
 
 ## Mappatura sul JSON di Open Election Compass
 
-Il JSON è generato da `sito/src/pages/quiz/config.json.ts` e incluso inline nella pagina come `<script type="application/json" id="config">`. Lingua unica: `languages: [{name: "Italiano", code: "it"}]`, ogni testo è `{it: "..."}`.
+Il JSON è generato in build da `sito/src/lib/quiz/genera.ts` (funzioni pure, provate in `sito/tests/quiz-configurazione.spec.ts`) e incluso inline nella pagina come `<script type="application/json" id="config">`; non c'è un endpoint `config.json` a parte. Lingua unica: `languages: [{name: "Italiano", code: "it", "load-from-tag": "#lingua-it"}]`, ogni testo è `{it: "..."}`. Il bundle porta solo le stringhe inglesi: quelle italiane del client e della UI, invariate, stanno in un secondo script JSON inline, `#lingua-it`.
 
 | Campo OEC | Da |
 | --- | --- |
@@ -111,10 +114,10 @@ Il JSON è generato da `sito/src/pages/quiz/config.json.ts` e incluso inline nel
 | `algorithm` | `"cityblock/approve-neutral-reject"` (default, scritto esplicito) |
 | `title`, `subtitle` | Fissi: "Quiz sui programmi", "Politiche <elezione>". |
 | `introduction.heading`, `.text` | Testo fisso, vedi sotto. |
-| `parties[]` | Una voce per riga del quiz. `alias`: slug del partito, oppure slug del raggruppamento (slug dei partiti in ordine alfabetico uniti da `-`). `name`: nome del partito, oppure sigle unite da ", ". `short`: `sigla`. `description`: una riga di fatto senza giudizi, es. "Programma depositato per le politiche 2022" o "Accordo di coalizione depositato per le politiche 2022". `logo`: contrassegno del partito. Per un raggruppamento si decide in implementazione se OEC accetta una voce senza logo. |
+| `parties[]` | Una voce per riga del quiz, in ordine alfabetico di `short`. `alias`: slug del partito, oppure slug del raggruppamento (slug dei partiti in ordine alfabetico uniti da `-`). `name`: nome del partito, oppure sigle unite da ", ". `short`: `sigla`, oppure per un raggruppamento sigle unite da `-`; le sigle sono in ordine alfabetico. `description`: una riga di fatto senza giudizi, dal tipo dei documenti citati, es. "Programma depositato per le politiche 2022" o "Accordo di coalizione depositato per le politiche 2022". `logo`: contrassegno del partito. Open Election Compass accetta una voce senza logo, ma la mostra senza contrassegno accanto alle altre: per la parità (DESIGN.md) il contrassegno c'è solo se nessuna riga è un raggruppamento, quindi nel 2022 nessuna riga lo ha. |
 | `theses[]` | Le affermazioni pubblicabili in ordine di `ordine`. `title`: nome del tema. `statement`: `testo`. |
 | `theses[].positions.<alias>.position` | `accordo` → `approve`, `disaccordo` → `reject`. `neutral` e `skip` non si generano mai. |
-| `theses[].positions.<alias>.explanation` | «testo della citazione» seguito da titolo breve della fonte e pagina, es. «...» (Accordo di coalizione 2022, p. 12). Il testo passa da vue-i18n: il generatore escapa `{ } @ \|` con l'interpolazione letterale (`{'@'}`) e un test lo verifica. Niente link: Open Election Compass mostra testo semplice. |
+| `theses[].positions.<alias>.explanation` | «testo della citazione» seguito da tipo breve del documento, elezione e pagina, es. «...» (Accordo di coalizione 2022, p. 12). Per un raggruppamento, se i partiti citano passi diversi della stessa fonte, ci sono tutti. Ogni testo del JSON passa da vue-i18n: il generatore escapa `{ } @ \| % $` con l'interpolazione letterale (`{'@'}`), e lo verificano un test sul generatore e il test Playwright, che legge in pagina una citazione con quei caratteri. Niente link: Open Election Compass mostra testo semplice. |
 | `footer-links[]` | Metodologia, Temi, Crediti, Privacy. |
 | `analysis` | Assente. Modalità `friends` non attivata. |
 
@@ -123,7 +126,14 @@ Ogni partito deve avere una voce sotto ogni affermazione, altrimenti Open Electi
 ## Testi
 
 - **Introduzione**: "Il quiz confronta le tue risposte con i programmi depositati per le politiche <elezione>. Per ogni affermazione scegli d'accordo, neutro o in disaccordo, oppure saltala. Non è un consiglio di voto."
-- **Formula**, mostrata nei risultati con `languages[].overwrites`: "2 punti se la tua risposta coincide con quella del partito, 1 se una delle due è neutra, 0 se sono opposte. Le affermazioni che segni come importanti valgono doppio, quelle saltate non contano. L'affinità è la percentuale sul massimo possibile." La chiave di `it.json` da sovrascrivere si sceglie in implementazione.
+- **Titolo dell'introduzione**: "Come funziona" (scelto in #50, da confermare).
+- **Formula**, mostrata nei risultati con `languages[].overwrites`: "2 punti se la tua risposta coincide con quella del partito, 1 se una delle due è neutra, 0 se sono opposte. Le affermazioni che segni come importanti valgono doppio, quelle saltate non contano. L'affinità è la percentuale sul massimo possibile." Sovrascrive `views.home.match.section.explanation`, il testo sotto il risultato.
+- **Scelta dei partiti**, sovrascritta perché quella di Open Election Compass dice che l'elenco segue l'ordine della scheda elettorale: "Scegli almeno due partiti con cui confrontare le tue risposte. L'elenco è in ordine alfabetico. Partiti che danno le stesse risposte citando lo stesso documento sono una riga sola." (`views.home.party.section.instruction`, da confermare).
+- **Correzioni al file italiano di Open Election Compass**, in `sito/src/lib/quiz/italiano.ts` e passate con `languages[].overwrites`: il file in `public/vendor/` resta invariato, con lo SHA-256 controllato.
+  - I pulsanti dicono "D'accordo", "Neutro", "In disaccordo", le stesse parole dell'introduzione, al posto di "Favorevole / Neutrale / Respinta". Vale anche per etichette per lo screen reader, badge e risposta del partito (`algorithm.options`).
+  - "Affermazione" al posto di "dichiarazione" in ogni stringa: contatore ("Affermazione 1 / 24"), menu, pulsanti di guida, avvisi su importanti e saltate, confronto, etichette per lo screen reader. Un test fonde le correzioni sul file e controlla che non resti nessuna "dichiarazione"; un test nel browser controlla il testo della pagina, anche nascosto.
+  - La spiegazione del confronto è riscritta, perché quella originale parla di motivi dei partiti e di "dichiarazioni elettorali": "Per ogni affermazione trovi la risposta di ogni partito e la citazione del documento da cui viene. Leggere le citazioni aiuta a capire perché un partito ha risposto così." (`views.home.compare.section.explanation`, da confermare).
+  - "Selezione le parti" diventa "Seleziona i partiti" (`elements.guide-button.party`). "Tinei presente" sta nella spiegazione del risultato, che la formula sostituisce già.
 - I limiti di Open Election Compass restano quelli predefiniti: "importante" al massimo per metà delle affermazioni, "salta" al massimo per un quarto.
 
 ## Evento "quiz completato"
@@ -142,9 +152,209 @@ store.watch((s) => s.parties.chosen, (scelto) => {
 });
 ```
 
-Si invia solo l'evento, mai risposte o risultato. È un interno non documentato, stabile perché il bundle è fissato alla 2.0.0-alpha.5. Il test Playwright di `/quiz/` completa il quiz e verifica che la chiamata parta, così un aggiornamento del bundle che rompe l'aggancio fa fallire la CI. In alternativa, un MutationObserver su `[data-section="match"]`.
+Si invia solo l'evento, mai risposte o risultato. Il quiz di per sé non salva né invia nulla: il test Playwright di #50 completa il quiz e controlla che non ci siano scritture in `localStorage` o `sessionStorage`, cookie, database IndexedDB, cache né richieste diverse da letture dal sito. Il bundle contiene `useStorage` di VueUse (per lo schema colori e per elementi trascinabili) e le impostazioni dei plugin di Vue devtools, che il quiz non usa. È un interno non documentato, stabile perché il bundle è fissato alla 2.0.0-alpha.5. Il test Playwright di `/quiz/` completa il quiz e verifica che la chiamata parta, così un aggiornamento del bundle che rompe l'aggancio fa fallire la CI. In alternativa, un MutationObserver su `[data-section="match"]`.
 
 Fonti nel sorgente della v2.0.0-alpha.5: `src/store/modules/parties/calculatePointsForParty.js`, `src/store/modules/theses/theses.js` (`maxPoints`), `src/store/modules/parties/parties.js`, `src/components/views/home/sections/06-compare/FullAnswer.vue`, `src/main.ts`.
+
+## Matrice di fattibilità 2022
+
+Calcolata il 3 dicembre 2026 per il ticket [#65](https://github.com/simones99/elezio/issues/65), prima di costruire il quiz (#50) e di scrivere le 24 affermazioni (#51). Dice dove tutte le sei righe del quiz 2022 hanno qualcosa di citabile sulla stessa sotto-questione.
+
+**Metodo.** `pipeline matrice --elezione 2022` legge le schede di `contenuti/schede/2022/` e conta, per ogni sotto-questione di `contenuti/temi.yaml` e per ogni riga del quiz, le citazioni che portano quel campo `sotto_questione` (deciso in #42). Le righe sono i partiti del quiz raggruppati per fonte: senza affermazioni non si possono ancora derivare dalle risposte. Per una riga con più partiti conta la scheda con più citazioni, non la somma. Una citazione senza sotto-questione ("Altro nel tema") non entra nella matrice.
+
+**Limiti.** Le 108 schede sono tutte bozze, quindi la matrice è un segnale e non una verifica. La sotto-questione l'ha assegnata il modello e nessun revisore l'ha ancora confermata: in revisione sono già usciti casi di sotto-questione scelta perché «la più vicina» ([pipeline.md](pipeline.md#cosa-sbagliano-le-bozze)). Una cella piena dice che la riga parla di quella sotto-questione, non che risponde a una stessa affermazione: per questo sotto la matrice ci sono le note sui disaccordi.
+
+### Fisco e conti pubblici
+
+| Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| IRPEF e flat tax | 2 | 4 | 3 | – | 3 | – | no |
+| Cuneo fiscale | – | 2 | 3 | 1 | – | – | no |
+| Evasione e riscossione | 6 | 3 | 4 | 2 | 1 | 4 | sì |
+| Patrimoniale e successioni | 3 | 2 | 1 | – | – | – | no |
+| Debito e regole UE di bilancio | 2 | 4 | 1 | 3 | 1 | 4 | sì |
+
+### Lavoro e pensioni
+
+| Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Salario minimo | 3 | 4 | – | 1 | 4 | 1 | no |
+| Precariato e contratti | 3 | 4 | 6 | 7 | 7 | 5 | sì |
+| Sicurezza sul lavoro | 2 | – | 2 | 1 | – | 1 | no |
+| Età pensionabile e uscite anticipate | 1 | – | 1 | 3 | 3 | 1 | no |
+| Pensioni minime e pensioni dei giovani | 1 | 1 | 1 | 1 | 3 | 1 | sì |
+
+### Imprese ed economia
+
+| Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PMI, burocrazia e partite IVA | 1 | 1 | 5 | 3 | 3 | 3 | sì |
+| Politica industriale e Made in Italy | 3 | 2 | 5 | 7 | 3 | 2 | sì |
+| Concorrenza e banche | 3 | 1 | 2 | 1 | 3 | 5 | sì |
+| Agricoltura e pesca | 4 | 1 | 5 | 5 | 2 | – | no |
+| Innovazione digitale | 2 | 2 | 2 | 1 | 3 | 3 | sì |
+
+### Sanità
+
+| Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Finanziamento del SSN e liste d'attesa | 3 | 3 | 2 | 2 | 2 | 1 | sì |
+| Medicina territoriale | 3 | 3 | 1 | – | 4 | 4 | no |
+| Personale sanitario | 3 | 2 | 2 | 1 | 2 | 4 | sì |
+| Salute mentale | 2 | 1 | – | 1 | 3 | – | no |
+| Pubblico e privato convenzionato | 3 | 1 | – | – | 1 | – | no |
+| Governo della sanità tra Stato e Regioni | 1 | 2 | 2 | 2 | – | 6 | no |
+
+### Scuola, università e ricerca
+
+| Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Docenti e stipendi | 4 | 4 | 1 | 1 | 4 | 3 | sì |
+| Tempo pieno ed edilizia scolastica | 2 | 3 | 1 | – | 1 | 1 | no |
+| Diritto allo studio e tasse universitarie | 3 | 2 | 4 | 3 | 4 | 1 | sì |
+| Ricerca | 5 | 2 | – | 3 | – | 1 | no |
+| Formazione professionale e ITS | 3 | 3 | 1 | 1 | 1 | 1 | sì |
+
+### Famiglia, natalità e welfare
+
+| Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Assegno unico e bonus natalità | – | 1 | 3 | – | – | – | no |
+| Nidi e congedi parentali | 5 | 4 | 3 | 1 | 3 | 7 | sì |
+| Non autosufficienza e disabilità | 4 | 3 | 3 | 4 | 2 | 3 | sì |
+| Povertà e sostegno al reddito | 2 | 2 | 4 | 1 | 5 | 1 | sì |
+| Terzo settore | 4 | 2 | 1 | – | 3 | – | no |
+
+### Immigrazione e sicurezza
+
+| Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Ingressi regolari e decreto flussi | 3 | 6 | 1 | 1 | 2 | 3 | sì |
+| Asilo, sbarchi e ONG | 6 | 4 | 4 | 1 | 3 | 1 | sì |
+| Cittadinanza | 1 | 2 | – | 1 | 2 | 1 | no |
+| Integrazione | 3 | 2 | 1 | 1 | 1 | – | no |
+| Forze dell'ordine e ordine pubblico | 1 | – | 1 | 1 | – | – | no |
+
+### Ambiente ed energia
+
+| Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Rinnovabili | 4 | 4 | 2 | 2 | 1 | 1 | sì |
+| Nucleare | 1 | 1 | 1 | – | 1 | 2 | no |
+| Gas, bollette e autosufficienza energetica | 4 | 4 | 5 | 4 | 5 | 2 | sì |
+| Clima e Green Deal | 3 | 2 | 2 | 1 | 3 | 2 | sì |
+| Suolo, acqua e dissesto idrogeologico | 3 | 6 | 4 | 3 | 3 | – | no |
+
+### Casa, infrastrutture e trasporti
+
+| Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Affitti ed edilizia pubblica | 7 | 4 | 2 | 2 | 1 | 1 | sì |
+| Prima casa e mutui | – | – | 1 | 3 | – | – | no |
+| Grandi opere | 1 | 3 | 2 | – | 2 | – | no |
+| Trasporto pubblico e ferrovie | 6 | 7 | 2 | 2 | 2 | 6 | sì |
+| Mezzogiorno e aree interne | – | 1 | 1 | 1 | 3 | 2 | no |
+
+### Giustizia e diritti civili
+
+| Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Processo penale e carriere dei magistrati | 1 | 3 | 3 | 1 | 4 | 3 | sì |
+| Carceri | 2 | 4 | 1 | – | 2 | 2 | no |
+| Antimafia | 3 | 2 | 1 | 4 | 6 | 2 | sì |
+| Fine vita e autodeterminazione | 1 | – | – | – | 2 | 1 | no |
+| Diritti LGBT+ | 1 | 1 | – | 1 | 2 | 2 | no |
+| Parità e violenza di genere | 2 | 3 | 1 | 2 | 1 | 1 | sì |
+
+### Europa, esteri e difesa
+
+| Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Russia e guerra in Ucraina | 1 | 2 | 1 | – | 2 | 2 | no |
+| Israele, Palestina e Medio Oriente | 2 | – | – | – | – | – | no |
+| Riforma dell'UE e bilancio comune | 4 | 3 | 1 | 2 | 2 | 3 | sì |
+| NATO e spesa militare | 1 | 1 | 1 | 1 | 1 | 1 | sì |
+| Difesa europea | 4 | 4 | – | 1 | 2 | 1 | no |
+
+### Istituzioni e riforme
+
+| Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Premierato e presidenzialismo | 2 | 2 | 1 | 2 | 1 | – | no |
+| Autonomia differenziata | 2 | 4 | 1 | 1 | 2 | 1 | sì |
+| Legge elettorale | – | 2 | – | – | 2 | 3 | no |
+| Parlamento e bicameralismo | 1 | 1 | – | 4 | 1 | – | no |
+| Pubblica amministrazione e digitalizzazione | 2 | 4 | 4 | 4 | 3 | 5 | sì |
+
+### Conteggi 2022
+
+| Tema | Sotto-questioni | Coperte da tutte le righe |
+| --- | --- | --- |
+| Fisco e conti pubblici | 5 | 2 |
+| Lavoro e pensioni | 5 | 2 |
+| Imprese ed economia | 5 | 4 |
+| Sanità | 6 | 2 |
+| Scuola, università e ricerca | 5 | 3 |
+| Famiglia, natalità e welfare | 5 | 3 |
+| Immigrazione e sicurezza | 5 | 2 |
+| Ambiente ed energia | 5 | 3 |
+| Casa, infrastrutture e trasporti | 5 | 2 |
+| Giustizia e diritti civili | 6 | 3 |
+| Europa, esteri e difesa | 5 | 2 |
+| Istituzioni e riforme | 5 | 2 |
+
+Temi con almeno 2 sotto-questioni coperte da tutte le righe: 12 su 12.
+Temi con 1: 0.
+Temi con 0: 0.
+Affermazioni possibili, al massimo 2 per tema: 24 su 24.
+
+Le sotto-questioni coperte da tutte le righe sono 30 su 62. Ogni tema ne ha almeno 2, quindi il conteggio da solo non ferma il quiz: 24 è però un tetto, perché una cella piena non è ancora una risposta.
+
+### Dove un disaccordo è citabile
+
+ADR 0007 vuole che ogni riga risponda `accordo` o `disaccordo` con una citazione, e i criteri di formulazione scartano le affermazioni su cui tutti rispondono uguale. Per le 30 sotto-questioni coperte, la tabella dice su quale proposta le citazioni delle bozze si dividono e quali righe non ne parlano. È una lettura proposta dall'agente sulle sole citazioni di quella sotto-questione, non controllata sui documenti fonte: una riga che qui «tace» può avere la frase nel programma e non nella bozza. Le righe sono AVS, Azione-IV, centrodestra (FdI, FI, Lega), M5S, PD, +Europa.
+
+| Tema | Sotto-questione | Proposta su cui le citazioni si dividono | Righe che tacciono |
+| --- | --- | --- | --- |
+| Fisco | Evasione e riscossione | Limite al contante: il centrodestra lo alza, AVS, M5S e PD puntano sui pagamenti tracciabili. Condoni: il centrodestra propone pace fiscale e saldo e stralcio, AVS e +Europa li escludono. | Sul contante Azione-IV e +Europa; sui condoni Azione-IV, M5S e PD. |
+| Fisco | Debito e regole UE di bilancio | Nessuna: tutte chiedono di rivedere il Patto di stabilità o il debito comune. | Nessun disaccordo citabile. |
+| Lavoro | Precariato e contratti | Decreto Dignità e causali: AVS, M5S e PD in accordo, Azione-IV in disaccordo. Voucher: Azione-IV, centrodestra e +Europa in accordo. | Sulle causali centrodestra e +Europa; sui voucher AVS, M5S e PD, senza un disaccordo scritto. |
+| Lavoro | Pensioni minime e pensioni dei giovani | Nessuna: strumenti diversi (pensioni minime, pensione di garanzia, previdenza complementare). | Nessun disaccordo citabile. |
+| Imprese | PMI, burocrazia e partite IVA | Nessuna: tutte per la semplificazione. | Nessun disaccordo citabile. |
+| Imprese | Politica industriale e Made in Italy | Stato nel capitale delle imprese: AVS e M5S in accordo, +Europa in disaccordo con una citazione di Concorrenza e banche. | Azione-IV, centrodestra, PD. |
+| Imprese | Concorrenza e banche | Privatizzazioni e gare: +Europa in accordo (ITA, partecipazioni pubbliche), AVS in disaccordo (MPS). | Azione-IV, centrodestra, M5S, PD. |
+| Imprese | Innovazione digitale | Nessuna. | Nessun disaccordo citabile. |
+| Sanità | Finanziamento del SSN e liste d'attesa | Nessuna: tutte per più risorse. Il MES sanitario è solo di Azione-IV. | Nessun disaccordo citabile. |
+| Sanità | Personale sanitario | Nessuna: tutte per assunzioni o stipendi. Il numero chiuso a Medicina lo abolisce solo AVS. | Nessun disaccordo citabile. |
+| Scuola | Docenti e stipendi | Nessuna. Gli stipendi legati al merito sono solo di +Europa. | Nessun disaccordo citabile. |
+| Scuola | Diritto allo studio e tasse universitarie | Università gratuita per tutti: AVS in accordo e contro l'aiuto ai soli meritevoli, che è la proposta del centrodestra. | Azione-IV, M5S, PD, +Europa. |
+| Scuola | Formazione professionale e ITS | Alternanza scuola-lavoro: AVS la cancella. | Tutte le altre cinque. |
+| Famiglia | Nidi e congedi parentali | Nessuna: nidi gratuiti e congedi più lunghi per i padri sono condivisi. | Nessun disaccordo citabile. |
+| Famiglia | Non autosufficienza e disabilità | Nessuna. | Nessun disaccordo citabile. |
+| Famiglia | Povertà e sostegno al reddito | Reddito di cittadinanza: AVS, M5S e PD lo tengono o lo rafforzano, il centrodestra lo sostituisce. | Nessuna, ma Azione-IV e +Europa hanno una posizione condizionata (stretta sulle offerte rifiutate, riforma «nella direzione indicata dal Governo Draghi»). |
+| Immigrazione | Ingressi regolari e decreto flussi | Nessuna: abolire la Bossi-Fini (AVS, PD) e sponsor (Azione-IV, +Europa) non hanno un disaccordo scritto. | Nessun disaccordo citabile. |
+| Immigrazione | Asilo, sbarchi e ONG | Blocco degli sbarchi: centrodestra in accordo, AVS e PD in disaccordo. Richieste d'asilo valutate fuori dall'UE: centrodestra in accordo, Azione-IV in disaccordo. | M5S e +Europa su entrambe. |
+| Ambiente | Rinnovabili | Nessuna. | Nessun disaccordo citabile. |
+| Ambiente | Gas, bollette e autosufficienza energetica | Nuovi pozzi di gas nazionale: Azione-IV e centrodestra in accordo, AVS e M5S in disaccordo. | PD e +Europa, che parlano solo di rigassificatori. |
+| Ambiente | Clima e Green Deal | Nessuna: tutte confermano gli obiettivi di riduzione delle emissioni. | Nessun disaccordo citabile. |
+| Casa | Affitti ed edilizia pubblica | Nessuna sull'edilizia pubblica. Sgombero delle case occupate: centrodestra in accordo, AVS vuole abolire l'articolo 5 del decreto Lupi. | Azione-IV, M5S, PD, +Europa. |
+| Casa | Trasporto pubblico e ferrovie | Torino-Lione: Azione-IV in accordo, AVS in disaccordo. | Centrodestra, M5S, PD, +Europa. |
+| Giustizia | Processo penale e carriere dei magistrati | Separazione delle carriere: Azione-IV, centrodestra e +Europa in accordo. | AVS, M5S e PD, senza un disaccordo scritto. |
+| Giustizia | Antimafia | Cannabis per uso personale: AVS, M5S, PD e +Europa in accordo. | Azione-IV e centrodestra, senza un disaccordo scritto. |
+| Giustizia | Parità e violenza di genere | Nessuna. | Nessun disaccordo citabile. |
+| Europa | Riforma dell'UE e bilancio comune | Nessuna: superare il veto (AVS, Azione-IV, PD, +Europa) e debito comune non hanno un disaccordo scritto. | Centrodestra e M5S sul veto. |
+| Europa | NATO e spesa militare | Spesa militare al 2% del PIL: Azione-IV e centrodestra in accordo, AVS in disaccordo. | M5S e PD; +Europa parla di capacità di difesa senza la cifra. |
+| Istituzioni | Autonomia differenziata | Attuare l'autonomia differenziata: centrodestra in accordo, AVS in disaccordo, M5S e Azione-IV riportano competenze allo Stato. | Nessuna, ma PD e +Europa hanno una posizione condizionata (legge quadro e livelli essenziali prima). |
+| Istituzioni | Pubblica amministrazione e digitalizzazione | Nessuna. | Nessun disaccordo citabile. |
+
+### Cosa ne esce
+
+- In 2 sotto-questioni su 30 tutte le sei righe parlano della stessa proposta e almeno una è in disaccordo: reddito di cittadinanza e autonomia differenziata. In entrambe due righe hanno una posizione condizionata, che ADR 0007 non ammette come risposta: l'affermazione va scritta in modo che anche quelle righe siano nette, oppure scartata.
+- In 11 sotto-questioni un disaccordo è citabile, ma da 2 a 5 righe tacciono: evasione, precariato, politica industriale, concorrenza, diritto allo studio, formazione professionale, asilo, gas, affitti, trasporti, spesa militare.
+- In 17 sotto-questioni le citazioni vanno tutte nella stessa direzione oppure propongono strumenti diversi: un'affermazione sarebbe unanime, o chiederebbe di dedurre il disaccordo da una proposta diversa.
+- Le righe che tacciono più spesso sono il centrodestra e il M5S, i due documenti brevi, ma anche PD e +Europa tacciono dove la proposta è di una parte sola.
+
+Con le bozze di oggi le affermazioni che rispettano ADR 0007 così com'è sono molte meno di 20. Il conteggio delle celle (24 su 24) e la lettura delle citazioni (2, forse qualcuna in più dopo la revisione delle schede) non dicono la stessa cosa, e conta la seconda. Prima di lavorare a #50 il maintainer sceglie tra le strade del [piano di riserva](#piano-di-riserva).
 
 ## Piano di riserva
 

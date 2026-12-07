@@ -1,0 +1,16 @@
+---
+// Segnaposto visibile per un dato che i documenti del repository non hanno
+// ancora (#54, src/lib/segnaposti.mjs): la build lo elenca, quella di
+// produzione lo rifiuta. Il testo dice cosa manca.
+---
+
+<mark class="da-compilare" data-da-compilare>Da compilare: <slot /></mark>
+
+<style>
+  .da-compilare {
+    background: var(--inchiostro);
+    color: var(--carta);
+    padding: 0 4px;
+    font-weight: 700;
+  }
+</style>
