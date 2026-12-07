@@ -1,6 +1,6 @@
 # Stack tecnico di v1: vista operativa
 
-Ultimo aggiornamento: 7 dicembre 2026 (pagine di metodo, #54). Prima: 13 novembre 2026. Decisioni di fondo in [ADR 0006](adr/0006-stack-tecnico-v1.md); deciso nel ticket [Stack tecnico di v1](https://github.com/simones99/elezio/issues/7). Questo file cambia quando cambiano versioni, comandi o configurazione.
+Ultimo aggiornamento: 7 dicembre 2026 (pagine di metodo, #54; quiz con Open Election Compass, #50). Prima: 13 novembre 2026. Decisioni di fondo in [ADR 0006](adr/0006-stack-tecnico-v1.md); deciso nel ticket [Stack tecnico di v1](https://github.com/simones99/elezio/issues/7). Questo file cambia quando cambiano versioni, comandi o configurazione.
 
 ## Layout del repo
 
@@ -24,6 +24,7 @@ elezio/
     │   │   ├── crediti.astro                # generata da CREDITS.md
     │   │   ├── privacy.astro
     │   │   └── correzioni.astro             # registro delle correzioni, da contenuti/correzioni.yaml
+    │   ├── lib/quiz/            # regole.ts (soglie), genera.ts (JSON di OEC), italiano.ts (correzioni al file italiano), dati.ts (collezioni)
     │   └── styles/tokens.css
     ├── public/
     │   ├── vendor/open-election-compass.umd.min.js   # self-hostato, versione fissata
@@ -44,7 +45,7 @@ Allo stesso modo `astro.config.mjs` legge `CREDITS.md` alla radice del repo (`__
 
 Un dato che i documenti del repo non hanno ancora (per esempio un costo non sommato) nelle pagine non si inventa: resta un segnaposto visibile, il componente `DaCompilare`. Ogni build elenca i segnaposti in un avviso, e con `ELEZIO_PRODUZIONE=1` la build si ferma (`src/lib/segnaposti.mjs`). La variabile va impostata solo nell'ambiente di produzione di Cloudflare Pages, non nelle anteprime né in CI: così una PR con un segnaposto si vede in anteprima ma non arriva sul sito.
 
-Con la variabile `ELEZIO_CONTENUTI` (percorso relativo a `sito/`) il sito si costruisce da un'altra cartella, con build e cache separate (`dist-prova/`, `node_modules/.astro-prova/`). La usano i test: `tests/contenuti-prova/` ha tre partiti inventati con una scheda verificata, una assente e una bozza, casi che i contenuti veri non hanno ancora.
+Con la variabile `ELEZIO_CONTENUTI` (percorso relativo a `sito/`) il sito si costruisce da un'altra cartella, con build e cache separate per cartella: `tests/contenuti-prova` va in `dist-prova/` e `node_modules/.astro-prova/`, `tests/contenuti-quiz` in `dist-quiz/` e `node_modules/.astro-quiz/`. La usano i test: `tests/contenuti-prova/` ha tre partiti inventati con una scheda verificata, una assente e una bozza, casi che i contenuti veri non hanno ancora; `tests/contenuti-quiz/` ha i 12 temi, cinque partiti inventati e 24 affermazioni finte pubblicabili, perché il quiz si accende solo da 20 (#50). Nessuno dei due entra nella build di produzione, e `tests/quiz-produzione.spec.ts` lo controlla.
 
 Con `ELEZIO_BOZZE=1` e `pnpm dev` il sito in locale ha anche le pagine `/revisione/`, che mostrano le bozze al revisore. Non esistono in nessuna build, anche con la variabile impostata. Uso in [pipeline.md](pipeline.md#strumento-di-revisione).
 
