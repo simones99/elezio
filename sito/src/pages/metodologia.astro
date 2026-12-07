@@ -137,16 +137,16 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
       </dd>
       <dt>Classificazione dei paragrafi</dt>
       <dd>
-        <code>mistralai/ministral-14b-2512</code> (Ministral 3 14B), prompt
+        <code>mistralai/ministral-14b-2512</code> (Ministral 3 14B), prompt{' '}
         <a href={prompt('classificazione-v3.md')}>classificazione-v3.md</a>, soglia 0,1
       </dd>
       <dt>OCR delle scansioni</dt>
       <dd>Mistral OCR</dd>
     </dl>
     <p>
-      Tutti i prompt, anche quelli non più in uso, sono pubblici in
+      Tutti i prompt, anche quelli non più in uso, sono pubblici in{' '}
       <a href={`${REPOSITORY}/tree/main/pipeline/prompts`}>pipeline/prompts</a>. Un prompt già usato non si modifica: se
-      cambia, diventa un file nuovo. Misure e motivi delle scelte sono in
+      cambia, diventa un file nuovo. Misure e motivi delle scelte sono in{' '}
       <a href={fileNelRepository('docs/pipeline.md')}>docs/pipeline.md</a>.
     </p>
   </section>
@@ -188,7 +188,7 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
     <p>
       I contenuti sono divisi in 12 temi fissi, ognuno con una definizione e da 3 a 6 sotto-questioni, uguali per tutti i
       partiti. Ogni proposta sta in un tema solo: nei casi dubbi decide lo strumento che cambia (la legge, la voce di
-      bilancio, l'ente che agisce), non l'obiettivo. Temi, definizioni ed esempi sono in
+      bilancio, l'ente che agisce), non l'obiettivo. Temi, definizioni ed esempi sono in{' '}
       <a href={fileNelRepository('contenuti/temi.yaml')}>contenuti/temi.yaml</a>.
     </p>
   </section>
@@ -289,7 +289,7 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
       <dd><DaCompilare>totale 2022, OCR compreso</DaCompilare></dd>
     </dl>
     <p class="nota">
-      Non sono comprese le prove fatte per scegliere modelli e regole. Il dettaglio è in
+      Non sono comprese le prove fatte per scegliere modelli e regole. Il dettaglio è in{' '}
       <a href={fileNelRepository('docs/pipeline.md')}>docs/pipeline.md</a>, sezione Costi.
     </p>
   </section>
@@ -297,8 +297,8 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
   <section>
     <h2>Segnalazioni e correzioni</h2>
     <p>
-      Se una scheda attribuisce a un partito qualcosa che il suo documento non dice, o lo dice in modo diverso,
-      <a href={SEGNALAZIONE}>apri una segnalazione</a> su GitHub o scrivi a
+      Se una scheda attribuisce a un partito qualcosa che il suo documento non dice, o lo dice in modo diverso,{' '}
+      <a href={SEGNALAZIONE}>apri una segnalazione</a> su GitHub o scrivi a{' '}
       <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a>. Vale per chiunque: lettori, giornalisti, partiti. Ogni correzione
       pubblicata finisce nel <a href="/correzioni/">registro delle correzioni</a>, con la data e il motivo.
     </p>

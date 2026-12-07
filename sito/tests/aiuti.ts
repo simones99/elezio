@@ -49,3 +49,15 @@ export function buildDaUnaCopia(modifica: (contenuti: string) => void, ambiente:
     pulisci: () => rmSync(cartella, { recursive: true, force: true }),
   };
 }
+
+// Un link o un nome di file dentro una frase ha uno spazio prima: il
+// compilatore di Astro toglie l'a capo tra una parola e un elemento.
+export async function spaziPrimaDegliElementiNelTesto(page: Page) {
+  const attaccati = await page.locator('main :is(p, li, dd) > :is(a, code)').evaluateAll((elementi) =>
+    elementi
+      .map((e) => ({ prima: e.previousSibling?.nodeType === Node.TEXT_NODE ? (e.previousSibling.textContent ?? '') : '', testo: e.textContent ?? '' }))
+      .filter((e) => /[\p{L}\p{N},.;:]$/u.test(e.prima))
+      .map((e) => `${e.prima.slice(-12)}|${e.testo}`),
+  );
+  expect(attaccati, 'elementi attaccati alla parola prima').toEqual([]);
+}
