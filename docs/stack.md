@@ -1,6 +1,6 @@
 # Stack tecnico di v1: vista operativa
 
-Ultimo aggiornamento: 7 dicembre 2026 (quiz con Open Election Compass, #50). Prima: 13 novembre 2026. Decisioni di fondo in [ADR 0006](adr/0006-stack-tecnico-v1.md); deciso nel ticket [Stack tecnico di v1](https://github.com/simones99/elezio/issues/7). Questo file cambia quando cambiano versioni, comandi o configurazione.
+Ultimo aggiornamento: 7 dicembre 2026 (pagine di metodo, #54; quiz con Open Election Compass, #50). Prima: 13 novembre 2026. Decisioni di fondo in [ADR 0006](adr/0006-stack-tecnico-v1.md); deciso nel ticket [Stack tecnico di v1](https://github.com/simones99/elezio/issues/7). Questo file cambia quando cambiano versioni, comandi o configurazione.
 
 ## Layout del repo
 
@@ -20,8 +20,10 @@ elezio/
     │   │   ├── confronto/[tema]/[coppia].astro
     │   │   ├── quiz/index.astro         # pagina dedicata, senza layout del sito; JSON inline da src/lib/quiz/
     │   │   ├── metodologia.astro
-    │   │   └── crediti.astro
-    │   ├── lib/quiz/            # regole.ts (soglie), genera.ts (JSON di OEC), dati.ts (collezioni)
+    │   │   ├── crediti.astro                # generata da CREDITS.md
+    │   │   ├── privacy.astro
+    │   │   └── correzioni.astro             # registro delle correzioni, da contenuti/correzioni.yaml
+    │   ├── lib/quiz/            # regole.ts (soglie), genera.ts (JSON di OEC), italiano.ts (correzioni al file italiano), dati.ts (collezioni)
     │   └── styles/tokens.css
     ├── public/
     │   ├── vendor/open-election-compass-2.0.0-alpha.5.*   # bundle, CSS e it.json self-hostati, licenza accanto
@@ -39,6 +41,10 @@ elezio/
 Astro legge `../contenuti` con i loader `glob` e `file` del content layer; nessun dato pubblicato vive in `sito/`, che ha solo i contenuti inventati dei test (`tests/contenuti-prova/`). I contrassegni stanno accanto ai file dei partiti, in `contenuti/partiti/loghi/`, e il campo `logo` li indica con un percorso relativo (`./loghi/m5s.png`): la build fallisce se il file manca.
 
 `getCollection('temi')` restituisce i temi in ordine alfabetico di id, non nell'ordine di `temi.yaml`. Le pagine li prendono da `temiInOrdine()` (`src/lib/temi.ts`), che segue l'ordine del file: lo legge `astro.config.mjs` e lo passa come costante `__ORDINE_TEMI__`, perché dentro il bundle della build il percorso dei contenuti non si ricava ([#95](https://github.com/simones99/elezio/issues/95)). In sviluppo un cambio di ordine si vede riavviando il server.
+
+Allo stesso modo `astro.config.mjs` legge `CREDITS.md` alla radice del repo (`__CREDITI__`, per `/crediti/`) e `contenuti/correzioni.yaml` (`__CORREZIONI__`, per `/correzioni/`), con `src/lib/crediti.mjs` e `src/lib/correzioni.mjs` ([#54](https://github.com/simones99/elezio/issues/54)). Un file scritto male ferma ogni comando, `astro check` compreso: in `CREDITS.md` una sezione senza tabella o una riga con un numero di celle diverso dalle colonne; nel registro un campo mancante, una data inesistente o una scheda che non c'è. Una voce nuova di `CREDITS.md` entra nella pagina senza toccare il codice.
+
+Un dato che i documenti del repo non hanno ancora (per esempio un costo non sommato) nelle pagine non si inventa: resta un segnaposto visibile, il componente `DaCompilare`. Ogni build elenca i segnaposti in un avviso, e con `ELEZIO_PRODUZIONE=1` la build si ferma (`src/lib/segnaposti.mjs`). La variabile va impostata solo nell'ambiente di produzione di Cloudflare Pages, non nelle anteprime né in CI: così una PR con un segnaposto si vede in anteprima ma non arriva sul sito.
 
 Con la variabile `ELEZIO_CONTENUTI` (percorso relativo a `sito/`) il sito si costruisce da un'altra cartella, con build e cache separate per cartella: `tests/contenuti-prova` va in `dist-prova/` e `node_modules/.astro-prova/`, `tests/contenuti-quiz` in `dist-quiz/` e `node_modules/.astro-quiz/`. La usano i test: `tests/contenuti-prova/` ha tre partiti inventati con una scheda verificata, una assente e una bozza, casi che i contenuti veri non hanno ancora; `tests/contenuti-quiz/` ha i 12 temi, cinque partiti inventati e 24 affermazioni finte pubblicabili, perché il quiz si accende solo da 20 (#50). Nessuno dei due entra nella build di produzione, e `tests/quiz-produzione.spec.ts` lo controlla.
 
