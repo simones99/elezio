@@ -86,7 +86,8 @@ def _controlla_citazioni(risposta, pagine):
         if esito.ok:
             valide.append({"pagina": esito.pagina, "sotto_questione": c.get("sotto_questione"), "testo": c["testo"]})
         else:
-            problemi.append(f"citazione scartata, {esito.motivo}: «{c.get('testo')}»")
+            dettaglio = f"; {esito.dettaglio}" if esito.dettaglio else ""  # dove si stacca dal testo (#101)
+            problemi.append(f"citazione scartata, {esito.motivo}: «{c.get('testo')}»{dettaglio}")
     parole = sum(len(c["testo"].split()) for c in valide)
     if parole > schede.MAX_PAROLE_CITAZIONI:
         problemi.append(f"le citazioni fanno {parole} parole, il massimo è {schede.MAX_PAROLE_CITAZIONI}")
