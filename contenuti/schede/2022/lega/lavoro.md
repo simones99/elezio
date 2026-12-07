@@ -7,7 +7,6 @@ titolo: Più tutele contro il precariato, sicurezza sul lavoro e pensioni minime
 citazioni:
 - fonte: 2022-cdx-accordo
   pagina: 10
-  sotto_questione: Precariato e contratti
   testo: Estensione della possibilità di utilizzo dei voucher lavoro, in particolar modo per i settori del turismo e dell'agricoltura
 - fonte: 2022-cdx-accordo
   pagina: 10
@@ -35,7 +34,6 @@ citazioni:
   testo: rafforzamento della prevenzione degli infortuni e defiscalizzazione dei costi della sicurezza sul lavoro
 - fonte: 2022-cdx-accordo
   pagina: 11
-  sotto_questione: Sicurezza sul lavoro
   testo: Maggiori tutele in favore dei lavoratori fragili, immunodepressi e con disabilità grave
 - fonte: 2022-cdx-accordo
   pagina: 11
@@ -45,11 +43,14 @@ citazioni:
   pagina: 11
   sotto_questione: Pensioni minime e pensioni dei giovani
   testo: Innalzamento delle pensioni minime, sociali e di invalidità
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-07
+revisore: simones99
+aggiornata_il: 2026-12-07
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Sotto-questione tolta in revisione (#47): le citazioni sui voucher lavoro (pagina 10) e sulle tutele per i lavoratori fragili (pagina 11) vanno nella riga «Altro nel tema». Citazione sovrapposta accettata (#47): il piano per l''eliminazione del precariato dei docenti (pagina 16) resta sia in Lavoro sia in Scuola.'
 ---
 
 Il documento propone di estendere i voucher lavoro e contrastare il lavoro irregolare e il caporalato, oltre a tutelare il lavoro autonomo e quello delle giovani madri. Sul fronte della sicurezza, prevede il rafforzamento della prevenzione degli infortuni e maggiori tutele per i lavoratori fragili. Per le pensioni, chiede flessibilità in uscita dal lavoro per favorire il ricambio generazionale e l'innalzamento delle pensioni minime, sociali e di invalidità.
