@@ -5,7 +5,6 @@
 // schede pubblicate (`bozza_da`) e il criterio di inclusione di ogni partito.
 // Un dato che i documenti non hanno resta un segnaposto `DaCompilare`.
 import { getCollection } from 'astro:content';
-import DaCompilare from '../components/DaCompilare.astro';
 import Testo from '../layouts/Testo.astro';
 import { ELEZIONE } from '../lib/dati';
 import { CONTATTO, REPOSITORY, SEGNALAZIONE, fileNelRepository } from '../lib/progetto';
@@ -284,12 +283,13 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
       <dt>Bozze degli altri 11 temi</dt>
       <dd>2,66 dollari, di cui 0,28 per una risposta del modello rimasta senza esito</dd>
       <dt>OCR delle 4 fonti scansionate</dt>
-      <dd><DaCompilare>costo dell'OCR 2022 (circa 0,002 dollari a pagina)</DaCompilare></dd>
+      <dd>0,201 dollari per 96 pagine</dd>
       <dt>Totale</dt>
-      <dd><DaCompilare>totale 2022, OCR compreso</DaCompilare></dd>
+      <dd>3,12 dollari</dd>
     </dl>
     <p class="nota">
-      Non sono comprese le prove fatte per scegliere modelli e regole. Il dettaglio è in{' '}
+      Non sono comprese le prove fatte per scegliere modelli, regole e la copia dell'accordo di centrodestra. Il
+      dettaglio è in{' '}
       <a href={fileNelRepository('docs/pipeline.md')}>docs/pipeline.md</a>, sezione Costi.
     </p>
   </section>

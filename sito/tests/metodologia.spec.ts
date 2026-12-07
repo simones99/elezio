@@ -61,6 +61,17 @@ test('pubblica criteri di formulazione e formula del quiz', async ({ page }) => 
   await expect(quiz).toContainText('2 punti se la tua risposta coincide con quella del partito, 1 se una delle due è neutra, 0 se sono opposte.');
 });
 
+test('pubblica il costo di generazione del 2022, OCR e totale compresi, senza segnaposti', async ({ page }) => {
+  await page.goto('/metodologia/');
+  const costo = sezione(page, 'Costo di generazione');
+  const voce = (nome: string) => costo.locator('dt', { hasText: nome }).locator('+ dd');
+  // docs/pipeline.md, sezione Costi: somma dei log dell'OCR delle 4 fonti scansionate.
+  await expect(voce('OCR delle 4 fonti scansionate')).toHaveText('0,201 dollari per 96 pagine');
+  // 0,088 + 0,172 + 2,66 + 0,201
+  await expect(voce('Totale')).toHaveText('3,12 dollari');
+  await expect(page.locator('[data-da-compilare]')).toHaveCount(0);
+});
+
 test('indica la casella di contatto del progetto', async ({ page }) => {
   await page.goto('/metodologia/');
   await expect(sezione(page, 'Segnalazioni e correzioni').getByRole('link', { name: 'elezio.contatti@proton.me' })).toHaveAttribute(
