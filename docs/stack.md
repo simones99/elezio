@@ -1,6 +1,6 @@
 # Stack tecnico di v1: vista operativa
 
-Ultimo aggiornamento: 13 novembre 2026. Decisioni di fondo in [ADR 0006](adr/0006-stack-tecnico-v1.md); deciso nel ticket [Stack tecnico di v1](https://github.com/simones99/elezio/issues/7). Questo file cambia quando cambiano versioni, comandi o configurazione.
+Ultimo aggiornamento: 7 dicembre 2026 (quiz con Open Election Compass, #50). Prima: 13 novembre 2026. Decisioni di fondo in [ADR 0006](adr/0006-stack-tecnico-v1.md); deciso nel ticket [Stack tecnico di v1](https://github.com/simones99/elezio/issues/7). Questo file cambia quando cambiano versioni, comandi o configurazione.
 
 ## Layout del repo
 
@@ -18,27 +18,29 @@ elezio/
     │   │   ├── temi/[tema].astro
     │   │   ├── partiti/[partito].astro
     │   │   ├── confronto/[tema]/[coppia].astro
-    │   │   ├── quiz/index.astro         # pagina dedicata, senza layout del sito
-    │   │   ├── quiz/config.json.ts      # endpoint statico: JSON per Open Election Compass
+    │   │   ├── quiz/index.astro         # pagina dedicata, senza layout del sito; JSON inline da src/lib/quiz/
     │   │   ├── metodologia.astro
     │   │   └── crediti.astro
+    │   ├── lib/quiz/            # regole.ts (soglie), genera.ts (JSON di OEC), dati.ts (collezioni)
     │   └── styles/tokens.css
     ├── public/
-    │   ├── vendor/open-election-compass.umd.min.js   # self-hostato, versione fissata
+    │   ├── vendor/open-election-compass-2.0.0-alpha.5.*   # bundle, CSS e it.json self-hostati, licenza accanto
     │   ├── _headers                                 # CSP e header per Cloudflare Pages
     │   └── fonts/                                   # Cinzel e Archivo, con le licenze OFL
     ├── src/revisione/                               # strumento di revisione, solo con astro dev e ELEZIO_BOZZE=1
     └── tests/
         ├── smoke.spec.ts
         ├── revisione.spec.ts
-        └── contenuti-prova/                         # contenuti finti per il test di fumo
+        ├── quiz*.spec.ts
+        ├── contenuti-prova/                         # contenuti finti per il test di fumo
+        └── contenuti-quiz/                          # contenuti finti per il quiz: 24 affermazioni
 ```
 
 Astro legge `../contenuti` con i loader `glob` e `file` del content layer; nessun dato pubblicato vive in `sito/`, che ha solo i contenuti inventati dei test (`tests/contenuti-prova/`). I contrassegni stanno accanto ai file dei partiti, in `contenuti/partiti/loghi/`, e il campo `logo` li indica con un percorso relativo (`./loghi/m5s.png`): la build fallisce se il file manca.
 
 `getCollection('temi')` restituisce i temi in ordine alfabetico di id, non nell'ordine di `temi.yaml`. Le pagine li prendono da `temiInOrdine()` (`src/lib/temi.ts`), che segue l'ordine del file: lo legge `astro.config.mjs` e lo passa come costante `__ORDINE_TEMI__`, perché dentro il bundle della build il percorso dei contenuti non si ricava ([#95](https://github.com/simones99/elezio/issues/95)). In sviluppo un cambio di ordine si vede riavviando il server.
 
-Con la variabile `ELEZIO_CONTENUTI` (percorso relativo a `sito/`) il sito si costruisce da un'altra cartella, con build e cache separate (`dist-prova/`, `node_modules/.astro-prova/`). La usano i test: `tests/contenuti-prova/` ha tre partiti inventati con una scheda verificata, una assente e una bozza, casi che i contenuti veri non hanno ancora.
+Con la variabile `ELEZIO_CONTENUTI` (percorso relativo a `sito/`) il sito si costruisce da un'altra cartella, con build e cache separate per cartella: `tests/contenuti-prova` va in `dist-prova/` e `node_modules/.astro-prova/`, `tests/contenuti-quiz` in `dist-quiz/` e `node_modules/.astro-quiz/`. La usano i test: `tests/contenuti-prova/` ha tre partiti inventati con una scheda verificata, una assente e una bozza, casi che i contenuti veri non hanno ancora; `tests/contenuti-quiz/` ha i 12 temi, cinque partiti inventati e 24 affermazioni finte pubblicabili, perché il quiz si accende solo da 20 (#50). Nessuno dei due entra nella build di produzione, e `tests/quiz-produzione.spec.ts` lo controlla.
 
 Con `ELEZIO_BOZZE=1` e `pnpm dev` il sito in locale ha anche le pagine `/revisione/`, che mostrano le bozze al revisore. Non esistono in nessuna build, anche con la variabile impostata. Uso in [pipeline.md](pipeline.md#strumento-di-revisione).
 
@@ -48,7 +50,7 @@ Con `ELEZIO_BOZZE=1` e `pnpm dev` il sito in locale ha anche le pagine `/revisio
 - Astro 7.4, scaffolding del 13 novembre 2026. Nessun framework UI; isole in TypeScript vanilla.
 - TypeScript 6: `astro check` non supporta ancora TypeScript 7.
 - Playwright con il solo Chromium, viewport da telefono (390 px) e JavaScript spento.
-- Open Election Compass: pacchetto `@open-election-compass/client` 2.0.0-alpha.5, file `dist/open-election-compass.umd.min.js` copiato in `public/vendor/` con la versione nel nome del file e la licenza GPL-3.0 in `CREDITS.md`. Modalità "friends" spenta.
+- Open Election Compass: pacchetto `@open-election-compass/client` 2.0.0-alpha.5, `dist/open-election-compass.umd.min.js`, `dist/style.css` e `src/locales/it.json` copiati in `public/vendor/` con la versione nel nome del file, più `src/locales/it.json` della UI 0.13.1 inclusa nel bundle (il bundle porta solo l'inglese). Licenza GPL-3.0 in `public/vendor/LICENSE-open-election-compass.txt`, tarball, integrità e SHA-256 in `CREDITS.md`; `tests/quiz-bundle.spec.ts` controlla che i file siano invariati. Modalità "friends" spenta.
 - Python 3.12 o successivo per `pipeline/` (vedi `docs/pipeline.md`).
 
 ## Collezioni e schemi
@@ -59,7 +61,7 @@ Con `ELEZIO_BOZZE=1` e `pnpm dev` il sito in locale ha anche le pagine `/revisio
 | `partiti` | `contenuti/partiti/*.yaml` | campi di `docs/schema-scheda.md` |
 | `fonti` | `contenuti/fonti/*.yaml` | campi di `docs/schema-scheda.md` |
 | `schede` | `contenuti/schede/**/*.md` | frontmatter di `docs/schema-scheda.md`; slug di partito, tema ed elezione coerenti con il percorso |
-| `affermazioni` | `contenuti/quiz/<elezione>/*.yaml` | campi di `docs/quiz.md` |
+| `affermazioni` | `contenuti/quiz/<elezione>/*.yaml` | campi di `docs/quiz.md`; `elezione` uguale alla cartella, `tema` presente in `temi.yaml` |
 
 Lo schema zod rifiuta la build su campi mancanti, enum sbagliati, slug non coerenti, `posizione: dichiarata` senza citazioni, `posizione: assente` con titolo. I controlli che richiedono il repo privato o incroci tra file stanno in `pipeline verifica`.
 
@@ -67,7 +69,7 @@ Lo schema zod rifiuta la build su campi mancanti, enum sbagliati, slug non coere
 
 - Home, elenco temi, pagina tema con le schede di tutti i partiti, pagina partito con le sue 12 schede, confronto, quiz, risultato del quiz (dentro Open Election Compass), metodologia, crediti, privacy.
 - Confronto: `/confronto/<tema>/<a>-<b>/` con gli slug in ordine alfabetico, 45 coppie per tema. Il selettore dei partiti è un'isola che cambia URL. Terzo partito: `?terzo=<slug>`, letto da un'isola che carica la scheda da `/dati/<tema>.json` (endpoint statico).
-- Quiz: `/quiz/` senza layout del sito; `<div id="open-election-compass">`, tag `<open-election-compass load-tag="#config">`, JSON inline generato da `quiz/config.json.ts`. Il bundle è caricato solo qui.
+- Quiz: `/quiz/` senza layout del sito; `<div id="open-election-compass">`, tag `<open-election-compass load-tag="#config">`, JSON inline generato in build da `src/lib/quiz/genera.ts` e stringhe italiane inline in `#lingua-it`. Il bundle è caricato solo qui. Con meno di 20 affermazioni pubblicabili (`src/lib/quiz/regole.ts`) `/quiz/` è una pagina del sito con l'avviso di sospensione, senza bundle.
 - Schede in stato `bozza` non vengono renderizzate; `contestata` sì, con avviso.
 
 ## CI (GitHub Actions)
@@ -75,7 +77,7 @@ Lo schema zod rifiuta la build su campi mancanti, enum sbagliati, slug non coere
 Su ogni PR, due workflow filtrati per percorso:
 
 1. `pipeline.yml` (su `contenuti/**`, `pipeline/**`): esegue i test della pipeline, poi clona `elezio-fonti` con un token di sola lettura ed esegue `pipeline verifica`.
-2. `sito.yml` (su `sito/**`, `contenuti/**`): `pnpm install --frozen-lockfile`, `astro check`, `astro build` sui contenuti veri, `lychee` offline sui link interni del build, Playwright sui contenuti di prova. Oggi il test di fumo apre la home e la pagina tema e controlla schede, citazioni, assenza, bozza nascosta e niente scorrimento orizzontale; confronto e `/quiz/` (con Open Election Compass montato) si aggiungono con i loro ticket.
+2. `sito.yml` (su `sito/**`, `contenuti/**`): `pnpm install --frozen-lockfile`, `astro check`, `astro build` sui contenuti veri, `lychee` offline sui link interni del build, Playwright sui contenuti di prova. Oggi il test di fumo apre la home e la pagina tema e controlla schede, citazioni, assenza, bozza nascosta e niente scorrimento orizzontale; `tests/quiz.spec.ts` completa il quiz su `tests/contenuti-quiz` con Open Election Compass montato (#50); il confronto si aggiunge con il suo ticket. I server di Playwright sono tre: contenuti di prova, contenuti del quiz (con `astro preview --ignore-lock`, perché Astro tiene un solo `astro preview` per progetto) e server di sviluppo della revisione.
 
 Il filtro per percorso sta dentro ogni workflow (job `percorsi toccati` in `pipeline.yml`, `percorsi toccati dal sito` in `sito.yml`), non in `on.pull_request.paths`: un controllo richiesto dalla protezione di `main` che non parte resterebbe in attesa e bloccherebbe la PR, mentre un job saltato vale come superato.
 
@@ -105,7 +107,15 @@ Deploy: Cloudflare Pages collegato al repo, build da `main`, anteprima per ogni 
   Referrer-Policy: strict-origin-when-cross-origin
 ```
 
-Lo `'unsafe-inline'` per gli stili è richiesto dagli stili scoped di Astro; da rivedere se Astro offre nonce. Script GoatCounter solo in produzione (variabile d'ambiente di build), evento `quiz-completato` inviato con `window.goatcounter.count`; il modo di intercettare la fine del quiz in Open Election Compass lo decide il ticket sul quiz. GoatCounter hosted: server Hetzner in Finlandia e Germania, operatore in Irlanda (privacy policy letta il 27 ottobre 2026).
+Lo `'unsafe-inline'` per gli stili è richiesto dagli stili scoped di Astro; da rivedere se Astro offre nonce.
+
+`/quiz/` ha bisogno di una CSP sua, con `'unsafe-eval'` in `script-src`: Open Election Compass 2.0.0-alpha.5 monta Vue con il compilatore dei template nel browser (`vue.esm-bundler.js`) e compila i messaggi di vue-i18n con `new Function`, e senza modifiche al bundle non si evita (verificato in #50, `tests/quiz.spec.ts`, «con la CSP»). Su Cloudflare Pages le regole di `_headers` che corrispondono allo stesso percorso si sommano, e due CSP valgono entrambe: la regola di `/quiz/` deve togliere quella generale con `! Content-Security-Policy` prima di metterne una sua. Da confermare dal maintainer con #40:
+
+```
+/quiz/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' https://gc.zgo.at; img-src 'self' https://<codice>.goatcounter.com; connect-src 'self' https://<codice>.goatcounter.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
+``` Script GoatCounter solo in produzione (variabile d'ambiente di build), evento `quiz-completato` inviato con `window.goatcounter.count`; il modo di intercettare la fine del quiz in Open Election Compass lo decide il ticket sul quiz. GoatCounter hosted: server Hetzner in Finlandia e Germania, operatore in Irlanda (privacy policy letta il 27 ottobre 2026).
 
 ## Fuori dallo stack v1
 

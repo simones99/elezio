@@ -1,6 +1,6 @@
 # Quiz: affermazioni, risposte dei partiti, configurazione di Open Election Compass
 
-Ultimo aggiornamento: 3 dicembre 2026. Decisioni di fondo in [ADR 0007](adr/0007-modello-del-quiz.md); termini in [GLOSSARY.md](../GLOSSARY.md); deciso nel ticket [Modello del quiz di orientamento](https://github.com/simones99/elezio/issues/8), con il passaggio al quiz 2027 deciso nel ticket [Playbook Fase 2](https://github.com/simones99/elezio/issues/12). Questo file è la vista operativa e cambia più spesso dell'ADR.
+Ultimo aggiornamento: 7 dicembre 2026 (quiz costruito su affermazioni di prova, #50). Prima: 3 dicembre 2026. Decisioni di fondo in [ADR 0007](adr/0007-modello-del-quiz.md); termini in [GLOSSARY.md](../GLOSSARY.md); deciso nel ticket [Modello del quiz di orientamento](https://github.com/simones99/elezio/issues/8), con il passaggio al quiz 2027 deciso nel ticket [Playbook Fase 2](https://github.com/simones99/elezio/issues/12). Questo file è la vista operativa e cambia più spesso dell'ADR.
 
 ## Layout dei file
 
@@ -72,6 +72,8 @@ Un'affermazione entra nel JSON del quiz solo se:
 
 Un'affermazione `contestata`, o che cita una scheda `contestata`, resta fuori finché la segnalazione non si chiude. Se le affermazioni pubblicabili sono meno di 20, `/quiz/` non carica Open Election Compass e mostra un avviso di sospensione. Sul sito c'è solo il quiz dell'elezione più recente che ha almeno 20 affermazioni pubblicabili.
 
+La soglia di 20 e la regola 2 stanno in un punto solo, `sito/src/lib/quiz/regole.ts` (`REGOLE_QUIZ`): è il file che cambia se si sceglie il [piano di riserva](#piano-di-riserva). Con `ogniPartitoDeveRispondere: false` una risposta mancante diventa `skip`, che Open Election Compass senza patch conta zero punti su un massimo pieno: quel valore va solo insieme alla patch del bundle. Le soglie dei criteri di formulazione (accordi e disaccordi per riga, affermazioni unanimi) stanno invece in testa a `pipeline/elezio_pipeline/quiz.py`.
+
 ### Passaggio al quiz 2027
 
 Il quiz 2027 si costruisce tema per tema: le 2 affermazioni di un tema, con le risposte dei partiti, stanno nella stessa PR delle schede 2027 di quel tema e si pubblicano con il suo merge. `ordine` si riassegna a ogni PR, così resta senza buchi e senza due temi uguali di seguito. Il quiz 2027 si accende alla ventesima affermazione pubblicabile, cioè dopo circa 10 temi, e la sua accensione è il lancio pubblico ([playbook-fase-2.md](playbook-fase-2.md)).
@@ -99,11 +101,12 @@ Copertura: 24 affermazioni, 2 per tema, mai due sulla stessa sotto-questione. Or
   - `ordine` è unico e senza buchi;
   - non ci sono due affermazioni dello stesso tema di seguito né due sulla stessa sotto-questione;
   - nessuna affermazione è unanime;
-  - ogni riga ha tra 6 e 18 accordi. È il controllo automatico dei criteri 3 e 4: verifica l'equilibrio senza classificare i partiti su un asse destra-sinistra, cosa che elezio non fa.
+  - ogni riga ha almeno 6 accordi e 6 disaccordi, cioè tra 6 e 18 accordi con 24 affermazioni. È il controllo automatico dei criteri 3 e 4: verifica l'equilibrio senza classificare i partiti su un asse destra-sinistra, cosa che elezio non fa. Si conta per partito, che dà lo stesso esito che contare per riga perché i partiti di un raggruppamento hanno le stesse risposte, su tutte le affermazioni dell'elezione in qualunque stato;
+  - ogni partito che risponde è un partito del quiz di quell'elezione (Futuro Nazionale non può rispondere nel 2022).
 
 ## Mappatura sul JSON di Open Election Compass
 
-Il JSON è generato da `sito/src/pages/quiz/config.json.ts` e incluso inline nella pagina come `<script type="application/json" id="config">`. Lingua unica: `languages: [{name: "Italiano", code: "it"}]`, ogni testo è `{it: "..."}`.
+Il JSON è generato in build da `sito/src/lib/quiz/genera.ts` (funzioni pure, provate in `sito/tests/quiz-configurazione.spec.ts`) e incluso inline nella pagina come `<script type="application/json" id="config">`; non c'è un endpoint `config.json` a parte. Lingua unica: `languages: [{name: "Italiano", code: "it", "load-from-tag": "#lingua-it"}]`, ogni testo è `{it: "..."}`. Il bundle porta solo le stringhe inglesi: quelle italiane del client e della UI, invariate, stanno in un secondo script JSON inline, `#lingua-it`.
 
 | Campo OEC | Da |
 | --- | --- |
@@ -111,10 +114,10 @@ Il JSON è generato da `sito/src/pages/quiz/config.json.ts` e incluso inline nel
 | `algorithm` | `"cityblock/approve-neutral-reject"` (default, scritto esplicito) |
 | `title`, `subtitle` | Fissi: "Quiz sui programmi", "Politiche <elezione>". |
 | `introduction.heading`, `.text` | Testo fisso, vedi sotto. |
-| `parties[]` | Una voce per riga del quiz. `alias`: slug del partito, oppure slug del raggruppamento (slug dei partiti in ordine alfabetico uniti da `-`). `name`: nome del partito, oppure sigle unite da ", ". `short`: `sigla`. `description`: una riga di fatto senza giudizi, es. "Programma depositato per le politiche 2022" o "Accordo di coalizione depositato per le politiche 2022". `logo`: contrassegno del partito. Per un raggruppamento si decide in implementazione se OEC accetta una voce senza logo. |
+| `parties[]` | Una voce per riga del quiz, in ordine alfabetico di `short`. `alias`: slug del partito, oppure slug del raggruppamento (slug dei partiti in ordine alfabetico uniti da `-`). `name`: nome del partito, oppure sigle unite da ", ". `short`: `sigla`, oppure per un raggruppamento sigle unite da `-`; le sigle sono in ordine alfabetico. `description`: una riga di fatto senza giudizi, dal tipo dei documenti citati, es. "Programma depositato per le politiche 2022" o "Accordo di coalizione depositato per le politiche 2022". `logo`: contrassegno del partito. Open Election Compass accetta una voce senza logo, ma la mostra senza contrassegno accanto alle altre: per la parità (DESIGN.md) il contrassegno c'è solo se nessuna riga è un raggruppamento, quindi nel 2022 nessuna riga lo ha. |
 | `theses[]` | Le affermazioni pubblicabili in ordine di `ordine`. `title`: nome del tema. `statement`: `testo`. |
 | `theses[].positions.<alias>.position` | `accordo` → `approve`, `disaccordo` → `reject`. `neutral` e `skip` non si generano mai. |
-| `theses[].positions.<alias>.explanation` | «testo della citazione» seguito da titolo breve della fonte e pagina, es. «...» (Accordo di coalizione 2022, p. 12). Il testo passa da vue-i18n: il generatore escapa `{ } @ \|` con l'interpolazione letterale (`{'@'}`) e un test lo verifica. Niente link: Open Election Compass mostra testo semplice. |
+| `theses[].positions.<alias>.explanation` | «testo della citazione» seguito da tipo breve del documento, elezione e pagina, es. «...» (Accordo di coalizione 2022, p. 12). Per un raggruppamento, se i partiti citano passi diversi della stessa fonte, ci sono tutti. Ogni testo del JSON passa da vue-i18n: il generatore escapa `{ } @ \| % $` con l'interpolazione letterale (`{'@'}`), e lo verificano un test sul generatore e il test Playwright, che legge in pagina una citazione con quei caratteri. Niente link: Open Election Compass mostra testo semplice. |
 | `footer-links[]` | Metodologia, Temi, Crediti, Privacy. |
 | `analysis` | Assente. Modalità `friends` non attivata. |
 
@@ -123,7 +126,9 @@ Ogni partito deve avere una voce sotto ogni affermazione, altrimenti Open Electi
 ## Testi
 
 - **Introduzione**: "Il quiz confronta le tue risposte con i programmi depositati per le politiche <elezione>. Per ogni affermazione scegli d'accordo, neutro o in disaccordo, oppure saltala. Non è un consiglio di voto."
-- **Formula**, mostrata nei risultati con `languages[].overwrites`: "2 punti se la tua risposta coincide con quella del partito, 1 se una delle due è neutra, 0 se sono opposte. Le affermazioni che segni come importanti valgono doppio, quelle saltate non contano. L'affinità è la percentuale sul massimo possibile." La chiave di `it.json` da sovrascrivere si sceglie in implementazione.
+- **Titolo dell'introduzione**: "Come funziona" (scelto in #50, da confermare).
+- **Formula**, mostrata nei risultati con `languages[].overwrites`: "2 punti se la tua risposta coincide con quella del partito, 1 se una delle due è neutra, 0 se sono opposte. Le affermazioni che segni come importanti valgono doppio, quelle saltate non contano. L'affinità è la percentuale sul massimo possibile." Sovrascrive `views.home.match.section.explanation`, il testo sotto il risultato.
+- **Scelta dei partiti**, sovrascritta perché quella di Open Election Compass dice che l'elenco segue l'ordine della scheda elettorale: "Scegli almeno due partiti con cui confrontare le tue risposte. L'elenco è in ordine alfabetico. Partiti che danno le stesse risposte citando lo stesso documento sono una riga sola." (`views.home.party.section.instruction`, da confermare).
 - I limiti di Open Election Compass restano quelli predefiniti: "importante" al massimo per metà delle affermazioni, "salta" al massimo per un quarto.
 
 ## Evento "quiz completato"
@@ -142,7 +147,7 @@ store.watch((s) => s.parties.chosen, (scelto) => {
 });
 ```
 
-Si invia solo l'evento, mai risposte o risultato. È un interno non documentato, stabile perché il bundle è fissato alla 2.0.0-alpha.5. Il test Playwright di `/quiz/` completa il quiz e verifica che la chiamata parta, così un aggiornamento del bundle che rompe l'aggancio fa fallire la CI. In alternativa, un MutationObserver su `[data-section="match"]`.
+Si invia solo l'evento, mai risposte o risultato. Il quiz di per sé non salva né invia nulla: il test Playwright di #50 completa il quiz e controlla che non ci siano scritture in `localStorage` o `sessionStorage`, cookie, database IndexedDB, cache né richieste diverse da letture dal sito. Il bundle contiene `useStorage` di VueUse (per lo schema colori e per elementi trascinabili) e le impostazioni dei plugin di Vue devtools, che il quiz non usa. È un interno non documentato, stabile perché il bundle è fissato alla 2.0.0-alpha.5. Il test Playwright di `/quiz/` completa il quiz e verifica che la chiamata parta, così un aggiornamento del bundle che rompe l'aggancio fa fallire la CI. In alternativa, un MutationObserver su `[data-section="match"]`.
 
 Fonti nel sorgente della v2.0.0-alpha.5: `src/store/modules/parties/calculatePointsForParty.js`, `src/store/modules/theses/theses.js` (`maxPoints`), `src/store/modules/parties/parties.js`, `src/components/views/home/sections/06-compare/FullAnswer.vue`, `src/main.ts`.
 
