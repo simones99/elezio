@@ -32,14 +32,14 @@ export async function linkDa44px(zona: Locator) {
  * uscita senza i colori del terminale e una funzione per leggere una pagina
  * costruita. La copia si cancella con `pulisci`.
  */
-export function buildDaUnaCopia(modifica: (contenuti: string) => void) {
+export function buildDaUnaCopia(modifica: (contenuti: string) => void, ambiente: Record<string, string> = {}) {
   const cartella = mkdtempSync(join(tmpdir(), 'elezio-copia-'));
   const contenuti = join(cartella, 'contenuti');
   const dist = join(cartella, 'dist');
   cpSync('tests/contenuti-prova', contenuti, { recursive: true });
   modifica(contenuti);
   const build = spawnSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--outDir', dist], {
-    env: { ...process.env, ELEZIO_CONTENUTI: contenuti },
+    env: { ...process.env, ...ambiente, ELEZIO_CONTENUTI: contenuti },
     encoding: 'utf8',
   });
   return {
