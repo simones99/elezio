@@ -3,6 +3,9 @@
 //
 // Lo legge `astro.config.mjs`, come l'ordine dei temi (#95), e lo passa alle
 // pagine come costante `__CREDITI__`: un file scritto male ferma la build.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
 /**
  * @typedef {{ titolo: string, nota: string | undefined, colonne: string[], righe: string[][] }} Sezione
  * @typedef {{ testo: string, codice: boolean }} Pezzo
@@ -87,3 +90,8 @@ export function pezzi(testo) {
     .filter((p) => p.testo !== '');
 }
 
+
+/** Le sezioni del CREDITS.md alla radice del repository. */
+export function creditiDelRepository() {
+  return leggiCrediti(readFileSync(fileURLToPath(new URL('../../../CREDITS.md', import.meta.url)), 'utf8'));
+}

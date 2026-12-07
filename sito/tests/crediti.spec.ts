@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { leggiCrediti, pezzi } from '../src/lib/crediti.mjs';
+import { senzaScorrimentoOrizzontale } from './aiuti';
 
 // Pagina /crediti/ (#54): si genera in build da CREDITS.md, così una voce
 // nuova del file entra nel sito da sola. Prima le prove del lettore del file,
@@ -84,4 +86,57 @@ test('il codice tra apici inversi diventa un pezzo a parte', () => {
     { testo: 'public/', codice: true },
   ]);
   expect(pezzi('senza codice')).toEqual([{ testo: 'senza codice', codice: false }]);
+});
+
+test.describe('pagina /crediti/', () => {
+  // Il sito di prova legge il CREDITS.md vero: la pagina deve tenere il passo con il file.
+  const sezioni = leggiCrediti(readFileSync('../CREDITS.md', 'utf8'));
+
+  test('ha una sezione per ogni sezione di CREDITS.md, nello stesso ordine', async ({ page }) => {
+    await page.goto('/crediti/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Crediti');
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText(sezioni.map((s) => s.titolo));
+  });
+
+  test('ogni riga di CREDITS.md è una voce, con il link alla sua fonte', async ({ page }) => {
+    await page.goto('/crediti/');
+    for (const sezione of sezioni) {
+      const blocco = page.getByRole('region', { name: sezione.titolo, exact: true });
+      const voci = blocco.getByRole('listitem');
+      await expect(voci, sezione.titolo).toHaveCount(sezione.righe.length);
+      for (const [i, riga] of sezione.righe.entries()) {
+        const voce = voci.nth(i);
+        await expect(voce.getByRole('heading', { level: 3 })).toHaveText(riga[0]!);
+        for (const cella of riga.slice(1)) {
+          if (/^https?:\/\//.test(cella)) {
+            await expect(voce.locator(`a[href="${cella}"]`)).toHaveCount(1);
+          } else {
+            await expect(voce).toContainText(cella.replaceAll('`', ''));
+          }
+        }
+      }
+    }
+  });
+
+  test('il codice tra apici inversi è codice, non testo con gli apici', async ({ page }) => {
+    await page.goto('/crediti/');
+    await expect(page.locator('main code', { hasText: 'sito/public/fonts/cinzel-var-latin.woff2' })).toHaveCount(1);
+    await expect(page.locator('main')).not.toContainText('`');
+  });
+
+  test('spiega gli stati delle voci e indica la casella di contatto del progetto', async ({ page }) => {
+    await page.goto('/crediti/');
+    for (const stato of ['incluso', 'prototipo', 'previsto']) {
+      await expect(page.locator('.stati dt', { hasText: stato })).toHaveCount(1);
+    }
+    await expect(page.getByRole('link', { name: 'elezio.contatti@proton.me' })).toHaveAttribute(
+      'href',
+      'mailto:elezio.contatti@proton.me',
+    );
+  });
+
+  test('si legge da telefono senza scorrimento orizzontale', async ({ page }) => {
+    await page.goto('/crediti/');
+    await senzaScorrimentoOrizzontale(page);
+  });
 });

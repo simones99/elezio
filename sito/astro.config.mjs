@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { cartellaContenuti, contenutiDiProva } from './src/lib/cartella-contenuti.mjs';
+import { creditiDelRepository } from './src/lib/crediti.mjs';
 import { ordineDeiTemi } from './src/lib/ordine-temi.mjs';
 import { strumentoRevisione } from './src/lib/revisione.mjs';
 
@@ -21,6 +22,10 @@ export default defineConfig({
   vite: {
     // L'ordine dei temi di temi.yaml per src/lib/temi.ts (#95). In sviluppo
     // un cambio di ordine si vede riavviando il server.
-    define: { __ORDINE_TEMI__: JSON.stringify(ordineDeiTemi(contenuti)) },
+    // Le sezioni di CREDITS.md per la pagina /crediti/ (#54), lette allo stesso modo.
+    define: {
+      __ORDINE_TEMI__: JSON.stringify(ordineDeiTemi(contenuti)),
+      __CREDITI__: JSON.stringify(creditiDelRepository()),
+    },
   },
 });

@@ -1,0 +1,126 @@
+---
+// Pagine di testo (#54): metodologia, crediti, privacy, registro delle
+// correzioni. Stessa testata del sito, una colonna di lettura. Cinzel resta
+// per i temi (DESIGN.md, "The Lapide Rule"): qui i titoli sono in Archivo.
+import Base from './Base.astro';
+
+interface Props {
+  titolo: string;
+  descrizione: string;
+}
+
+const { titolo, descrizione } = Astro.props;
+---
+
+<Base titolo={titolo} descrizione={descrizione} percorso={titolo}>
+  <article class="testo">
+    <slot />
+  </article>
+</Base>
+
+<style>
+  .testo {
+    padding: 44px var(--gutter) 64px;
+    max-width: calc(62ch + 2 * var(--gutter));
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 900px) {
+    .testo {
+      max-width: none;
+      padding-right: max(var(--gutter), calc(100vw - var(--gutter) - 62ch));
+    }
+  }
+
+  .testo :global(h1) {
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: clamp(30px, 8vw, 44px);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .testo :global(.apertura) {
+    margin-top: 18px;
+    font-size: 17px;
+  }
+
+  .testo :global(h2) {
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid var(--linea);
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: 21px;
+    line-height: 1.22;
+    text-wrap: balance;
+  }
+
+  .testo :global(h3) {
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+
+  .testo :global(:is(p, ul, ol, dl, table)) {
+    margin-top: 14px;
+  }
+
+  .testo :global(h3 + :is(p, dl)) {
+    margin-top: 6px;
+  }
+
+  .testo :global(:is(ul.punti, ol.punti)) {
+    padding-left: 1.2em;
+  }
+
+  .testo :global(ul.punti) {
+    list-style: disc;
+  }
+
+  .testo :global(ol.punti) {
+    list-style: decimal;
+  }
+
+  .testo :global(.punti li + li) {
+    margin-top: 8px;
+  }
+
+  /* nomi di file e percorsi: stesso Archivo, sul fondo delle citazioni */
+  .testo :global(code) {
+    font-family: inherit;
+    font-size: 0.94em;
+    background: var(--pietra-2);
+    padding: 0 3px;
+    overflow-wrap: anywhere;
+  }
+
+  .testo :global(.nota) {
+    font-size: 13px;
+    color: var(--inchiostro-2);
+  }
+
+  .testo :global(.meta) {
+    display: block;
+  }
+
+  .testo :global(dt) {
+    font-size: 12.5px;
+    font-stretch: 118%;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--inchiostro-2);
+  }
+
+  .testo :global(dd + dt) {
+    margin-top: 8px;
+  }
+
+  .testo :global(.da-compilare) {
+    background: var(--inchiostro);
+    color: var(--carta);
+    padding: 0 4px;
+    font-weight: 700;
+  }
+</style>
