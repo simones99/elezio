@@ -115,7 +115,10 @@ def _spezza(testo):
 
 def _e_titolo_maiuscolo(testo):
     parole = [p for p in re.findall(r"[^\W\d_]+", testo) if len(p) >= 3]
-    return testo.isupper() and len(parole) >= 2 and len(testo.split()) <= 12
+    # una parola sola è un titolo se la riga non ha altro: "SANITÀ" sì,
+    # "LAVORO ..... 12" (indice) e "1. IRPEF" (titoletto numerato) no (#115)
+    una_parola = re.fullmatch(r"[^\W\d_]{3,}", testo.strip()) is not None
+    return testo.isupper() and (len(parole) >= 2 or una_parola) and len(testo.split()) <= 12
 
 
 def _corpo_testo(righe):
