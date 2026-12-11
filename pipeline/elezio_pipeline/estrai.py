@@ -35,6 +35,7 @@ FATTORE_STACCO = 1.6
 PUNTO_ELENCO = re.compile(r"^(?:o|-|–|—)\s+")
 TITOLETTO = "•"  # nei programmi depositati il pallino apre un titoletto
 FINE_FRASE = re.compile(r"[.:;!?»”)]$")
+NUMERI_O_PUNTINI = re.compile(r"\d|\.\.")
 NUMERO_PAGINA = re.compile(r"^\d{1,3}$")
 SOLO_SIMBOLI = re.compile(r"^[\W_]+$")
 
@@ -113,12 +114,21 @@ def _spezza(testo):
     return pezzi
 
 
-def _e_titolo_maiuscolo(testo):
+def _e_titolo_maiuscolo(testo, dopo_fine_frase=True):
     parole = [p for p in re.findall(r"[^\W\d_]+", testo) if len(p) >= 3]
-    # una parola sola è un titolo se la riga non ha altro: "SANITÀ" sì,
-    # "LAVORO ..... 12" (indice) e "1. IRPEF" (titoletto numerato) no (#115)
-    una_parola = re.fullmatch(r"[^\W\d_]{3,}", testo.strip()) is not None
-    return testo.isupper() and (len(parole) >= 2 or una_parola) and len(testo.split()) <= 12
+    # una parola sola è un titolo se la riga non ha altro e la riga prima ha
+    # chiuso la frase: "SANITÀ" sì; "LAVORO ..... 12" (indice), "1. IRPEF"
+    # (titoletto numerato) e una sigla andata a capo ("... previsti dal" e
+    # "PNRR") no (#115)
+    una_parola = dopo_fine_frase and re.fullmatch(r"[^\W\d_]{3,}", testo.strip()) is not None
+    return (testo.isupper() and (len(parole) >= 2 or una_parola) and len(testo.split()) <= 12
+            and ".." not in testo)
+
+
+def _continua_titolo(testo):
+    """Una riga maiuscola senza cifre né puntini continua il titolo aperto:
+    una voce di indice o un titoletto numerato no (#115)."""
+    return testo.isupper() and not NUMERI_O_PUNTINI.search(testo)
 
 
 def _corpo_testo(righe):
@@ -154,10 +164,13 @@ def segmenta(righe, fonte):
                                >= RIGHE_TITOLO_A_CORPO_MAGGIORE)
     interlinea = _interlinea(righe, corpo) if titoli_a_corpo_maggiore else None
 
-    def e_titolo(r):
+    def e_titolo(r, prima):
         if titoli_a_corpo_maggiore:
             return r.corpo > soglia_titolo
-        return _e_titolo_maiuscolo(r.testo)
+        # la riga prima chiude la frase o sta su un'altra pagina: il titolo apre la pagina
+        dopo_fine_frase = (prima is None or prima.pagina != r.pagina
+                           or bool(FINE_FRASE.search(prima.testo.strip())))
+        return _e_titolo_maiuscolo(r.testo, dopo_fine_frase)
 
     paragrafi = []  # (pagina, pagina_fine, sezione, testo)
     sezione, corrente = "", None
@@ -178,10 +191,10 @@ def segmenta(righe, fonte):
         cambio_pagina = interlinea and precedente and precedente.pagina != r.pagina
         stacco = cambio_pagina or (interlinea and precedente
                                    and r.top - precedente.top > interlinea * FATTORE_STACCO)
-        precedente = r
+        prima, precedente = precedente, r
         if cambio_pagina:
             titolo_aperto = False
-        if e_titolo(r) or (titolo_aperto and not titoli_a_corpo_maggiore and testo.isupper()):
+        if e_titolo(r, prima) or (titolo_aperto and not titoli_a_corpo_maggiore and _continua_titolo(testo)):
             chiudi()
             sezione = f"{sezione} {testo}" if titolo_aperto else testo
             titolo_aperto = True

@@ -195,3 +195,55 @@ def test_una_parola_che_continua_un_titolo_resta_nel_titolo():
 
     assert [p.sezione for p in passaggi] == [
         "REDDITO AGRICOLO, BUROCRAZIA, GIOVANI E RINASCITA DELLE AREE RURALI"]
+
+
+# Una sigla andata a capo da sola alla fine di una voce non è un titolo (#118).
+SIGLA_A_CAPO = [
+    Riga(12, "LAVORO", x1=318, top=72, corpo=C),
+    Riga(12, "▪ Rafforzamento dei fondi destinati alle politiche attive previsti dal", x1=538, top=94, corpo=C),
+    Riga(12, "PNRR", x1=110, top=108, corpo=C),
+    Riga(12, "▪ Riforma dei centri per l’impiego.", x1=300, top=126, corpo=C),
+]
+
+
+def test_una_sigla_a_capo_dentro_una_frase_non_apre_una_sezione():
+    passaggi = segmenta(SIGLA_A_CAPO, "azione")
+
+    assert {p.sezione for p in passaggi} == {"LAVORO"}
+    assert "previsti dal PNRR" in passaggi[0].testo
+
+
+# Dopo un titolo di una parola, l'indice e un titoletto numerato non continuano il titolo (#118).
+INDICE_DOPO_TITOLO = [
+    Riga(3, "INDICE", x1=318, top=72, corpo=C),
+    Riga(3, "ECONOMIA ........................................................ 5", x1=538, top=94, corpo=C),
+    Riga(3, "LAVORO .......................................................... 12", x1=538, top=108, corpo=C),
+    Riga(15, "FISCO", x1=314, top=72, corpo=C),
+    Riga(15, "1. IRPEF", x1=104, top=90, corpo=C),
+    Riga(15, "Il “manuale di istruzioni” della principale imposta italiana consta di 341 pagine.", x1=480, top=108, corpo=C),
+]
+
+
+def test_indice_e_titoletti_numerati_non_continuano_un_titolo_di_una_parola():
+    passaggi = segmenta(INDICE_DOPO_TITOLO, "azione")
+
+    assert [p.sezione for p in passaggi] == ["INDICE", "FISCO"]
+    assert passaggi[1].testo.startswith("1. IRPEF")
+
+
+# Azione-IV 2022, p3-4: le voci del sommario, anche di più parole, non sono titoli;
+# il titolo vero è a p4.
+AZIONE_SOMMARIO = [
+    Riga(3, "Sommario", x1=322, top=72, corpo=C),
+    Riga(3, "PRODUTTIVITÀ E CRESCITA ............................................ 4", x1=538, top=104, corpo=C),
+    Riga(3, "CRESCITA DEL MEZZOGIORNO ........................................... 6", x1=538, top=121, corpo=C),
+    Riga(4, "PRODUTTIVITÀ E CRESCITA", x1=360, top=72, corpo=C),
+    Riga(4, "Il Piano 4.0 ha dato buoni risultati.", x1=300, top=94, corpo=C),
+]
+
+
+def test_le_voci_del_sommario_non_sono_titoli():
+    passaggi = segmenta(AZIONE_SOMMARIO, "azione")
+
+    assert [p.sezione for p in passaggi] == ["", "PRODUTTIVITÀ E CRESCITA"]
+    assert passaggi[1].testo == "Il Piano 4.0 ha dato buoni risultati."
