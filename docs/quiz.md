@@ -1,6 +1,6 @@
 # Quiz: affermazioni, risposte dei partiti, configurazione di Open Election Compass
 
-Ultimo aggiornamento: 7 dicembre 2026 (quiz costruito su affermazioni di prova, #50). Prima: 3 dicembre 2026. Decisioni di fondo in [ADR 0007](adr/0007-modello-del-quiz.md); termini in [GLOSSARY.md](../GLOSSARY.md); deciso nel ticket [Modello del quiz di orientamento](https://github.com/simones99/elezio/issues/8), con il passaggio al quiz 2027 deciso nel ticket [Playbook Fase 2](https://github.com/simones99/elezio/issues/12). Questo file è la vista operativa e cambia più spesso dell'ADR.
+Ultimo aggiornamento: 11 dicembre 2026 (affinità sul massimo della riga, #108). Prima: 7 dicembre 2026, quiz costruito su affermazioni di prova (#50). Decisioni di fondo in [ADR 0007](adr/0007-modello-del-quiz.md); termini in [GLOSSARY.md](../GLOSSARY.md); deciso nel ticket [Modello del quiz di orientamento](https://github.com/simones99/elezio/issues/8), con il passaggio al quiz 2027 deciso nel ticket [Playbook Fase 2](https://github.com/simones99/elezio/issues/12). Questo file è la vista operativa e cambia più spesso dell'ADR.
 
 ## Layout dei file
 
@@ -72,7 +72,7 @@ Un'affermazione entra nel JSON del quiz solo se:
 
 Un'affermazione `contestata`, o che cita una scheda `contestata`, resta fuori finché la segnalazione non si chiude. Se le affermazioni pubblicabili sono meno di 20, `/quiz/` non carica Open Election Compass e mostra un avviso di sospensione. Sul sito c'è solo il quiz dell'elezione più recente che ha almeno 20 affermazioni pubblicabili.
 
-La soglia di 20 e la regola 2 stanno in un punto solo, `sito/src/lib/quiz/regole.ts` (`REGOLE_QUIZ`): è il file che cambia se si sceglie il [piano di riserva](#piano-di-riserva). Con `ogniPartitoDeveRispondere: false` una risposta mancante diventa `skip`, che Open Election Compass senza patch conta zero punti su un massimo pieno: quel valore va solo insieme alla patch del bundle. Le soglie dei criteri di formulazione (accordi e disaccordi per riga, affermazioni unanimi) stanno invece in testa a `pipeline/elezio_pipeline/quiz.py`.
+La soglia di 20 e la regola 2 stanno in un punto solo, `sito/src/lib/quiz/regole.ts` (`REGOLE_QUIZ`): è il file che cambia se si sceglie il [piano di riserva](#piano-di-riserva). Con `ogniPartitoDeveRispondere: false` una risposta mancante diventa `skip`: Open Election Compass da solo la conterebbe zero punti su un massimo pieno, ma il sito calcola l'affinità sul massimo della riga ([Affinità sul massimo della riga](#affinità-sul-massimo-della-riga), #108). Le regole per le righe che tacciono sono in #109; fino ad allora il valore resta `true`. Le soglie dei criteri di formulazione (accordi e disaccordi per riga, affermazioni unanimi) stanno invece in testa a `pipeline/elezio_pipeline/quiz.py`.
 
 ### Passaggio al quiz 2027
 
@@ -136,9 +136,23 @@ Ogni partito deve avere una voce sotto ogni affermazione, altrimenti Open Electi
   - "Selezione le parti" diventa "Seleziona i partiti" (`elements.guide-button.party`). "Tinei presente" sta nella spiegazione del risultato, che la formula sostituisce già.
 - I limiti di Open Election Compass restano quelli predefiniti: "importante" al massimo per metà delle affermazioni, "salta" al massimo per un quarto.
 
+## Affinità sul massimo della riga
+
+Open Election Compass 2.0.0-alpha.5 divide i punti di ogni riga per un massimo unico, `theses/maxPoints`, contato sulle affermazioni a cui ha risposto chi fa il quiz. I punti invece sono già giusti, perché un'affermazione su cui la riga tace (`skip`) viene saltata. Una riga che tace prenderebbe quindi zero punti su un massimo pieno, come se fosse in disaccordo.
+
+Senza toccare il bundle, che resta identico alla release (`sito/tests/quiz-bundle.spec.ts`), uno script del sito caricato dopo il bundle sostituisce il getter `parties/results` dello store Vuex con `store.hotUpdate` (`sito/src/lib/quiz/installa-massimo.ts`). Il nuovo getter usa `risultati()` di `sito/src/lib/quiz/massimo.ts`:
+
+- il massimo di una riga conta solo le affermazioni a cui hanno risposto sia chi fa il quiz sia la riga, con il fattore delle importanti;
+- le righe sono in ordine di affinità, non di punti, sia nel risultato sia nel confronto, che legge lo stesso getter;
+- una riga con massimo zero (tace su tutte le affermazioni a cui chi fa il quiz ha risposto) ha affinità 0 e va in fondo, mai `NaN`.
+
+`hotUpdate` sostituisce tutto l'oggetto `getters` del modulo e anche `namespaced`, per questo lo script li ripassa tutti; i componenti già montati si aggiornano. Senza la riga che tace il risultato è quello di Open Election Compass. Il calcolo è provato in `sito/tests/quiz-massimo.spec.ts`, il quiz nel browser, con la CSP di `/quiz/`, in `sito/tests/quiz-righe-che-tacciono.spec.ts`.
+
+Il massimo zero si raggiunge solo se una riga risponde a non più di un quarto delle affermazioni, perché Open Election Compass non lascia saltarne di più: con 12 affermazioni e una riga che risponde a 3, chi salta proprio quelle 3. Open Election Compass mostra allora la riga in fondo con «0%» e la barra vuota, come un disaccordo pieno. Cosa mostrare al suo posto lo decide il maintainer in #108.
+
 ## Evento "quiz completato"
 
-Open Election Compass non emette eventi verso la pagina. I risultati compaiono quando `parties.chosen` dello store Vuex diventa `true`, e non torna più `false` (il reset ricarica la pagina). Lo store si raggiunge dall'app Vue montata sul contenitore. Script inline dopo il bundle, solo in produzione:
+Open Election Compass non emette eventi verso la pagina. I risultati compaiono quando `parties.chosen` dello store Vuex diventa `true`, e non torna più `false` (il reset ricarica la pagina). Lo store si raggiunge dall'app Vue montata sul contenitore. Script del sito dopo il bundle, solo in produzione; è un file, perché la CSP di `/quiz/` non ammette script inline:
 
 ```js
 const store = document.getElementById('open-election-compass')

@@ -1,6 +1,6 @@
 # Stack tecnico di v1: vista operativa
 
-Ultimo aggiornamento: 7 dicembre 2026 (pagine di metodo, #54; quiz con Open Election Compass, #50). Prima: 13 novembre 2026. Decisioni di fondo in [ADR 0006](adr/0006-stack-tecnico-v1.md); deciso nel ticket [Stack tecnico di v1](https://github.com/simones99/elezio/issues/7). Questo file cambia quando cambiano versioni, comandi o configurazione.
+Ultimo aggiornamento: 11 dicembre 2026 (script dopo il bundle del quiz e nessuno script inline, #108). Prima: 7 dicembre 2026, pagine di metodo (#54) e quiz con Open Election Compass (#50). Decisioni di fondo in [ADR 0006](adr/0006-stack-tecnico-v1.md); deciso nel ticket [Stack tecnico di v1](https://github.com/simones99/elezio/issues/7). Questo file cambia quando cambiano versioni, comandi o configurazione.
 
 ## Layout del repo
 
@@ -46,7 +46,7 @@ Allo stesso modo `astro.config.mjs` legge `CREDITS.md` alla radice del repo (`__
 
 Un dato che i documenti del repo non hanno ancora (per esempio un costo non sommato) nelle pagine non si inventa: resta un segnaposto visibile, il componente `DaCompilare`. Ogni build elenca i segnaposti in un avviso, e con `ELEZIO_PRODUZIONE=1` la build si ferma (`src/lib/segnaposti.mjs`). La variabile va impostata solo nell'ambiente di produzione di Cloudflare Pages, non nelle anteprime né in CI: così una PR con un segnaposto si vede in anteprima ma non arriva sul sito.
 
-Con la variabile `ELEZIO_CONTENUTI` (percorso relativo a `sito/`) il sito si costruisce da un'altra cartella, con build e cache separate per cartella: `tests/contenuti-prova` va in `dist-prova/` e `node_modules/.astro-prova/`, `tests/contenuti-quiz` in `dist-quiz/` e `node_modules/.astro-quiz/`. La usano i test: `tests/contenuti-prova/` ha tre partiti inventati con una scheda verificata, una assente e una bozza, casi che i contenuti veri non hanno ancora; `tests/contenuti-quiz/` ha i 12 temi, cinque partiti inventati e 24 affermazioni finte pubblicabili, perché il quiz si accende solo da 20 (#50). Nessuno dei due entra nella build di produzione, e `tests/quiz-produzione.spec.ts` lo controlla.
+Con la variabile `ELEZIO_CONTENUTI` (percorso relativo a `sito/`) il sito si costruisce da un'altra cartella, con build e cache separate per cartella: `tests/contenuti-prova` va in `dist-prova/` e `node_modules/.astro-prova/`, `tests/contenuti-quiz` in `dist-quiz/` e `node_modules/.astro-quiz/`. La usano i test: `tests/contenuti-prova/` ha tre partiti inventati con una scheda verificata, una assente e una bozza, casi che i contenuti veri non hanno ancora; `tests/contenuti-quiz/` ha i 12 temi, cinque partiti inventati e 24 affermazioni finte pubblicabili, perché il quiz si accende solo da 20 (#50). Nessuno dei due entra nella build di produzione, e `tests/quiz-produzione.spec.ts` lo controlla. Solo sui contenuti di prova, `ELEZIO_PROVA_RIGHE_CHE_TACCIONO=1` fa entrare nel quiz le affermazioni su cui una riga tace (#108): la usa il quarto server di `playwright.config.ts`, che costruisce `tests/contenuti-quiz-righe-che-tacciono/`, una copia di `tests/contenuti-quiz` generata da `tests/righe-che-tacciono.mjs` e non versionata. Sui contenuti veri la variabile non conta. I test che costruiscono il sito da una copia dei contenuti (`tests/aiuti.ts`) la costruiscono in una cartella `dist-test-*` dentro `sito/` e con una cache di Astro sua: fuori da `sito/` Astro mette i file intermedi in `sito/.astro/.prerender`, e due build in parallelo se li cancellavano a vicenda.
 
 Con `ELEZIO_BOZZE=1` e `pnpm dev` il sito in locale ha anche le pagine `/revisione/`, che mostrano le bozze al revisore. Non esistono in nessuna build, anche con la variabile impostata. Uso in [pipeline.md](pipeline.md#strumento-di-revisione).
 
@@ -75,7 +75,7 @@ Lo schema zod rifiuta la build su campi mancanti, enum sbagliati, slug non coere
 
 - Home, elenco temi, pagina tema con le schede di tutti i partiti, pagina partito con le sue 12 schede, confronto, quiz, risultato del quiz (dentro Open Election Compass), metodologia, crediti, privacy, registro delle correzioni. Il piede di ogni pagina con il layout del sito porta a metodologia, registro delle correzioni, segnalazione, crediti, privacy e codice sorgente.
 - Confronto: `/confronto/<tema>/<a>-<b>/` con gli slug in ordine alfabetico, 45 coppie per tema. Il selettore dei partiti è un'isola che cambia URL. Terzo partito: `?terzo=<slug>`, letto da un'isola che carica la scheda da `/dati/<tema>.json` (endpoint statico).
-- Quiz: `/quiz/` senza layout del sito; `<div id="open-election-compass">`, tag `<open-election-compass load-tag="#config">`, JSON inline generato in build da `src/lib/quiz/genera.ts` e stringhe italiane inline in `#lingua-it`. Il bundle è caricato solo qui. Con meno di 20 affermazioni pubblicabili (`src/lib/quiz/regole.ts`) `/quiz/` è una pagina del sito con l'avviso di sospensione, senza bundle.
+- Quiz: `/quiz/` senza layout del sito; `<div id="open-election-compass">`, tag `<open-election-compass load-tag="#config">`, JSON inline generato in build da `src/lib/quiz/genera.ts` e stringhe italiane inline in `#lingua-it`. Il bundle è caricato solo qui, seguito dallo script che calcola l'affinità sul massimo della riga (`src/lib/quiz/installa-massimo.ts`, [quiz.md](quiz.md#affinità-sul-massimo-della-riga)). Con meno di 20 affermazioni pubblicabili (`src/lib/quiz/regole.ts`) `/quiz/` è una pagina del sito con l'avviso di sospensione, senza bundle.
 - Schede in stato `bozza` non vengono renderizzate; `contestata` sì, con avviso.
 
 ## CI (GitHub Actions)
@@ -113,7 +113,7 @@ Deploy: Cloudflare Pages collegato al repo, build da `main`, anteprima per ogni 
   Referrer-Policy: strict-origin-when-cross-origin
 ```
 
-Lo `'unsafe-inline'` per gli stili è richiesto dagli stili scoped di Astro; da rivedere se Astro offre nonce.
+Lo `'unsafe-inline'` per gli stili è richiesto dagli stili scoped di Astro; da rivedere se Astro offre nonce. Per gli script non serve: `astro.config.mjs` impedisce ad Astro di mettere inline gli script piccoli (`vite.build.assetsInlineLimit`), così ogni script è un file servito da `'self'`.
 
 `/quiz/` ha bisogno di una CSP sua, con `'unsafe-eval'` in `script-src`: Open Election Compass 2.0.0-alpha.5 monta Vue con il compilatore dei template nel browser (`vue.esm-bundler.js`) e compila i messaggi di vue-i18n con `new Function`, e senza modifiche al bundle non si evita (verificato in #50, `tests/quiz.spec.ts`, «con la CSP»). Su Cloudflare Pages le regole di `_headers` che corrispondono allo stesso percorso si sommano, e due CSP valgono entrambe: la regola di `/quiz/` deve togliere quella generale con `! Content-Security-Policy` prima di metterne una sua. Da confermare dal maintainer con #40:
 
