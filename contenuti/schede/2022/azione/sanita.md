@@ -3,12 +3,12 @@ partito: azione
 tema: sanita
 elezione: 2022
 posizione: dichiarata
-titolo: Rafforzare il SSN con più investimenti, liste d'attesa ridotte e cure sul territorio
+titolo: Credito del MES per la sanità, liste d'attesa entro 60 giorni e riorganizzazione del territorio
 citazioni:
 - fonte: 2022-azione-iv-programma
   pagina: 19
   sotto_questione: Finanziamento del SSN e liste d'attesa
-  testo: proponiamo che l’Italia acceda alla linea di credito del Meccanismo Europeo di Stabilità appositamente dedicata
+  testo: in connessione con le necessità derivanti dall’esperienza del Covid-19 – proponiamo che l’Italia acceda alla linea di credito del Meccanismo Europeo di Stabilità appositamente dedicata.
 - fonte: 2022-azione-iv-programma
   pagina: 20
   sotto_questione: Finanziamento del SSN e liste d'attesa
@@ -24,7 +24,7 @@ citazioni:
 - fonte: 2022-azione-iv-programma
   pagina: 19
   sotto_questione: Medicina territoriale
-  testo: occorre adottare indicazioni nazionali prescrittive sulla funzione delle Case della Comunità
+  testo: occorre adottare indicazioni nazionali prescrittive sulla funzione delle Case della Comunità, che siano proiettate all’esterno con nuove professionalità come ad es. lo Psicologo di Base e con personale presente con un medesimo sistema di guardia notturna e stesso emolumento dei medici ospedalieri.
 - fonte: 2022-azione-iv-programma
   pagina: 19
   sotto_questione: Medicina territoriale
@@ -39,10 +39,6 @@ citazioni:
   testo: per attrarre personale straniero è necessaria una drastica semplificazione delle procedure per il riconoscimento di titoli di studio esteri per tutte le professioni sanitarie
 - fonte: 2022-azione-iv-programma
   pagina: 19
-  sotto_questione: Salute mentale
-  testo: come ad es. lo Psicologo di Base
-- fonte: 2022-azione-iv-programma
-  pagina: 19
   sotto_questione: Pubblico e privato convenzionato
   testo: È necessario istituire modalità più trasparenti nel differenziare servizi pubblici e privati in modo che questi possano collaborare in sinergia e integrarsi tra loro
 - fonte: 2022-azione-iv-programma
@@ -53,11 +49,14 @@ citazioni:
   pagina: 19
   sotto_questione: Governo della sanità tra Stato e Regioni
   testo: Nel caso in cui le Regioni non siano in grado di garantire l’erogazione dei LEA va riconosciuta allo Stato la possibilità di intervenire
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-11
+revisore: simones99
+aggiornata_il: 2026-12-11
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Revisione (#47): due citazioni erano fuori contesto e ora riportano la frase intera. Quella di pagina 19 sul Meccanismo Europeo di Stabilità dice che il credito serve agli investimenti legati al Covid-19. Quella sullo Psicologo di Base è unita alla citazione sulle Case della Comunità, di cui fa parte: lo psicologo è una delle nuove professionalità delle Case della Comunità, non una misura di salute mentale a sé. Titolo e sintesi corretti per dire solo quello che le citazioni sostengono. La scheda è la stessa per Azione e IV.'
 ---
 
-Il documento propone di accedere alla linea di credito del Meccanismo Europeo di Stabilità per investimenti sanitari, di varare un piano straordinario per ridurre le liste d'attesa a 60 giorni per le prestazioni programmate e 30 per le altre, e di finanziare il SSN in misura non inferiore alla media europea. Chiede una riorganizzazione dell'assistenza territoriale in ottica di prevenzione e continuità delle cure, con indicazioni nazionali per le Case della Comunità e revisione della Medicina Generale, e una riforma della formazione e della remunerazione del personale sanitario per limitarne l'emigrazione e attrarre professionisti dall'estero. Propone inoltre l'introduzione dello Psicologo di Base per la salute mentale, modalità trasparenti tra pubblico e privato accreditato, e una riforma della governance tra Stato e Regioni che rafforzi il ruolo dello Stato e preveda il suo intervento se i LEA non sono garantiti.
+Il documento propone che l'Italia acceda alla linea di credito appositamente dedicata del Meccanismo Europeo di Stabilità, in connessione con le necessità nate dall'esperienza del Covid-19. Vuole un piano straordinario per ridurre entro un anno le attese a un massimo di 60 giorni per le prestazioni programmate e di 30 per le altre, e un finanziamento del SSN non inferiore alla media dei sistemi sanitari dell'Unione Europea. Chiede una riorganizzazione dell'assistenza territoriale per la prevenzione e la continuità delle cure, una revisione della Medicina Generale e indicazioni nazionali sulle Case della Comunità, aperte a nuove professionalità come lo Psicologo di Base e con la stessa guardia notturna e lo stesso emolumento dei medici ospedalieri. Per il personale propone carriere più rapide e una remunerazione adeguata alle responsabilità, per limitare l'emigrazione dei professionisti, e una procedura molto più semplice per riconoscere i titoli esteri. Chiede modalità più trasparenti per distinguere servizi pubblici e privati e farli collaborare, e di ridefinire le competenze di Stato e Regioni oltre il titolo V, con la possibilità per lo Stato di intervenire quando le Regioni non garantiscono i LEA.
