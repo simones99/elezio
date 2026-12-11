@@ -3,7 +3,7 @@ partito: avs
 tema: sanita
 elezione: 2022
 posizione: dichiarata
-titolo: Rafforzare il SSN pubblico contro tagli e privatizzazioni
+titolo: Più fondi e personale al SSN pubblico, contro una sanità privata per chi può pagarla
 citazioni:
 - fonte: 2022-avs-programma
   pagina: 30
@@ -20,7 +20,7 @@ citazioni:
 - fonte: 2022-avs-programma
   pagina: 30
   sotto_questione: Medicina territoriale
-  testo: offrire cure primarie, basate sulla sanità d'iniziativa e su gruppi di lavoro multidisciplinari, che garantiscano un'assistenza integrata e personalizzata
+  testo: cure primarie, basate sulla sanità d'iniziativa e su gruppi di lavoro multidisciplinari
 - fonte: 2022-avs-programma
   pagina: 30
   sotto_questione: Medicina territoriale
@@ -44,15 +44,19 @@ citazioni:
 - fonte: 2022-avs-programma
   pagina: 33
   sotto_questione: Salute mentale
+  testo: Prevedere l'assunzione straordinaria di psicologi e specialisti della salute mentale nei sistemi sanitari pubblici territoriali, convenzionati o che garantiscano un costo di prestazione calmierato
+- fonte: 2022-avs-programma
+  pagina: 33
+  sotto_questione: Salute mentale
   testo: favorire l'istituzione di guardia psichiatrica H24 e ambulatori per adolescenti
 - fonte: 2022-avs-programma
   pagina: 33
   sotto_questione: Salute mentale
   testo: Prevenire il pericolo di istigazione al ricorso a pratiche di autolesionismo e al suicidio online
 - fonte: 2022-avs-programma
-  pagina: 29
+  pagina: 30
   sotto_questione: Pubblico e privato convenzionato
-  testo: la privatizzazione dei servizi pubblici locali
+  testo: 'opporsi al disegno volto a creare un doppio binario: un servizio pubblico impoverito e inefficiente e un sistema privato solo per chi se lo può permettere.'
 - fonte: 2022-avs-programma
   pagina: 31
   sotto_questione: Pubblico e privato convenzionato
@@ -60,17 +64,19 @@ citazioni:
 - fonte: 2022-avs-programma
   pagina: 31
   sotto_questione: Pubblico e privato convenzionato
-  testo: procedendo a un graduale ritorno alla gestione diretta
+  testo: Revisione dei servizi esternalizzati, garantendo innanzitutto le condizioni di lavoro e la giusta retribuzione del personale e procedendo a un graduale ritorno alla gestione diretta, a partire dai settori strategici.
 - fonte: 2022-avs-programma
   pagina: 29
   sotto_questione: Governo della sanità tra Stato e Regioni
-  testo: solida cornice unitaria dei servizi sanitari regionali e di un potenziamento della capacità – politica e tecnica – di indirizzo programmatorio nazionale
-stato: bozza
-aggiornata_il: 2026-11-26
+  testo: necessità di una solida cornice unitaria dei servizi sanitari regionali e di un potenziamento della capacità – politica e tecnica – di indirizzo programmatorio nazionale; è pertanto indispensabile espellere il tema Sanità dalla eventuale attuazione dell'autonomia regionale differenziata.
+stato: verificata
+verificata_il: 2026-12-11
+revisore: simones99
+aggiornata_il: 2026-12-11
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Da controllare: citazione scartata, non trovata a pagina 33 né nelle adiacenti: «Prevedere l''assunzione straordinaria di psicologi e specialisti della salute mentale nei sistemi sanitari pubblici territoriales». Da controllare: citazione scartata, non trovata a pagina 29 né nelle adiacenti: «è pertanto indispensable espellere il tema Sanità dalla eventuale attuazione dell''autonomia regionale differenziata». Da controllare: passaggi senza il punteggio del tema: 2022-avs-programma-0396.'
+note: 'Revisione (#47): tre citazioni erano fuori contesto e sono state allargate o sostituite. Quella di pagina 29 sulla privatizzazione dei servizi pubblici locali riportava una critica al Ddl Concorrenza, non una proposta, e non riguardava la sanità: al suo posto la citazione di pagina 30 sul doppio binario tra pubblico e privato. Quella sulla gestione diretta (pagina 31) ora riporta la frase intera sulla revisione dei servizi esternalizzati, quella sulla cornice unitaria (pagina 29) arriva fino alla richiesta di escludere la sanità dall''autonomia differenziata. Alcune citazioni sono accorciate all''inizio o alla fine per restare nel tetto di 300 parole. Rimesse a mano le due citazioni scartate per una parola straniera, sugli psicologi (pagina 33) e sull''autonomia differenziata, che entra nella citazione sulla cornice unitaria. Titolo e sintesi corretti per dire solo quello che le citazioni sostengono. Citazione sovrapposta accettata: l''esclusione della sanità dall''autonomia differenziata resta sia in Sanità sia in Istituzioni, perché riguarda tutti e due i temi. Resta anche la sovrapposizione con Scuola sul numero chiuso a Medicina, che temi.yaml mette dentro Sanità.'
 ---
 
-Il documento rileva il definanziamento del SSN e propone di aumentare il fondo sanitario di 10 miliardi in tre anni, riallineando la spesa alla media europea e abolendo i vantaggi fiscali per le assicurazioni private. Chiede la riorganizzazione dei servizi territoriali con cure primarie multidisciplinari, un nuovo progetto per i Consultori Familiari e l'inserimento dei medici di famiglia nel contratto di dipendenza del SSN. Propone l'assunzione di 40 mila operatori in tre anni, l'abolizione del numero chiuso nelle facoltà mediche e la formazione alla medicina di genere. Sul fronte della salute mentale, prevede l'assunzione straordinaria di psicologi, la guardia psichiatrica H24 e interventi contro il suicidio online. Si oppone alla privatizzazione dei servizi pubblici e propone un'azienda pubblica per i farmaci e il ritorno alla gestione diretta dei servizi esternalizzati, chiedendo inoltre di escludere la sanità dall'autonomia regionale differenziata a favore di una cornice unitaria nazionale.
+Il documento propone di aumentare il fondo sanitario di 10 miliardi in tre anni, riallineando la spesa sanitaria pubblica alla media dell'Europa occidentale, e di abolire i vantaggi fiscali per le polizze sanitarie e i fondi sanitari integrativi. Chiede cure primarie basate su gruppi di lavoro multidisciplinari, un nuovo progetto per i Consultori Familiari e l'inserimento dei medici di famiglia nel contratto di dipendenza del SSN. Propone l'assunzione di 40 mila operatori in tre anni, l'abolizione del numero chiuso nelle facoltà di ambito medico e infermieristico e la formazione di tutto il personale alla medicina di genere. Sulla salute mentale prevede l'assunzione straordinaria di psicologi e specialisti, la guardia psichiatrica H24 e la prevenzione dell'istigazione all'autolesionismo e al suicidio online. Si oppone a un doppio binario tra un servizio pubblico impoverito e un sistema privato per chi se lo può permettere, propone un'azienda pubblica per farmaci e vaccini e il graduale ritorno alla gestione diretta dei servizi esternalizzati. Chiede infine una cornice unitaria nazionale dei servizi sanitari regionali e di escludere la sanità dall'autonomia regionale differenziata.
