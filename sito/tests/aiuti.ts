@@ -6,6 +6,13 @@ import { basename, join, resolve } from 'node:path';
 
 // Controlli comuni alle pagine, come in smoke.spec.ts.
 
+/** La CSP del sito, come in docs/stack.md. */
+export const CSP_DEL_SITO =
+  "default-src 'self'; script-src 'self' https://gc.zgo.at; img-src 'self' https://codice.goatcounter.com; " +
+  "connect-src 'self' https://codice.goatcounter.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'";
+/** La CSP di /quiz/: in più solo 'unsafe-eval', per vue-i18n. Niente 'unsafe-inline'. */
+export const CSP_DEL_QUIZ = CSP_DEL_SITO.replace("script-src 'self'", "script-src 'self' 'unsafe-eval'");
+
 export async function senzaScorrimentoOrizzontale(page: Page) {
   const { larghezza, visibile } = await page.evaluate(() => ({
     larghezza: document.documentElement.scrollWidth,

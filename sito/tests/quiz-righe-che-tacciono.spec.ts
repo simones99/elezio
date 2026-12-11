@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { TESI_DI_GAMMA_E_DELTA } from './righe-che-tacciono.mjs';
+import { CSP_DEL_QUIZ } from './aiuti';
+import { AFFERMAZIONI_DI_GAMMA_E_DELTA } from './righe-che-tacciono.mjs';
 
 // Prova di #108: con Open Election Compass invariato (quiz-bundle.spec.ts),
 // l'affinità di una riga che tace su qualche affermazione si calcola sul
@@ -16,13 +17,8 @@ const DIST = 'dist-quiz-righe-che-tacciono';
 
 test.use({ baseURL: QUIZ, javaScriptEnabled: true });
 
-// La CSP di /quiz/ in docs/stack.md (codice di GoatCounter ancora finto), come
-// in quiz.spec.ts: senza 'unsafe-inline', quindi lo script di
+// Con la CSP di /quiz/ (aiuti.ts), senza 'unsafe-inline': lo script di
 // installa-massimo.ts deve essere un file.
-const CSP_DEL_QUIZ =
-  "default-src 'self'; script-src 'self' 'unsafe-eval' https://gc.zgo.at; img-src 'self' https://codice.goatcounter.com; " +
-  "connect-src 'self' https://codice.goatcounter.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'";
-
 /** Apre /quiz/ con la CSP del quiz e raccoglie errori e messaggi di errore in console. */
 async function apriIlQuiz(page: Page) {
   const errori: string[] = [];
@@ -40,9 +36,9 @@ async function apriIlQuiz(page: Page) {
 /** Risponde a ogni affermazione: «Salta» su quelle di `salta`, «D'accordo» sulle altre. */
 async function rispondi(page: Page, salta: number[] = []) {
   for (let i = 0; i < 24; i++) {
-    const tesi = page.locator(`[data-section="thesis-${i}"]`);
+    const affermazione = page.locator(`[data-section="thesis-${i}"]`);
     const nome = salta.includes(i + 1) ? /^Salta/ : /^D'accordo/;
-    await tesi.getByRole('button', { name: nome }).or(tesi.getByRole('checkbox', { name: nome })).first().click();
+    await affermazione.getByRole('button', { name: nome }).or(affermazione.getByRole('checkbox', { name: nome })).first().click();
   }
   const partiti = page.locator('[data-section="party"]');
   for (const nome of ['Partito Alfa di prova', 'Partito Beta di prova', 'Delta, Gamma']) {
@@ -88,7 +84,7 @@ test('una riga che tace su tutte le affermazioni a cui si è risposto va in fond
   const errori = await apriIlQuiz(page);
   // Si saltano proprio le 6 a cui rispondono Gamma e Delta: un quarto, il
   // massimo che Open Election Compass lascia saltare su 24.
-  await rispondi(page, TESI_DI_GAMMA_E_DELTA);
+  await rispondi(page, AFFERMAZIONI_DI_GAMMA_E_DELTA);
 
   // - Beta: 14 su 16, 88%
   // - Alfa: 30 su 36, 83%

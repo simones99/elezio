@@ -146,7 +146,7 @@ Senza toccare il bundle, che resta identico alla release (`sito/tests/quiz-bundl
 - le righe sono in ordine di affinità, non di punti, sia nel risultato sia nel confronto, che legge lo stesso getter;
 - una riga con massimo zero (tace su tutte le affermazioni a cui chi fa il quiz ha risposto) ha affinità 0 e va in fondo, mai `NaN`.
 
-`hotUpdate` sostituisce tutto l'oggetto `getters` del modulo e anche `namespaced`, per questo lo script li ripassa tutti; i componenti già montati si aggiornano. Senza la riga che tace il risultato è quello di Open Election Compass. Il calcolo è provato in `sito/tests/quiz-massimo.spec.ts`, il quiz nel browser, con la CSP di `/quiz/`, in `sito/tests/quiz-righe-che-tacciono.spec.ts`.
+`hotUpdate` sostituisce tutto l'oggetto `getters` del modulo e anche `namespaced`, per questo lo script li ripassa tutti. Lo script parte dopo il bundle, che monta il quiz subito: i componenti leggono il getter nuovo quando calcolano il risultato, e il test nel browser lo conferma. Non è provato il caso di un risultato già calcolato prima di `hotUpdate`, che con lo script al caricamento non capita. Senza la riga che tace il risultato è quello di Open Election Compass. Il calcolo è provato in `sito/tests/quiz-massimo.spec.ts`, il quiz nel browser, con la CSP di `/quiz/`, in `sito/tests/quiz-righe-che-tacciono.spec.ts`.
 
 Il massimo zero si raggiunge solo se una riga risponde a non più di un quarto delle affermazioni, perché Open Election Compass non lascia saltarne di più: con 12 affermazioni e una riga che risponde a 3, chi salta proprio quelle 3. Open Election Compass mostra allora la riga in fondo con «0%» e la barra vuota, come un disaccordo pieno. Cosa mostrare al suo posto lo decide il maintainer in #108.
 
@@ -372,4 +372,4 @@ Con le bozze di oggi le affermazioni che rispettano ADR 0007 così com'è sono m
 
 ## Piano di riserva
 
-Se i dati 2022 non danno almeno 20 affermazioni con risposta di tutti i partiti del quiz, si valuta una patch del bundle che tolga dal massimo di un partito le affermazioni a cui non risponde (ADR 0007, opzioni considerate).
+Se i dati 2022 non danno almeno 20 affermazioni con risposta di tutti i partiti del quiz, si toglie dal massimo di un partito le affermazioni a cui non risponde (ADR 0007, opzioni considerate). La prova di #108 lo fa senza patch del bundle: vedi [Affinità sul massimo della riga](#affinita-sul-massimo-della-riga). Se il maintainer la adotta, ADR 0007 e il testo di /metodologia/ («usato senza modifiche») vanno aggiornati con #109.

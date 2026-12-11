@@ -6,9 +6,13 @@
 // (`__vue_app__`, `config.globalProperties.$store`), API pubbliche di Vue 3 e
 // Vuex 4. `store.hotUpdate` sostituisce tutto l'oggetto `getters` del modulo e
 // anche `namespaced`: per questo si ripassano `namespaced` e gli altri tre
-// getter del modulo, copiati dal sorgente della 2.0.0-alpha.5. Dopo
-// `hotUpdate` Vuex ricalcola i componenti già montati.
-import { risultati, type Algoritmo, type Tesi } from './massimo';
+// getter del modulo, copiati dal sorgente della 2.0.0-alpha.5. Lo script
+// parte dopo il bundle, che monta il quiz in modo sincrono: i componenti sono
+// già montati, e quando calcolano il risultato leggono il getter nuovo
+// (tests/quiz-righe-che-tacciono.spec.ts). Non è provato il caso di un
+// risultato già calcolato prima di `hotUpdate`, che con lo script al
+// caricamento della pagina non capita.
+import { risultati, type Affermazione, type Algoritmo } from './massimo';
 
 interface Riga {
   alias: string;
@@ -42,7 +46,7 @@ export function installaMassimoPerRiga(store: Store) {
           selectedParties: (s: StatoPartiti) => s.parties.filter((p) => p.selected),
           chosen: (s: StatoPartiti) => s.chosen,
           results: (_s: StatoPartiti, g: { selectedParties: Riga[] }, _rs: unknown, rg: Record<string, unknown>) =>
-            risultati(g.selectedParties, rg['theses/theses'] as Tesi[], rg['algorithm/algorithm'] as Algoritmo),
+            risultati(g.selectedParties, rg['theses/theses'] as Affermazione[], rg['algorithm/algorithm'] as Algoritmo),
         },
       },
     },

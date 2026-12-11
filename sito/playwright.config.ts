@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { CONTENUTI_RIGHE_CHE_TACCIONO } from './tests/righe-che-tacciono.mjs';
 
 // Il test di fumo gira sul sito costruito dai contenuti di prova
 // (tests/contenuti-prova), non da quelli veri: serve una scheda verificata,
@@ -49,7 +50,7 @@ export default defineConfig({
     },
     {
       command: `node tests/righe-che-tacciono.mjs && pnpm astro build && pnpm astro preview --port ${portaRigheCheTacciono} --ignore-lock`,
-      env: { ELEZIO_CONTENUTI: 'tests/contenuti-quiz-righe-che-tacciono', ELEZIO_PROVA_RIGHE_CHE_TACCIONO: '1' },
+      env: { ELEZIO_CONTENUTI: CONTENUTI_RIGHE_CHE_TACCIONO, ELEZIO_PROVA_RIGHE_CHE_TACCIONO: '1' },
       url: `http://localhost:${portaRigheCheTacciono}/`,
       reuseExistingServer: !process.env['CI'],
       timeout: 120_000,
