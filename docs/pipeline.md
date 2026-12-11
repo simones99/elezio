@@ -1,6 +1,6 @@
 # Pipeline: dal documento fonte alle schede verificate
 
-Ultimo aggiornamento: 7 dicembre 2026 (costo dell'OCR 2022 sommato dai log, #54; prima, 1 dicembre 2026: il difetto della citazione non trovata dice dove si stacca dal testo, #101; prima, controlli sulla sintesi e sulle citazioni sovrapposte in più temi, #92). Decisioni di fondo in [ADR 0005](adr/0005-pipeline-da-programma-a-schede.md); termini in [GLOSSARY.md](../GLOSSARY.md); schema dei file in [schema-scheda.md](schema-scheda.md). Questo file è la vista operativa e cambia a ogni run: modelli, prompt, comandi, costi, checklist. Deciso nel ticket [Pipeline da programma a schede verificate](https://github.com/simones99/elezio/issues/9).
+Ultimo aggiornamento: 11 dicembre 2026 (titoli maiuscoli di una sola parola nei PDF con testo nativo, #115; prima, 7 dicembre 2026: costo dell'OCR 2022 sommato dai log, #54; prima, 1 dicembre 2026: il difetto della citazione non trovata dice dove si stacca dal testo, #101; prima, controlli sulla sintesi e sulle citazioni sovrapposte in più temi, #92). Decisioni di fondo in [ADR 0005](adr/0005-pipeline-da-programma-a-schede.md); termini in [GLOSSARY.md](../GLOSSARY.md); schema dei file in [schema-scheda.md](schema-scheda.md). Questo file è la vista operativa e cambia a ogni run: modelli, prompt, comandi, costi, checklist. Deciso nel ticket [Pipeline da programma a schede verificate](https://github.com/simones99/elezio/issues/9).
 
 ## Passi
 
