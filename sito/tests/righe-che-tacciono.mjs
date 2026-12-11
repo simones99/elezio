@@ -5,7 +5,9 @@
 //
 // - Beta tace su 10 affermazioni, tutte tra quelle su cui era in disaccordo;
 // - Gamma e Delta rispondono solo alle 6 di AFFERMAZIONI_DI_GAMMA_E_DELTA (5 accordi,
-//   1 disaccordo), un quarto delle 24 come ammette #65, e tacciono sulle altre.
+//   1 disaccordo), e tacciono sulle altre. Sono esattamente un quarto delle 24,
+//   sotto la regola «più di un quarto» di #109: apposta, perché chi fa il quiz
+//   possa saltarle tutte e il test provi la rete del massimo zero.
 //
 // La build le fa entrare nel quiz con ELEZIO_PROVA_RIGHE_CHE_TACCIONO=1.
 import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
