@@ -140,3 +140,110 @@ def test_con_i_titoli_a_corpo_maggiore_il_cambio_pagina_chiude_paragrafo_e_titol
         (lavoratori, "RIFORMA DEGLI AMMORTIZZATORI SOCIALI IN SENSO UNIVERSALE Anche per autonomi, partite Iva, "
                      "liberi professionisti e per le nuove tipologie di lavoro"),
     ]
+
+
+# Azione-IV 2022, fine di p18 e inizio di p19 (#115): titoli in maiuscolo allo
+# stesso corpo del testo, e alcuni sono una parola sola.
+C = 11.04
+AZIONE_PAGINE_18_19 = [
+    Riga(18, "ECONOMIA CIRCOLARE", x1=330, top=72, corpo=C),
+    Riga(18, "▪ Approvazione di una nuova legge sulle detenute madri: mai più bambini in carcere.", x1=434, top=192, corpo=C),
+    Riga(19, "SANITÀ", x1=318, top=72, corpo=C),
+    Riga(19, "La pandemia COVID-19 ha reso evidente come la vulnerabilità di un sistema sanitario possa avere profonde", x1=538, top=94, corpo=C),
+    Riga(19, "ripercussioni, sia sulla salute degli individui ma anche sulla crescita economica e sociale.", x1=480, top=108, corpo=C),
+]
+
+
+def test_con_i_titoli_a_corpo_testo_un_titolo_di_una_parola_apre_la_sua_sezione():
+    passaggi = segmenta(AZIONE_PAGINE_18_19, "azione")
+
+    assert [(p.sezione, p.testo) for p in passaggi][-1] == (
+        "SANITÀ",
+        "La pandemia COVID-19 ha reso evidente come la vulnerabilità di un sistema sanitario possa avere profonde "
+        "ripercussioni, sia sulla salute degli individui ma anche sulla crescita economica e sociale.")
+
+
+# Azione-IV 2022, p15: un titolo di una parola, poi un titoletto numerato. Il
+# titoletto resta nel testo della sezione, come la voce di indice di p3.
+AZIONE_PAGINA_15 = [
+    Riga(3, "LAVORO ........................................................................ 12", x1=538, top=157, corpo=C),
+    Riga(15, "FISCO", x1=314, top=72, corpo=C),
+    Riga(15, "Famiglie e imprese hanno bisogno un fisco più leggero e più semplice. Adatto a questo secolo, e non a quello", x1=538, top=162, corpo=C),
+    Riga(15, "precedente.", x1=107, top=176, corpo=C),
+    Riga(15, "1. IRPEF", x1=104, top=198, corpo=C),
+    Riga(15, "Il “manuale di istruzioni” della principale imposta italiana consta di 341 pagine.", x1=480, top=215, corpo=C),
+]
+
+
+def test_una_voce_di_indice_o_un_titoletto_numerato_di_una_parola_non_sono_titoli():
+    passaggi = segmenta(AZIONE_PAGINA_15, "azione")
+
+    assert [p.sezione for p in passaggi] == ["", "FISCO", "FISCO"]
+    assert passaggi[0].testo.startswith("LAVORO ....")
+
+
+# Futuro Nazionale, p102: un titolo su due righe, la seconda di una parola.
+FN_PAGINA_102 = [
+    Riga(102, "REDDITO AGRICOLO, BUROCRAZIA, GIOVANI E RINASCITA DELLE AREE", x1=493, top=392, corpo=12.0),
+    Riga(102, "RURALI", x1=97, top=407, corpo=12.0),
+    Riga(102, "La priorità assoluta della politica agricola deve essere la redditività delle imprese.", x1=480, top=429, corpo=12.0),
+]
+
+
+def test_una_parola_che_continua_un_titolo_resta_nel_titolo():
+    passaggi = segmenta(FN_PAGINA_102, "fn")
+
+    assert [p.sezione for p in passaggi] == [
+        "REDDITO AGRICOLO, BUROCRAZIA, GIOVANI E RINASCITA DELLE AREE RURALI"]
+
+
+# Una sigla andata a capo da sola alla fine di una voce non è un titolo (#118).
+SIGLA_A_CAPO = [
+    Riga(12, "LAVORO", x1=318, top=72, corpo=C),
+    Riga(12, "▪ Rafforzamento dei fondi destinati alle politiche attive previsti dal", x1=538, top=94, corpo=C),
+    Riga(12, "PNRR", x1=110, top=108, corpo=C),
+    Riga(12, "▪ Riforma dei centri per l’impiego.", x1=300, top=126, corpo=C),
+]
+
+
+def test_una_sigla_a_capo_dentro_una_frase_non_apre_una_sezione():
+    passaggi = segmenta(SIGLA_A_CAPO, "azione")
+
+    assert {p.sezione for p in passaggi} == {"LAVORO"}
+    assert "previsti dal PNRR" in passaggi[0].testo
+
+
+# Dopo un titolo di una parola, l'indice e un titoletto numerato non continuano il titolo (#118).
+INDICE_DOPO_TITOLO = [
+    Riga(3, "INDICE", x1=318, top=72, corpo=C),
+    Riga(3, "ECONOMIA ........................................................ 5", x1=538, top=94, corpo=C),
+    Riga(3, "LAVORO .......................................................... 12", x1=538, top=108, corpo=C),
+    Riga(15, "FISCO", x1=314, top=72, corpo=C),
+    Riga(15, "1. IRPEF", x1=104, top=90, corpo=C),
+    Riga(15, "Il “manuale di istruzioni” della principale imposta italiana consta di 341 pagine.", x1=480, top=108, corpo=C),
+]
+
+
+def test_indice_e_titoletti_numerati_non_continuano_un_titolo_di_una_parola():
+    passaggi = segmenta(INDICE_DOPO_TITOLO, "azione")
+
+    assert [p.sezione for p in passaggi] == ["INDICE", "FISCO"]
+    assert passaggi[1].testo.startswith("1. IRPEF")
+
+
+# Azione-IV 2022, p3-4: le voci del sommario, anche di più parole, non sono titoli;
+# il titolo vero è a p4.
+AZIONE_SOMMARIO = [
+    Riga(3, "Sommario", x1=322, top=72, corpo=C),
+    Riga(3, "PRODUTTIVITÀ E CRESCITA ............................................ 4", x1=538, top=104, corpo=C),
+    Riga(3, "CRESCITA DEL MEZZOGIORNO ........................................... 6", x1=538, top=121, corpo=C),
+    Riga(4, "PRODUTTIVITÀ E CRESCITA", x1=360, top=72, corpo=C),
+    Riga(4, "Il Piano 4.0 ha dato buoni risultati.", x1=300, top=94, corpo=C),
+]
+
+
+def test_le_voci_del_sommario_non_sono_titoli():
+    passaggi = segmenta(AZIONE_SOMMARIO, "azione")
+
+    assert [p.sezione for p in passaggi] == ["", "PRODUTTIVITÀ E CRESCITA"]
+    assert passaggi[1].testo == "Il Piano 4.0 ha dato buoni risultati."
