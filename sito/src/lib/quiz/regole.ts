@@ -11,10 +11,9 @@ export interface RegoleQuiz {
   minimoAffermazioni: number;
   /**
    * Un'affermazione entra solo se tutti i partiti del quiz rispondono.
-   * Open Election Compass 2.0.0-alpha.5, senza modifiche, conta una risposta
-   * mancante (`skip`) come zero punti su un massimo pieno, cioè come un
-   * disaccordo: con `false` le risposte mancanti diventano `skip`, e va
-   * insieme alla patch del bundle del piano di riserva, mai da sola.
+   * Con `false` le risposte mancanti diventano `skip`, e l'affinità della
+   * riga si calcola sul suo massimo (installa-massimo.ts, #108) invece che
+   * come un disaccordo. Le regole per le righe che tacciono sono in #109.
    */
   ogniPartitoDeveRispondere: boolean;
 }

@@ -40,6 +40,12 @@ const descrizione = 'Confronta le tue risposte con i programmi depositati dai pa
         <script is:inline type="application/json" id="config" set:html={jsonPerScriptInline(q.configurazione)} />
         <script is:inline type="application/json" id={ID_LINGUA_ITALIANA} set:html={jsonPerScriptInline(LINGUA_ITALIANA)} />
         <script is:inline src={`/vendor/open-election-compass-${VERSIONE_OEC}.umd.min.js`} />
+        <script>
+          // Modulo: parte dopo il bundle, che monta il quiz appena caricato (#108).
+          import { installaMassimoPerRiga, storeDelQuiz } from '../../lib/quiz/installa-massimo';
+
+          installaMassimoPerRiga(storeDelQuiz(document.getElementById('open-election-compass')));
+        </script>
       </body>
     </html>
   ) : (

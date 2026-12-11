@@ -11,6 +11,9 @@ const portaRevisione = 4330;
 // tests/quiz.spec.ts. Astro tiene un solo `astro preview` per progetto:
 // questo secondo parte con --ignore-lock, accanto al primo.
 const portaQuiz = 4331;
+// Prova di #108: sito costruito da tests/contenuti-quiz con righe che tacciono,
+// generato da tests/righe-che-tacciono.mjs, usato da tests/quiz-righe-che-tacciono.spec.ts.
+const portaRigheCheTacciono = 4332;
 const contenuti = 'tests/contenuti-prova';
 
 export default defineConfig({
@@ -41,6 +44,13 @@ export default defineConfig({
       command: `pnpm astro build && pnpm astro preview --port ${portaQuiz} --ignore-lock`,
       env: { ELEZIO_CONTENUTI: 'tests/contenuti-quiz' },
       url: `http://localhost:${portaQuiz}/`,
+      reuseExistingServer: !process.env['CI'],
+      timeout: 120_000,
+    },
+    {
+      command: `node tests/righe-che-tacciono.mjs && pnpm astro build && pnpm astro preview --port ${portaRigheCheTacciono} --ignore-lock`,
+      env: { ELEZIO_CONTENUTI: 'tests/contenuti-quiz-righe-che-tacciono', ELEZIO_PROVA_RIGHE_CHE_TACCIONO: '1' },
+      url: `http://localhost:${portaRigheCheTacciono}/`,
       reuseExistingServer: !process.env['CI'],
       timeout: 120_000,
     },
