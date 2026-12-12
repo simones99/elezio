@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { distDiUnaBuild } from './aiuti';
 
 // Le affermazioni di prova (tests/contenuti-quiz) non entrano nella build di
 // produzione, che legge solo ../contenuti. Con i contenuti veri di oggi il quiz
@@ -11,9 +11,8 @@ import { join } from 'node:path';
 
 test('la build sui contenuti veri ha il quiz sospeso e nessuna affermazione di prova', () => {
   test.setTimeout(180_000);
-  const cartella = mkdtempSync(join(tmpdir(), 'elezio-produzione-'));
+  const dist = distDiUnaBuild();
   try {
-    const dist = join(cartella, 'dist');
     const ambiente = { ...process.env };
     delete ambiente['ELEZIO_CONTENUTI'];
     const build = spawnSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--outDir', dist], {
@@ -39,6 +38,6 @@ test('la build sui contenuti veri ha il quiz sospeso e nessuna affermazione di p
       expect(testo, `${f} contiene un partito di prova`).not.toMatch(/Partito (Alfa|Beta|Gamma|Delta|Epsilon) di prova/);
     }
   } finally {
-    rmSync(cartella, { recursive: true, force: true });
+    rmSync(dist, { recursive: true, force: true });
   }
 });
