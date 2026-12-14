@@ -57,7 +57,7 @@ Risultato: checklist di prontezza del playbook tutta spuntata.
 - Pubblicazione solo dalle copie depositate al Ministero; la pipeline gira su ogni programma appena compare.
 - Revisione per tema nell'ordine di `contenuti/temi.yaml`, una PR per tema con schede e 2 affermazioni del quiz, 15 ore a settimana da T-32 a T-15.
 - Le schede 2022 restano visibili come storia; un tema non ancora aggiornato mostra le 2022 con l'avviso.
-- Lancio pubblico all'accensione del quiz 2027 (20 affermazioni, circa T-20): post, contatto con qualche giornalista o docente, misurazione dei quiz completati.
+- Lancio pubblico all'accensione del quiz 2027 (10 affermazioni, circa T-20): post, contatto con qualche giornalista o docente, misurazione dei quiz completati.
 - Temi pubblicati fino a T-2, congelamento da T-1.
 
 Se il voto viene anticipato, l'esecuzione parte al decreto di scioglimento dal punto della checklist in cui si è.
