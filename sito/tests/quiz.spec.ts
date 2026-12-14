@@ -137,7 +137,7 @@ test.describe('con JavaScript', () => {
   });
 });
 
-// La CSP di docs/stack.md (codice di GoatCounter ancora finto). Open Election
+// Le CSP di public/_headers (aiuti.ts), quelle che vanno online. Open Election
 // Compass 2.0.0-alpha.5 compila nel browser il template di Vue e i messaggi di
 // vue-i18n con `new Function`: senza 'unsafe-eval' non parte, e senza patch del
 // bundle non si evita. Per questo /quiz/ ha una CSP sua (docs/stack.md).
@@ -148,6 +148,10 @@ test.describe('con la CSP', () => {
   async function conCsp(page: Page, csp: string) {
     const errori: string[] = [];
     page.on('pageerror', (e) => errori.push(e.message));
+    // una risorsa bloccata dalla CSP non lancia errori: lo dice solo la console
+    page.on('console', (m) => {
+      if (/Content Security Policy/i.test(m.text())) errori.push(m.text());
+    });
     await page.route('**/quiz/', async (r) => {
       const risposta = await r.fetch();
       await r.fulfill({ response: risposta, headers: { ...risposta.headers(), 'content-security-policy': csp } });

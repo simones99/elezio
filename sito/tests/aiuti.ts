@@ -1,17 +1,40 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 
 // Controlli comuni alle pagine, come in smoke.spec.ts.
 
-/** La CSP del sito, come in docs/stack.md. */
-export const CSP_DEL_SITO =
-  "default-src 'self'; script-src 'self' https://gc.zgo.at; img-src 'self' https://codice.goatcounter.com; " +
-  "connect-src 'self' https://codice.goatcounter.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'";
+/**
+ * Le regole di public/_headers, il file che Cloudflare Pages applica al sito
+ * online (#40): percorso → righe degli header, commenti esclusi.
+ */
+export function regoleDegliHeader(): Map<string, string[]> {
+  const regole = new Map<string, string[]>();
+  let percorso = '';
+  for (const riga of readFileSync('public/_headers', 'utf8').split(/\r?\n/)) {
+    if (!riga.trim() || riga.trimStart().startsWith('#')) continue;
+    if (/^\S/.test(riga)) regole.set((percorso = riga.trim()), []);
+    else regole.get(percorso)?.push(riga.trim());
+  }
+  return regole;
+}
+
+/** La CSP che _headers dà a una regola, per esempio `/*` o `/quiz/*`. */
+export function cspDi(percorso: string): string {
+  const prefisso = 'Content-Security-Policy:';
+  const riga = regoleDegliHeader()
+    .get(percorso)
+    ?.find((r) => r.startsWith(prefisso));
+  if (!riga) throw new Error(`nessuna Content-Security-Policy per ${percorso} in public/_headers`);
+  return riga.slice(prefisso.length).trim();
+}
+
+/** La CSP del sito, letta da _headers: i test provano quella che va online. */
+export const CSP_DEL_SITO = cspDi('/*');
 /** La CSP di /quiz/: in più solo 'unsafe-eval', per vue-i18n. Niente 'unsafe-inline'. */
-export const CSP_DEL_QUIZ = CSP_DEL_SITO.replace("script-src 'self'", "script-src 'self' 'unsafe-eval'");
+export const CSP_DEL_QUIZ = cspDi('/quiz/*');
 
 export async function senzaScorrimentoOrizzontale(page: Page) {
   const { larghezza, visibile } = await page.evaluate(() => ({
