@@ -65,6 +65,14 @@ jobs:
       # Sui contenuti veri: uno schema violato in contenuti/ ferma la build.
       - name: astro build
         run: pnpm astro build
+      # La stessa build che fa Cloudflare Pages in produzione: con un segnaposto
+      # (DaCompilare) si ferma. Senza questo passo una PR con un segnaposto si
+      # unisce, e da lì ogni deploy di produzione fallisce mentre il sito resta
+      # alla versione precedente. L'anteprima della PR lo mostra comunque.
+      - name: build di produzione, senza segnaposti
+        run: pnpm astro build
+        env:
+          ELEZIO_PRODUZIONE: '1'
       - name: Link interni
         uses: lycheeverse/lychee-action@v2
         with:
