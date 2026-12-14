@@ -40,8 +40,6 @@ export default defineConfig({
       __ORDINE_TEMI__: JSON.stringify(ordineDeiTemi(contenuti)),
       __CREDITI__: JSON.stringify(creditiDelRepository()),
       __CORREZIONI__: JSON.stringify(registroDeiContenuti(contenuti)),
-      // Solo sui contenuti di prova: righe del quiz che tacciono, per #108 (src/lib/quiz/dati.ts).
-      __PROVA_RIGHE_CHE_TACCIONO__: JSON.stringify(prova && process.env['ELEZIO_PROVA_RIGHE_CHE_TACCIONO'] === '1'),
     },
   },
 });

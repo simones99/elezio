@@ -6,7 +6,7 @@ import { distDiUnaBuild } from './aiuti';
 
 // Le affermazioni di prova (tests/contenuti-quiz) non entrano nella build di
 // produzione, che legge solo ../contenuti. Con i contenuti veri di oggi il quiz
-// 2022 ha meno di 20 affermazioni pubblicabili: /quiz/ è sospeso e non carica
+// 2022 ha meno di 10 affermazioni pubblicabili: /quiz/ è sospeso e non carica
 // Open Election Compass.
 
 test('la build sui contenuti veri ha il quiz sospeso e nessuna affermazione di prova', () => {

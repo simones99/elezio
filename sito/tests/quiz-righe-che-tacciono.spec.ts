@@ -4,10 +4,11 @@ import { join } from 'node:path';
 import { CSP_DEL_QUIZ } from './aiuti';
 import { AFFERMAZIONI_DI_GAMMA_E_DELTA } from './righe-che-tacciono.mjs';
 
-// Prova di #108: con Open Election Compass invariato (quiz-bundle.spec.ts),
-// l'affinità di una riga che tace su qualche affermazione si calcola sul
-// massimo della riga, con il getter `parties/results` sostituito da
-// src/lib/quiz/installa-massimo.ts.
+// Righe del quiz che tacciono (ADR 0008, #108, #109): con Open Election Compass
+// invariato (quiz-bundle.spec.ts), l'affinità di una riga che tace su qualche
+// affermazione si calcola sul massimo della riga, con il getter
+// `parties/results` sostituito da src/lib/quiz/installa-massimo.ts; la riga che
+// tace ha il badge «non ne parla» e una frase fissa.
 //
 // Il terzo server di playwright.config.ts costruisce il sito dai contenuti di
 // tests/righe-che-tacciono.mjs: Beta tace su 10 affermazioni, Gamma e Delta
@@ -95,5 +96,26 @@ test('una riga che tace su tutte le affermazioni a cui si è risposto va in fond
   const sezioni = page.locator('[data-section="match"], [data-section^="compare-thesis-"]');
   expect(await sezioni.count()).toBeGreaterThan(1);
   for (const testo of await sezioni.allTextContents()) expect(testo).not.toContain('NaN');
+  expect(errori).toEqual([]);
+});
+
+test('una riga che tace ha «non ne parla» e la frase fissa nel confronto, e la descrizione conta le risposte', async ({ page }) => {
+  const errori = await apriIlQuiz(page);
+  await rispondi(page);
+
+  // La descrizione delle righe si legge nel risultato: Beta tace su 10
+  // affermazioni, Gamma e Delta su 18.
+  const risultato = page.locator('[data-section="match"]');
+  await expect(risultato).toContainText('Programma depositato per le politiche 2022. Risponde a 24 affermazioni su 24.');
+  await expect(risultato).toContainText('Programma depositato per le politiche 2022. Risponde a 14 affermazioni su 24.');
+  await expect(risultato).toContainText('Accordo di coalizione depositato per le politiche 2022. Risponde a 6 affermazioni su 24.');
+
+  // Sull'affermazione 2 tacciono Beta e Delta-Gamma, Alfa risponde con la citazione.
+  const seconda = page.locator('[data-section="compare-thesis-1"]');
+  await expect(seconda).toContainText('Il documento di Partito Beta di prova non parla di questa proposta.');
+  await expect(seconda).toContainText('Il documento di Delta, Gamma non parla di questa proposta.');
+  await expect(seconda).toContainText('«Proposta di prova numero 2 del partito Alfa');
+  expect((await seconda.textContent())?.match(/non ne parla/g)).toHaveLength(2);
+  await expect(seconda).not.toContainText('sconosciuto');
   expect(errori).toEqual([]);
 });

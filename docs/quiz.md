@@ -1,6 +1,6 @@
 # Quiz: affermazioni, risposte dei partiti, configurazione di Open Election Compass
 
-Ultimo aggiornamento: 11 dicembre 2026 (affinità sul massimo della riga, #108). Prima: 7 dicembre 2026, quiz costruito su affermazioni di prova (#50). Decisioni di fondo in [ADR 0007](adr/0007-modello-del-quiz.md); termini in [GLOSSARY.md](../GLOSSARY.md); deciso nel ticket [Modello del quiz di orientamento](https://github.com/simones99/elezio/issues/8), con il passaggio al quiz 2027 deciso nel ticket [Playbook Fase 2](https://github.com/simones99/elezio/issues/12). Questo file è la vista operativa e cambia più spesso dell'ADR.
+Ultimo aggiornamento: 14 dicembre 2026 (righe del quiz che tacciono, regole e testi, #109). Prima: 11 dicembre 2026, affinità sul massimo della riga (#108); 7 dicembre 2026, quiz costruito su affermazioni di prova (#50). Decisioni di fondo in [ADR 0007](adr/0007-modello-del-quiz.md) e [ADR 0008](adr/0008-righe-del-quiz-che-tacciono.md), che lo supera in parte; termini in [GLOSSARY.md](../GLOSSARY.md); deciso nel ticket [Modello del quiz di orientamento](https://github.com/simones99/elezio/issues/8), con il passaggio al quiz 2027 deciso nel ticket [Playbook Fase 2](https://github.com/simones99/elezio/issues/12). Questo file è la vista operativa e cambia più spesso dell'ADR.
 
 ## Layout dei file
 
@@ -19,7 +19,7 @@ Esempio: `contenuti/quiz/2022/salario-minimo.yaml`. Lo slug dell'affermazione è
 | `sotto_questione` | sì | stringa | Una delle `sotto_questioni` del tema, scritta identica. |
 | `ordine` | sì | intero da 1 | Posizione nel quiz. Unico nell'elezione. |
 | `testo` | sì | stringa | L'affermazione. Al massimo 20 parole; senza i caratteri `[ ] < > { } @ \|` (sintassi di Open Election Compass e di vue-i18n). |
-| `risposte` | sì | mappa | Chiave: slug del partito. Valore: risposta del partito, vedi sotto. |
+| `risposte` | sì | mappa | Chiave: slug del partito, una per ogni partito del quiz. Valore: risposta del partito, vedi sotto. Una chiave che manca tiene l'affermazione fuori dal quiz. |
 | `stato` | sì | `bozza` \| `verificata` \| `contestata` | Come per le schede. |
 | `verificata_il` | se stato ≠ bozza | data ISO | |
 | `revisore` | se stato ≠ bozza | stringa | Handle GitHub. |
@@ -30,8 +30,8 @@ Esempio: `contenuti/quiz/2022/salario-minimo.yaml`. Lo slug dell'affermazione è
 
 | Campo | Obbligatorio | Note |
 | --- | --- | --- |
-| `risposta` | sì | `accordo` \| `disaccordo`. Non esiste il neutro per i partiti. |
-| `citazione` | sì | `id` di una citazione nella scheda `schede/<elezione>/<partito>/<tema>.md`, dove elezione e tema sono quelli dell'affermazione. |
+| `risposta` | sì | `accordo` \| `disaccordo` \| `assente`. Non esiste il neutro per i partiti. `assente` vuol dire che il documento del partito non parla della proposta: lo scrive il revisore dopo averla cercata nel documento fonte (ADR 0008). Una posizione condizionata non è mai `assente`: l'affermazione si riformula o si scarta. |
+| `citazione` | con `accordo` o `disaccordo` | `id` di una citazione nella scheda `schede/<elezione>/<partito>/<tema>.md`, dove elezione e tema sono quelli dell'affermazione. Con `assente` non c'è. |
 
 Esempio:
 
@@ -48,6 +48,8 @@ risposte:
   azione:
     risposta: disaccordo
     citazione: contrattazione-collettiva
+  fdi:
+    risposta: assente
   # ... un elemento per ogni partito del quiz
 stato: verificata
 verificata_il: 2027-01-20
@@ -60,25 +62,25 @@ Il testo della citazione non si ripete qui: vive solo nella scheda. Le citazioni
 ## Partiti del quiz e raggruppamenti (derivati in build)
 
 - **Partiti del quiz**: i partiti in perimetro che hanno almeno una fonte di tipo `programma`, `programma_esteso` o `accordo_coalizione` con l'elezione del quiz. Nel 2022 sono 9, senza Futuro Nazionale (solo documento programmatico).
-- **Raggruppamento**: due partiti stanno nello stesso raggruppamento se, su tutte le affermazioni pubblicate, danno la stessa risposta e citano la stessa fonte, condivisa da entrambi. La relazione è transitiva. Nel 2022 formano un raggruppamento Fratelli d'Italia, Lega e Forza Italia (accordo di coalizione) e Azione e Italia Viva (programma unico della lista), quindi il quiz 2022 ha 6 righe: PD, M5S, AVS, +Europa, Azione-IV, FdI-Lega-FI. Nessun file lo dichiara: se un partito cambia una sola risposta o fonte, il raggruppamento si scioglie da solo.
+- **Raggruppamento**: due partiti stanno nello stesso raggruppamento se, su tutte le affermazioni pubblicate, danno la stessa risposta e citano la stessa fonte, condivisa da entrambi; tacere entrambi (`assente`) conta come risposta uguale. La relazione è transitiva. Nel 2022 formano un raggruppamento Fratelli d'Italia, Lega e Forza Italia (accordo di coalizione) e Azione e Italia Viva (programma unico della lista), quindi il quiz 2022 ha 6 righe: PD, M5S, AVS, +Europa, Azione-IV, FdI-Lega-FI. Nessun file lo dichiara: se un partito cambia una sola risposta o fonte, il raggruppamento si scioglie da solo.
 
 ## Regole di pubblicazione (applicate dall'endpoint Astro)
 
 Un'affermazione entra nel JSON del quiz solo se:
 
 1. è `verificata`;
-2. ha una risposta per ogni partito del quiz;
-3. ogni scheda citata è `verificata` e contiene la citazione con quell'`id`.
+2. ha una voce per ogni partito del quiz, anche `assente`;
+3. ogni scheda citata da una risposta `accordo` o `disaccordo` è `verificata` e contiene la citazione con quell'`id`. La scheda di un partito che tace non conta.
 
-Un'affermazione `contestata`, o che cita una scheda `contestata`, resta fuori finché la segnalazione non si chiude. Se le affermazioni pubblicabili sono meno di 20, `/quiz/` non carica Open Election Compass e mostra un avviso di sospensione. Sul sito c'è solo il quiz dell'elezione più recente che ha almeno 20 affermazioni pubblicabili.
+Una chiave che manca non è silenzio: l'affermazione resta fuori finché il partito non ha una voce, senza errori di `pipeline verifica`. È il caso di un partito il cui programma arriva tardi ([Passaggio al quiz 2027](#passaggio-al-quiz-2027)). Un'affermazione `contestata`, o che cita una scheda `contestata`, resta fuori finché la segnalazione non si chiude. Se le affermazioni pubblicabili sono meno di 10, `/quiz/` non carica Open Election Compass e mostra un avviso di sospensione. Sul sito c'è solo il quiz dell'elezione più recente che ha almeno 10 affermazioni pubblicabili.
 
-La soglia di 20 e la regola 2 stanno in un punto solo, `sito/src/lib/quiz/regole.ts` (`REGOLE_QUIZ`): è il file che cambia se si sceglie il [piano di riserva](#piano-di-riserva). Con `ogniPartitoDeveRispondere: false` una risposta mancante diventa `skip`: Open Election Compass da solo la conterebbe zero punti su un massimo pieno, ma il sito calcola l'affinità sul massimo della riga ([Affinità sul massimo della riga](#affinità-sul-massimo-della-riga), #108). Le regole per le righe che tacciono sono in #109; fino ad allora il valore resta `true`. Le soglie dei criteri di formulazione (accordi e disaccordi per riga, affermazioni unanimi) stanno invece in testa a `pipeline/elezio_pipeline/quiz.py`.
+La soglia di 10 sta in un punto solo, `sito/src/lib/quiz/regole.ts` (`REGOLE_QUIZ`); le regole 1-3 in `sito/src/lib/quiz/genera.ts`. Le soglie dei criteri di formulazione (righe che rispondono, unanimità, risposte per riga, affermazioni per tema) stanno invece in testa a `pipeline/elezio_pipeline/quiz.py`.
 
 ### Passaggio al quiz 2027
 
-Il quiz 2027 si costruisce tema per tema: le 2 affermazioni di un tema, con le risposte dei partiti, stanno nella stessa PR delle schede 2027 di quel tema e si pubblicano con il suo merge. `ordine` si riassegna a ogni PR, così resta senza buchi e senza due temi uguali di seguito. Il quiz 2027 si accende alla ventesima affermazione pubblicabile, cioè dopo circa 10 temi, e la sua accensione è il lancio pubblico ([playbook-fase-2.md](playbook-fase-2.md)).
+Il quiz 2027 si costruisce tema per tema: le affermazioni di un tema, al massimo 2, con le risposte dei partiti, stanno nella stessa PR delle schede 2027 di quel tema e si pubblicano con il suo merge. `ordine` si riassegna a ogni PR, così resta senza buchi e senza due temi uguali di seguito. Il quiz 2027 si accende alla decima affermazione pubblicabile, cioè dopo circa 5 temi, e la sua accensione è il lancio pubblico ([playbook-fase-2.md](playbook-fase-2.md)).
 
-Fino ad allora resta il quiz 2022, con l'avviso "basato sui programmi 2022, non su quelli di questa elezione", e sparisce dalla home appena esiste un documento fonte 2027. Un partito il cui programma 2027 arriva tardi diventa partito del quiz appena ha la fonte: le affermazioni a cui non risponde ancora escono dal quiz per la regola 2 finché la sua PR non le completa.
+Fino ad allora resta il quiz 2022, con l'avviso "basato sui programmi 2022, non su quelli di questa elezione", e sparisce dalla home appena esiste un documento fonte 2027. Un partito il cui programma 2027 arriva tardi diventa partito del quiz appena ha la fonte: le affermazioni senza la sua voce escono dal quiz per la regola 2 finché la sua PR non le completa, con una risposta o con `assente`.
 
 ## Criteri di formulazione
 
@@ -87,21 +89,23 @@ Pubblicati nella pagina metodologia.
 1. Una sola proposta concreta per affermazione, formulata sullo strumento che cambia (stessa regola dei temi).
 2. Niente aggettivi valutativi, parole cariche, doppie negazioni o "e/o".
 3. Direzione bilanciata: "accordo" non coincide sempre con la stessa area politica.
-4. Discriminazione: nessuna affermazione su cui tutti rispondono uguale; ogni riga del quiz (partito o raggruppamento) ha almeno 6 accordi e 6 disaccordi.
+4. Discriminazione: almeno 3 righe del quiz rispondono a ogni affermazione, e tra chi risponde c'è almeno un accordo e un disaccordo. Ogni riga (partito o raggruppamento) risponde a più di un quarto delle affermazioni verificate e ad almeno 3, con almeno un accordo e un disaccordo (ADR 0008).
 5. Linguaggio da terza media, al massimo 20 parole.
 
-Copertura: 24 affermazioni, 2 per tema, mai due sulla stessa sotto-questione. Ordine fisso con i temi alternati, mai due affermazioni dello stesso tema di seguito. Affermazioni e risposte si scrivono a mano, senza LLM, dopo che le schede del tema sono verificate (dal 2027 nella stessa PR del tema).
+Copertura: al massimo 2 affermazioni per tema, e un tema può non averne; l'introduzione del quiz dice quali temi copre. Due affermazioni sulla stessa sotto-questione sono ammesse se riguardano proposte diverse. Ordine fisso con i temi alternati, mai due affermazioni dello stesso tema di seguito. Affermazioni e risposte si scrivono a mano, senza LLM, dopo che le schede del tema sono verificate (dal 2027 nella stessa PR del tema).
 
 ## Controlli
 
-- **Schema zod** (singolo file): campi, enum, `elezione` uguale alla cartella, `tema` esistente, `testo` senza caratteri riservati e al massimo 20 parole, `risposta` solo `accordo` o `disaccordo`.
+- **Schema zod** (singolo file): campi, enum, `elezione` uguale alla cartella, `tema` esistente, `testo` senza caratteri riservati e al massimo 20 parole, `risposta` solo `accordo` o `disaccordo` con una `citazione`, oppure `assente` senza.
 - **`pipeline verifica`** (incroci tra file):
   - `sotto_questione` appartiene al tema;
-  - ogni `citazione` esiste nella scheda indicata;
+  - ogni `citazione` di una risposta `accordo` o `disaccordo` esiste nella scheda indicata;
   - `ordine` è unico e senza buchi;
-  - non ci sono due affermazioni dello stesso tema di seguito né due sulla stessa sotto-questione;
-  - nessuna affermazione è unanime;
-  - ogni riga ha almeno 6 accordi e 6 disaccordi, cioè tra 6 e 18 accordi con 24 affermazioni. È il controllo automatico dei criteri 3 e 4: verifica l'equilibrio senza classificare i partiti su un asse destra-sinistra, cosa che elezio non fa. Si conta per partito, che dà lo stesso esito che contare per riga perché i partiti di un raggruppamento hanno le stesse risposte, su tutte le affermazioni dell'elezione in qualunque stato;
+  - non ci sono due affermazioni dello stesso tema di seguito, né più di 2 verificate dello stesso tema (una bozza in più è ancora una candidata);
+  - almeno 3 righe del quiz rispondono a ogni affermazione;
+  - nessuna affermazione è unanime tra chi risponde;
+  - ogni riga risponde a più di un quarto delle affermazioni verificate (più di floor(N/4)) e ad almeno 3, con almeno un accordo e un disaccordo. È il controllo automatico dei criteri 3 e 4: verifica l'equilibrio senza classificare i partiti su un asse destra-sinistra, cosa che elezio non fa. Si conta sulle sole affermazioni verificate perché il quiz pubblica solo quelle: con le bozze nel conto una riga potrebbe passare e rispondere, sul quiz pubblicato, a un quarto o meno delle affermazioni. Le righe si derivano come nel sito: partiti con le stesse fonti del quiz e la stessa risposta, `assente` compreso, su ogni affermazione che può entrare nel quiz (verificata e con una voce per ogni partito), così una bozza o un ritardatario non spezzano una riga;
+  - una chiave che manca non è un errore: l'affermazione resta fuori dal quiz (regola 2);
   - ogni partito che risponde è un partito del quiz di quell'elezione (Futuro Nazionale non può rispondere nel 2022).
 
 ## Mappatura sul JSON di Open Election Compass
@@ -114,27 +118,29 @@ Il JSON è generato in build da `sito/src/lib/quiz/genera.ts` (funzioni pure, pr
 | `algorithm` | `"cityblock/approve-neutral-reject"` (default, scritto esplicito) |
 | `title`, `subtitle` | Fissi: "Quiz sui programmi", "Politiche <elezione>". |
 | `introduction.heading`, `.text` | Testo fisso, vedi sotto. |
-| `parties[]` | Una voce per riga del quiz, in ordine alfabetico di `short`. `alias`: slug del partito, oppure slug del raggruppamento (slug dei partiti in ordine alfabetico uniti da `-`). `name`: nome del partito, oppure sigle unite da ", ". `short`: `sigla`, oppure per un raggruppamento sigle unite da `-`; le sigle sono in ordine alfabetico. `description`: una riga di fatto senza giudizi, dal tipo dei documenti citati, es. "Programma depositato per le politiche 2022" o "Accordo di coalizione depositato per le politiche 2022". `logo`: contrassegno del partito. Open Election Compass accetta una voce senza logo, ma la mostra senza contrassegno accanto alle altre: per la parità (DESIGN.md) il contrassegno c'è solo se nessuna riga è un raggruppamento, quindi nel 2022 nessuna riga lo ha. |
+| `parties[]` | Una voce per riga del quiz, in ordine alfabetico di `short`. `alias`: slug del partito, oppure slug del raggruppamento (slug dei partiti in ordine alfabetico uniti da `-`). `name`: nome del partito, oppure sigle unite da ", ". `short`: `sigla`, oppure per un raggruppamento sigle unite da `-`; le sigle sono in ordine alfabetico. `description`: righe di fatto senza giudizi, dal tipo dei documenti citati e dal numero di affermazioni a cui la riga risponde, es. "Programma depositato per le politiche 2022. Risponde a 9 affermazioni su 12." Open Election Compass la mostra nel risultato, sotto l'affinità. `logo`: contrassegno del partito. Open Election Compass accetta una voce senza logo, ma la mostra senza contrassegno accanto alle altre: per la parità (DESIGN.md) il contrassegno c'è solo se nessuna riga è un raggruppamento, quindi nel 2022 nessuna riga lo ha. |
 | `theses[]` | Le affermazioni pubblicabili in ordine di `ordine`. `title`: nome del tema. `statement`: `testo`. |
-| `theses[].positions.<alias>.position` | `accordo` → `approve`, `disaccordo` → `reject`. `neutral` e `skip` non si generano mai. |
+| `theses[].positions.<alias>.position` | `accordo` → `approve`, `disaccordo` → `reject`, `assente` → `skip`, senza `explanation`. `neutral` non si genera mai. Con `skip` il sito toglie l'affermazione dal massimo della riga ([Affinità sul massimo della riga](#affinità-sul-massimo-della-riga)). |
 | `theses[].positions.<alias>.explanation` | «testo della citazione» seguito da tipo breve del documento, elezione e pagina, es. «...» (Accordo di coalizione 2022, p. 12). Per un raggruppamento, se i partiti citano passi diversi della stessa fonte, ci sono tutti. Ogni testo del JSON passa da vue-i18n: il generatore escapa `{ } @ \| % $` con l'interpolazione letterale (`{'@'}`), e lo verificano un test sul generatore e il test Playwright, che legge in pagina una citazione con quei caratteri. Niente link: Open Election Compass mostra testo semplice. |
 | `footer-links[]` | Metodologia, Temi, Crediti, Privacy. |
 | `analysis` | Assente. Modalità `friends` non attivata. |
 
-Ogni partito deve avere una voce sotto ogni affermazione, altrimenti Open Election Compass va in errore: le regole di pubblicazione lo garantiscono.
+Ogni partito deve avere una voce sotto ogni affermazione, altrimenti Open Election Compass va in errore: la regola 2 lo garantisce.
 
 ## Testi
 
-- **Introduzione**: "Il quiz confronta le tue risposte con i programmi depositati per le politiche <elezione>. Per ogni affermazione scegli d'accordo, neutro o in disaccordo, oppure saltala. Non è un consiglio di voto."
+- **Introduzione**: "Il quiz confronta le tue risposte con i programmi depositati per le politiche <elezione>. <temi> Per ogni affermazione scegli d'accordo, neutro o in disaccordo, oppure saltala. Non è un consiglio di voto." <temi> dice quali temi il quiz copre, nell'ordine di `temi.yaml`: "Le affermazioni toccano tutti i 12 temi." oppure "Le affermazioni toccano 10 temi su 12: Fisco e conti pubblici, …. Nessuna affermazione su: Sanità, …." (da confermare).
 - **Titolo dell'introduzione**: "Come funziona" (scelto in #50, da confermare).
-- **Formula**, mostrata nei risultati con `languages[].overwrites`: "2 punti se la tua risposta coincide con quella del partito, 1 se una delle due è neutra, 0 se sono opposte. Le affermazioni che segni come importanti valgono doppio, quelle saltate non contano. L'affinità è la percentuale sul massimo possibile." Sovrascrive `views.home.match.section.explanation`, il testo sotto il risultato.
+- **Formula**, mostrata nei risultati con `languages[].overwrites` e nella pagina metodologia, che la legge dalla stessa costante (`FORMULA` di `genera.ts`): "2 punti se la tua risposta coincide con quella del partito, 1 se una delle due è neutra, 0 se sono opposte. Le affermazioni che segni come importanti valgono doppio, quelle saltate non contano. Per un partito non contano neanche le affermazioni di cui il suo programma non parla. L'affinità è la percentuale sul massimo che quel partito può raggiungere sulle affermazioni che restano." Sovrascrive `views.home.match.section.explanation`, il testo sotto il risultato.
 - **Scelta dei partiti**, sovrascritta perché quella di Open Election Compass dice che l'elenco segue l'ordine della scheda elettorale: "Scegli almeno due partiti con cui confrontare le tue risposte. L'elenco è in ordine alfabetico. Partiti che danno le stesse risposte citando lo stesso documento sono una riga sola." (`views.home.party.section.instruction`, da confermare).
 - **Correzioni al file italiano di Open Election Compass**, in `sito/src/lib/quiz/italiano.ts` e passate con `languages[].overwrites`: il file in `public/vendor/` resta invariato, con lo SHA-256 controllato.
   - I pulsanti dicono "D'accordo", "Neutro", "In disaccordo", le stesse parole dell'introduzione, al posto di "Favorevole / Neutrale / Respinta". Vale anche per etichette per lo screen reader, badge e risposta del partito (`algorithm.options`).
   - "Affermazione" al posto di "dichiarazione" in ogni stringa: contatore ("Affermazione 1 / 24"), menu, pulsanti di guida, avvisi su importanti e saltate, confronto, etichette per lo screen reader. Un test fonde le correzioni sul file e controlla che non resti nessuna "dichiarazione"; un test nel browser controlla il testo della pagina, anche nascosto.
   - La spiegazione del confronto è riscritta, perché quella originale parla di motivi dei partiti e di "dichiarazioni elettorali": "Per ogni affermazione trovi la risposta di ogni partito e la citazione del documento da cui viene. Leggere le citazioni aiuta a capire perché un partito ha risposto così." (`views.home.compare.section.explanation`, da confermare).
   - "Selezione le parti" diventa "Seleziona i partiti" (`elements.guide-button.party`). "Tinei presente" sta nella spiegazione del risultato, che la formula sostituisce già.
+  - Una riga che tace (`skip`) ha nel confronto il badge "non ne parla" al posto di "sconosciuto" (`views.home.compare.answer.skip.status-text`) e la frase fissa "Il documento di {party} non parla di questa proposta." (`views.home.compare.answer.skip.content`), senza nota per affermazione. Dice «documento» e non «programma» perché una riga può essere un raggruppamento con un accordo di coalizione. `{party}` è il `name` della riga: per un raggruppamento le sigle, "Il programma di FdI, FI, Lega …".
 - I limiti di Open Election Compass restano quelli predefiniti: "importante" al massimo per metà delle affermazioni, "salta" al massimo per un quarto.
+- **Sospensione**: con meno di 10 affermazioni pubblicabili `/quiz/` dice che il quiz si pubblica solo con almeno 10 affermazioni verificate, a cui rispondono almeno tre partiti con una citazione, e che il quiz dice quando un programma non parla di una proposta.
 
 ## Affinità sul massimo della riga
 
@@ -148,7 +154,7 @@ Senza toccare il bundle, che resta identico alla release (`sito/tests/quiz-bundl
 
 `hotUpdate` sostituisce tutto l'oggetto `getters` del modulo e anche `namespaced`, per questo lo script li ripassa tutti. Lo script parte dopo il bundle, che monta il quiz subito: i componenti leggono il getter nuovo quando calcolano il risultato, e il test nel browser lo conferma. Non è provato il caso di un risultato già calcolato prima di `hotUpdate`, che con lo script al caricamento non capita. Senza la riga che tace il risultato è quello di Open Election Compass. Il calcolo è provato in `sito/tests/quiz-massimo.spec.ts`, il quiz nel browser, con la CSP di `/quiz/`, in `sito/tests/quiz-righe-che-tacciono.spec.ts`.
 
-Il massimo zero si raggiunge solo se una riga risponde a non più di un quarto delle affermazioni, perché Open Election Compass non lascia saltarne di più. Per esempio: 12 affermazioni, una riga che risponde a 3, chi fa il quiz che salta proprio quelle 3. Open Election Compass mostra allora la riga in fondo con «0%» e la barra vuota, come un disaccordo pieno. Il maintainer ha scelto (11 dicembre 2026, #108) di rendere il caso impossibile con una regola: ogni riga risponde a più di un quarto delle affermazioni (#109). La riga in fondo a 0 % resta come rete, e i contenuti di prova la usano apposta.
+Il massimo zero si raggiunge solo se una riga risponde a non più di un quarto delle affermazioni, perché Open Election Compass non lascia saltarne di più. Per esempio: 12 affermazioni, una riga che risponde a 3, chi fa il quiz che salta proprio quelle 3. Open Election Compass mostra allora la riga in fondo con «0%» e la barra vuota, come un disaccordo pieno. Il maintainer ha scelto (11 dicembre 2026, #108) di rendere il caso impossibile con una regola: ogni riga risponde a più di un quarto delle affermazioni verificate ([Controlli](#controlli), ADR 0008). Resta possibile solo se un'affermazione verificata esce dal quiz per una scheda in bozza o contestata. La riga in fondo a 0 % resta come rete, e i contenuti di prova la usano apposta.
 
 ## Evento "quiz completato"
 
@@ -372,4 +378,4 @@ Con le bozze di oggi le affermazioni che rispettano ADR 0007 così com'è sono m
 
 ## Piano di riserva
 
-Se i dati 2022 non danno almeno 20 affermazioni con risposta di tutti i partiti del quiz, si toglie dal massimo di un partito le affermazioni a cui non risponde (ADR 0007, opzioni considerate). La prova di #108 lo fa senza patch del bundle: vedi [Affinità sul massimo della riga](#affinità-sul-massimo-della-riga). Se il maintainer la adotta, ADR 0007 e il testo di /metodologia/ («usato senza modifiche») vanno aggiornati con #109.
+Se i dati 2022 non danno almeno 20 affermazioni con risposta di tutti i partiti del quiz, si toglie dal massimo di un partito le affermazioni a cui non risponde (ADR 0007, opzioni considerate). Il piano è stato scelto il 7 dicembre 2026 (#51) e adottato con [ADR 0008](adr/0008-righe-del-quiz-che-tacciono.md): una riga può tacere, la soglia è 10, e l'affinità si calcola sul massimo della riga senza patch del bundle ([Affinità sul massimo della riga](#affinità-sul-massimo-della-riga), #108). La metodologia dice che il file di Open Election Compass è invariato e che il sito sostituisce il calcolo del risultato. La patch del bundle minificato resta la riserva, solo dopo il sì del maintainer.

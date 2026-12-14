@@ -91,15 +91,15 @@ L'insieme delle affermazioni di una elezione di riferimento, con le risposte dei
 _Avoid_: test, questionario, bussola
 
 **Affermazione**:
-Una frase di policy a cui chi fa il quiz risponde con accordo, neutro o disaccordo, oppure che salta. È legata a un tema e a una sotto-questione, e ha una risposta del partito per ciascun partito del quiz. Entra nel quiz solo se tutti quei partiti hanno una risposta.
+Una frase di policy a cui chi fa il quiz risponde con accordo, neutro o disaccordo, oppure che salta. È legata a un tema e a una sotto-questione, e ha una risposta del partito per ciascun partito del quiz. Un partito può tacere, ma l'affermazione deve avere la risposta di più righe del quiz, con almeno un accordo e un disaccordo tra loro.
 _Avoid_: domanda, tesi, statement
 
 **Risposta del partito**:
-Accordo o disaccordo di un partito su una affermazione, sempre sostenuto da una citazione presente nella scheda di quel partito sullo stesso tema. Non esiste risposta neutra del partito né risposta senza citazione: se la posizione non è netta, l'affermazione va riscritta o scartata.
-_Avoid_: posizione (nel contesto del quiz), voto, risposta inferita
+Accordo o disaccordo di un partito su una affermazione, sempre sostenuto da una citazione presente nella scheda di quel partito sullo stesso tema; oppure silenzio, se il documento fonte del partito non parla della proposta. Il silenzio lo decide il revisore dopo aver cercato la proposta nel documento, e quell'affermazione non conta per il partito. Non esiste risposta neutra del partito: se la posizione non è netta o dipende da una condizione, l'affermazione va riscritta o scartata, mai segnata come silenzio.
+_Avoid_: posizione (nel contesto del quiz), voto, risposta inferita, posizione assente (per il silenzio su una affermazione: la posizione è della scheda, su un tema intero)
 
 **Raggruppamento**:
-Più partiti che nel quiz compaiono come una sola riga, perché danno risposte identiche su tutte le affermazioni citando lo stesso documento fonte. Non si dichiara a mano: deriva dalle risposte. Senza raggruppamento la riga è il partito.
+Più partiti che nel quiz compaiono come una sola riga, perché danno risposte identiche su tutte le affermazioni citando lo stesso documento fonte; tacere sulla stessa affermazione conta come risposta identica. Non si dichiara a mano: deriva dalle risposte. Senza raggruppamento la riga è il partito.
 _Avoid_: coalizione (nel contesto del quiz), lista, voce
 
 **Affinità**:

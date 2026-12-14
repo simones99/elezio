@@ -1,9 +1,10 @@
 """`pipeline verifica` sulle affermazioni del quiz: gli incroci tra file di docs/quiz.md, «Controlli».
 
 Il quiz di prova ha 12 temi da 3 sotto-questioni e 24 affermazioni, 2 per tema, con i temi
-alternati. I partiti del quiz sono Alfa e Beta (programma) e Gamma e Delta (accordo di
-coalizione); Epsilon ha solo un documento programmatico e resta fuori, come Futuro
-Nazionale nel 2022. Le risposte rispettano tutti i controlli: ogni test ne rompe uno.
+alternati. I partiti del quiz sono Alfa, Beta e Zeta (programma) e Gamma e Delta (accordo di
+coalizione), quindi 4 righe; Epsilon ha solo un documento programmatico e resta fuori, come
+Futuro Nazionale nel 2022. Le risposte rispettano tutti i controlli: ogni test ne rompe uno,
+oppure prova che una regola caduta con ADR 0008 non c'è più.
 """
 
 import datetime
@@ -12,6 +13,7 @@ import pytest
 import yaml
 from conftest import FONTE
 
+from elezio_pipeline import quiz as quiz_
 from elezio_pipeline.__main__ import main
 
 OGGI = datetime.date(2026, 12, 7)
@@ -21,16 +23,19 @@ TEMI = [{"id": f"tema-{n:02d}", "nome": f"Tema {n}", "definizione": "Un tema di 
 FONTI = {
     "2022-alfa-programma": ("programma", ["alfa"]),
     "2022-beta-programma": ("programma", ["beta"]),
+    "2022-zeta-programma": ("programma", ["zeta"]),
     "2022-gd-accordo": ("accordo_coalizione", ["delta", "gamma"]),
     "2022-epsilon-programmatico": ("documento_programmatico", ["epsilon"]),
 }
-FONTE_DEL_PARTITO = {"alfa": "2022-alfa-programma", "beta": "2022-beta-programma",
+FONTE_DEL_PARTITO = {"alfa": "2022-alfa-programma", "beta": "2022-beta-programma", "zeta": "2022-zeta-programma",
                      "gamma": "2022-gd-accordo", "delta": "2022-gd-accordo"}
+ASSENTE = {"risposta": "assente"}
 
 
 def _risposta(partito, i):
-    """Alfa e Beta sono sempre opposti, quindi nessuna affermazione è unanime; 12 accordi a testa."""
-    accordo = {"alfa": i % 2 == 0, "beta": i % 2 == 1, "gamma": i % 4 < 2, "delta": i % 4 < 2}[partito]
+    """Alfa e Beta sono sempre opposti, quindi nessuna affermazione è unanime; Zeta ha 8 accordi."""
+    accordo = {"alfa": i % 2 == 0, "beta": i % 2 == 1, "gamma": i % 4 < 2, "delta": i % 4 < 2,
+               "zeta": i % 3 == 0}[partito]
     return {"risposta": "accordo" if accordo else "disaccordo", "citazione": f"c{i // 12 + 1}"}
 
 
@@ -66,6 +71,13 @@ class Quiz:
     def cambia_risposta(self, i, partito, risposta):
         dati = self.leggi(i)
         dati["risposte"][partito]["risposta"] = risposta
+        self.scrivi(f"affermazione-{i + 1:02d}", dati)
+
+    def tace(self, i, *partiti):
+        """I partiti rispondono `assente` all'affermazione i, senza citazione."""
+        dati = self.leggi(i)
+        for p in partiti:
+            dati["risposte"][p] = dict(ASSENTE)
         self.scrivi(f"affermazione-{i + 1:02d}", dati)
 
 
@@ -187,43 +199,168 @@ def test_due_affermazioni_dello_stesso_tema_di_seguito_fanno_fallire(quiz, capsy
     assert "quiz/2022: due affermazioni di tema-01 di seguito (ordine 1 e 2)" in uscita
 
 
-def test_due_affermazioni_sulla_stessa_sotto_questione_fanno_fallire(quiz, capsys):
+def test_due_affermazioni_sulla_stessa_sotto_questione_sono_ammesse(quiz, capsys):
+    """ADR 0008: ammesse se sono proposte diverse, cosa che decide il revisore."""
     quiz.scrivi_tutte({12: {"sotto_questione": "Questione 1A"}})
     codice, uscita = _verifica(capsys)
+    assert codice == 0, uscita
+
+
+def test_tre_affermazioni_dello_stesso_tema_fanno_fallire(quiz, capsys):
+    quiz.scrivi_tutte({6: {"tema": "tema-01", "sotto_questione": "Questione 1C"}})
+    codice, uscita = _verifica(capsys)
     assert codice == 1, uscita
-    assert "quiz/2022: due affermazioni su «Questione 1A» (affermazione-01, affermazione-13)" in uscita
+    assert ("quiz/2022: 3 affermazioni verificate di tema-01 (affermazione-01, affermazione-07, affermazione-13), "
+            "al massimo 2 per tema") in uscita
+
+
+def test_una_terza_affermazione_dello_stesso_tema_in_bozza_passa(quiz, capsys):
+    """Una bozza è una candidata: il quiz pubblica solo le verificate."""
+    quiz.scrivi_tutte({6: {"tema": "tema-01", "sotto_questione": "Questione 1C", "stato": "bozza"}})
+    codice, uscita = _verifica(capsys)
+    assert codice == 0, uscita
+
+
+def test_un_tema_senza_affermazioni_passa(quiz, capsys):
+    """Le 22 affermazioni senza il tema 12: un tema può non averne."""
+    for i in range(24):
+        if i % 12 != 11:
+            quiz.scrivi(f"affermazione-{i + 1:02d}", affermazione(i, ordine=i + 1 - (i > 11)))
+    codice, uscita = _verifica(capsys)
+    assert codice == 0, uscita
 
 
 def test_affermazione_unanime_fa_fallire(quiz, capsys):
     quiz.scrivi_tutte()
-    quiz.cambia_risposta(0, "beta", "accordo")  # alfa, gamma e delta sono già d'accordo
+    quiz.cambia_risposta(0, "beta", "accordo")  # alfa, gamma, delta e zeta sono già d'accordo
     codice, uscita = _verifica(capsys)
     assert codice == 1, uscita
-    assert "affermazione-01.yaml: unanime, tutti i partiti rispondono accordo" in uscita
+    assert "affermazione-01.yaml: unanime, chi risponde dice accordo: serve almeno un accordo e un disaccordo" in uscita
 
 
-def test_riga_con_meno_di_6_accordi_fa_fallire(quiz, capsys):
+def test_unanime_tra_chi_risponde_fa_fallire(quiz, capsys):
+    """Beta, l'unico in disaccordo, tace: chi resta è tutto d'accordo."""
     quiz.scrivi_tutte()
-    # Delta passa da 12 a 5 accordi, Gamma lo segue (stessa riga), Alfa resta in disaccordo
-    for i in (0, 1, 4, 5, 8, 9, 12):
-        for p in ("gamma", "delta"):
-            quiz.cambia_risposta(i, p, "disaccordo")
-        quiz.cambia_risposta(i, "beta", "accordo")
-        quiz.cambia_risposta(i, "alfa", "disaccordo")
+    quiz.tace(0, "beta")
     codice, uscita = _verifica(capsys)
     assert codice == 1, uscita
-    assert "quiz/2022: delta ha 5 accordi e 19 disaccordi, ne servono almeno 6 e 6" in uscita
-    assert "quiz/2022: gamma ha 5 accordi e 19 disaccordi, ne servono almeno 6 e 6" in uscita
+    assert "affermazione-01.yaml: unanime, chi risponde dice accordo" in uscita
 
 
-def test_riga_con_meno_di_6_disaccordi_fa_fallire(quiz, capsys):
-    """Con 24 affermazioni è il limite di 18 accordi di docs/quiz.md."""
+def test_riga_che_tace_senza_citazione_passa(quiz, capsys):
     quiz.scrivi_tutte()
-    for i in (1, 3, 5, 7, 9, 11, 13):
-        quiz.cambia_risposta(i, "alfa", "accordo")
-        quiz.cambia_risposta(i, "beta", "disaccordo")
-        quiz.cambia_risposta(i, "gamma", "disaccordo")
-        quiz.cambia_risposta(i, "delta", "disaccordo")
+    for i in (1, 2, 4):
+        quiz.tace(i, "zeta")
+    codice, uscita = _verifica(capsys)
+    assert codice == 0, uscita
+
+
+def test_chiave_mancante_non_e_un_errore(quiz, capsys):
+    """Non è silenzio: l'affermazione resta fuori dal quiz finché la voce non c'è (lo decide il sito)."""
+    quiz.scrivi_tutte()
+    dati = quiz.leggi(1)
+    del dati["risposte"]["zeta"]
+    quiz.scrivi("affermazione-02", dati)
+    codice, uscita = _verifica(capsys)
+    assert codice == 0, uscita
+
+
+def test_meno_di_3_righe_che_rispondono_fa_fallire(quiz, capsys):
+    """Gamma e Delta sono una riga sola: con Zeta tacciono due righe su quattro."""
+    quiz.scrivi_tutte()
+    quiz.tace(2, "gamma", "delta", "zeta")
     codice, uscita = _verifica(capsys)
     assert codice == 1, uscita
-    assert "quiz/2022: alfa ha 19 accordi e 5 disaccordi, ne servono almeno 6 e 6" in uscita
+    assert "affermazione-03.yaml: rispondono 2 righe del quiz su 4, ne servono almeno 3" in uscita
+
+
+def test_silenzio_comune_tiene_insieme_il_raggruppamento():
+    """Gamma e Delta tacciono sulla stessa affermazione e restano una riga."""
+    affermazioni = {f"a{i:02d}": affermazione(i) for i in range(24)}
+    for p in ("gamma", "delta"):
+        affermazioni["a02"]["risposte"][p] = dict(ASSENTE)
+    fonti_yaml = {i: {"elezione": 2022, "tipo": t, "partiti": p} for i, (t, p) in FONTI.items()}
+    partiti = quiz_.partiti_del_quiz(fonti_yaml, 2022)
+    assert quiz_.righe(affermazioni, partiti, fonti_yaml, 2022) == [["alfa"], ["beta"], ["delta", "gamma"], ["zeta"]]
+    # se tace solo Gamma, le righe diventano due
+    affermazioni["a02"]["risposte"]["delta"] = _risposta("delta", 2)
+    assert ["delta", "gamma"] not in quiz_.righe(affermazioni, partiti, fonti_yaml, 2022)
+
+
+def test_bozze_e_chiavi_mancanti_non_spezzano_una_riga():
+    """Come nel sito: Gamma e Delta restano una riga se differiscono solo su una bozza o dove Delta non ha la voce."""
+    affermazioni = {f"a{i:02d}": affermazione(i) for i in range(24)}
+    affermazioni["a00"]["stato"] = "bozza"
+    affermazioni["a00"]["risposte"]["delta"] = dict(ASSENTE)
+    del affermazioni["a01"]["risposte"]["delta"]  # ritardatario: la voce non c'è ancora
+    fonti_yaml = {i: {"elezione": 2022, "tipo": t, "partiti": p} for i, (t, p) in FONTI.items()}
+    partiti = quiz_.partiti_del_quiz(fonti_yaml, 2022)
+    assert ["delta", "gamma"] in quiz_.righe(affermazioni, partiti, fonti_yaml, 2022)
+
+
+def test_riga_che_risponde_a_un_quarto_fa_fallire(quiz, capsys):
+    """Su 24 affermazioni Zeta ne deve avere almeno 7: con 6 chi fa il quiz potrebbe saltarle tutte."""
+    quiz.scrivi_tutte()
+    for i in range(6, 24):
+        quiz.tace(i, "zeta")
+    codice, uscita = _verifica(capsys)
+    assert codice == 1, uscita
+    assert ("quiz/2022: zeta risponde a 6 affermazioni verificate su 24, ne servono almeno 7: "
+            "più di un quarto e almeno 3") in uscita
+
+
+def test_riga_che_risponde_a_piu_di_un_quarto_passa(quiz, capsys):
+    quiz.scrivi_tutte()
+    for i in range(7, 24):
+        quiz.tace(i, "zeta")
+    codice, uscita = _verifica(capsys)
+    assert codice == 0, uscita
+
+
+def test_le_bozze_non_contano_per_il_quarto(quiz, capsys):
+    """Zeta risponde a 7 affermazioni su 24, ma 2 sono bozze: delle 22 verificate ne ha 5, ne servono 6."""
+    quiz.scrivi_tutte({0: {"stato": "bozza"}, 1: {"stato": "bozza"}})
+    for i in range(7, 24):
+        quiz.tace(i, "zeta")
+    codice, uscita = _verifica(capsys)
+    assert codice == 1, uscita
+    assert "quiz/2022: zeta risponde a 5 affermazioni verificate su 22, ne servono almeno 6" in uscita
+
+
+def test_le_bozze_su_cui_la_riga_tace_non_contano(quiz, capsys):
+    """Zeta risponde a 6 su 24, un quarto, ma 6 di quelle su cui tace sono bozze: 6 su 18 basta."""
+    quiz.scrivi_tutte({i: {"stato": "bozza"} for i in range(18, 24)})
+    for i in range(6, 24):
+        quiz.tace(i, "zeta")
+    codice, uscita = _verifica(capsys)
+    assert codice == 0, uscita
+
+
+def test_con_poche_affermazioni_una_riga_ne_ha_comunque_almeno_3(quiz, capsys):
+    """Con 4 affermazioni un quarto è 1: vale il minimo di 3."""
+    for i in range(4):
+        quiz.scrivi(f"affermazione-{i + 1:02d}", affermazione(i))
+    quiz.tace(0, "zeta")
+    quiz.tace(1, "zeta")
+    codice, uscita = _verifica(capsys)
+    assert codice == 1, uscita
+    assert "quiz/2022: zeta risponde a 2 affermazioni verificate su 4, ne servono almeno 3" in uscita
+
+
+def test_riga_senza_disaccordi_fa_fallire(quiz, capsys):
+    """Alfa e Beta restano opposti, quindi nessuna affermazione diventa unanime."""
+    quiz.scrivi_tutte()
+    for i in range(24):
+        quiz.cambia_risposta(i, "zeta", "accordo")
+    codice, uscita = _verifica(capsys)
+    assert codice == 1, uscita
+    assert "quiz/2022: zeta ha 24 accordi e 0 disaccordi, serve almeno uno di ciascuno" in uscita
+
+
+def test_sei_accordi_e_sei_disaccordi_non_servono_piu(quiz, capsys):
+    """La regola di ADR 0007 è caduta: Zeta con 2 accordi e 22 disaccordi passa."""
+    quiz.scrivi_tutte()
+    for i in range(24):
+        quiz.cambia_risposta(i, "zeta", "accordo" if i in (0, 3) else "disaccordo")
+    codice, uscita = _verifica(capsys)
+    assert codice == 0, uscita

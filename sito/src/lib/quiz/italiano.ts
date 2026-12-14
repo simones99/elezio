@@ -10,6 +10,8 @@
 //   GLOSSARY.md. Un test fonde queste stringhe sul file e controlla che non resti
 //   nessuna «dichiarazione».
 // - «Selezione le parti» diventa «Seleziona i partiti».
+// - Una riga che tace (`skip`, ADR 0008) ha il badge «non ne parla» al posto di
+//   «sconosciuto» e una frase fissa, senza nota per affermazione.
 //
 // Sono messaggi di vue-i18n: `{count}`, `{total}`, `{party}`, `{answer}`,
 // `{statement}` sono interpolazioni e `|` separa le forme del plurale. Per questo
@@ -87,7 +89,7 @@ export const CORREZIONI_ITALIANO = {
           },
         },
         answer: {
-          skip: { content: "Il partito '{party}' non ha dato una risposta su questa affermazione." },
+          skip: { 'status-text': 'non ne parla', content: 'Il documento di {party} non parla di questa proposta.' },
           empty: { content: "Il partito '{party}' non ha spiegato la sua risposta su questa affermazione." },
         },
         section: {

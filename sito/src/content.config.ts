@@ -178,7 +178,7 @@ const ID_DEI_TEMI = ordineDeiTemi(contenuti);
 
 /**
  * Affermazioni del quiz (docs/quiz.md). Gli incroci (sotto-questione del tema,
- * citazione nella scheda, ordine, unanimità, accordi per riga) stanno in
+ * citazione nella scheda, ordine, unanimità, righe che rispondono) stanno in
  * `pipeline verifica`; le regole di pubblicazione in `src/lib/quiz/regole.ts`.
  */
 const affermazioni = defineCollection({
@@ -192,9 +192,14 @@ const affermazioni = defineCollection({
       testo: unaRiga
         .refine((t) => !RISERVATI.test(t), 'senza i caratteri [ ] < > { } @ |')
         .refine((t) => t.split(/\s+/).length <= MASSIMO_PAROLE, `al massimo ${MASSIMO_PAROLE} parole`),
+      // Il partito che tace risponde `assente`, senza citazione (ADR 0008). Una chiave
+      // che manca non è silenzio: l'affermazione resta fuori dal quiz (regole.ts).
       risposte: z.record(
         slug,
-        z.strictObject({ risposta: z.enum(['accordo', 'disaccordo']), citazione: slug }),
+        z.discriminatedUnion('risposta', [
+          z.strictObject({ risposta: z.enum(['accordo', 'disaccordo']), citazione: slug }),
+          z.strictObject({ risposta: z.literal('assente') }),
+        ]),
       ),
       stato: z.enum(['bozza', 'verificata', 'contestata']),
       verificata_il: data.optional(),

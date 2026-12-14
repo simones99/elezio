@@ -1,15 +1,15 @@
-// Contenuti per tests/quiz-righe-che-tacciono.spec.ts (#108): una copia di
-// tests/contenuti-quiz in cui alcune righe del quiz tacciono. La genera il
+// Contenuti per tests/quiz-righe-che-tacciono.spec.ts (#108, #109): una copia di
+// tests/contenuti-quiz in cui alcune righe del quiz tacciono, con `risposta:
+// assente` (ADR 0008). La genera il
 // terzo server di playwright.config.ts prima della build; la cartella non è
 // versionata (.gitignore).
 //
 // - Beta tace su 10 affermazioni, tutte tra quelle su cui era in disaccordo;
 // - Gamma e Delta rispondono solo alle 6 di AFFERMAZIONI_DI_GAMMA_E_DELTA (5 accordi,
 //   1 disaccordo), e tacciono sulle altre. Sono esattamente un quarto delle 24,
-//   sotto la regola «più di un quarto» di #109: apposta, perché chi fa il quiz
-//   possa saltarle tutte e il test provi la rete del massimo zero.
-//
-// La build le fa entrare nel quiz con ELEZIO_PROVA_RIGHE_CHE_TACCIONO=1.
+//   sotto la regola «più di un quarto» di `pipeline verifica`: apposta, perché
+//   chi fa il quiz possa saltarle tutte e il test provi la rete del massimo zero.
+//   Il sito non applica quella regola, quindi le pubblica.
 import { cpSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,15 +21,18 @@ export const AFFERMAZIONI_DI_GAMMA_E_DELTA = [1, 3, 6, 9, 12, 18];
 export const CONTENUTI_RIGHE_CHE_TACCIONO = 'tests/contenuti-quiz-righe-che-tacciono';
 
 /**
- * Toglie la risposta di `partito` dal file YAML di un'affermazione; si ferma
- * se non la trova.
+ * Fa tacere `partito` nel file YAML di un'affermazione: la sua risposta diventa
+ * `assente`, senza citazione. Si ferma se non la trova.
  * @param {string} yaml
  * @param {string} partito
  * @param {string} file
  */
-function senzaRisposta(yaml, partito, file) {
-  const dopo = yaml.replace(new RegExp(`^  ${partito}:\\n    risposta: .*\\n    citazione: .*\\n`, 'm'), '');
-  if (dopo === yaml) throw new Error(`${file}: manca la risposta di ${partito} da togliere`);
+function tace(yaml, partito, file) {
+  const dopo = yaml.replace(
+    new RegExp(`^  ${partito}:\\n    risposta: .*\\n    citazione: .*\\n`, 'm'),
+    `  ${partito}:\n    risposta: assente\n`,
+  );
+  if (dopo === yaml) throw new Error(`${file}: manca la risposta di ${partito} da far tacere`);
   return dopo;
 }
 
@@ -42,8 +45,8 @@ export function generaContenutiConRigheCheTacciono(destinazione) {
     const n = Number(file.match(/^prova-(\d+)\.yaml$/)?.[1]);
     if (!(n >= 1 && n <= 24)) continue; // la 25 è in bozza
     let yaml = readFileSync(join(cartella, file), 'utf8');
-    if (BETA_TACE.includes(n)) yaml = senzaRisposta(yaml, 'beta', file);
-    if (!AFFERMAZIONI_DI_GAMMA_E_DELTA.includes(n)) yaml = senzaRisposta(senzaRisposta(yaml, 'gamma', file), 'delta', file);
+    if (BETA_TACE.includes(n)) yaml = tace(yaml, 'beta', file);
+    if (!AFFERMAZIONI_DI_GAMMA_E_DELTA.includes(n)) yaml = tace(tace(yaml, 'gamma', file), 'delta', file);
     writeFileSync(join(cartella, file), yaml);
   }
 }

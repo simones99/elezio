@@ -5,6 +5,8 @@ date: 2026-10-27
 
 # Modello del quiz: ogni partito risponde con una citazione, Open Election Compass senza modifiche
 
+> Superato in parte da [ADR 0008](0008-righe-del-quiz-che-tacciono.md) (14 dicembre 2026): una riga del quiz può tacere, la soglia è 10, l'affinità si calcola sul massimo della riga e cambiano copertura ed equilibrio per riga. Il resto vale ancora.
+
 Il quiz usa Open Election Compass (ADR 0006), che dà a ogni partito una risposta per affermazione (`approve`, `neutral`, `reject`, `skip`) e calcola l'affinità con la matrice cityblock 2/1/0. Il sorgente della 2.0.0-alpha.5 ha due proprietà che decidono il modello. La prima: il punteggio massimo dipende solo dalle affermazioni a cui ha risposto chi fa il quiz, quindi un partito senza risposta su un'affermazione prende 0 punti come se fosse in disaccordo pieno, e nessuna opzione di configurazione lo cambia. La seconda: accetta solo algoritmi con nome, senza matrici personalizzate. Allo stesso tempo ADR 0003 vieta di attribuire a un partito qualcosa che il suo documento fonte non dice.
 
 **Ogni risposta del partito è accordo o disaccordo, sostenuta da una citazione della sua scheda.** La risposta punta a una citazione già presente nella scheda dello stesso partito sullo stesso tema; se manca, la si aggiunge alla scheda. Non esiste una risposta neutra del partito: se la posizione non è netta, l'affermazione va riscritta o scartata. Il neutro resta solo per chi fa il quiz.

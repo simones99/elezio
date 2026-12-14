@@ -34,7 +34,7 @@ Il lavoro è diviso nei ticket da [#37](https://github.com/simones99/elezio/issu
 - Scaffolding del sito: Astro in `sito/`, contenuti letti da `contenuti/`, Open Election Compass self-hostato in `/quiz/`, deploy su Cloudflare Pages (ADR 0006, `docs/stack.md`).
 - Pipeline: dal PDF alla bozza di scheda con LLM, revisione umana, pubblicazione. Budget di revisione: circa 10 minuti per scheda, 108 schede 2022, circa 18 ore.
 - Pagine: elenco partiti, pagina tema con schede, confronto tra 2-3 partiti, quiz, risultato del quiz, metodologia, crediti.
-- Quiz 2022: 24 affermazioni scritte a mano con le risposte dei partiti, circa 6-8 ore dopo la verifica delle schede (ADR 0007, `docs/quiz.md`).
+- Quiz 2022: almeno 10 affermazioni, al massimo 2 per tema, scritte a mano con le risposte dei partiti, circa 6-8 ore dopo la verifica delle schede (ADR 0007 e 0008, `docs/quiz.md`).
 - Analytics senza cookie con l'evento "quiz completato".
 - Beta pubblica: condividere con 10-20 persone di fiducia, raccogliere correzioni nel registro pubblico.
 
@@ -57,7 +57,7 @@ Risultato: checklist di prontezza del playbook tutta spuntata.
 - Pubblicazione solo dalle copie depositate al Ministero; la pipeline gira su ogni programma appena compare.
 - Revisione per tema nell'ordine di `contenuti/temi.yaml`, una PR per tema con schede e 2 affermazioni del quiz, 15 ore a settimana da T-32 a T-15.
 - Le schede 2022 restano visibili come storia; un tema non ancora aggiornato mostra le 2022 con l'avviso.
-- Lancio pubblico all'accensione del quiz 2027 (20 affermazioni, circa T-20): post, contatto con qualche giornalista o docente, misurazione dei quiz completati.
+- Lancio pubblico all'accensione del quiz 2027 (10 affermazioni, circa T-20): post, contatto con qualche giornalista o docente, misurazione dei quiz completati.
 - Temi pubblicati fino a T-2, congelamento da T-1.
 
 Se il voto viene anticipato, l'esecuzione parte al decreto di scioglimento dal punto della checklist in cui si è.

@@ -19,7 +19,7 @@ La Fase 2 ha due parti:
 | T-44 → T-32 | Deposito (T-44 → T-42) e pubblicazione del Ministero (entro T-32). Per ogni programma che compare: acquisizione, estrazione, OCR, classificazione, bozze; il maintainer conferma il YAML della fonte. |
 | Tutti pubblicati, oppure T-32 | Parte la revisione del primo tema, al primo dei due eventi. |
 | T-32 → T-2 | Una PR per tema, nell'ordine di `contenuti/temi.yaml`. Merge = tema pubblicato. |
-| circa T-20 | Il quiz 2027 si accende alla ventesima affermazione verificata (circa 10 temi). Lancio pubblico. |
+| circa T-20 | Il quiz 2027 si accende alla decima affermazione pubblicabile (circa 5 temi, ADR 0008). Lancio pubblico. |
 | T-15 | Da qui nessun aggregato pubblicato dagli analytics (ticket [Diritti su loghi, PDF e citazioni; analytics senza cookie](https://github.com/simones99/elezio/issues/4)). Le pubblicazioni dei temi continuano. |
 | T-1, T | Congelamento: nessun merge, il sito resta online com'è. |
 
@@ -65,19 +65,19 @@ Unità di lavoro e di pubblicazione: un tema, con tutti i partiti disponibili. O
 Una PR per tema contiene:
 
 1. le schede 2027 del tema, una per partito disponibile, portate a `verificata` con la checklist di [pipeline.md](pipeline.md#revisione);
-2. le 2 affermazioni del quiz 2027 del tema con le risposte dei partiti, scritte a mano dopo la verifica delle schede ([quiz.md](quiz.md#criteri-di-formulazione)).
+2. le affermazioni del quiz 2027 del tema, al massimo 2, con le risposte dei partiti (`assente` per chi non ne parla), scritte a mano dopo la verifica delle schede ([quiz.md](quiz.md#criteri-di-formulazione)).
 
 Il merge pubblica il tema. Dentro un tema non si taglia la verifica: il tema esce intero o non esce.
 
 **Copertura**: un tema esce con i partiti disponibili e non aspetta i ritardatari. Un partito senza documento fonte 2027 è "non disponibile", che è diverso da posizione assente.
 
-**Ritardatario**: se il programma di un partito arriva quando alcuni temi sono già usciti, si apre una PR per partito con le sue schede sui temi già pubblicati (fino a 12, circa 2 ore). Questa PR ha la precedenza sul tema successivo, perché un buco su un partito pesa sulla neutralità più di un tema in meno. Il partito diventa partito del quiz appena ha la fonte, quindi le affermazioni a cui non risponde escono dal quiz da sole finché non si completano o riscrivono (ADR 0007).
+**Ritardatario**: se il programma di un partito arriva quando alcuni temi sono già usciti, si apre una PR per partito con le sue schede sui temi già pubblicati (fino a 12, circa 2 ore). Questa PR ha la precedenza sul tema successivo, perché un buco su un partito pesa sulla neutralità più di un tema in meno. Il partito diventa partito del quiz appena ha la fonte, quindi le affermazioni senza la sua voce escono dal quiz da sole finché la sua PR non le completa con una risposta o con `assente` (ADR 0008).
 
 ## Cosa vede il lettore
 
 - **Tema non ancora aggiornato**: le schede 2022, marcate con l'elezione di riferimento, con l'avviso "programmi 2027 in revisione". Mai 2022 e 2027 mescolati nello stesso tema: il confronto resta alla pari.
 - **Home**: una striscia di copertura, "7 temi su 12 aggiornati ai programmi 2027", con l'elenco.
-- **Quiz 2022 in transizione**: resta online finché il 2027 non ha 20 affermazioni pubblicabili, con l'avviso "basato sui programmi 2022, non su quelli di questa elezione", e sparisce dalla home appena c'è un documento fonte 2027.
+- **Quiz 2022 in transizione**: resta online finché il 2027 non ha 10 affermazioni pubblicabili, con l'avviso "basato sui programmi 2022, non su quelli di questa elezione", e sparisce dalla home appena c'è un documento fonte 2027.
 
 Testi e UI di striscia e avvisi non sono ancora prototipati.
 

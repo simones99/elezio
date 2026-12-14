@@ -1,24 +1,17 @@
-// Regole di pubblicazione del quiz (ADR 0007, docs/quiz.md, «Regole di
-// pubblicazione»). È l'unico punto da cambiare se il maintainer sceglie il
-// piano di riserva di ADR 0007: il resto della generazione legge da qui.
+// Regole di pubblicazione del quiz (ADR 0008, docs/quiz.md, «Regole di
+// pubblicazione»): il resto della generazione legge da qui.
 //
-// I controlli sui criteri di formulazione (nessuna affermazione unanime,
-// accordi e disaccordi per riga) stanno in `pipeline verifica`, in testa a
-// pipeline/elezio_pipeline/quiz.py.
+// Un'affermazione entra se è verificata, se ha una voce per ogni partito del
+// quiz (anche `assente`) e se ogni risposta cita una scheda verificata
+// (genera.ts). I controlli sui criteri di formulazione (righe che rispondono,
+// unanimità, risposte per riga, affermazioni per tema) stanno in `pipeline
+// verifica`, in testa a pipeline/elezio_pipeline/quiz.py.
 
 export interface RegoleQuiz {
-  /** Sotto questo numero di affermazioni pubblicabili il quiz è sospeso. */
+  /** Sotto questo numero di affermazioni pubblicabili il quiz è sospeso. Vale per ogni elezione. */
   minimoAffermazioni: number;
-  /**
-   * Un'affermazione entra solo se tutti i partiti del quiz rispondono.
-   * Con `false` le risposte mancanti diventano `skip`, e l'affinità della
-   * riga si calcola sul suo massimo (installa-massimo.ts, #108) invece che
-   * come un disaccordo. Le regole per le righe che tacciono sono in #109.
-   */
-  ogniPartitoDeveRispondere: boolean;
 }
 
 export const REGOLE_QUIZ: RegoleQuiz = {
-  minimoAffermazioni: 20,
-  ogniPartitoDeveRispondere: true,
+  minimoAffermazioni: 10,
 };
