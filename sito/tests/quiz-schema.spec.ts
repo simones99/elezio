@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { distDiUnaBuild } from './aiuti';
 
 // Schema zod delle affermazioni (docs/quiz.md, «Controlli»): un file sbagliato
 // ferma la build. Ogni test costruisce il sito da una copia dei contenuti del
@@ -12,6 +13,7 @@ const ORIGINALE = 'tests/contenuti-quiz/quiz/2022/prova-01.yaml';
 
 function buildCon(cambia: (yaml: string) => string): string {
   const cartella = mkdtempSync(join(tmpdir(), 'elezio-schema-quiz-'));
+  const dist = distDiUnaBuild();
   try {
     // il nome decide la cache di Astro (astro.config.mjs): diversa da quella degli altri test
     const contenuti = join(cartella, 'contenuti-schema-quiz');
@@ -21,7 +23,7 @@ function buildCon(cambia: (yaml: string) => string): string {
     const dopo = cambia(prima);
     expect(dopo, 'il cambio deve toccare il file').not.toBe(prima);
     writeFileSync(file, dopo);
-    const build = spawnSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--outDir', join(cartella, 'dist')], {
+    const build = spawnSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--outDir', dist], {
       env: { ...process.env, ELEZIO_CONTENUTI: contenuti },
       encoding: 'utf8',
     });
@@ -29,6 +31,7 @@ function buildCon(cambia: (yaml: string) => string): string {
     return (build.stdout + build.stderr).replace(/\x1b\[[0-9;]*m/g, '');
   } finally {
     rmSync(cartella, { recursive: true, force: true });
+    rmSync(dist, { recursive: true, force: true });
   }
 }
 

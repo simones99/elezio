@@ -1,20 +1,24 @@
 import { defineConfig, devices } from '@playwright/test';
+import { CONTENUTI_RIGHE_CHE_TACCIONO } from './tests/righe-che-tacciono.mjs';
 
 // Il test di fumo gira sul sito costruito dai contenuti di prova
 // (tests/contenuti-prova), non da quelli veri: serve una scheda verificata,
 // una assente e una bozza, che i contenuti veri non hanno ancora.
 const porta = 4329;
-// Strumento di revisione (#66): server di sviluppo con le bozze, usato da
-// tests/revisione.spec.ts.
-const portaRevisione = 4330;
+// Il server di sviluppo dello strumento di revisione (#66) non sta qui ma in
+// playwright.sviluppo.config.ts, che gira dopo questa suite: vedi lì perché.
 // Quiz (#50): sito costruito dai contenuti del quiz di prova, usato da
 // tests/quiz.spec.ts. Astro tiene un solo `astro preview` per progetto:
 // questo secondo parte con --ignore-lock, accanto al primo.
 const portaQuiz = 4331;
+// Prova di #108: sito costruito da tests/contenuti-quiz con righe che tacciono,
+// generato da tests/righe-che-tacciono.mjs, usato da tests/quiz-righe-che-tacciono.spec.ts.
+const portaRigheCheTacciono = 4332;
 const contenuti = 'tests/contenuti-prova';
 
 export default defineConfig({
   testDir: 'tests',
+  testIgnore: 'sviluppo/**',
   forbidOnly: !!process.env['CI'],
   retries: 0,
   reporter: process.env['CI'] ? 'github' : 'list',
@@ -45,9 +49,9 @@ export default defineConfig({
       timeout: 120_000,
     },
     {
-      command: `pnpm astro dev --port ${portaRevisione}`,
-      env: { ELEZIO_CONTENUTI: contenuti, ELEZIO_BOZZE: '1' },
-      url: `http://localhost:${portaRevisione}/revisione/`,
+      command: `node tests/righe-che-tacciono.mjs && pnpm astro build && pnpm astro preview --port ${portaRigheCheTacciono} --ignore-lock`,
+      env: { ELEZIO_CONTENUTI: CONTENUTI_RIGHE_CHE_TACCIONO, ELEZIO_PROVA_RIGHE_CHE_TACCIONO: '1' },
+      url: `http://localhost:${portaRigheCheTacciono}/`,
       reuseExistingServer: !process.env['CI'],
       timeout: 120_000,
     },
