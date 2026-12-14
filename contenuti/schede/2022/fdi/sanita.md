@@ -36,8 +36,10 @@ citazioni:
 - fonte: 2022-cdx-accordo
   pagina: 9
   testo: Contrasto alla pandemia da Covid-19 attraverso la promozione di comportamenti virtuosi e adeguamenti strutturali - come la ventilazione meccanica controllata e il potenziamento dei trasporti - senza compressione delle libertà individuali
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-11
+revisore: simones99
+aggiornata_il: 2026-12-11
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
