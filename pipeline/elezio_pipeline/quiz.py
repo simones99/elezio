@@ -27,7 +27,7 @@ AFFERMAZIONI_UNANIMI_AMMESSE = False
 #   saltare fino a un quarto delle affermazioni, e non deve poter saltare tutte quelle di
 #   una riga. Solo le verificate (#109), perché il quiz pubblica solo quelle: contare anche
 #   le bozze lascerebbe passare una riga che sul quiz pubblicato ne ha un quarto o meno.
-QUOTA_DI_RISPOSTE_PER_RIGA = 4  # più di N // 4
+DIVISORE_DEL_QUARTO = 4  # ogni riga risponde a più di N // 4 affermazioni verificate
 MINIMO_RISPOSTE_PER_RIGA = 3
 ASSENTE = "assente"
 
@@ -47,14 +47,19 @@ def righe(affermazioni, partiti, fonti_yaml, elezione):
 
     Come nel sito (`sito/src/lib/quiz/genera.ts`), stanno nella stessa riga i partiti
     con le stesse fonti del quiz e la stessa risposta su ogni affermazione; `assente` su
-    entrambi conta come risposta uguale.
+    entrambi conta come risposta uguale. Come il sito, si guardano solo le affermazioni
+    che possono entrare nel quiz: verificate e con una voce per ogni partito. Una bozza,
+    o un partito ritardatario senza ancora la voce, non spezza una riga.
     """
+    pubblicabili = sorted((slug, a) for slug, a in affermazioni.items() if a.get("stato") == "verificata"
+                          and all(_risposta(a, p) is not None for p in partiti))
+
     def fonti(partito):
         return tuple(sorted(i for i, y in fonti_yaml.items() if y.get("elezione") == elezione
                             and y.get("tipo") in TIPI_QUIZ and partito in (y.get("partiti") or [])))
 
     def firma(partito):
-        return fonti(partito), tuple(_risposta(a, partito) for _, a in sorted(affermazioni.items()))
+        return fonti(partito), tuple(_risposta(a, partito) for _, a in pubblicabili)
 
     per_firma = {}
     for partito in sorted(partiti):
@@ -154,11 +159,10 @@ def _errori_insieme(affermazioni, righe_del_quiz):
                      f"al massimo {AFFERMAZIONI_PER_TEMA} per tema")
 
     # Finché non c'è nessuna affermazione verificata, la regola per riga non si applica.
-    verificate = list(verificate.values())
     n = len(verificate)
-    minimo = max(n // QUOTA_DI_RISPOSTE_PER_RIGA + 1, MINIMO_RISPOSTE_PER_RIGA)
+    minimo = max(n // DIVISORE_DEL_QUARTO + 1, MINIMO_RISPOSTE_PER_RIGA)
     for riga in righe_del_quiz if verificate else []:
-        date = [_risposta(a, riga[0]) for a in verificate]
+        date = [_risposta(a, riga[0]) for a in verificate.values()]
         accordi, disaccordi = date.count("accordo"), date.count("disaccordo")
         if accordi + disaccordi < minimo:
             e.append(f"{_nome(riga)} risponde a {accordi + disaccordi} affermazioni verificate su {n}, ne "

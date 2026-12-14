@@ -287,6 +287,17 @@ def test_silenzio_comune_tiene_insieme_il_raggruppamento():
     assert ["delta", "gamma"] not in quiz_.righe(affermazioni, partiti, fonti_yaml, 2022)
 
 
+def test_bozze_e_chiavi_mancanti_non_spezzano_una_riga():
+    """Come nel sito: Gamma e Delta restano una riga se differiscono solo su una bozza o dove Delta non ha la voce."""
+    affermazioni = {f"a{i:02d}": affermazione(i) for i in range(24)}
+    affermazioni["a00"]["stato"] = "bozza"
+    affermazioni["a00"]["risposte"]["delta"] = dict(ASSENTE)
+    del affermazioni["a01"]["risposte"]["delta"]  # ritardatario: la voce non c'è ancora
+    fonti_yaml = {i: {"elezione": 2022, "tipo": t, "partiti": p} for i, (t, p) in FONTI.items()}
+    partiti = quiz_.partiti_del_quiz(fonti_yaml, 2022)
+    assert ["delta", "gamma"] in quiz_.righe(affermazioni, partiti, fonti_yaml, 2022)
+
+
 def test_riga_che_risponde_a_un_quarto_fa_fallire(quiz, capsys):
     """Su 24 affermazioni Zeta ne deve avere almeno 7: con 6 chi fa il quiz potrebbe saltarle tutte."""
     quiz.scrivi_tutte()

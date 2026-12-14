@@ -1,8 +1,9 @@
 """Matrice di fattibilità del quiz: sotto-questioni per righe del quiz (#65, docs/quiz.md).
 
-Ogni riga che risponde a un'affermazione lo fa con una citazione; dal 2022 una riga può
-anche tacere, ma ne devono rispondere almeno 3 (ADR 0007 e 0008). La matrice dice, per ogni sotto-questione, quante citazioni delle schede di
-una riga portano quella `sotto_questione`. Si calcola anche sulle bozze: è un segnale
+Ogni riga che risponde a un'affermazione lo fa con una citazione (ADR 0007); una riga
+può anche tacere, ma a ogni affermazione ne devono rispondere almeno 3 (ADR 0008).
+La matrice dice, per ogni sotto-questione, quante citazioni delle schede di una riga
+portano quella `sotto_questione`. Si calcola anche sulle bozze: è un segnale
 di dove cercare le affermazioni, non una verifica.
 """
 

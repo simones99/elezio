@@ -91,7 +91,7 @@ L'insieme delle affermazioni di una elezione di riferimento, con le risposte dei
 _Avoid_: test, questionario, bussola
 
 **Affermazione**:
-Una frase di policy a cui chi fa il quiz risponde con accordo, neutro o disaccordo, oppure che salta. È legata a un tema e a una sotto-questione, e ha una risposta del partito per ciascun partito del quiz. Un partito può tacere, ma almeno tre righe del quiz devono rispondere, e tra loro ci deve essere almeno un accordo e un disaccordo.
+Una frase di policy a cui chi fa il quiz risponde con accordo, neutro o disaccordo, oppure che salta. È legata a un tema e a una sotto-questione, e ha una risposta del partito per ciascun partito del quiz. Un partito può tacere, ma l'affermazione deve avere la risposta di più righe del quiz, con almeno un accordo e un disaccordo tra loro.
 _Avoid_: domanda, tesi, statement
 
 **Risposta del partito**:

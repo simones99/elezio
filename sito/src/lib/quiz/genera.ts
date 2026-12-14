@@ -6,7 +6,7 @@
 // Partiti del quiz e raggruppamenti sono derivati qui: nessun file li dichiara.
 import { etichetta } from '../pagina';
 import { CORREZIONI_ITALIANO } from './italiano';
-import { REGOLE_QUIZ, type RegoleQuiz } from './regole';
+import { REGOLE_QUIZ } from './regole';
 
 type Tipo = 'programma' | 'programma_esteso' | 'accordo_coalizione' | 'documento_programmatico';
 type Stato = 'bozza' | 'verificata' | 'contestata';
@@ -97,8 +97,6 @@ const DOCUMENTO_BREVE: Record<Tipo, string> = {
   documento_programmatico: 'Documento programmatico',
 };
 
-// Testi fissi di docs/quiz.md, «Testi».
-
 /** I temi con almeno un'affermazione e quelli senza, nell'ordine di temi.yaml (ADR 0008). */
 function copertura(temi: DatiQuiz['temi'], affermazioni: Affermazione[]): string {
   const coperti = temi.filter((t) => affermazioni.some((a) => a.tema === t.id));
@@ -110,6 +108,7 @@ function copertura(temi: DatiQuiz['temi'], affermazioni: Affermazione[]): string
   );
 }
 
+// Testi fissi di docs/quiz.md, «Testi».
 const introduzione = (elezione: number, temiCoperti: string) =>
   `Il quiz confronta le tue risposte con i programmi depositati per le politiche ${elezione}. ${temiCoperti} ` +
   "Per ogni affermazione scegli d'accordo, neutro o in disaccordo, oppure saltala. Non è un consiglio di voto.";
@@ -314,12 +313,12 @@ function configurazione(dati: DatiQuiz, elezione: number, affermazioni: Affermaz
  * Il quiz dell'elezione più recente con abbastanza affermazioni pubblicabili,
  * oppure la sospensione: allora `/quiz/` non carica Open Election Compass.
  */
-export function quizDaPubblicare(dati: DatiQuiz, regole: RegoleQuiz = REGOLE_QUIZ): QuizAttivo | QuizSospeso {
+export function quizDaPubblicare(dati: DatiQuiz): QuizAttivo | QuizSospeso {
   const elezioni = [...new Set(dati.affermazioni.map((a) => a.elezione))].sort((a, b) => b - a);
   for (const elezione of elezioni) {
     const partiti = partitiDelQuiz(dati, elezione);
     const affermazioni = pubblicabili(dati, elezione, partiti);
-    if (affermazioni.length >= regole.minimoAffermazioni) {
+    if (affermazioni.length >= REGOLE_QUIZ.minimoAffermazioni) {
       return { stato: 'attivo', elezione, configurazione: configurazione(dati, elezione, affermazioni, partiti) };
     }
   }

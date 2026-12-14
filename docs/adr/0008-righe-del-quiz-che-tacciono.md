@@ -22,7 +22,7 @@ ADR 0007 faceva entrare un'affermazione solo se tutti i partiti del quiz avevano
 | Silenzio | non previsto | `risposta: assente`, esplicita e senza citazione |
 | Posizione condizionata | non ammessa | resta non ammessa |
 | Soglia di pubblicazione | 20 | 10, per ogni elezione |
-| Copertura | 24 affermazioni, 2 per tema | al massimo 2 per tema; un tema può non averne, e l'introduzione del quiz lo dice |
+| Copertura | 24 affermazioni, 2 per tema | al massimo 2 affermazioni verificate per tema; un tema può non averne, e l'introduzione del quiz lo dice |
 | Stessa sotto-questione | mai due affermazioni | ammesse, se sono proposte diverse |
 | Equilibrio per riga | almeno 6 accordi e 6 disaccordi | più di un quarto delle affermazioni verificate e comunque almeno 3, con un accordo e un disaccordo |
 
