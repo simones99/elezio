@@ -112,8 +112,8 @@ test('una riga che tace ha «non ne parla» e la frase fissa nel confronto, e la
 
   // Sull'affermazione 2 tacciono Beta e Delta-Gamma, Alfa risponde con la citazione.
   const seconda = page.locator('[data-section="compare-thesis-1"]');
-  await expect(seconda).toContainText('Il programma di Partito Beta di prova non parla di questa proposta.');
-  await expect(seconda).toContainText('Il programma di Delta, Gamma non parla di questa proposta.');
+  await expect(seconda).toContainText('Il documento di Partito Beta di prova non parla di questa proposta.');
+  await expect(seconda).toContainText('Il documento di Delta, Gamma non parla di questa proposta.');
   await expect(seconda).toContainText('«Proposta di prova numero 2 del partito Alfa');
   expect((await seconda.textContent())?.match(/non ne parla/g)).toHaveLength(2);
   await expect(seconda).not.toContainText('sconosciuto');

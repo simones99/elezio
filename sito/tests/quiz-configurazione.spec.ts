@@ -368,7 +368,7 @@ test.describe('mappatura sul JSON di Open Election Compass', () => {
     const { overwrites } = attivo(dati()).configurazione.languages[0]!;
     expect(overwrites.views.home.compare.answer.skip).toEqual({
       'status-text': 'non ne parla',
-      content: 'Il programma di {party} non parla di questa proposta.',
+      content: 'Il documento di {party} non parla di questa proposta.',
     });
   });
 

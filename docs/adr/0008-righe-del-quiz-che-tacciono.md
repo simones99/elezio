@@ -34,12 +34,14 @@ ADR 0007 faceva entrare un'affermazione solo se tutti i partiti del quiz avevano
 
 - Tenere la regola di ADR 0007, tutti i partiti rispondono: scartata perché sulle bozze 2022 lascia 2 affermazioni.
 - Patch del bundle minificato per togliere dal massimo le affermazioni su cui il partito tace: resta la riserva, solo dopo il sì del maintainer, perché tocca un file GPL compilato e la frase pubblica «senza modifiche». La prova di #108 ha mostrato che non serve.
-- Fork di Open Election Compass con build da sorgente: scartato. Motivo da completare: #51 non lo riporta.
-- Un risultato calcolato dal sito, mostrato accanto a quello di Open Election Compass: scartato. Motivo da completare: #51 non lo riporta.
-- Soglia di pubblicazione a 8 invece di 10: scartata. Motivo da completare: #51 non lo riporta.
-- Almeno 2 righe che rispondono invece di 3: scartata. Motivo da completare: #51 non lo riporta.
+- Fork di Open Election Compass con build da sorgente: scartato. I motivi non sono stati registrati.
+- Un risultato calcolato dal sito, mostrato accanto a quello di Open Election Compass: scartato. I motivi non sono stati registrati.
+- Soglia di pubblicazione a 8 invece di 10: scartata. I motivi non sono stati registrati.
+- Almeno 2 righe che rispondono invece di 3: scartata. I motivi non sono stati registrati.
 - Equilibrio per riga «almeno un quarto»: scartato l'11 dicembre (#108) per il caso del massimo zero descritto sopra.
 - Contare il quarto su tutte le affermazioni dell'elezione, bozze comprese: scartato il 14 dicembre (#109), perché una riga potrebbe passare la verifica e rispondere sul quiz pubblicato a un quarto o meno delle affermazioni.
+- Contare il massimo per tema anche sulle bozze: scartato il 14 dicembre (#122), per coerenza con il quarto: una bozza è ancora una candidata, e una terza affermazione dello stesso tema può restare in bozza come riserva.
+- Frase fissa «Il programma di {party} non parla di questa proposta.»: scartata il 14 dicembre (#122), perché per un raggruppamento come FdI, FI e Lega il documento citato è un accordo di coalizione, non un programma. Il quiz dice «Il documento di {party}…» per ogni riga, perché Open Election Compass ha una sola frase per tutte.
 - Chiave mancante come errore di `pipeline verifica`: scartato il 14 dicembre (#109), perché obbligherebbe la PR di un partito ritardatario a rispondere subito a tutte le affermazioni già uscite; l'affermazione resta invece fuori dal quiz finché la voce non c'è.
 
 ## Consequences

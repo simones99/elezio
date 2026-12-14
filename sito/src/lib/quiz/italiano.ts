@@ -89,7 +89,7 @@ export const CORREZIONI_ITALIANO = {
           },
         },
         answer: {
-          skip: { 'status-text': 'non ne parla', content: 'Il programma di {party} non parla di questa proposta.' },
+          skip: { 'status-text': 'non ne parla', content: 'Il documento di {party} non parla di questa proposta.' },
           empty: { content: "Il partito '{party}' non ha spiegato la sua risposta su questa affermazione." },
         },
         section: {
