@@ -22,7 +22,8 @@ elezio/
     │   │   ├── metodologia.astro
     │   │   ├── crediti.astro                # generata da CREDITS.md
     │   │   ├── privacy.astro
-    │   │   └── correzioni.astro             # registro delle correzioni, da contenuti/correzioni.yaml
+    │   │   ├── correzioni.astro             # registro delle correzioni, da contenuti/correzioni.yaml
+    │   │   └── 404.astro                    # indirizzi che non esistono
     │   ├── lib/quiz/            # regole.ts (soglie), genera.ts (JSON di OEC), italiano.ts (correzioni al file italiano), dati.ts (collezioni), massimo.ts (affinità sul massimo della riga), installa-massimo.ts (la mette nello store di OEC, #108)
     │   └── styles/tokens.css
     ├── public/
@@ -104,28 +105,44 @@ Il filtro per percorso sta dentro ogni workflow (job `percorsi toccati` in `pipe
 
 Senza il secret il job fallisce con un messaggio esplicito invece di ripiegare sul solo schema: la verifica delle citazioni non resta mai saltata senza che si veda. Vale anche per le PR da fork, a cui GitHub non passa i secret: cosa succede dopo lo dice `CONTRIBUTING.md`.
 
-Deploy: Cloudflare Pages collegato al repo, build da `main`, anteprima per ogni PR. Nessun unit test sul sito in v1.
+Nessun unit test sul sito in v1.
+
+## Deploy
+
+Cloudflare Pages, progetto `elezio` collegato al repository dall'app GitHub «Cloudflare Workers and Pages», con accesso al solo `simones99/elezio` (#40). Ogni push su `main` va in produzione su `elezio.pages.dev`; ogni altro ramo ha un'anteprima, e la PR riceve il link in un commento.
+
+| Impostazione | Valore |
+| --- | --- |
+| Build command | `pnpm astro build` |
+| Root directory | `sito` (la build legge comunque `../contenuti` e `../CREDITS.md`: Cloudflare clona tutto il repository) |
+| Build output directory | `dist` |
+| Variabili, produzione e anteprime | `NODE_VERSION=26`, `PNPM_VERSION=11.10.0`, da tenere allineate a `sito/.nvmrc` e a `packageManager` di `sito/package.json` |
+| Variabili, solo produzione | `ELEZIO_PRODUZIONE=1` (segnaposti, sopra) |
+
+Una variabile cambiata vale dal deploy successivo: per applicarla subito, «Retry deployment» sull'ultimo deploy di produzione.
+
+`src/pages/404.astro` diventa `dist/404.html`. Senza quel file Cloudflare Pages tratta il sito come un'app a pagina singola e a un indirizzo che non esiste risponde con la home e lo stato 200.
 
 ## Header e analytics
 
-`public/_headers`:
+`public/_headers`, controllato da `tests/intestazioni.spec.ts`:
 
 ```
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://gc.zgo.at; img-src 'self' https://<codice>.goatcounter.com; connect-src 'self' https://<codice>.goatcounter.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; img-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+/quiz/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval'; img-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
 ```
 
 Lo `'unsafe-inline'` per gli stili è richiesto dagli stili scoped di Astro; da rivedere se Astro offre nonce. Per gli script non serve: `astro.config.mjs` impedisce ad Astro di mettere inline gli script piccoli (`vite.build.assetsInlineLimit`), così ogni script è un file servito da `'self'`.
 
-`/quiz/` ha bisogno di una CSP sua, con `'unsafe-eval'` in `script-src`: Open Election Compass 2.0.0-alpha.5 monta Vue con il compilatore dei template nel browser (`vue.esm-bundler.js`) e compila i messaggi di vue-i18n con `new Function`, e senza modifiche al bundle non si evita (verificato in #50, `tests/quiz.spec.ts`, «con la CSP»). Su Cloudflare Pages le regole di `_headers` che corrispondono allo stesso percorso si sommano, e due CSP valgono entrambe: la regola di `/quiz/` deve togliere quella generale con `! Content-Security-Policy` prima di metterne una sua. Da confermare dal maintainer con #40:
+`/quiz/` ha una CSP sua, con `'unsafe-eval'` in `script-src`, deciso in #40: Open Election Compass 2.0.0-alpha.5 monta Vue con il compilatore dei template nel browser (`vue.esm-bundler.js`) e compila i messaggi di vue-i18n con `new Function`, e senza modifiche al bundle non si evita (verificato in #50, `tests/quiz.spec.ts`, «con la CSP»). Non apre agli script iniettati, perché inline e domini esterni restano bloccati: allarga solo i danni di un'iniezione già riuscita, e su `/quiz/` non ci sono login, cookie né testo scritto dai visitatori. La patch del bundle è scartata in ADR 0007. Su Cloudflare Pages le regole di `_headers` che corrispondono allo stesso percorso si sommano, e due CSP valgono entrambe: la regola di `/quiz/*` toglie quella generale con `! Content-Security-Policy` prima di mettere la sua. `tests/intestazioni.spec.ts` prova il quiz con le due CSP lette dal file.
 
-```
-/quiz/
-  ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' https://gc.zgo.at; img-src 'self' https://<codice>.goatcounter.com; connect-src 'self' https://<codice>.goatcounter.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
-``` Script GoatCounter solo in produzione (variabile d'ambiente di build), evento `quiz-completato` inviato con `window.goatcounter.count`; il modo di intercettare la fine del quiz in Open Election Compass lo decide il ticket sul quiz. GoatCounter hosted: server Hetzner in Finlandia e Germania, operatore in Irlanda (privacy policy letta il 27 ottobre 2026).
+GoatCounter non è ancora collegato, quindi i suoi domini non sono nella CSP. Quando lo si collega, si aggiungono in tutte e due le regole: `https://gc.zgo.at` in `script-src`, `https://<codice>.goatcounter.com` in `img-src` e `connect-src`. Valutare allora di non caricarlo su `/quiz/`, così lì gira solo il bundle self-hostato. Script GoatCounter solo in produzione (variabile d'ambiente di build), evento `quiz-completato` inviato con `window.goatcounter.count`; il modo di intercettare la fine del quiz in Open Election Compass lo decide il ticket sul quiz. GoatCounter hosted: server Hetzner in Finlandia e Germania, operatore in Irlanda (privacy policy letta il 27 ottobre 2026).
 
 ## Fuori dallo stack v1
 
