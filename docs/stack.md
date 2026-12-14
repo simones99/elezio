@@ -125,7 +125,7 @@ Una variabile cambiata vale dal deploy successivo: per applicarla subito, «Retr
 
 ## Header e analytics
 
-`public/_headers`, controllato da `tests/intestazioni.spec.ts`:
+`public/_headers`, controllato da `tests/intestazioni.spec.ts`. I test non ne tengono una copia: `tests/aiuti.ts` legge le CSP dal file (`CSP_DEL_SITO`, `CSP_DEL_QUIZ`), così provano quelle che vanno online. Il file:
 
 ```
 /*
@@ -140,7 +140,7 @@ Una variabile cambiata vale dal deploy successivo: per applicarla subito, «Retr
 
 Lo `'unsafe-inline'` per gli stili è richiesto dagli stili scoped di Astro; da rivedere se Astro offre nonce. Per gli script non serve: `astro.config.mjs` impedisce ad Astro di mettere inline gli script piccoli (`vite.build.assetsInlineLimit`), così ogni script è un file servito da `'self'`.
 
-`/quiz/` ha una CSP sua, con `'unsafe-eval'` in `script-src`, deciso in #40: Open Election Compass 2.0.0-alpha.5 monta Vue con il compilatore dei template nel browser (`vue.esm-bundler.js`) e compila i messaggi di vue-i18n con `new Function`, e senza modifiche al bundle non si evita (verificato in #50, `tests/quiz.spec.ts`, «con la CSP»). Non apre agli script iniettati, perché inline e domini esterni restano bloccati: allarga solo i danni di un'iniezione già riuscita, e su `/quiz/` non ci sono login, cookie né testo scritto dai visitatori. La patch del bundle è scartata in ADR 0007. Su Cloudflare Pages le regole di `_headers` che corrispondono allo stesso percorso si sommano, e due CSP valgono entrambe: la regola di `/quiz/*` toglie quella generale con `! Content-Security-Policy` prima di mettere la sua. `tests/intestazioni.spec.ts` prova il quiz con le due CSP lette dal file.
+`/quiz/` ha una CSP sua, con `'unsafe-eval'` in `script-src`, deciso in #40: Open Election Compass 2.0.0-alpha.5 monta Vue con il compilatore dei template nel browser (`vue.esm-bundler.js`) e compila i messaggi di vue-i18n con `new Function`, e senza modifiche al bundle non si evita (verificato in #50, `tests/quiz.spec.ts`, «con la CSP»). Non apre agli script iniettati, perché inline e domini esterni restano bloccati: allarga solo i danni di un'iniezione già riuscita, e su `/quiz/` non ci sono login, cookie né testo scritto dai visitatori. La patch del bundle è scartata in ADR 0007. Su Cloudflare Pages le regole di `_headers` che corrispondono allo stesso percorso si sommano, e due CSP valgono entrambe: la regola di `/quiz/*` toglie quella generale con `! Content-Security-Policy` prima di mettere la sua. `tests/quiz.spec.ts` prova il quiz con le due CSP lette dal file, guardando anche le violazioni che la CSP scrive in console.
 
 GoatCounter non è ancora collegato, quindi i suoi domini non sono nella CSP. Quando lo si collega, si aggiungono in tutte e due le regole: `https://gc.zgo.at` in `script-src`, `https://<codice>.goatcounter.com` in `img-src` e `connect-src`. Valutare allora di non caricarlo su `/quiz/`, così lì gira solo il bundle self-hostato. Script GoatCounter solo in produzione (variabile d'ambiente di build), evento `quiz-completato` inviato con `window.goatcounter.count`; il modo di intercettare la fine del quiz in Open Election Compass lo decide il ticket sul quiz. GoatCounter hosted: server Hetzner in Finlandia e Germania, operatore in Irlanda (privacy policy letta il 27 ottobre 2026).
 
