@@ -1,6 +1,6 @@
 // Contenuti per tests/quiz-righe-che-tacciono.spec.ts (#108): una copia di
 // tests/contenuti-quiz in cui alcune righe del quiz tacciono. La genera il
-// quarto server di playwright.config.ts prima della build; la cartella non è
+// terzo server di playwright.config.ts prima della build; la cartella non è
 // versionata (.gitignore).
 //
 // - Beta tace su 10 affermazioni, tutte tra quelle su cui era in disaccordo;

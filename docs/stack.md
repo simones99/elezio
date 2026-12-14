@@ -23,7 +23,7 @@ elezio/
     │   │   ├── crediti.astro                # generata da CREDITS.md
     │   │   ├── privacy.astro
     │   │   └── correzioni.astro             # registro delle correzioni, da contenuti/correzioni.yaml
-    │   ├── lib/quiz/            # regole.ts (soglie), genera.ts (JSON di OEC), italiano.ts (correzioni al file italiano), dati.ts (collezioni)
+    │   ├── lib/quiz/            # regole.ts (soglie), genera.ts (JSON di OEC), italiano.ts (correzioni al file italiano), dati.ts (collezioni), massimo.ts (affinità sul massimo della riga), installa-massimo.ts (la mette nello store di OEC, #108)
     │   └── styles/tokens.css
     ├── public/
     │   ├── vendor/open-election-compass-2.0.0-alpha.5.*   # bundle, CSS e it.json self-hostati, licenza accanto
@@ -34,6 +34,7 @@ elezio/
         ├── smoke.spec.ts
         ├── revisione.spec.ts                        # la build non ha le bozze
         ├── quiz*.spec.ts
+        ├── righe-che-tacciono.mjs                   # genera contenuti-quiz-righe-che-tacciono/, non versionata (#108)
         ├── sviluppo/revisione.spec.ts               # strumento di revisione con astro dev, playwright.sviluppo.config.ts
         ├── contenuti-prova/                         # contenuti finti per il test di fumo
         └── contenuti-quiz/                          # contenuti finti per il quiz: 24 affermazioni
@@ -86,7 +87,7 @@ Lo schema zod rifiuta la build su campi mancanti, enum sbagliati, slug non coere
 Su ogni PR, due workflow filtrati per percorso:
 
 1. `pipeline.yml` (su `contenuti/**`, `pipeline/**`): esegue i test della pipeline, poi clona `elezio-fonti` con un token di sola lettura ed esegue `pipeline verifica`.
-2. `sito.yml` (su `sito/**`, `contenuti/**`): `pnpm install --frozen-lockfile`, `astro check`, `astro build` sui contenuti veri, `lychee` offline sui link interni del build, Playwright sui contenuti di prova. Oggi il test di fumo apre la home e la pagina tema e controlla schede, citazioni, assenza, bozza nascosta e niente scorrimento orizzontale; `tests/quiz.spec.ts` completa il quiz su `tests/contenuti-quiz` con Open Election Compass montato (#50); il confronto si aggiunge con il suo ticket. I server di Playwright sono tre: contenuti di prova, contenuti del quiz (con `astro preview --ignore-lock`, perché Astro tiene un solo `astro preview` per progetto) e server di sviluppo della revisione.
+2. `sito.yml` (su `sito/**`, `contenuti/**`): `pnpm install --frozen-lockfile`, `astro check`, `astro build` sui contenuti veri, `lychee` offline sui link interni del build, Playwright sui contenuti di prova. Oggi il test di fumo apre la home e la pagina tema e controlla schede, citazioni, assenza, bozza nascosta e niente scorrimento orizzontale; `tests/quiz.spec.ts` completa il quiz su `tests/contenuti-quiz` con Open Election Compass montato (#50); il confronto si aggiunge con il suo ticket. I server di `playwright.config.ts` sono tre: contenuti di prova, contenuti del quiz e righe che tacciono (#108); i due di quiz partono con `astro preview --ignore-lock`, perché Astro tiene un solo `astro preview` per progetto. Il server di sviluppo della revisione sta in `playwright.sviluppo.config.ts` e gira dopo, da solo (vedi sopra).
 
 Il filtro per percorso sta dentro ogni workflow (job `percorsi toccati` in `pipeline.yml`, `percorsi toccati dal sito` in `sito.yml`), non in `on.pull_request.paths`: un controllo richiesto dalla protezione di `main` che non parte resterebbe in attesa e bloccherebbe la PR, mentre un job saltato vale come superato.
 

@@ -9,7 +9,7 @@ import { AFFERMAZIONI_DI_GAMMA_E_DELTA } from './righe-che-tacciono.mjs';
 // massimo della riga, con il getter `parties/results` sostituito da
 // src/lib/quiz/installa-massimo.ts.
 //
-// Il quarto server di playwright.config.ts costruisce il sito dai contenuti di
+// Il terzo server di playwright.config.ts costruisce il sito dai contenuti di
 // tests/righe-che-tacciono.mjs: Beta tace su 10 affermazioni, Gamma e Delta
 // rispondono solo a 6.
 const QUIZ = 'http://localhost:4332';
@@ -91,6 +91,9 @@ test('una riga che tace su tutte le affermazioni a cui si è risposto va in fond
   // - Delta, Gamma: massimo zero, 0 e in fondo
   expect(await affinita(page)).toEqual(['Partito Beta di prova 88', 'Partito Alfa di prova 83', 'Delta, Gamma 0']);
   for (const n of [1, 2, 24]) expect(await righeNelConfronto(page, n)).toEqual(['Beta', 'Alfa', 'Delta-Gamma']);
-  expect(await page.locator('[data-section="match"]').textContent()).not.toContain('NaN');
+  // Né nel risultato né nella sezione di confronto.
+  const sezioni = page.locator('[data-section="match"], [data-section^="compare-thesis-"]');
+  expect(await sezioni.count()).toBeGreaterThan(1);
+  for (const testo of await sezioni.allTextContents()) expect(testo).not.toContain('NaN');
   expect(errori).toEqual([]);
 });
