@@ -12,7 +12,7 @@
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "playwright test"
+    "test": "playwright test && playwright test -c playwright.sviluppo.config.ts"
   },
   "dependencies": {
     "astro": "7.4.11",

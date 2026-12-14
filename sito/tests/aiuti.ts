@@ -2,9 +2,16 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 
 // Controlli comuni alle pagine, come in smoke.spec.ts.
+
+/** La CSP del sito, come in docs/stack.md. */
+export const CSP_DEL_SITO =
+  "default-src 'self'; script-src 'self' https://gc.zgo.at; img-src 'self' https://codice.goatcounter.com; " +
+  "connect-src 'self' https://codice.goatcounter.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'";
+/** La CSP di /quiz/: in più solo 'unsafe-eval', per vue-i18n. Niente 'unsafe-inline'. */
+export const CSP_DEL_QUIZ = CSP_DEL_SITO.replace("script-src 'self'", "script-src 'self' 'unsafe-eval'");
 
 export async function senzaScorrimentoOrizzontale(page: Page) {
   const { larghezza, visibile } = await page.evaluate(() => ({
@@ -27,16 +34,45 @@ export async function linkDa44px(zona: Locator) {
 }
 
 /**
+ * Una cartella nuova per la build di un test, dentro sito/ (`dist-*` è
+ * ignorata da git). Con `--outDir` fuori da sito/ Astro mette i file intermedi
+ * in sito/.astro/.prerender, la stessa cartella per tutte le build: due test
+ * che costruiscono in parallelo se li cancellano a vicenda. Va cancellata dal
+ * test, come la copia dei contenuti.
+ */
+export function distDiUnaBuild(): string {
+  return resolve(mkdtempSync('dist-test-'));
+}
+
+/**
+ * Copia `origine` in una cartella temporanea. Il nome della copia è unico, e
+ * con lui la cache di Astro che ne deriva (astro.config.mjs): due copie
+ * costruite in parallelo con la stessa cache si scambiano i contenuti. `pulisci`
+ * cancella copia e cache.
+ */
+export function copiaDeiContenuti(origine = 'tests/contenuti-prova') {
+  const cartella = mkdtempSync(join(tmpdir(), 'elezio-copia-'));
+  const contenuti = join(cartella, `contenuti-${basename(cartella)}`);
+  cpSync(origine, contenuti, { recursive: true });
+  return {
+    contenuti,
+    pulisci: () => {
+      rmSync(cartella, { recursive: true, force: true });
+      rmSync(`node_modules/.astro-${basename(cartella)}`, { recursive: true, force: true });
+    },
+  };
+}
+
+/**
  * Costruisce il sito da una copia dei contenuti di prova modificata da
  * `modifica`, come in partiti.spec.ts. Restituisce l'esito della build, la sua
  * uscita senza i colori del terminale e una funzione per leggere una pagina
  * costruita. La copia si cancella con `pulisci`.
  */
 export function buildDaUnaCopia(modifica: (contenuti: string) => void, ambiente: Record<string, string> = {}) {
-  const cartella = mkdtempSync(join(tmpdir(), 'elezio-copia-'));
-  const contenuti = join(cartella, 'contenuti');
-  const dist = join(cartella, 'dist');
-  cpSync('tests/contenuti-prova', contenuti, { recursive: true });
+  const copia = copiaDeiContenuti();
+  const { contenuti } = copia;
+  const dist = distDiUnaBuild();
   modifica(contenuti);
   const build = spawnSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--outDir', dist], {
     env: { ...process.env, ...ambiente, ELEZIO_CONTENUTI: contenuti },
@@ -46,7 +82,10 @@ export function buildDaUnaCopia(modifica: (contenuti: string) => void, ambiente:
     riuscita: build.status === 0,
     uscita: (build.stdout + build.stderr).replace(/\x1b\[[0-9;]*m/g, ''),
     dist,
-    pulisci: () => rmSync(cartella, { recursive: true, force: true }),
+    pulisci: () => {
+      copia.pulisci();
+      rmSync(dist, { recursive: true, force: true });
+    },
   };
 }
 

@@ -3,4 +3,7 @@ dist/
 dist-*/
 .astro/
 test-results/
+test-results-sviluppo/
 playwright-report/
+# contenuti generati da tests/righe-che-tacciono.mjs (#108)
+tests/contenuti-quiz-righe-che-tacciono/

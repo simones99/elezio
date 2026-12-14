@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { CSP_DEL_QUIZ, CSP_DEL_SITO } from './aiuti';
 
 // /quiz/ sui contenuti del quiz di prova (tests/contenuti-quiz, terzo server di
 // playwright.config.ts): 24 affermazioni pubblicabili, Open Election Compass
@@ -137,10 +138,6 @@ test.describe('con JavaScript', () => {
 // Compass 2.0.0-alpha.5 compila nel browser il template di Vue e i messaggi di
 // vue-i18n con `new Function`: senza 'unsafe-eval' non parte, e senza patch del
 // bundle non si evita. Per questo /quiz/ ha una CSP sua (docs/stack.md).
-const CSP_DEL_SITO =
-  "default-src 'self'; script-src 'self' https://gc.zgo.at; img-src 'self' https://codice.goatcounter.com; " +
-  "connect-src 'self' https://codice.goatcounter.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'";
-const CSP_DEL_QUIZ = CSP_DEL_SITO.replace("script-src 'self'", "script-src 'self' 'unsafe-eval'");
 
 test.describe('con la CSP', () => {
   test.use({ baseURL: QUIZ, javaScriptEnabled: true });

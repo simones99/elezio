@@ -76,9 +76,14 @@ jobs:
       # Sui contenuti di prova (tests/contenuti-prova): li costruisce il webServer di playwright.config.ts.
       - name: Test di fumo
         run: pnpm exec playwright test
+      # Dopo e da soli: `astro dev` non regge build in parallelo (playwright.sviluppo.config.ts).
+      - name: Strumento di revisione
+        run: pnpm exec playwright test -c playwright.sviluppo.config.ts
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright
-          path: sito/test-results/
+          path: |
+            sito/test-results/
+            sito/test-results-sviluppo/
           retention-days: 7

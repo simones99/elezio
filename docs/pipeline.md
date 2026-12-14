@@ -472,7 +472,7 @@ e poi si apre `http://localhost:4321/revisione/`. L'indice elenca i documenti fo
 
 Lo strumento non scrive nei contenuti: il revisore porta la scheda a `verificata` modificando il file, con `verificata_il` e `revisore`. Il server di sviluppo vede la modifica: basta ricaricare la pagina.
 
-Le pagine esistono solo con `astro dev` e `ELEZIO_BOZZE=1`: le aggiunge l'integrazione in `sito/src/lib/revisione.mjs`, e stanno in `sito/src/revisione/`, fuori da `src/pages/`. In ogni build, anche con la variabile impostata, non ci sono. `tests/revisione.spec.ts` lo verifica sulla build dei contenuti di prova, che i test fanno con `ELEZIO_BOZZE=1`. Astro accetta un solo server di sviluppo per progetto: per lanciare i test bisogna prima fermare quello della revisione.
+Le pagine esistono solo con `astro dev` e `ELEZIO_BOZZE=1`: le aggiunge l'integrazione in `sito/src/lib/revisione.mjs`, e stanno in `sito/src/revisione/`, fuori da `src/pages/`. In ogni build, anche con la variabile impostata, non ci sono. `tests/revisione.spec.ts` lo verifica sulla build dei contenuti di prova, che i test fanno con `ELEZIO_BOZZE=1`. Le pagine dello strumento le prova `tests/sviluppo/revisione.spec.ts`, con un server di sviluppo suo (`playwright.sviluppo.config.ts`). Astro accetta un solo server di sviluppo per progetto: per lanciare i test bisogna prima fermare quello della revisione.
 
 ## Fase 2 (programmi 2027)
 
