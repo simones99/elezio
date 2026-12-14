@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { CSP_DEL_QUIZ, CSP_DEL_SITO } from './aiuti';
+import { REGOLE_QUIZ } from '../src/lib/quiz/regole';
 
 // /quiz/ sui contenuti del quiz di prova (tests/contenuti-quiz, terzo server di
 // playwright.config.ts): 24 affermazioni pubblicabili, Open Election Compass
@@ -8,11 +9,13 @@ const QUIZ = 'http://localhost:4331';
 
 const INTRODUZIONE =
   'Il quiz confronta le tue risposte con i programmi depositati per le politiche 2022. ' +
+  'Le affermazioni toccano tutti i 12 temi. ' +
   "Per ogni affermazione scegli d'accordo, neutro o in disaccordo, oppure saltala. Non è un consiglio di voto.";
 const FORMULA =
   '2 punti se la tua risposta coincide con quella del partito, 1 se una delle due è neutra, 0 se sono opposte. ' +
   'Le affermazioni che segni come importanti valgono doppio, quelle saltate non contano. ' +
-  "L'affinità è la percentuale sul massimo possibile.";
+  'Per un partito non contano neanche le affermazioni di cui il suo programma non parla. ' +
+  "L'affinità è la percentuale sul massimo che quel partito può raggiungere sulle affermazioni che restano.";
 
 test.describe('con JavaScript', () => {
   test.use({ baseURL: QUIZ, javaScriptEnabled: true });
@@ -184,10 +187,10 @@ test.describe('senza JavaScript', () => {
 });
 
 // Il server dei contenuti di prova (tests/contenuti-prova) non ha affermazioni.
-test('sotto le 20 affermazioni il quiz è sospeso e Open Election Compass non si carica', async ({ page }) => {
+test(`sotto le ${REGOLE_QUIZ.minimoAffermazioni} affermazioni il quiz è sospeso e Open Election Compass non si carica`, async ({ page }) => {
   await page.goto('/quiz/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Quiz sospeso');
-  await expect(page.getByText('almeno 20 affermazioni')).toBeVisible();
+  await expect(page.getByText(`almeno ${REGOLE_QUIZ.minimoAffermazioni} affermazioni verificate`)).toBeVisible();
   expect(await page.locator('script[src*="open-election-compass"]').count()).toBe(0);
   expect(await page.locator('#open-election-compass').count()).toBe(0);
 });

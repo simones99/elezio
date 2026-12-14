@@ -64,6 +64,18 @@ test.describe('la build rifiuta un\'affermazione', () => {
     expect(uscita).toMatch(/risposte\.alfa\.risposta/);
   });
 
+  test('con una risposta assente che ha una citazione', () => {
+    const uscita = buildCon((y) => y.replace('risposta: accordo', 'risposta: assente'));
+    expect(uscita).toContain('affermazioni → 2022/prova-01 data does not match collection schema');
+    expect(uscita).toMatch(/risposte\.alfa/);
+  });
+
+  test('con una risposta accordo senza citazione', () => {
+    const uscita = buildCon((y) => y.replace(/^(  alfa:\n    risposta: .*\n)    citazione: .*\n/m, '$1'));
+    expect(uscita).toContain('affermazioni → 2022/prova-01 data does not match collection schema');
+    expect(uscita).toMatch(/risposte\.alfa\.citazione/);
+  });
+
   test('con un tema che non esiste', () => {
     const uscita = buildCon((y) => y.replace('tema: fisco', 'tema: inesistente'));
     expect(uscita).toContain('inesistente');

@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import client from '../../../public/vendor/open-election-compass-2.0.0-alpha.5.it.json';
 import ui from '../../../public/vendor/open-election-compass-ui-0.13.1.it.json';
 import { quizDaPubblicare } from './genera';
-import { REGOLE_QUIZ, type RegoleQuiz } from './regole';
+import { temiInOrdine } from '../temi';
 
 /** Versione di Open Election Compass in sito/public/vendor/ (CREDITS.md). */
 export const VERSIONE_OEC = '2.0.0-alpha.5';
@@ -15,22 +15,9 @@ export const VERSIONE_OEC = '2.0.0-alpha.5';
  */
 export const LINGUA_ITALIANA = { client, ui: ui.ui };
 
-/** Da astro.config.mjs (vite.define): vero solo sui contenuti di prova con ELEZIO_PROVA_RIGHE_CHE_TACCIONO=1. */
-declare const __PROVA_RIGHE_CHE_TACCIONO__: boolean;
-
-/**
- * Le regole della build. Solo per la prova di #108, e solo sui contenuti di
- * prova, le affermazioni su cui una riga tace entrano nel quiz
- * (tests/quiz-righe-che-tacciono.spec.ts). Sui contenuti veri le regole
- * cambiano solo in regole.ts (#109).
- */
-function regoleDellaBuild(): RegoleQuiz {
-  return __PROVA_RIGHE_CHE_TACCIONO__ ? { ...REGOLE_QUIZ, ogniPartitoDeveRispondere: false } : REGOLE_QUIZ;
-}
-
 export async function quiz() {
   const [temi, partiti, fonti, schede, affermazioni] = await Promise.all([
-    getCollection('temi'),
+    temiInOrdine(),
     getCollection('partiti'),
     getCollection('fonti'),
     getCollection('schede'),
@@ -56,5 +43,5 @@ export async function quiz() {
       stato: a.data.stato,
       risposte: a.data.risposte,
     })),
-  }, regoleDellaBuild());
+  });
 }

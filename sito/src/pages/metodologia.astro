@@ -1,12 +1,14 @@
 ---
 // Metodologia (#54). Ogni affermazione viene dai documenti del repository:
-// ADR 0003, 0004, 0005 e 0007, GLOSSARY.md, docs/pipeline.md, docs/quiz.md,
+// ADR 0003, 0004, 0005, 0007 e 0008, GLOSSARY.md, docs/pipeline.md, docs/quiz.md,
 // CONTRIBUTING.md. Due parti si generano dai contenuti: modello e prompt delle
 // schede pubblicate (`bozza_da`) e il criterio di inclusione di ogni partito.
 // Un dato che i documenti non hanno resta un segnaposto `DaCompilare`.
 import { getCollection } from 'astro:content';
 import Testo from '../layouts/Testo.astro';
 import { ELEZIONE } from '../lib/dati';
+import { FORMULA } from '../lib/quiz/genera';
+import { REGOLE_QUIZ } from '../lib/quiz/regole';
 import { CONTATTO, REPOSITORY, SEGNALAZIONE, fileNelRepository } from '../lib/progetto';
 
 const [schede, partiti, fonti] = await Promise.all([
@@ -228,14 +230,19 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
     <p>
       Il quiz confronta le tue risposte con quelle dei partiti su una serie di affermazioni. Ogni risposta di un partito è
       d'accordo o in disaccordo, ed è sostenuta da una citazione della sua scheda sullo stesso tema. Un partito non
-      risponde mai «neutro»: se la sua posizione non è netta, l'affermazione si riscrive o si scarta. Un'affermazione
-      entra nel quiz solo se tutti i partiti del quiz hanno una risposta, così il silenzio di un partito non conta come
-      disaccordo.
+      risponde mai «neutro»: se la sua posizione non è netta, o dipende da una condizione, l'affermazione si riscrive o si
+      scarta.
+    </p>
+    <p>
+      Un partito può anche non parlare di un'affermazione. Lo decide il revisore dopo aver cercato la proposta nel
+      documento del partito, e il quiz lo mostra con «non ne parla». Quell'affermazione non conta per quel partito, né a
+      favore né contro. A ogni affermazione rispondono almeno tre righe del quiz, e la descrizione di ogni riga dice a
+      quante affermazioni risponde.
     </p>
     <p>
       Nel quiz di un'elezione entrano i partiti che hanno un programma, un programma esteso o un accordo di coalizione
       per quell'elezione. I partiti che danno le stesse risposte su tutte le affermazioni, perché citano lo stesso
-      documento, compaiono come una riga sola.
+      documento, compaiono come una riga sola. Non parlare della stessa affermazione conta come dare la stessa risposta.
     </p>
     <h3>Come si scrivono le affermazioni</h3>
     <ol class="punti criteri">
@@ -243,24 +250,25 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
       <li>Niente aggettivi che giudicano, parole cariche, doppie negazioni o «e/o».</li>
       <li>Direzione bilanciata: essere d'accordo non coincide sempre con la stessa area politica.</li>
       <li>
-        Nessuna affermazione su cui tutti rispondono uguale; ogni riga del quiz ha almeno 6 accordi e 6 disaccordi.
+        Nessuna affermazione su cui tutti quelli che rispondono dicono la stessa cosa. Ogni riga del quiz risponde a più di
+        un quarto delle affermazioni, e almeno a tre, con almeno un accordo e un disaccordo.
       </li>
       <li>Linguaggio da terza media, al massimo 20 parole.</li>
     </ol>
     <p>
-      Le affermazioni sono 24, due per tema su sotto-questioni diverse, in un ordine fisso che non mette mai di seguito
-      due affermazioni dello stesso tema. Le scrive il maintainer dopo che le schede del tema sono verificate.
+      Le affermazioni sono al massimo due per tema, e un tema può non averne: l'introduzione del quiz dice quali temi
+      tocca. Due affermazioni sulla stessa sotto-questione sono ammesse se riguardano proposte diverse. L'ordine è fisso
+      e non mette mai di seguito due affermazioni dello stesso tema. Le scrive il maintainer dopo che le schede del tema
+      sono verificate. Il quiz si pubblica solo con almeno {REGOLE_QUIZ.minimoAffermazioni} affermazioni verificate.
     </p>
     <h3>La formula</h3>
+    <p>{FORMULA}</p>
     <p>
-      2 punti se la tua risposta coincide con quella del partito, 1 se una delle due è neutra, 0 se sono opposte. Le
-      affermazioni che segni come importanti valgono doppio, quelle saltate non contano. L'affinità è la percentuale sul
-      massimo possibile.
-    </p>
-    <p>
-      Puoi segnare come importanti al massimo metà delle affermazioni e saltarne al massimo un quarto. Il calcolo lo fa
-      Open Election Compass, un programma open source usato senza modifiche, nel tuo browser. Il quiz è un orientamento
-      sui programmi, non un consiglio di voto.
+      Puoi segnare come importanti al massimo metà delle affermazioni e saltarne al massimo un quarto. Il quiz è Open
+      Election Compass, un programma open source che gira nel tuo browser. Il suo file è quello della release, senza
+      modifiche, ma il sito sostituisce mentre il quiz gira il calcolo del risultato: Open Election Compass divide i punti
+      di tutti i partiti per lo stesso massimo, mentre qui ogni partito ha il suo, contato solo sulle affermazioni a cui
+      risponde. Il quiz è un orientamento sui programmi, non un consiglio di voto.
     </p>
     <p>
       elezio non raccoglie i risultati del quiz e non pubblica statistiche su come le persone rispondono. Nei 15 giorni

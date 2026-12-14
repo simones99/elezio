@@ -11,7 +11,13 @@ import { REGOLE_QUIZ, type RegoleQuiz } from './regole';
 type Tipo = 'programma' | 'programma_esteso' | 'accordo_coalizione' | 'documento_programmatico';
 type Stato = 'bozza' | 'verificata' | 'contestata';
 
+/** La risposta del partito: con `assente` il partito tace, senza citazione (ADR 0008). */
+export type RispostaDelPartito =
+  | { risposta: 'accordo' | 'disaccordo'; citazione: string }
+  | { risposta: 'assente' };
+
 export interface DatiQuiz {
+  /** Nell'ordine di temi.yaml: lo segue l'introduzione. */
   temi: { id: string; nome: string }[];
   partiti: { id: string; nome: string; sigla: string; logo: string }[];
   fonti: { id: string; tipo: Tipo; elezione: number; partiti: string[] }[];
@@ -30,7 +36,7 @@ export interface DatiQuiz {
     ordine: number;
     testo: string;
     stato: Stato;
-    risposte: Record<string, { risposta: 'accordo' | 'disaccordo'; citazione: string }>;
+    risposte: Record<string, RispostaDelPartito>;
   }[];
 }
 
@@ -92,13 +98,26 @@ const DOCUMENTO_BREVE: Record<Tipo, string> = {
 };
 
 // Testi fissi di docs/quiz.md, «Testi».
-const introduzione = (elezione: number) =>
-  `Il quiz confronta le tue risposte con i programmi depositati per le politiche ${elezione}. ` +
+
+/** I temi con almeno un'affermazione e quelli senza, nell'ordine di temi.yaml (ADR 0008). */
+function copertura(temi: DatiQuiz['temi'], affermazioni: Affermazione[]): string {
+  const coperti = temi.filter((t) => affermazioni.some((a) => a.tema === t.id));
+  const scoperti = temi.filter((t) => !coperti.includes(t));
+  if (scoperti.length === 0) return `Le affermazioni toccano tutti i ${temi.length} temi.`;
+  return (
+    `Le affermazioni toccano ${coperti.length} temi su ${temi.length}: ${coperti.map((t) => t.nome).join(', ')}. ` +
+    `Nessuna affermazione su: ${scoperti.map((t) => t.nome).join(', ')}.`
+  );
+}
+
+const introduzione = (elezione: number, temiCoperti: string) =>
+  `Il quiz confronta le tue risposte con i programmi depositati per le politiche ${elezione}. ${temiCoperti} ` +
   "Per ogni affermazione scegli d'accordo, neutro o in disaccordo, oppure saltala. Non è un consiglio di voto.";
 export const FORMULA =
   '2 punti se la tua risposta coincide con quella del partito, 1 se una delle due è neutra, 0 se sono opposte. ' +
   'Le affermazioni che segni come importanti valgono doppio, quelle saltate non contano. ' +
-  "L'affinità è la percentuale sul massimo possibile.";
+  'Per un partito non contano neanche le affermazioni di cui il suo programma non parla. ' +
+  "L'affinità è la percentuale sul massimo che quel partito può raggiungere sulle affermazioni che restano.";
 // Il testo predefinito di Open Election Compass dice che l'elenco segue l'ordine
 // della scheda elettorale: qui è alfabetico.
 const SCELTA_DEI_PARTITI =
@@ -141,33 +160,46 @@ type Citazione = DatiQuiz['schede'][number]['citazioni'][number];
 /** La citazione a cui punta la risposta del partito, se la scheda è verificata e la contiene. */
 function citazioneVerificata(dati: DatiQuiz, a: Affermazione, partito: string): Citazione | undefined {
   const risposta = a.risposte[partito];
-  if (!risposta) return undefined;
+  if (!risposta || risposta.risposta === 'assente') return undefined;
   const scheda = dati.schede.find((s) => s.partito === partito && s.tema === a.tema && s.elezione === a.elezione);
   if (scheda?.stato !== 'verificata') return undefined;
   return scheda.citazioni.find((c) => c.id === risposta.citazione);
 }
 
-/** Regole 1-3 di docs/quiz.md, «Regole di pubblicazione», in ordine di `ordine`. */
-function pubblicabili(dati: DatiQuiz, elezione: number, partiti: string[], regole: RegoleQuiz): Affermazione[] {
+/**
+ * Regole 1-3 di docs/quiz.md, «Regole di pubblicazione», in ordine di `ordine`.
+ * Una chiave mancante non è silenzio: l'affermazione resta fuori finché ogni
+ * partito del quiz non ha una voce, anche `assente`.
+ */
+function pubblicabili(dati: DatiQuiz, elezione: number, partiti: string[]): Affermazione[] {
   return dati.affermazioni
     .filter((a) => a.elezione === elezione && a.stato === 'verificata')
     .filter((a) =>
-      partiti.every((p) =>
-        a.risposte[p] ? citazioneVerificata(dati, a, p) !== undefined : !regole.ogniPartitoDeveRispondere,
-      ),
+      partiti.every((p) => {
+        const r = a.risposte[p];
+        return r !== undefined && (r.risposta === 'assente' || citazioneVerificata(dati, a, p) !== undefined);
+      }),
     )
     .sort((a, b) => a.ordine - b.ordine);
 }
 
+/** Vero se il partito risponde accordo o disaccordo: non tace e ha una voce. */
+function risponde(a: Affermazione, partito: string): boolean {
+  const r = a.risposte[partito];
+  return r !== undefined && r.risposta !== 'assente';
+}
+
 /**
  * Le righe del quiz: partiti con la stessa risposta su ogni affermazione,
- * citando la stessa fonte che li comprende tutti, sono una riga sola.
+ * citando la stessa fonte che li comprende tutti, sono una riga sola. Il
+ * silenzio comune conta come risposta uguale (ADR 0008).
  */
 function righe(dati: DatiQuiz, affermazioni: Affermazione[], partiti: string[]): string[][] {
   const fonte = (id: string) => dati.fonti.find((f) => f.id === id);
   const firma = (p: string) =>
     affermazioni
       .map((a) => {
+        if (!risponde(a, p)) return 'assente';
         const c = citazioneVerificata(dati, a, p);
         if (!c) return '-';
         // una fonte che non comprende il partito non lo lega a nessun altro
@@ -200,12 +232,13 @@ function configurazione(dati: DatiQuiz, elezione: number, affermazioni: Affermaz
     );
     const documenti = (Object.keys(DOCUMENTO) as Tipo[]).filter((t) => tipi.has(t)).map((t) => DOCUMENTO[t]);
     const descrizione = documenti.map((d, i) => (i === 0 ? d : d.toLowerCase())).join(' e ');
+    const risposte = affermazioni.filter((a) => risponde(a, membri[0]!)).length;
     return {
       membri,
       alias: [...membri].sort().join('-'),
       name: persone.length === 1 ? persone[0]!.nome : sigle.join(', '),
       short: sigle.join('-'),
-      description: `${descrizione} per le politiche ${elezione}`,
+      description: `${descrizione} per le politiche ${elezione}. Risponde a ${risposte} ${risposte === 1 ? 'affermazione' : 'affermazioni'} su ${affermazioni.length}.`,
       logo: persone.length === 1 ? persone[0]!.logo : undefined,
     };
   });
@@ -249,7 +282,7 @@ function configurazione(dati: DatiQuiz, elezione: number, affermazioni: Affermaz
     algorithm: 'cityblock/approve-neutral-reject',
     title: it('Quiz sui programmi'),
     subtitle: it(`Politiche ${elezione}`),
-    introduction: { heading: it('Come funziona'), text: it(introduzione(elezione)) },
+    introduction: { heading: it('Come funziona'), text: it(introduzione(elezione, copertura(dati.temi, affermazioni))) },
     parties: tutteLeRighe.map((r) => ({
       alias: r.alias,
       name: it(r.name),
@@ -262,10 +295,14 @@ function configurazione(dati: DatiQuiz, elezione: number, affermazioni: Affermaz
       if (!tema) throw new Error(`quiz: l'affermazione ${a.id} ha il tema "${a.tema}", che non esiste`);
       const positions: Record<string, Posizione> = {};
       for (const r of tutteLeRighe) {
-        const risposta = a.risposte[r.membri[0]!];
-        positions[r.alias] = risposta
-          ? { position: risposta.risposta === 'accordo' ? 'approve' : 'reject', explanation: it(spiegazione(a, r.membri)) }
-          : { position: 'skip' };
+        // `assente` diventa `skip`: Open Election Compass mostra «non ne parla»
+        // (italiano.ts) e il sito toglie l'affermazione dal massimo della riga
+        // (installa-massimo.ts). Una chiave mancante qui non arriva (pubblicabili).
+        const risposta = a.risposte[r.membri[0]!]!;
+        positions[r.alias] =
+          risposta.risposta === 'assente'
+            ? { position: 'skip' }
+            : { position: risposta.risposta === 'accordo' ? 'approve' : 'reject', explanation: it(spiegazione(a, r.membri)) };
       }
       return { title: it(tema.nome), statement: it(a.testo), positions };
     }),
@@ -281,7 +318,7 @@ export function quizDaPubblicare(dati: DatiQuiz, regole: RegoleQuiz = REGOLE_QUI
   const elezioni = [...new Set(dati.affermazioni.map((a) => a.elezione))].sort((a, b) => b - a);
   for (const elezione of elezioni) {
     const partiti = partitiDelQuiz(dati, elezione);
-    const affermazioni = pubblicabili(dati, elezione, partiti, regole);
+    const affermazioni = pubblicabili(dati, elezione, partiti);
     if (affermazioni.length >= regole.minimoAffermazioni) {
       return { stato: 'attivo', elezione, configurazione: configurazione(dati, elezione, affermazioni, partiti) };
     }

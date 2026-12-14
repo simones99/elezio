@@ -50,7 +50,7 @@ export default defineConfig({
     },
     {
       command: `node tests/righe-che-tacciono.mjs && pnpm astro build && pnpm astro preview --port ${portaRigheCheTacciono} --ignore-lock`,
-      env: { ELEZIO_CONTENUTI: CONTENUTI_RIGHE_CHE_TACCIONO, ELEZIO_PROVA_RIGHE_CHE_TACCIONO: '1' },
+      env: { ELEZIO_CONTENUTI: CONTENUTI_RIGHE_CHE_TACCIONO },
       url: `http://localhost:${portaRigheCheTacciono}/`,
       reuseExistingServer: !process.env['CI'],
       timeout: 120_000,
