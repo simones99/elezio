@@ -1,6 +1,6 @@
 # Schema dati: schede, partiti, documenti fonte, temi
 
-Ultimo aggiornamento: 7 dicembre 2026 (registro delle correzioni, #54). Prima: 13 novembre 2026 (contrassegno di un partito senza deposito, `fonte` dell'inclusione per parlamentari) e 27 ottobre 2026 (temi, campi della fonte per la pipeline, `id` delle citazioni e `sigla` dei partiti per il quiz). Decisioni di fondo in [ADR 0004](adr/0004-schema-dati-della-scheda.md); termini in [GLOSSARY.md](../GLOSSARY.md). Questo file è la vista campo per campo e cambia più spesso dell'ADR.
+Ultimo aggiornamento: 17 dicembre 2026 (livello "lista comune", cerchio vuoto della mappa, citazioni illeggibili, #42). Prima: 7 dicembre 2026 (registro delle correzioni, #54), 13 novembre 2026 (contrassegno di un partito senza deposito, `fonte` dell'inclusione per parlamentari) e 27 ottobre 2026 (temi, campi della fonte per la pipeline, `id` delle citazioni e `sigla` dei partiti per il quiz). Decisioni di fondo in [ADR 0004](adr/0004-schema-dati-della-scheda.md); termini in [GLOSSARY.md](../GLOSSARY.md). Questo file è la vista campo per campo e cambia più spesso dell'ADR.
 
 ## Layout dei file
 
@@ -46,14 +46,21 @@ Corpo del file: la sintesi, da 2 a 5 frasi in prosa semplice. Se la posizione è
 | `sotto_questione` | no | Una delle `sotto_questioni` del tema della scheda in `contenuti/temi.yaml`, scritta identica. Una sola per citazione: un pezzo che ne tocca due si divide in due citazioni. Assente se la citazione appartiene al tema ma a nessuna sotto-questione: il sito la mette nella riga "Altro nel tema" della mappa. La propone la pipeline, la conferma il revisore. `pipeline verifica` controlla che il valore sia del tema (#42). |
 | `testo` | sì | Testo alla lettera dal documento. La pipeline verifica che esista nel testo estratto della fonte. |
 
+Non esiste uno stato per una citazione in attesa di verifica (#42). Se l'OCR ha reso illeggibile un passaggio, il dubbio si risolve prima di verificare la scheda, e finché resta aperto la scheda è una `bozza` ([pipeline.md](pipeline.md#correzioni-ocr)).
+
 Regola sulle fonti multiple: se il partito ha un programma depositato che copre il tema, si cita quello. Il programma esteso e il documento programmatico si citano solo per i temi che il depositato non copre.
 
 ### Campi derivati in build, mai scritti nei file
 
-- **Livello della posizione**: `coalizione` se la fonte citata elenca più di un partito, altrimenti `partito`. Il sito lo mostra al lettore.
+- **Livello della posizione**: dipende da quanti partiti elenca la fonte citata e dal suo `tipo` (#42). Il sito lo mostra al lettore.
+  - un solo partito: "Partito";
+  - più partiti e `tipo: accordo_coalizione`: "Coalizione" (centrodestra 2022);
+  - più partiti e qualsiasi altro tipo: "Lista comune con" e il nome degli altri partiti, per esempio "Lista comune con Italia Viva" sulle schede di Azione.
+
+  Se partiti di liste diverse depositano lo stesso testo, la fonte si registra come `accordo_coalizione`.
 - **Tipo di documento della posizione**: il `tipo` della fonte citata (programma, programma esteso, accordo di coalizione, documento programmatico). Il sito lo mostra al lettore.
 - **Superata**: vera se esiste una scheda dello stesso partito e tema per una elezione successiva. Il sito la mostra con il link alla scheda più recente.
-- **Punto della mappa "chi parla di cosa"**: pieno per un partito e una sotto-questione se almeno una citazione della scheda ha quella `sotto_questione`.
+- **Punto della mappa "chi parla di cosa"**: pieno per un partito e una sotto-questione se almeno una citazione della scheda ha quella `sotto_questione`, altrimenti vuoto. Il cerchio vuoto dice "nessuna proposta", e prima di verificare la scheda il revisore lo controlla nel testo estratto ([pipeline.md](pipeline.md#revisione), #42).
 
 ## Partito (`partiti/<partito>.yaml`)
 

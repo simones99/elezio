@@ -70,7 +70,10 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
       <li>controlla che la scheda stia nel tema giusto;</li>
       <li>
         se il documento sembra non trattare il tema, cerca il tema a mano nel testo del documento prima di confermare
-        l'assenza.
+        l'assenza;
+      </li>
+      <li>
+        se su una sotto-questione del tema la scheda non ha citazioni, cerca nel testo del documento se una proposta c'è.
       </li>
     </ol>
     <p>
@@ -166,7 +169,8 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
     </p>
     <p>
       Se l'OCR ha letto male una parola, il revisore corregge il testo estratto guardando il PDF e registra la
-      correzione. La citazione resta identica al documento.
+      correzione. La citazione resta identica al documento. Se un passaggio non si riesce a leggere, la scheda resta una
+      bozza finché il dubbio non è risolto.
     </p>
   </section>
 
@@ -178,8 +182,9 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
       Un partito senza programma per un'elezione può essere citato da un suo documento programmatico, e la scheda lo dice.
     </p>
     <p>
-      Quando più partiti hanno depositato lo stesso documento, come un accordo di coalizione, la posizione è di
-      coalizione e la scheda lo dice. I PDF non si ripubblicano: ogni citazione porta al PDF ufficiale, alla pagina
+      Quando più partiti con liste diverse hanno depositato lo stesso accordo, la posizione è di coalizione. Quando più
+      partiti si sono presentati con una lista sola e un programma solo, la posizione è di lista comune, e la scheda dice
+      con chi. I PDF non si ripubblicano: ogni citazione porta al PDF ufficiale, alla pagina
       citata, e ogni documento è registrato con il suo indirizzo e la sua impronta (hash).
     </p>
   </section>
@@ -191,6 +196,10 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
       partiti. Ogni proposta sta in un tema solo: nei casi dubbi decide lo strumento che cambia (la legge, la voce di
       bilancio, l'ente che agisce), non l'obiettivo. Temi, definizioni ed esempi sono in{' '}
       <a href={fileNelRepository('contenuti/temi.yaml')}>contenuti/temi.yaml</a>.
+    </p>
+    <p>
+      La sintesi di una scheda parla solo delle sotto-questioni su cui il documento ha una proposta, e non elenca quelle
+      che mancano.
     </p>
   </section>
 

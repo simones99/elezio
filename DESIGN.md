@@ -145,7 +145,7 @@ components:
 
 La pagina di un'etichetta italiana di pregio applicata al dovere civico: capitali romane da iscrizione per i titoli, grottesco largo per il testo e l'interfaccia, inchiostro bruno su carta calda, tantissima aria. Il sistema è costruito per un elettore che legge da telefono in momenti brevi: una riga dice cosa propone un partito, un tocco mostra le parole esatte del programma e la pagina da cui vengono. Le immagini sono due e non si mescolano: il contrassegno ufficiale del partito, piccolo e inalterato, che identifica; e la copertina della home e di ogni tema, una fotografia posterizzata in quattro toni di inchiostro su carta che dà atmosfera e non dice nulla sui partiti. Tutto il resto è tipografia, filetti e due toni di carta.
 
-La gerarchia è piatta per principio: ogni partito riceve la stessa sequenza di elementi, lo stesso spazio e lo stesso peso, in ordine alfabetico. Un'assenza ("il programma non tratta il tema") occupa lo stesso posto e la stessa gerarchia di una posizione dichiarata. Lo stato di una posizione si legge da segni grafici (punto pieno, cerchio vuoto, cerchio tratteggiato, trattino), mai da un colore.
+La gerarchia è piatta per principio: ogni partito riceve la stessa sequenza di elementi, lo stesso spazio e lo stesso peso, in ordine alfabetico. Un'assenza ("il programma non tratta il tema") occupa lo stesso posto e la stessa gerarchia di una posizione dichiarata. Lo stato di una posizione si legge da segni grafici (punto pieno, cerchio vuoto, trattino), mai da un colore.
 
 Rifiuti confermati: la griglia di card con accento blu dei siti civici, il grigio da modulistica della pubblica amministrazione, qualunque colore di partito nell'interfaccia, le fotografie a colori, le illustrazioni e le immagini generate.
 
@@ -206,7 +206,7 @@ Colonna singola su telefono (riferimento 390px), con margine laterale di 20px (g
 
 Sequenza della pagina tema: testata sottile (marchio a sinistra, percorso in maiuscoletto a destra, filetto sotto); copertina con il titolo del tema in display dentro la foto (vedi Copertine; senza copertina il titolo sta su carta); definizione rientrata di `clamp(0px, 8vw, 180px)` sotto il titolo, poi la nota; la mappa "chi parla di cosa" con legenda e istruzioni; le schede dei partiti in ordine alfabetico; in fondo l'azione verso il confronto. La pagina confronto ripete testata e titolo, poi la scelta dei partiti, la mappa ristretta ai partiti scelti e le schede affiancate (due colonne con filetto verticale tra le colonne; con un terzo partito diventano una colonna sola impilata).
 
-Ritmo: le schede sono separate da un filetto e da 32-34px di aria sopra e sotto; dentro la scheda gli elementi stanno a 10-16px l'uno dall'altro; le azioni si staccano di 28px. La mappa è una griglia: colonna delle questioni flessibile, poi una colonna di 50px per partito su telefono; da 900px la colonna delle questioni prende almeno 200px e i partiti si dividono lo spazio restante in parti uguali. Ogni riga è alta almeno 54px.
+Ritmo: le schede sono separate da un filetto e da 32-34px di aria sopra e sotto; dentro la scheda gli elementi stanno a 10-16px l'uno dall'altro; le azioni si staccano di 28px. La mappa della pagina tema ha due forme (#42). Su telefono è una pila di blocchi, uno per questione: il nome a tutta larghezza e sotto i partiti su due file da 5 colonne uguali (70px l'una a 390px di schermo, 56px a 320px). Da 900px è una griglia: la colonna delle questioni prende almeno 200px, i partiti si dividono lo spazio restante in parti uguali e ogni riga è alta almeno 54px. La griglia vuole almeno 44px per partito, cioè 640px di contenuto con 10 partiti: dove non ci sono, come nella colonna destra della pagina con copertina tra 900 e circa 1260px di schermo, restano i blocchi. Nel confronto, con 2 o 3 partiti, la mappa è una griglia anche su telefono, con una colonna di 50px per partito.
 
 ### Named Rules
 **The Parità Rule.** Ogni partito riceve la stessa sequenza di elementi, la stessa larghezza di colonna e lo stesso spazio, in ordine alfabetico. Nessun partito è evidenziato, ingrandito o messo per primo per altre ragioni.
@@ -317,15 +317,18 @@ Il riquadro della prova.
 - **Pagina:** "p. N" è un link al PDF ufficiale aperto a quella pagina (`#page=N`), in inchiostro pieno, e non va mai a capo.
 
 ### Contrassegno
-- **Forma:** il contrassegno depositato (per un partito senza deposito, quello del suo sito ufficiale), nella sua forma circolare, a 40px nelle schede e nel pop-up, 30px nella testa della mappa, 32px nella riga aperta.
+- **Forma:** il contrassegno depositato (per un partito senza deposito, quello del suo sito ufficiale), nella sua forma circolare, a 40px nelle schede e nel pop-up, 30px nella testa della mappa a griglia, 32px nella riga aperta. I blocchi della mappa su telefono hanno solo la sigla.
 - **Regola:** sempre con la sigla scritta accanto o sotto; con alternativa testuale ("Contrassegno di …") quando è l'unica identificazione, `alt=""` quando la sigla è già scritta accanto.
 
 ### Mappa "chi parla di cosa"
 Il componente distintivo: sotto-questioni in riga, partiti in colonna.
-- **Testa:** "Questione" in meta maiuscolo a sinistra; per ogni partito contrassegno (30px) e sigla. Filetto inchiostro sopra.
-- **Vocabolario degli stati:** punto pieno = ne parla; cerchio vuoto = non ne parla; cerchio tratteggiato = da verificare; trattino = niente da segnare, solo nella riga "Altro nel tema", che non è una sotto-questione. Una legenda sotto la mappa ripete i tre segni con le parole.
-- **Punto:** bottone tondo da 44px con il segno a 16px; al passaggio del puntatore un alone pietra chiara. L'etichetta accessibile dice partito, questione e stato ("AVS, Medicina territoriale: ne parla. Apri").
+- **Su telefono, a blocchi:** per ogni questione il nome a tutta larghezza con il "più" a destra; sotto, i partiti in ordine alfabetico su due file da 5, ognuno con il segno e la sigla sotto, senza contrassegno. Ogni partito sta nello stesso posto in tutti i blocchi, così si segue in verticale. Si vedono tutti i partiti insieme, senza scorrimento orizzontale, senza scelte iniziali e senza JavaScript. Altezza stimata circa 120px a questione: si controlla su un telefono vero in #45.
+- **Da 900px, a griglia:** "Questione" in meta maiuscolo a sinistra; per ogni partito una colonna con contrassegno (30px) e sigla in testa. Filetto inchiostro sopra. Vale la larghezza minima scritta in Layout.
+- **Nel confronto:** sempre a griglia, ristretta ai 2 o 3 partiti scelti.
+- **Vocabolario degli stati:** punto pieno = ne parla; cerchio vuoto = nessuna proposta; trattino = niente da segnare, solo nella riga "Altro nel tema", che non è una sotto-questione. Una legenda sotto la mappa ripete il punto e il cerchio con le parole. Non c'è un segno per "da verificare": una scheda con un dubbio aperto resta bozza e non si pubblica (#42).
+- **Punto:** bottone tondo da 44px con il segno a 16px; al passaggio del puntatore un alone pietra chiara. L'etichetta accessibile dice partito, questione e stato ("AVS, Medicina territoriale: ne parla. Apri"; "M5S, Medicina territoriale: nessuna proposta. Apri").
 - **Tocco su un punto:** apre il pop-up con le citazioni di quel partito su quella questione.
+- **Tocco su un cerchio vuoto:** apre lo stesso pop-up con la frase "Nel programma non abbiamo trovato una proposta su questa questione" e l'azione "Controlla tu: apri il programma".
 - **Tocco sulla questione:** la riga si apre, il "più" diventa croce, il nome passa a 700 e al posto dei punti compaiono le frasi dei partiti con la pagina. Su telefono ogni partito diventa una sotto-riga a tutta larghezza (contrassegno 32px e sigla a sinistra, frase a destra) separata da un filetto tratteggiato.
 
 ### Pop-up della citazione
@@ -345,7 +348,7 @@ Una sola curva, `cubic-bezier(.16,1,.3,1)`: rotazione del "più" (0.25-0.3s) ed 
 - **Do** usare solo inchiostro bruno, inchiostro attenuato, carta crema e pietra chiara; la carta resta #FAF8F1, valore fissato dall'utente.
 - **Do** identificare ogni partito con sigla scritta più contrassegno ufficiale, piccolo (30-40px) e inalterato, sempre con un'alternativa testuale.
 - **Do** elencare i partiti in ordine alfabetico, ovunque: schede, colonne della mappa, scelta del confronto.
-- **Do** esprimere lo stato di una posizione con un segno (punto pieno, cerchio vuoto, cerchio tratteggiato, trattino) e ripeterlo a parole in legenda ed etichetta accessibile.
+- **Do** esprimere lo stato di una posizione con un segno (punto pieno, cerchio vuoto, trattino) e ripeterlo a parole in legenda ed etichetta accessibile.
 - **Do** mostrare ogni citazione nel riquadro pietra chiara, tra caporali «», con documento e "p. N" come link al PDF ufficiale a quella pagina.
 - **Do** dare a una posizione assente la stessa sequenza, lo stesso spazio e lo stesso posto in elenco di una posizione dichiarata.
 - **Do** aprire il pop-up come foglio dal basso su telefono e come finestra centrata da 900px in su.
@@ -353,11 +356,11 @@ Una sola curva, `cubic-bezier(.16,1,.3,1)`: rotazione del "più" (0.25-0.3s) ed 
 - **Do** dare ad ogni elemento toccabile almeno 44px e il contorno di focus in inchiostro da 2px.
 
 ### Don't:
-- **Don't** usare colori di partito, né colori di stato (verde, rosso, giallo) per dire "ne parla" o "non ne parla".
+- **Don't** usare colori di partito, né colori di stato (verde, rosso, giallo) per dire "ne parla" o "nessuna proposta".
 - **Don't** ritagliare, ricolorare, deformare o ingrandire un contrassegno, né usarlo nel marchio di elezio.
 - **Don't** usare ombre, sfumature o angoli arrotondati sui riquadri; il tondo è solo per contrassegni, punti e bottoni d'azione.
 - **Don't** usare Cinzel per testo corrente, metadati o bottoni, né Archivo alla larghezza normale.
 - **Don't** mettere fotografie fuori dalle copertine di home e temi, né illustrazioni o immagini generate da AI; niente foto a colori, veli o sfumature sopra la copertina.
 - **Don't** mettere una copertina su pagina partito, confronto o quiz, né pubblicare le copertine di alcuni temi soltanto.
 - **Don't** mostrare una citazione senza documento e pagina.
-- **Don't** usare il cerchio tratteggiato per altro che "da verificare".
+- **Don't** aggiungere alla mappa un segno per "da verificare", né scrivere "non ne parla" per un cerchio vuoto.

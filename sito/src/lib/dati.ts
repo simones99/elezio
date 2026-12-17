@@ -5,6 +5,7 @@
 // bisogno di partito e documento per disegnare la scheda, e senza non può
 // che fermarsi.
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { livello } from './livello';
 import { estremi, etichetta } from './pagina';
 
 /** Elezione mostrata dal sito. Cambia quando arrivano le schede 2027. */
@@ -46,7 +47,7 @@ export interface SchedaMostrata {
   stato: 'verificata' | 'contestata';
   /** Tipi di documento, senza ripetizioni (es. "Programma depositato"). */
   tipi: string[];
-  /** "Partito" oppure "Coalizione", senza ripetizioni. */
+  /** "Partito", "Coalizione" oppure "Lista comune con …", senza ripetizioni. */
   livelli: string[];
   citazioni: CitazioneMostrata[];
   /** Documento fonte da aprire per controllare un'assenza. */
@@ -68,8 +69,6 @@ export function citazioneMostrata(c: Citazione, fonte: Fonte, sigle: string): Ci
 }
 
 const senzaRipetizioni = <T,>(valori: T[]) => [...new Set(valori)];
-
-const livello = (fonte: Fonte) => (fonte.partiti.length > 1 ? 'Coalizione' : 'Partito');
 
 /**
  * Le schede pubblicate di un tema, in ordine alfabetico per sigla.
@@ -119,7 +118,14 @@ export async function schedeDelTema(tema: string): Promise<SchedaMostrata[]> {
       titolo: scheda.titolo,
       stato: scheda.stato,
       tipi: senzaRipetizioni(fontiDellaPosizione.map((f) => ETICHETTA_TIPO[f.tipo])),
-      livelli: senzaRipetizioni(fontiDellaPosizione.map(livello)),
+      livelli: senzaRipetizioni(
+        fontiDellaPosizione.map((f) =>
+          livello(
+            f.tipo,
+            f.partiti.filter((id) => id !== scheda.partito).map((id) => partitoInPerimetro(id).nome),
+          ),
+        ),
+      ),
       citazioni: scheda.citazioni.map((c, i) => {
         const fonte = fontiCitate[i]!;
         const sigle = fonte.partiti.map((id) => partitoInPerimetro(id).sigla).join(' - ');

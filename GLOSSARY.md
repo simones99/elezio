@@ -45,7 +45,7 @@ Una delle 12 aree di policy fisse in cui v1 organizza i contenuti, con un nome c
 _Avoid_: argomento, categoria, topic, area
 
 **Sotto-questione**:
-Una delle 3-6 questioni fisse in cui un tema si articola, uguale per tutti i partiti e per tutte le elezioni. Guida l'ordine della sintesi, la scelta del titolo della scheda e le affermazioni del quiz. Non è una scheda: per ogni partito, tema ed elezione la scheda resta una sola. Ogni citazione di una scheda appartiene al più a una sotto-questione; quelle che non ne hanno nessuna stanno sotto "Altro nel tema". Può restare vuota per una elezione se nessun documento fonte la tratta.
+Una delle 3-6 questioni fisse in cui un tema si articola, uguale per tutti i partiti e per tutte le elezioni. Guida l'ordine della sintesi, la scelta del titolo della scheda e le affermazioni del quiz. Non è una scheda: per ogni partito, tema ed elezione la scheda resta una sola. Ogni citazione di una scheda appartiene al più a una sotto-questione; quelle che non ne hanno nessuna stanno sotto "Altro nel tema". Può restare vuota per una elezione se nessun documento fonte la tratta. Quando una scheda non ha citazioni su una sotto-questione, la mappa "chi parla di cosa" dice "nessuna proposta": non è una posizione assente, che riguarda il tema intero.
 _Avoid_: sottotema, sezione, punto, sotto-tema
 
 **Scheda**:
@@ -57,15 +57,19 @@ Ciò che un partito propone o sostiene su un tema, come risulta dal documento fo
 _Avoid_: opinione, idea, posizione inferita
 
 **Posizione di coalizione**:
-Una posizione dichiarata in un documento fonte condiviso da più partiti. È attribuita a ciascuno di quei partiti e il lettore vede che è di coalizione, non del singolo partito.
-_Avoid_: posizione comune, posizione condivisa
+Una posizione dichiarata in un accordo di coalizione, cioè da partiti che si sono presentati con liste diverse. È attribuita a ciascuno di quei partiti e il lettore vede che è di coalizione, non del singolo partito.
+_Avoid_: posizione comune, posizione condivisa, posizione di lista comune (se le liste erano diverse)
+
+**Posizione di lista comune**:
+Una posizione dichiarata nel programma di una lista sola presentata da più partiti, come Azione e Italia Viva nel 2022. È attribuita a ciascuno di quei partiti, e il lettore vede con chi: "Lista comune con Italia Viva".
+_Avoid_: posizione di coalizione (se la lista era una sola), posizione comune, posizione condivisa
 
 **Citazione**:
 Frammento testuale preso alla lettera dal documento fonte, con riferimento al documento e alla pagina. Ogni posizione dichiarata ne ha almeno una; le citazioni di una scheda non superano in totale le 300 parole.
 _Avoid_: estratto, quote
 
 **Sintesi**:
-Riscrittura in linguaggio semplice della posizione, pensata per chi legge da telefono. Segue l'ordine delle sotto-questioni del tema e tocca solo quelle che il documento fonte tratta. Non sostituisce la citazione.
+Riscrittura in linguaggio semplice della posizione, pensata per chi legge da telefono. Segue l'ordine delle sotto-questioni del tema e tocca solo quelle che il documento fonte tratta: i buchi non li elenca, li mostra la mappa "chi parla di cosa". Non sostituisce la citazione.
 _Avoid_: riassunto, spiegazione
 
 **Stato di verifica**:

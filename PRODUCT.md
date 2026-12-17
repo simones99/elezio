@@ -31,7 +31,7 @@ Nessuna posizione senza citazione: ogni frase attribuita a un partito è sostenu
 ## Capabilities and Constraints
 
 - Sito statico (Astro), nessun backend, nessun account, nessuna risposta salvata; il confronto deve essere leggibile senza JavaScript. Vedi `docs/stack.md`.
-- Una scheda: titolo, sintesi di 2-5 frasi, citazioni con pagina (massimo 300 parole in totale), livello (partito o coalizione), tipo di documento, elezione di riferimento, stato di verifica (`verificata`, `contestata` con avviso). Una posizione è `dichiarata` o `assente`, mai inferita. Vedi `docs/schema-scheda.md`.
+- Una scheda: titolo, sintesi di 2-5 frasi, citazioni con pagina (massimo 300 parole in totale), livello (partito, lista comune o coalizione), tipo di documento, elezione di riferimento, stato di verifica (`verificata`, `contestata` con avviso). Una posizione è `dichiarata` o `assente`, mai inferita. Vedi `docs/schema-scheda.md`.
 - Una scheda superata da un'elezione successiva resta visibile come storia, con link alla più recente.
 - Solo italiano, solo web responsive. Analytics senza cookie (GoatCounter).
 - Termini del dominio in `GLOSSARY.md`: scheda, posizione, citazione, sintesi, confronto, tema, sotto-questione.

@@ -16,7 +16,8 @@
 #   Si aggiungono sotto-questioni solo prima dell'ingest di un'elezione, mai
 #   dopo.
 # - La sintesi di una scheda tocca solo le sotto-questioni che il partito
-#   tratta, nell'ordine in cui sono elencate qui. Non elenca i buchi.
+#   tratta, nell'ordine in cui sono elencate qui. Il testo della sintesi non
+#   elenca i buchi; li mostra la mappa "chi parla di cosa" (#42).
 # - Niente tema "altro". Ciò che non rientra in nessun tema non entra in v1:
 #   cultura, sport, turismo, giovani come categoria, benessere animale,
 #   protezione civile. La pagina metodologia lo dichiara.
