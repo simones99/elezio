@@ -458,7 +458,7 @@ Per il 2022, una PR per documento fonte (6 PR, fino a 36 schede per l'accordo di
 5. per ogni sotto-questione del tema senza citazioni, cerca nel testo estratto se il documento ha una proposta: se c'è, aggiunge la citazione; se non c'è, la mappa "chi parla di cosa" mostra un cerchio vuoto, cioè "nessuna proposta" (#42). Una proposta citata sotto un'altra sotto-questione resta dov'è: lo «Psicologo di Base» di Azione-IV fa parte delle Case della Comunità e sta in "Medicina territoriale", non in "Salute mentale";
 6. porta `stato` a `verificata`, oppure lascia bozza con una nota.
 
-Il passo 5 c'è dal 17 dicembre 2026. Le sotto-questioni vuote delle schede verificate prima sono 18, contando una volta i documenti condivisi, e si ricontrollano una volta sola (#47). Lo strumento di revisione dovrà elencare le sotto-questioni vuote di ogni scheda; finché non lo fa, si confrontano le citazioni con `temi.yaml`.
+Il passo 5 c'è dal 17 dicembre 2026. Le sotto-questioni vuote delle schede verificate prima, 18 contando una volta i documenti condivisi, sono state ricontrollate lo stesso giorno: 17 confermate, una riempita (Salute mentale di Azione-IV, con la prevenzione delle dipendenze di pagina 19). Lo strumento di revisione dovrà elencare le sotto-questioni vuote di ogni scheda; finché non lo fa, si confrontano le citazioni con `temi.yaml`.
 
 Con una correzione OCR le PR sono due, e l'ordine conta: la CI legge `elezio-fonti` dal ramo di default, quindi prima si unisce in `elezio-fonti` la PR con il testo corretto e il file delle correzioni, poi quella di `elezio` con la citazione corretta. Nell'ordine inverso il job «verifica delle citazioni» fallisce.
 
