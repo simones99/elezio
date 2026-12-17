@@ -43,11 +43,14 @@ citazioni:
 - fonte: 2022-m5s-programma
   pagina: 8
   testo: ‘SMART ROAD’ E UTILIZZO AGEVOLATO DEI MEZZI AD ALIMENTAZIONE ELETTRICA, a idrogeno e a combustibili alternativi originati da fonti rinnovabili
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Sintesi corretta a mano in revisione (#47): nominava il Progetto Mediterraneo, citato solo in Imprese, e parlava di incentivi dove il programma dice «utilizzo agevolato».'
 ---
 
-Il partito propone un piano di edilizia residenziale pubblica con riqualificazione degli edifici esistenti senza consumo di suolo e l'affitto salva casa per chi è sovraindebitato. Per l'acquisto della prima casa, chiede la stabilizzazione degli sgravi per gli under 36, mutui agevolati e il mutuo salva casa. Sul trasporto pubblico e le ferrovie, propone il biglietto unico integrato e il progetto Mediterraneo per le interconnessioni tra porti, strade e ferrovie. Prevede inoltre la riduzione del gap infrastrutturale tra i territori, la manutenzione delle infrastrutture, le smart road e gli incentivi per i mezzi a alimentazione alternativa.
+Il partito propone un piano di edilizia residenziale pubblica con riqualificazione degli edifici esistenti senza consumo di suolo e l'affitto salva casa per chi è sovraindebitato. Per l'acquisto della prima casa, chiede la stabilizzazione degli sgravi per gli under 36, mutui agevolati e il mutuo salva casa. Sul trasporto pubblico e le ferrovie, propone il biglietto unico integrato e il miglioramento delle interconnessioni tra porti, reti stradali e ferroviarie. Prevede inoltre la riduzione del gap infrastrutturale tra i territori, la manutenzione delle infrastrutture, le smart road e l'utilizzo agevolato dei mezzi ad alimentazione elettrica, a idrogeno e a combustibili alternativi.

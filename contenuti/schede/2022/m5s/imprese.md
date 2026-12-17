@@ -34,10 +34,6 @@ citazioni:
   sotto_questione: Politica industriale e Made in Italy
   testo: MISURE PER ASSICURARE IL SALVATAGGIO DELLE IMPRESE DA PARTE DEGLI STESSI LAVORATORI
 - fonte: 2022-m5s-programma
-  pagina: 10
-  sotto_questione: Politica industriale e Made in Italy
-  testo: INTRODUZIONE DI UNA 'SCUOLA DEI MESTIERI' per valorizzare e recuperare la tradizione dell'artigianato italiano
-- fonte: 2022-m5s-programma
   pagina: 8
   sotto_questione: Politica industriale e Made in Italy
   testo: PROGETTO MEDITERRANEO Istituzione di una cabina di regia per promuovere e sviluppare 'l'economia del mare'
@@ -73,12 +69,14 @@ citazioni:
   pagina: 11
   sotto_questione: Innovazione digitale
   testo: INVESTIRE NELL'ECOSISTEMA DELL'INNOVAZIONE ITALIANO Startup e imprese innovative, scuola, università, centri di ricerca, talenti e professionisti, investitori
-stato: bozza
-aggiornata_il: 2026-11-27
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Sintesi corretta a mano (#46): conteneva «反对», due caratteri cinesi che significano «contro», al posto di una parola italiana.'
+note: 'Sintesi corretta a mano (#46): conteneva «反对», due caratteri cinesi che significano «contro», al posto di una parola italiana. Citazione sulla Scuola dei mestieri tolta in revisione (#47): resta solo in Scuola; sintesi adeguata.'
 ---
 
-Il documento propone incentivi per l'imprenditoria giovanile e femminile, la sburocratizzazione delle startup e uno statuto per dare certezza di regole alle imprese. Sul piano industriale, prevede il salvataggio delle imprese in crisi tramite l'ingresso dello Stato nel capitale e da parte dei lavoratori, misure contro le delocalizzazioni, il sostegno alle imprese energivore, la valorizzazione dell'artigianato italiano, lo sviluppo dell'economia del mare e un piano industriale basato su tecnologie strategiche, oltre al rafforzamento del fondo di garanzia per l'accesso al credito delle PMI. Nel settore agricolo, sostiene l'uso di tecnologie satellitari, il ricambio generazionale, la filiera corta e i prodotti DOP e IGP, e si oppone al sistema Nutriscore. Per l'innovazione, investe nell'ecosistema delle startup e imprese innovative.
+Il documento propone incentivi per l'imprenditoria giovanile e femminile, la sburocratizzazione delle startup e uno statuto per dare certezza di regole alle imprese. Sul piano industriale, prevede il salvataggio delle imprese in crisi tramite l'ingresso dello Stato nel capitale e da parte dei lavoratori, misure contro le delocalizzazioni, il sostegno alle imprese energivore, lo sviluppo dell'economia del mare e un piano industriale basato su tecnologie strategiche, oltre al rafforzamento del fondo di garanzia per l'accesso al credito delle PMI. Nel settore agricolo, sostiene l'uso di tecnologie satellitari, il ricambio generazionale, la filiera corta e i prodotti DOP e IGP, e si oppone al sistema Nutriscore. Per l'innovazione, investe nell'ecosistema delle startup e imprese innovative.

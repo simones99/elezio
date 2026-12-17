@@ -54,6 +54,9 @@ citazioni:
   testo: LIMITE DEI DUE MANDATI ESTESO A TUTTI I PARTITI
 - fonte: 2022-m5s-programma
   pagina: 7
+  testo: ESTENSIONE AI 16ENNI DEL DIRITTO DI VOTO
+- fonte: 2022-m5s-programma
+  pagina: 7
   testo: LEGGE SUL CONFLITTO D’INTERESSI
 - fonte: 2022-m5s-programma
   pagina: 7
@@ -61,11 +64,14 @@ citazioni:
 - fonte: 2022-m5s-programma
   pagina: 10
   testo: PROMOZIONE DELLO STRUMENTO DEL REFERENDUM CONSULTIVO
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Corretta a mano in revisione (#47): aggiunta la citazione sul voto ai sedicenni e precisato nella sintesi che il limite dei due mandati va esteso a tutti i partiti.'
 ---
 
-Il partito propone di rafforzare il Presidente del Consiglio con la sfiducia costruttiva e il potere di revoca dei ministri. Chiede la riforma del Titolo V per riportare la salute allo Stato centrale, superando i sistemi regionali. Per il Parlamento, prevede limiti alla decretazione d'urgenza, valutazione di impatto delle leggi e norme contro i cambi di casacca. Sul fronte della pubblica amministrazione, sostiene la digitalizzazione con PA in cloud, carta dei diritti digitali, banca dati nazionale e amministrazione partecipata. Propone inoltre il limite dei due mandati per i partiti, leggi su conflitto di interessi e lobby, e il referendum consultivo.
+Il partito propone di rafforzare il Presidente del Consiglio con la sfiducia costruttiva e il potere di revoca dei ministri. Chiede la riforma del Titolo V per riportare la salute allo Stato centrale, superando i sistemi regionali. Per il Parlamento, prevede limiti alla decretazione d'urgenza, valutazione di impatto delle leggi e norme contro i cambi di casacca. Sul fronte della pubblica amministrazione, sostiene la digitalizzazione con PA in cloud, carta dei diritti digitali, banca dati nazionale e amministrazione partecipata. Propone inoltre il limite dei due mandati esteso a tutti i partiti, il diritto di voto ai sedicenni, leggi su conflitto di interessi e lobby, e il referendum consultivo.
