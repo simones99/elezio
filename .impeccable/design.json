@@ -80,8 +80,8 @@
       "name": "Mappa: segni di stato",
       "kind": "custom",
       "refersTo": "mappa-punto",
-      "description": "Punto pieno ne parla, cerchio vuoto non ne parla, cerchio tratteggiato da verificare, trattino nient'altro (solo in Altro nel tema). Mai colore.",
-      "html": "<div class=\"ds-mappa\"><button class=\"ds-punto\" aria-label=\"ne parla\"><svg viewBox=\"0 0 16 16\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"currentColor\"/></svg></button><button class=\"ds-punto\" aria-label=\"non ne parla\"><svg viewBox=\"0 0 16 16\"><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg></button><button class=\"ds-punto\" aria-label=\"da verificare\"><svg viewBox=\"0 0 16 16\"><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"2 2\"/></svg></button><span class=\"ds-niente\" aria-label=\"nient'altro\">–</span></div>",
+      "description": "Punto pieno ne parla, cerchio vuoto nessuna proposta, trattino nient'altro (solo in Altro nel tema). Mai colore.",
+      "html": "<div class=\"ds-mappa\"><button class=\"ds-punto\" aria-label=\"ne parla\"><svg viewBox=\"0 0 16 16\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" fill=\"currentColor\"/></svg></button><button class=\"ds-punto\" aria-label=\"nessuna proposta\"><svg viewBox=\"0 0 16 16\"><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg></button><span class=\"ds-niente\" aria-label=\"nient'altro\">–</span></div>",
       "css": ".ds-mappa{display:flex;align-items:center;gap:6px;color:#271002;font-family:Archivo,sans-serif} .ds-punto{all:unset;cursor:pointer;display:grid;place-items:center;width:44px;height:44px;border-radius:50%} .ds-punto svg{width:16px;height:16px} .ds-punto:hover{background:#ECE7DF} .ds-punto:focus-visible{outline:2px solid #271002} .ds-niente{width:44px;text-align:center;color:#5C4636}"
     },
     {
@@ -103,7 +103,7 @@
   ],
   "narrative": {
     "northStar": "L'etichetta civica",
-    "overview": "La pagina di un'etichetta italiana di pregio applicata al dovere civico: capitali romane da iscrizione per i titoli, grottesco largo per il testo e l'interfaccia, inchiostro bruno su carta calda, tantissima aria. Il sistema è costruito per un elettore che legge da telefono in momenti brevi: una riga dice cosa propone un partito, un tocco mostra le parole esatte del programma e la pagina da cui vengono. L'unica immagine ammessa è il contrassegno ufficiale del partito, piccolo e inalterato; tutto il resto è tipografia, filetti e due toni di carta.\n\nLa gerarchia è piatta per principio: ogni partito riceve la stessa sequenza di elementi, lo stesso spazio e lo stesso peso, in ordine alfabetico. Un'assenza (\"il programma non tratta il tema\") occupa lo stesso posto e la stessa gerarchia di una posizione dichiarata. Lo stato di una posizione si legge da segni grafici (punto pieno, cerchio vuoto, cerchio tratteggiato, trattino), mai da un colore.\n\nRifiuti confermati: la griglia di card con accento blu dei siti civici, il grigio da modulistica della pubblica amministrazione, qualunque colore di partito nell'interfaccia, le fotografie.",
+    "overview": "La pagina di un'etichetta italiana di pregio applicata al dovere civico: capitali romane da iscrizione per i titoli, grottesco largo per il testo e l'interfaccia, inchiostro bruno su carta calda, tantissima aria. Il sistema è costruito per un elettore che legge da telefono in momenti brevi: una riga dice cosa propone un partito, un tocco mostra le parole esatte del programma e la pagina da cui vengono. L'unica immagine ammessa è il contrassegno ufficiale del partito, piccolo e inalterato; tutto il resto è tipografia, filetti e due toni di carta.\n\nLa gerarchia è piatta per principio: ogni partito riceve la stessa sequenza di elementi, lo stesso spazio e lo stesso peso, in ordine alfabetico. Un'assenza (\"il programma non tratta il tema\") occupa lo stesso posto e la stessa gerarchia di una posizione dichiarata. Lo stato di una posizione si legge da segni grafici (punto pieno, cerchio vuoto, trattino), mai da un colore.\n\nRifiuti confermati: la griglia di card con accento blu dei siti civici, il grigio da modulistica della pubblica amministrazione, qualunque colore di partito nell'interfaccia, le fotografie.",
     "keyCharacteristics": [
       "Monocromia calda: un solo inchiostro bruno su carta crema, con un secondo tono di carta per le citazioni.",
       "Capitali lapidarie (Cinzel) solo per titolo del tema, titolo del pop-up e marchio; tutto il resto in Archivo esteso.",
@@ -125,7 +125,7 @@
       "Do usare solo inchiostro bruno, inchiostro attenuato, carta crema e pietra chiara; la carta resta #FAF8F1, valore fissato dall'utente.",
       "Do identificare ogni partito con sigla scritta più contrassegno ufficiale, piccolo (30-40px) e inalterato, sempre con un'alternativa testuale.",
       "Do elencare i partiti in ordine alfabetico, ovunque: schede, colonne della mappa, scelta del confronto.",
-      "Do esprimere lo stato di una posizione con un segno (punto pieno, cerchio vuoto, cerchio tratteggiato, trattino) e ripeterlo a parole in legenda ed etichetta accessibile.",
+      "Do esprimere lo stato di una posizione con un segno (punto pieno, cerchio vuoto, trattino) e ripeterlo a parole in legenda ed etichetta accessibile.",
       "Do mostrare ogni citazione nel riquadro pietra chiara, tra caporali «», con documento e \"p. N\" come link al PDF ufficiale a quella pagina.",
       "Do dare a una posizione assente la stessa sequenza, lo stesso spazio e lo stesso posto in elenco di una posizione dichiarata.",
       "Do aprire il pop-up come foglio dal basso su telefono e come finestra centrata da 900px in su.",
@@ -133,13 +133,13 @@
       "Do dare ad ogni elemento toccabile almeno 44px e il contorno di focus in inchiostro da 2px."
     ],
     "donts": [
-      "Don't usare colori di partito, né colori di stato (verde, rosso, giallo) per dire \"ne parla\" o \"non ne parla\".",
+      "Don't usare colori di partito, né colori di stato (verde, rosso, giallo) per dire \"ne parla\" o \"nessuna proposta\".",
       "Don't ritagliare, ricolorare, deformare o ingrandire un contrassegno, né usarlo nel marchio di elezio.",
       "Don't usare ombre, sfumature o angoli arrotondati sui riquadri; il tondo è solo per contrassegni, punti e bottoni d'azione.",
       "Don't usare Cinzel per testo corrente, metadati o bottoni, né Archivo alla larghezza normale.",
       "Don't mettere fotografie o illustrazioni: l'unica immagine è il contrassegno.",
       "Don't mostrare una citazione senza documento e pagina.",
-      "Don't usare il cerchio tratteggiato per altro che \"da verificare\"."
+      "Don't aggiungere alla mappa un segno per \"da verificare\", né scrivere \"non ne parla\" per un cerchio vuoto."
     ]
   }
 }

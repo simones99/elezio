@@ -8,6 +8,25 @@
 #   motivo: >-                  # cosa era sbagliato e cosa è cambiato
 #     La sintesi diceva ...
 #   segnalazione: https://github.com/simones99/elezio/issues/123   # facoltativa
-#
-# Finché non c'è nessuna correzione il registro è la lista vuota qui sotto.
-[]
+
+- data: 2026-12-17
+  scheda: 2022/azione/sanita
+  motivo: >-
+    Mancava la proposta di investire nella prevenzione delle dipendenze, a pagina
+    19 del programma: ora è citata e la sintesi ne parla. Tre citazioni sono più
+    corte, per restare entro le 300 parole.
+  segnalazione: https://github.com/simones99/elezio/issues/42
+- data: 2026-12-17
+  scheda: 2022/iv/sanita
+  motivo: >-
+    Mancava la proposta di investire nella prevenzione delle dipendenze, a pagina
+    19 del programma: ora è citata e la sintesi ne parla. Tre citazioni sono più
+    corte, per restare entro le 300 parole.
+  segnalazione: https://github.com/simones99/elezio/issues/42
+- data: 2026-12-17
+  scheda: 2022/m5s/sanita
+  motivo: >-
+    La citazione sulle terapie innovative era assegnata alla sotto-questione sul
+    finanziamento del SSN, di cui non parla: ora non ha una sotto-questione. Testo
+    e sintesi non cambiano.
+  segnalazione: https://github.com/simones99/elezio/issues/42
