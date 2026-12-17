@@ -1,6 +1,6 @@
 # Pipeline: dal documento fonte alle schede verificate
 
-Ultimo aggiornamento: 11 dicembre 2026 (titoli maiuscoli di una sola parola nei PDF con testo nativo, #115; prima, 7 dicembre 2026: costo dell'OCR 2022 sommato dai log, #54; prima, 1 dicembre 2026: il difetto della citazione non trovata dice dove si stacca dal testo, #101; prima, controlli sulla sintesi e sulle citazioni sovrapposte in più temi, #92). Decisioni di fondo in [ADR 0005](adr/0005-pipeline-da-programma-a-schede.md); termini in [GLOSSARY.md](../GLOSSARY.md); schema dei file in [schema-scheda.md](schema-scheda.md). Questo file è la vista operativa e cambia a ogni run: modelli, prompt, comandi, costi, checklist. Deciso nel ticket [Pipeline da programma a schede verificate](https://github.com/simones99/elezio/issues/9).
+Ultimo aggiornamento: 17 dicembre 2026 (passaggi illeggibili e sotto-questioni senza proposta nella revisione, #42; prima, 11 dicembre 2026: titoli maiuscoli di una sola parola nei PDF con testo nativo, #115; prima, 7 dicembre 2026: costo dell'OCR 2022 sommato dai log, #54; prima, 1 dicembre 2026: il difetto della citazione non trovata dice dove si stacca dal testo, #101; prima, controlli sulla sintesi e sulle citazioni sovrapposte in più temi, #92). Decisioni di fondo in [ADR 0005](adr/0005-pipeline-da-programma-a-schede.md); termini in [GLOSSARY.md](../GLOSSARY.md); schema dei file in [schema-scheda.md](schema-scheda.md). Questo file è la vista operativa e cambia a ogni run: modelli, prompt, comandi, costi, checklist. Deciso nel ticket [Pipeline da programma a schede verificate](https://github.com/simones99/elezio/issues/9).
 
 ## Passi
 
@@ -443,6 +443,8 @@ Perché qui e non nella citazione: la copia canonica è il PDF con il suo hash, 
 - **un campo con il testo OCR originale nella citazione**: cambia lo schema e la verifica, e bisogna definire cosa sia una «piccola differenza»;
 - **una tabella di correzioni applicata solo dal sito**: la scheda nel repo terrebbe le parole sbagliate.
 
+**Passaggio illeggibile (#42).** Se l'OCR ha reso illeggibile un passaggio, il revisore lo legge nel PDF e registra la correzione. Se non si legge nemmeno nel PDF, cerca le parole in un'altra copia depositata dello stesso documento (`copie_equivalenti`) e registra la correzione sulla pagina della copia canonica. Se non basta, la scheda resta in bozza con una nota: pubblicarla senza quella citazione direbbe "nessuna proposta" dove una proposta può esserci.
+
 Le correzioni OCR non vanno confuse con il registro delle correzioni, che è pubblico e riguarda le schede dopo la pubblicazione ([GLOSSARY.md](../GLOSSARY.md)).
 
 ## Revisione
@@ -453,7 +455,10 @@ Per il 2022, una PR per documento fonte (6 PR, fino a 36 schede per l'accordo di
 2. conferma che la sintesi non aggiunge nulla oltre le citazioni, a partire dalle parole che la nota «Da controllare» elenca, e sceglie un tema solo per le citazioni sovrapposte che `pipeline verifica` segnala;
 3. conferma il tema secondo gli esempi dentro/altrove;
 4. se la posizione è assente, controlla con `pipeline passaggi` i passaggi assegnati e quelli scartati, cerca il tema nel testo estratto e segna quanto tempo ci mette;
-5. porta `stato` a `verificata`, oppure lascia bozza con una nota.
+5. per ogni sotto-questione del tema senza citazioni, cerca nel testo estratto se il documento ha una proposta: se c'è, aggiunge la citazione; se non c'è, la mappa "chi parla di cosa" mostra un cerchio vuoto, cioè "nessuna proposta" (#42). Una proposta citata sotto un'altra sotto-questione resta dov'è: lo «Psicologo di Base» di Azione-IV fa parte delle Case della Comunità e sta in "Medicina territoriale", non in "Salute mentale";
+6. porta `stato` a `verificata`, oppure lascia bozza con una nota.
+
+Il passo 5 c'è dal 17 dicembre 2026. Le sotto-questioni vuote delle schede verificate prima sono 18, contando una volta i documenti condivisi, e si ricontrollano una volta sola (#47). Lo strumento di revisione dovrà elencare le sotto-questioni vuote di ogni scheda; finché non lo fa, si confrontano le citazioni con `temi.yaml`.
 
 Con una correzione OCR le PR sono due, e l'ordine conta: la CI legge `elezio-fonti` dal ramo di default, quindi prima si unisce in `elezio-fonti` la PR con il testo corretto e il file delle correzioni, poi quella di `elezio` con la citazione corretta. Nell'ordine inverso il job «verifica delle citazioni» fallisce.
 
