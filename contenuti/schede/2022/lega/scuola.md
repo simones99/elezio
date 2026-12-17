@@ -44,9 +44,6 @@ citazioni:
   testo: Riconoscere la libertà di scelta educativa delle famiglie attraverso il buono scuola
 - fonte: 2022-cdx-accordo
   pagina: 17
-  testo: Programma di investimento e potenziamento dell'impiantistica sportiva, anche scolastica e universitaria
-- fonte: 2022-cdx-accordo
-  pagina: 17
   testo: Potenziamento degli strumenti di finanziamento per esperienze formative e lavorative all'estero per giovani diplomati e laureati, finalizzate al reimpiego sul territorio nazionale delle competenze acquisite
 stato: verificata
 verificata_il: 2026-12-17
@@ -55,6 +52,7 @@ aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Sintesi corretta a mano (#47): aggiunti gli investimenti nella ricerca, dalla citazione di pagina 16 aggiunta in revisione.'
 ---
 
-Il documento propone un piano per l'eliminazione del precariato del personale docente e investimenti nella formazione e aggiornamento dei docenti. Prevede l'ammodernamento, la messa in sicurezza e nuove realizzazioni di edilizia scolastica. Sul diritto allo studio, sostiene gli studenti meritevoli e incapienti, prevede residenze universitarie, reintroduce il prestito d'onore universitario e introduce borse di studio per meriti sportivi. Valorizza le scuole tecniche professionali per l'inserimento lavorativo. Infine, propone di rivedere il percorso scolastico in senso meritocratico, incentivare i corsi STEM e riconoscere la libertà di scelta educativa tramite il buono scuola.
+Il documento propone un piano per l'eliminazione del precariato del personale docente e investimenti nella formazione e aggiornamento dei docenti. Prevede l'ammodernamento, la messa in sicurezza e nuove realizzazioni di edilizia scolastica. Sul diritto allo studio, sostiene gli studenti meritevoli e incapienti, prevede residenze universitarie, reintroduce il prestito d'onore universitario e introduce borse di studio per meriti sportivi. Chiede di allineare ai parametri europei gli investimenti nella ricerca e valorizza le scuole tecniche professionali per l'inserimento lavorativo. Infine, propone di rivedere il percorso scolastico in senso meritocratico, incentivare i corsi STEM e riconoscere la libertà di scelta educativa tramite il buono scuola.
