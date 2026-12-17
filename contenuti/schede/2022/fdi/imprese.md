@@ -81,8 +81,13 @@ citazioni:
   pagina: 17
   sotto_questione: Innovazione digitale
   testo: incentivi alla creazione di start up tecnologiche e a valenza sociale
-stato: bozza
-aggiornata_il: 2026-11-26
+- fonte: 2022-cdx-accordo
+  pagina: 12
+  testo: 'Italiani all''estero come ambasciatori dell''Italia e del Made in Italy: promozione delle nostre eccellenze e della nostra cultura attraverso le comunità italiane nel mondo'
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

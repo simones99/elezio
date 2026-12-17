@@ -29,8 +29,10 @@ citazioni:
   pagina: 8
   sotto_questione: Parità e violenza di genere
   testo: Azioni incisive e urgenti per il contrasto al crescente fenomeno della violenza nei confronti delle donne
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

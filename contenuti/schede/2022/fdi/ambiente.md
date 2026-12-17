@@ -16,7 +16,7 @@ citazioni:
 - fonte: 2022-cdx-accordo
   pagina: 13
   sotto_questione: Nucleare
-  testo: valutando anche il ricorso al nucleare pulito e sicuro
+  testo: Ricorso alla produzione energetica attraverso la creazione di impianti di ultima generazione senza veti e preconcetti, valutando anche il ricorso al nucleare pulito e sicuro
 - fonte: 2022-cdx-accordo
   pagina: 10
   sotto_questione: Gas, bollette e autosufficienza energetica
@@ -61,8 +61,10 @@ citazioni:
   pagina: 15
   sotto_questione: Suolo, acqua e dissesto idrogeologico
   testo: Interventi per un "piano nazionale invasi" per l'irrigazione agricola
-stato: bozza
-aggiornata_il: 2026-11-27
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

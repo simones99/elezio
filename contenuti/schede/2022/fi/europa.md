@@ -23,8 +23,10 @@ citazioni:
 - fonte: 2022-cdx-accordo
   pagina: 3
   testo: Rispetto delle alleanze internazionali e rafforzamento del ruolo diplomatico dell'Italia nel contesto geopolitico
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
