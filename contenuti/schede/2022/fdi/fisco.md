@@ -15,10 +15,6 @@ citazioni:
   testo: Progressiva introduzione del quoziente familiare
 - fonte: 2022-cdx-accordo
   pagina: 10
-  sotto_questione: IRPEF e flat tax
-  testo: 'Bonus edilizi: salvaguardia delle situazioni in essere e riordino degli incentivi destinati alla riqualificazione, alla messa in sicurezza e all''efficientamento energetico degli immobili residenziali pubblici e privati'
-- fonte: 2022-cdx-accordo
-  pagina: 10
   sotto_questione: Cuneo fiscale
   testo: Taglio del cuneo fiscale in favore di imprese e lavoratori
 - fonte: 2022-cdx-accordo
@@ -74,8 +70,10 @@ citazioni:
 - fonte: 2022-cdx-accordo
   pagina: 10
   testo: Riduzione IVA sui prodotti energetici
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
