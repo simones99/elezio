@@ -16,7 +16,7 @@ citazioni:
 - fonte: 2022-cdx-accordo
   pagina: 13
   sotto_questione: Nucleare
-  testo: valutando anche il ricorso al nucleare pulito e sicuro
+  testo: Ricorso alla produzione energetica attraverso la creazione di impianti di ultima generazione senza veti e preconcetti, valutando anche il ricorso al nucleare pulito e sicuro
 - fonte: 2022-cdx-accordo
   pagina: 10
   sotto_questione: Gas, bollette e autosufficienza energetica
@@ -57,16 +57,14 @@ citazioni:
   pagina: 14
   sotto_questione: Suolo, acqua e dissesto idrogeologico
   testo: Rimboschimento e piantumazione di alberi sull'intero territorio nazionale, in particolare nelle zone colpite da incendi o calamità naturali
-- fonte: 2022-cdx-accordo
-  pagina: 15
-  sotto_questione: Suolo, acqua e dissesto idrogeologico
-  testo: Interventi per un "piano nazionale invasi" per l'irrigazione agricola
-stato: bozza
-aggiornata_il: 2026-11-27
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazione di pagina 13 sui pozzi di gas naturale rimessa a mano (#46): il modello l''aveva copiata scrivendo «un ottica» al posto di «un''ottica», la verifica l''aveva scartata e la sintesi ne parlava comunque. Il testo ora è quello del testo estratto.'
+note: 'Citazione di pagina 13 sui pozzi di gas naturale rimessa a mano (#46): il modello l''aveva copiata scrivendo «un ottica» al posto di «un''ottica», la verifica l''aveva scartata e la sintesi ne parlava comunque. Il testo ora è quello del testo estratto. Citazione di pagina 15 sul piano nazionale invasi tolta in revisione (#47): è la stessa della scheda Imprese, dove resta. Sintesi corretta a mano (#47): senza il piano nazionale invasi, che veniva dalla citazione tolta.'
 ---
 
-Il documento propone di aumentare la produzione di energia rinnovabile e di trasformare i rifiuti in energia rinnovabile. Valuta il ricorso al nucleare pulito e sicuro. Sul fronte dell'autosufficienza e dei costi energetici, chiede la riduzione dell'IVA sui prodotti energetici, la diversificazione degli approvvigionamenti, l'utilizzo di pozzi di gas naturale, il sostegno a politiche di price-cap a livello europeo e l'efficientamento dell'utilizzo dei fondi europei per l'aumento dei costi dell'energia. In materia di clima, intende tutelare gli interessi nazionali nei dossier legislativi europei sulla transizione ecologica e rispettare gli impegni internazionali contro i cambiamenti climatici. Per il territorio, prevede un piano per la qualità delle acque, un programma contro il dissesto idrogeologico, il rimboschimento e un piano nazionale invasi.
+Il documento propone di aumentare la produzione di energia rinnovabile e di trasformare i rifiuti in energia rinnovabile. Valuta il ricorso al nucleare pulito e sicuro. Sul fronte dell'autosufficienza e dei costi energetici, chiede la riduzione dell'IVA sui prodotti energetici, la diversificazione degli approvvigionamenti, l'utilizzo di pozzi di gas naturale, il sostegno a politiche di price-cap a livello europeo e l'efficientamento dell'utilizzo dei fondi europei per l'aumento dei costi dell'energia. In materia di clima, intende tutelare gli interessi nazionali nei dossier legislativi europei sulla transizione ecologica e rispettare gli impegni internazionali contro i cambiamenti climatici. Per il territorio, prevede un piano per la qualità delle acque, un programma contro il dissesto idrogeologico e il rimboschimento.

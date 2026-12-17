@@ -37,8 +37,10 @@ citazioni:
   pagina: 4
   sotto_questione: Mezzogiorno e aree interne
   testo: Garantire la piena attuazione delle misure previste per il Sud Italia e le aree svantaggiate
-stato: bozza
-aggiornata_il: 2026-11-27
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

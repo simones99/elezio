@@ -15,7 +15,6 @@ citazioni:
   testo: Progressiva introduzione del quoziente familiare
 - fonte: 2022-cdx-accordo
   pagina: 10
-  sotto_questione: IRPEF e flat tax
   testo: 'Bonus edilizi: salvaguardia delle situazioni in essere e riordino degli incentivi destinati alla riqualificazione, alla messa in sicurezza e all''efficientamento energetico degli immobili residenziali pubblici e privati'
 - fonte: 2022-cdx-accordo
   pagina: 10
@@ -25,10 +24,6 @@ citazioni:
   pagina: 10
   sotto_questione: Cuneo fiscale
   testo: Defiscalizzazione e incentivazione del welfare aziendale, anche attraverso detassazione e decontribuzione premi di produzione e buoni energia
-- fonte: 2022-cdx-accordo
-  pagina: 10
-  sotto_questione: Cuneo fiscale
-  testo: Contrasto al lavoro irregolare, rafforzamento della prevenzione degli infortuni e defiscalizzazione dei costi della sicurezza sul lavoro
 - fonte: 2022-cdx-accordo
   pagina: 6
   sotto_questione: Evasione e riscossione
@@ -63,9 +58,6 @@ citazioni:
   pagina: 6
   testo: Semplificazione degli adempimenti e razionalizzazione del complesso sistema tributario
 - fonte: 2022-cdx-accordo
-  pagina: 5
-  testo: Piena attuazione della legge sul federalismo fiscale e Roma Capitale
-- fonte: 2022-cdx-accordo
   pagina: 7
   testo: Riduzione dell'aliquota IVA sui prodotti e servizi per l'infanzia
 - fonte: 2022-cdx-accordo
@@ -74,11 +66,14 @@ citazioni:
 - fonte: 2022-cdx-accordo
   pagina: 10
   testo: Riduzione IVA sui prodotti energetici
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-07
+revisore: simones99
+aggiornata_il: 2026-12-07
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Citazione di pagina 10 sul contrasto al lavoro irregolare tolta in revisione (#47): è la stessa della scheda Lavoro, dove resta. Citazione di pagina 5 sul federalismo fiscale e Roma Capitale tolta in revisione (#47): è la stessa della scheda Istituzioni, dove resta. Sintesi corretta a mano (#47): senza i costi della sicurezza sul lavoro e il federalismo fiscale, che venivano dalle due citazioni tolte. Sotto-questione tolta in revisione (#47): la citazione di pagina 10 sui bonus edilizi va nella riga «Altro nel tema», non in IRPEF e flat tax.'
 ---
 
-Il documento propone l'estensione della flat tax alle partite IVA fino a 100.000 euro e l'introduzione del quoziente familiare, oltre a salvaguardare i bonus edilizi in essere. Chiede il taglio del cuneo fiscale per imprese e lavoratori e la defiscalizzazione del welfare aziendale e dei costi di sicurezza. Sul fronte dell'evasione e riscossione, prevede pace fiscale con saldo e stralcio, onere della prova a carico dello Stato, conto unico fiscale e innalzamento del limite del contante. Si oppone alle patrimoniali e chiede la revisione del Patto di stabilità UE. Infine, propone riduzione generale della pressione fiscale, abolizione dei micro tributi, semplificazione tributaria, federalismo fiscale e interventi IVA su infanzia, beni di prima necessità ed energia.
+Il documento propone l'estensione della flat tax alle partite IVA fino a 100.000 euro e l'introduzione del quoziente familiare, oltre a salvaguardare i bonus edilizi in essere. Chiede il taglio del cuneo fiscale per imprese e lavoratori e la defiscalizzazione del welfare aziendale. Sul fronte dell'evasione e riscossione, prevede pace fiscale con saldo e stralcio, onere della prova a carico dello Stato, conto unico fiscale e innalzamento del limite del contante. Si oppone alle patrimoniali e chiede la revisione del Patto di stabilità UE. Infine, propone riduzione generale della pressione fiscale, abolizione dei micro tributi, semplificazione tributaria e interventi IVA su infanzia, beni di prima necessità ed energia.

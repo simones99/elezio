@@ -33,8 +33,10 @@ citazioni:
   pagina: 8
   sotto_questione: Forze dell'ordine e ordine pubblico
   testo: Adeguamento dell'organico e delle dotazioni delle Forze dell'Ordine e dei Vigili del Fuoco, fattiva collaborazione di questi con la Polizia locale e le Forze armate per consentire un capillare controllo del territorio
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
