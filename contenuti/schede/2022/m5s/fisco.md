@@ -3,7 +3,7 @@ partito: m5s
 tema: fisco
 elezione: 2022
 posizione: dichiarata
-titolo: Taglio del cuneo fiscale, lotta all'evasione e debito comune europeo
+titolo: Taglio del cuneo fiscale, lotta all'evasione e bonus edilizi stabili
 citazioni:
 - fonte: 2022-m5s-programma
   pagina: 2
@@ -20,14 +20,6 @@ citazioni:
 - fonte: 2022-m5s-programma
   pagina: 13
   sotto_questione: Debito e regole UE di bilancio
-  testo: RENDERE PERMANENTE L’EMISSIONE DI DEBITO COMUNE COME STRUMENTO A SOSTEGNO DEGLI OBIETTIVI EUROPEI
-- fonte: 2022-m5s-programma
-  pagina: 13
-  sotto_questione: Debito e regole UE di bilancio
-  testo: ISTITUZIONE DI UN ‘ENERGY RECOVERY FUND’ alimentato dall’emissione di debito comune europeo, sulla scia del Next generation Eu, per contrastare la pandemia energetica, aiutare famiglie e imprese, investire più massicciamente in fonti rinnovabili
-- fonte: 2022-m5s-programma
-  pagina: 13
-  sotto_questione: Debito e regole UE di bilancio
   testo: RIFORMA DEL PATTO DI STABILITÀ E CRESCITA, RIVEDENDO GLI ATTUALI PARAMETRI E SCORPORANDO GLI INVESTIMENTI VERDI DAL COMPUTO DEL DEFICIT
 - fonte: 2022-m5s-programma
   pagina: 2
@@ -36,16 +28,19 @@ citazioni:
   pagina: 2
   testo: CESSIONE CREDITI FISCALI STRUTTURALE Stabilizzare l’innovativo meccanismo che ha decretato il successo del Superbonus
 - fonte: 2022-m5s-programma
-  pagina: 4
-  testo: STABILIZZAZIONE DEGLI SGRAVI PER L’ACQUISTO DELLA PRIMA CASA DA PARTE DEGLI UNDER 36
+  pagina: 5
+  testo: SUPERBONUS E ALTRI BONUS EDILIZI STRUTTURALI Stabilizzazione delle agevolazioni edilizie per permettere la pianificazione degli investimenti sugli immobili e continuare a migliorare i livelli di risparmio energetico
 - fonte: 2022-m5s-programma
   pagina: 4
   testo: POTENZIAMENTO E STABILIZZAZIONE DECENNALE DI TRANSIZIONE 4.0, estendendo allo stesso piano Transizione 4.0 la cessione dei crediti d'imposta sul modello del Superbonus
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Corretta a mano in revisione (#47): aggiunta la citazione su Superbonus e bonus edilizi; debito comune ed Energy Recovery Fund restano solo in Europa, gli sgravi per la prima casa solo in Casa; titolo e sintesi adeguati.'
 ---
 
-Il partito propone il taglio del cuneo fiscale per imprese e lavoratori, riducendo la differenza tra costo del lavoro e netto in busta paga. Per contrastare l'evasione e facilitare la riscossione, prevede un cashback fiscale con accredito immediato delle detrazioni e la maxirateazione delle cartelle esattoriali. Sul debito pubblico, chiede l'emissione permanente di debito comune europeo, un Energy Recovery Fund e la riforma del Patto di stabilità per scorporare gli investimenti verdi dal deficit. Propone inoltre la cancellazione definitiva dell'IRAP, la stabilizzazione della cessione dei crediti fiscali e sgravi per l'acquisto della prima casa degli under 36 e per gli investimenti in Transizione 4.0.
+Il partito propone il taglio del cuneo fiscale per imprese e lavoratori, riducendo la differenza tra costo del lavoro e netto in busta paga. Per contrastare l'evasione e facilitare la riscossione, prevede un cashback fiscale con accredito immediato delle detrazioni e la maxirateazione delle cartelle esattoriali. Sulle regole europee di bilancio, chiede la riforma del Patto di stabilità e crescita, rivedendo i parametri attuali e scorporando gli investimenti verdi dal deficit. Propone inoltre la cancellazione definitiva dell'IRAP, la stabilizzazione della cessione dei crediti fiscali, del Superbonus e degli altri bonus edilizi, e il potenziamento di Transizione 4.0, stabile per dieci anni.

@@ -25,11 +25,14 @@ citazioni:
   pagina: 13
   sotto_questione: Forze dell'ordine e ordine pubblico
   testo: LOTTA ALLA TRATTA DI ESSERE UMANI
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Sintesi corretta a mano in revisione (#47): diceva «cicli di studi in Italia», ma il programma non precisa dove.'
 ---
 
-Il documento propone l'adozione di un meccanismo comunitario per definire la gestione dei flussi migratori. Propone inoltre un meccanismo per le operazioni di primo intervento, l'accoglienza e la ripartizione tra i paesi membri dell'Unione Europea. Sul tema della cittadinanza, sostiene lo ius scholae per il minore straniero che abbia completato cicli di studi in Italia. Chiede il rafforzamento delle politiche di inclusione e integrazione sociale e culturale. Infine, prevede la lotta alla tratta di esseri umani.
+Il documento propone l'adozione di un meccanismo comunitario per definire la gestione dei flussi migratori. Propone inoltre un meccanismo per le operazioni di primo intervento, l'accoglienza e la ripartizione tra i paesi membri dell'Unione Europea. Sul tema della cittadinanza, sostiene lo ius scholae per il minore straniero che abbia completato regolarmente uno o più cicli di studi. Chiede il rafforzamento delle politiche di inclusione e integrazione sociale e culturale. Infine, prevede la lotta alla tratta di esseri umani.

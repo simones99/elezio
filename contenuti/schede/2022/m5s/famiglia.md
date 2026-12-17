@@ -29,8 +29,10 @@ citazioni:
   pagina: 3
   sotto_questione: Povertà e sostegno al reddito
   testo: RAFFORZAMENTO DEL REDDITO DI CITTADINANZA Misure per rendere più efficiente il sistema delle politiche attive. Monitoraggio delle misure antifrode
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

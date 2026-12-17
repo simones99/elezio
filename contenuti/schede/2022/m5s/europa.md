@@ -12,7 +12,7 @@ citazioni:
 - fonte: 2022-m5s-programma
   pagina: 13
   sotto_questione: Riforma dell'UE e bilancio comune
-  testo: ISTITUZIONE DI UN 'ENERGY RECOVERY FUND' alimentato dall'emissione di debito comune europeo
+  testo: ISTITUZIONE DI UN 'ENERGY RECOVERY FUND' alimentato dall'emissione di debito comune europeo, sulla scia del Next generation Eu, per contrastare la pandemia energetica, aiutare famiglie e imprese, investire più massicciamente in fonti rinnovabili
 - fonte: 2022-m5s-programma
   pagina: 13
   sotto_questione: NATO e spesa militare
@@ -21,11 +21,14 @@ citazioni:
   pagina: 13
   sotto_questione: Difesa europea
   testo: NO ALLA CORSA AL RIARMO, SÌ AL PROGETTO DI DIFESA COMUNE EUROPEA PER LA PACE E LA SICUREZZA
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Citazione e sintesi completate a mano in revisione (#47) con gli scopi di Energy Recovery Fund, che prima stavano in Ambiente e in Fisco.'
 ---
 
-Il documento propone di rendere permanente l'emissione di debito comune europeo come strumento per sostenere gli obiettivi dell'Unione, istituendo anche un 'Energy Recovery Fund' finanziato da debito comune. Sul fronte della sicurezza, si dichiara a favore di un progetto di difesa comune europea per la pace e la sicurezza, opponendosi alla corsa al riarmo. L'Italia deve avere una solida collocazione nell'Alleanza Atlantica e nell'Unione Europea, con un atteggiamento proattivo che la renda protagonista nei vari consessi.
+Il documento propone di rendere permanente l'emissione di debito comune europeo come strumento per sostenere gli obiettivi dell'Unione, istituendo anche un 'Energy Recovery Fund' finanziato da debito comune per contrastare la pandemia energetica, aiutare famiglie e imprese e investire di più in fonti rinnovabili. Sul fronte della sicurezza, si dichiara a favore di un progetto di difesa comune europea per la pace e la sicurezza, opponendosi alla corsa al riarmo. L'Italia deve avere una solida collocazione nell'Alleanza Atlantica e nell'Unione Europea, con un atteggiamento proattivo che la renda protagonista nei vari consessi.
