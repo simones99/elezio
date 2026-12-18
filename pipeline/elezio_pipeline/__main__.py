@@ -306,11 +306,14 @@ def _verifica(args, cfg):
         for e in errori:
             print(f"{nome}: {e}")
     print(f"quiz: {'errori' if errori_quiz else 'ok'}")
-    avvisi = schede.citazioni_sovrapposte()  # non cambiano il codice di uscita (#92)
-    for a in avvisi:
+    errori_sovrapposte, avvisi = schede.citazioni_sovrapposte()  # #92, #132
+    for e in errori_sovrapposte:
+        print(e)
+    print(f"sovrapposte: {'errori' if errori_sovrapposte else 'ok'}")
+    for a in avvisi:  # coppie di bozze: non cambiano il codice di uscita
         print(f"avviso: {a}")
     print(f"avvisi: {len(avvisi) or 'nessuno'}, citazioni sovrapposte in temi diversi dello stesso partito")
-    return 1 if esito or errori_schede or errori_quiz else 0
+    return 1 if esito or errori_schede or errori_quiz or errori_sovrapposte else 0
 
 
 def _matrice(args, cfg):

@@ -351,7 +351,7 @@ function disegnaCit(c) {
     el('textarea', { id: id + '-testo', rows: 2, 'aria-label': 'Testo della citazione', value: c.testo, oninput: e => { c.testo = e.target.value; modifica(); } }),
     el('div', { class: 'azioni' }, el('label', { for: id + '-pag' }, 'Pag.'), el('input', { type: 'text', id: id + '-pag', class: 'pag', value: c.pagina, oninput: e => { const x = e.target.value.trim(); c.pagina = /^\d+$/.test(x) ? +x : x; modifica(); } }),
       el('select', { id: id + '-sq', 'aria-label': 'Sotto-questione', onchange: e => { c.sotto_questione = e.target.value; cambiato(); esame(); } }, ['', ...t.sotto_questioni].map(q => el('option', { value: q, selected: q === c.sotto_questione }, q || 'Altro nel tema')))));
-  else art.append(el('p', { class: 'testo-cit' }, c.testo), el('p', { class: 'meta' }, 'p. ' + c.pagina + ' · ' + (c.sotto_questione || 'Altro nel tema') + (c.aggiunta ? ' · aggiunta da te' : '')));
+  else art.append(el('p', { class: 'testo-cit' }, c.testo), el('p', { class: 'meta' }, 'p. ' + c.pagina + ' · ' + (c.sotto_questione || 'Altro nel tema') + (c.anche_in ? ' · anche in ' + c.anche_in : '') + (c.aggiunta ? ' · aggiunta da te' : '')));
   if (altri.length) art.append(el('p', { class: 'meta' }, 'Lo stesso testo è citato anche in ' + altri.join(', ')));
   if (!tolta && nParole(c.testo) < 6) art.append(el('p', { class: 'meta' }, 'Frammento corto: si capisce da solo?'));
   art.append(el('div', { class: 'azioni' },

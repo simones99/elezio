@@ -108,6 +108,9 @@ const citazione = z.strictObject({
   pagina,
   // Che sia una sotto-questione del tema lo controlla `pipeline verifica` (incrocio con temi.yaml).
   sotto_questione: unaRiga.optional(),
+  // Lo stesso testo citato di proposito anche in un altro tema dello stesso partito (#132):
+  // che l'altro tema lo riprenda lo controlla `pipeline verifica`.
+  anche_in: slug.optional(),
   testo: z.string().trim().min(1),
 });
 

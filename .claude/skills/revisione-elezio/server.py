@@ -134,6 +134,7 @@ class Revisione:
                 "sintesi": corpo, "nota": f.get("note") or "", "sintesi_ok": fatta, "secondi": secondi, "registro": list(registro), "vuote": [],
                 "citazioni": [{"k": f"c{i}", "id": c.get("id"), "fonte": c["fonte"], "pagina": c["pagina"],
                                "sotto_questione": c.get("sotto_questione") or "", "testo": c["testo"],
+                               "anche_in": c.get("anche_in"),
                                "stato": "regge" if fatta else "da vedere", "aggiunta": False}
                               for i, c in enumerate(f.get("citazioni") or [])]}
 
@@ -219,6 +220,8 @@ class Revisione:
             nuova |= {"fonte": c.get("fonte") or self.fonte["id"], "pagina": c["pagina"]}
             if c["sotto_questione"]:
                 nuova["sotto_questione"] = c["sotto_questione"]
+            if c.get("anche_in"):  # la sovrapposizione voluta con un altro tema (#132)
+                nuova["anche_in"] = c["anche_in"]
             citazioni.append(nuova | {"testo": " ".join(c["testo"].split())})
         if stato == "verificata":
             if any(c["stato"] != "regge" for c in vive) or not s["sintesi_ok"]:
