@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Revisione elezio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..118,400..700&family=Cinzel:wght@500;600&display=swap">
+<style>
+/* Layout: testata con cronometro, temi in riga, poi tre colonne: scheda, testo estratto, PDF. Tema unico chiaro, come il sito. */
+:root{
+  --inchiostro:#271002; --inchiostro-2:#5C4636; --carta:#FAF8F1; --pietra:#ECE7DF; --linea:rgba(39,16,2,.2); --errore:#9B1C10; --evidenza:#F3D37A;
+  --display:"Cinzel",Georgia,serif; --testo:"Archivo","Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--carta);color:var(--inchiostro);font:400 15px/1.5 var(--testo);font-variant-numeric:tabular-nums;display:flex;flex-direction:column}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--inchiostro);outline-offset:2px}
+a{color:inherit;text-underline-offset:3px}
+.testata{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 16px}
+.testata h1{font:500 19px/1.2 var(--display)}
+.crono{margin-left:auto;display:flex;align-items:center;gap:10px}
+#tempo{font-size:22px;font-weight:700;min-width:5ch;text-align:right}
+#tempo.oltre{color:var(--errore)}
+.meta{font-size:13px;color:var(--inchiostro-2)}
+.err{color:var(--errore);font-weight:600}
+nav{display:flex;flex-wrap:wrap;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:0 8px}
+nav a{padding:5px 9px;text-decoration:none;font-size:13.5px;white-space:nowrap}
+nav a:hover{background:var(--pietra)}
+nav a[aria-current]{background:var(--inchiostro);color:var(--carta)}
+.corpo{flex:1;min-height:0;display:flex}
+.corpo>*{flex:1 1 0;min-width:0}
+main,#testo,#pdf{overflow-y:auto}
+main{padding:14px 18px 60px;display:flex;flex-direction:column;gap:24px}
+main section{display:flex;flex-direction:column;gap:9px}
+h2{font:500 19px/1.2 var(--display)}
+h3{font-size:15px;font-weight:700}
+.capo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+label{display:block;font-size:13px;font-weight:600;color:var(--inchiostro-2)}
+textarea,input[type=text],input[type=search],select{width:100%;background:#fff;border:1px solid var(--linea);padding:6px 8px;border-radius:0}
+textarea{resize:vertical;field-sizing:content;min-height:40px;display:block}
+#titolo{font-weight:700;font-size:17px;line-height:1.3}
+button{background:transparent;border:1px solid var(--inchiostro);padding:4px 10px;cursor:pointer;min-height:32px;border-radius:0}
+button:hover:not(:disabled){background:var(--pietra)}
+button.pieno,button[aria-pressed=true]{background:var(--inchiostro);color:var(--carta)}
+button.pieno:hover:not(:disabled),button[aria-pressed=true]:hover:not(:disabled){background:var(--inchiostro-2)}
+button:disabled{opacity:.4;cursor:default}
+button.link{border:0;padding:2px 0;min-height:0;text-decoration:underline;text-underline-offset:3px;font-size:13px}
+button.link:hover:not(:disabled){background:none}
+kbd{font:600 11px/1 var(--testo);border:1px solid currentColor;padding:1px 4px;margin-left:5px;opacity:.75}
+.avviso{border:1px solid var(--errore);padding:8px 11px;font-size:14px}
+.cits{display:flex;flex-direction:column;gap:8px}
+.cit{background:var(--pietra);padding:9px 11px;display:flex;flex-direction:column;gap:6px;border-left:5px solid transparent;cursor:pointer}
+.cit.regge{border-left-color:var(--inchiostro)}
+.cit.manca{border-left-color:var(--errore)}
+.cit.attiva{outline:2px solid var(--inchiostro);cursor:auto}
+.cit.tolta{opacity:.75}
+.cit.tolta .testo-cit{text-decoration:line-through}
+.azioni{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.azioni .pag{width:70px}
+.azioni select{flex:1 1 170px;width:auto;min-width:0}
+.parole{background:#fff;border:1px solid var(--linea);padding:8px 10px;font-size:14px}
+.parole u{text-decoration:underline wavy var(--errore);text-underline-offset:3px}
+.spunta{display:flex;gap:9px;align-items:flex-start;font-size:15px;color:var(--inchiostro)}
+.spunta input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--inchiostro)}
+.confini{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:14px;margin-top:6px}
+.confini ul{margin:2px 0 0;padding-left:18px}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+.vuota{background:var(--pietra);padding:7px 11px;display:flex;flex-direction:column;gap:5px;border-left:5px solid transparent}
+.vuota.vista{border-left-color:var(--inchiostro)}
+.vuota.ora{outline:2px solid var(--inchiostro)}
+.vuota .spunta{flex:1 1 180px}
+.vuota p{display:flex;flex-wrap:wrap;gap:0 12px}
+.lato{border-left:1px solid var(--linea);display:flex;flex-direction:column;min-height:0}
+.barra{padding:8px 12px;border-bottom:1px solid var(--linea);display:flex;flex-direction:column;gap:6px}
+.barra input[type=search]{flex:1 1 130px;width:auto;min-width:0}
+.barra .pag{width:54px}
+#testo{flex:1;padding:0 12px 60px}
+.pagina{font-size:13px;font-weight:700;margin:16px 0 4px;padding-top:7px;border-top:1px solid var(--linea);display:flex;justify-content:space-between;user-select:none}
+.sez{font-weight:700;margin:12px 10px 2px;font-size:14px}
+.sez.trovata{outline:1px dashed var(--inchiostro)}
+.sez.ora{background:var(--inchiostro);color:var(--carta);outline:0}
+.par{padding:5px 10px;border-left:4px solid transparent}
+.par.tema{border-left-color:var(--linea)}
+.par.qui{border-left-color:var(--inchiostro)}
+.par mark{background:var(--pietra);color:inherit;box-shadow:0 0 0 2px var(--pietra)}
+.par mark.attiva{background:var(--evidenza);box-shadow:0 0 0 2px var(--evidenza)}
+.par mark.trovata{background:none;box-shadow:none;outline:1px dashed var(--inchiostro)}
+.par mark.trovata.ora{background:var(--inchiostro);color:var(--carta);outline:0}
+.sotto{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;user-select:none}
+.sotto .meta{font-size:12.5px}
+#pdf{flex:1;overflow-x:auto;background:var(--pietra);padding:8px}
+#pdf figure{margin:0 0 10px;position:relative;width:var(--zoom,100%)}
+#pdf img{display:block;width:100%;height:100%;background:#fff}
+#pdf figcaption{position:absolute;top:0;left:0;background:var(--inchiostro);color:var(--carta);font-size:12px;padding:1px 7px}
+</style>
+</head>
+<body>
+<header class="testata">
+  <h1 id="nome">Revisione</h1>
+  <p class="meta" id="avanti"></p>
+  <p class="meta" id="salva" role="status">Carico il documento…</p>
+  <div class="crono"><span class="meta" id="cronoMsg"></span><span id="tempo" role="timer" aria-label="Tempo su questo tema">0:00</span><button type="button" id="cronoBtn" disabled>Avvia</button></div>
+</header>
+<nav id="temi" aria-label="Temi"></nav>
+<div class="corpo">
+  <main id="scheda"></main>
+  <div class="lato" id="latoTesto">
+    <div class="barra">
+      <div class="azioni">
+        <input type="search" id="cerca" aria-label="Cerca nel testo" placeholder="Cerca nel testo ( / )" autocomplete="off">
+        <span class="meta" id="trovati"></span>
+        <button type="button" id="prec" aria-label="Risultato precedente">↑</button><button type="button" id="succ" aria-label="Risultato successivo">↓</button>
+        <label for="vaiPag">Pag.</label><input type="text" id="vaiPag" class="pag" inputmode="numeric">
+      </div>
+      <div class="azioni">
+        <select id="filtro" aria-label="Passaggi da mostrare">
+          <option value="tutto">Tutto il documento</option>
+          <option value="tema">Assegnati a questo tema</option>
+          <option value="persi">Assegnati, non citati in nessun tema</option>
+          <option value="trovati">Trovati dalla ricerca</option>
+        </select>
+        <button type="button" id="selAgg" disabled>Aggiungi selezione</button>
+        <button type="button" id="selSost" disabled>Sostituisci citazione</button>
+      </div>
+    </div>
+    <div id="testo" tabindex="-1" role="region" aria-label="Testo estratto"></div>
+  </div>
+  <div class="lato" id="latoPdf">
+    <div class="barra"><div class="azioni"><strong>PDF originale</strong><span class="meta" id="ocr"></span>
+      <button type="button" id="meno" aria-label="Riduci il PDF" style="margin-left:auto">−</button><button type="button" id="piu" aria-label="Ingrandisci il PDF">+</button><button type="button" id="chiudiPdf">Nascondi<kbd>D</kbd></button></div></div>
+    <div id="pdf" tabindex="-1" role="region" aria-label="Pagine del PDF"></div>
+  </div>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id), copiaDi = x => JSON.parse(JSON.stringify(x));
+const BUDGET = 600, FERMO = 300;
+let F, PASS, TEMI, perId, st, MAX_PAROLE, tema, attiva = null;
+
+function el(tag, attr = {}, ...figli) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attr)) {
+    if (v === false || v == null) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'value' || k === 'checked') e[k] = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...figli.flat().filter(f => f != null && f !== false));
+  return e;
+}
+async function chiama(dove, corpo, altro = {}) {
+  let r; try { r = await fetch(dove, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Elezio': '1' }, body: JSON.stringify(corpo), ...altro }); }
+  catch (e) { throw new Error('Il server locale non risponde: chiedi a Claude di riavviarlo.'); }
+  const d = await r.json(); if (!r.ok) throw new Error(d.errore); return d;
+}
+
+// ---------- testo. Qui la normalizzazione serve solo a evidenziare: il verdetto lo dà la pipeline, sul server
+const mostra = s => s.replace(/[-\u00AD][ \t]*\r?\n\s*(?=\p{L})/gu, (m, i) => /\p{Ll}/u.test(s[i + m.length]) ? '' : m).trim().split(/\s+/).join(' ');
+const pari = s => s.replace(/[«»“”„‟]/g, '"').replace(/[‘’‚‛]/g, "'").replace(/[‐‑‒–—―−]/g, '-'); // un carattere per uno
+const norma = s => pari(mostra(s)), nParole = s => s.trim() ? s.trim().split(/\s+/).length : 0;
+const pagineDi = p => { const m = /^(\d+)(?:-(\d+))?$/.exec(String(p).trim()); return m ? [+m[1], +(m[2] || m[1])] : [1, 1]; };
+let FILA = '';
+const posti = new Map();
+function posto(c) {
+  const q = norma(c.testo || ''), p0 = pagineDi(c.pagina)[0], k = p0 + '|' + q;
+  if (posti.has(k)) return posti.get(k);
+  let r = null;
+  if (q.length > 3) for (let i = FILA.indexOf(q); i >= 0; i = FILA.indexOf(q, i + 1)) { const d = Math.abs(passaggioA(i).pagina - p0); if (!r || d < r.d) r = { a: i, b: i + q.length, d }; }
+  posti.set(k, r); return r;
+}
+function passaggioA(i) { let a = 0, b = PASS.length - 1; while (a < b) { const m = (a + b + 1) >> 1; if (PASS[m].da <= i) a = m; else b = m - 1; } return PASS[a]; }
+
+// ---------- verdetti della pipeline
+const verdetti = new Map(), chiaveV = c => c.pagina + '|' + c.testo;
+let attesaV = 0;
+function verifica(c) {
+  const v = verdetti.get(chiaveV(c));
+  if (!v) { clearTimeout(attesaV); attesaV = setTimeout(chiediVerdetti, 120); return { ok: false, attesa: true, msg: 'Controllo…' }; }
+  if (v.ok) return { ok: true, msg: 'Alla lettera a p. ' + c.pagina };
+  return v.altra != null ? { ok: false, altra: v.altra, msg: 'È a p. ' + v.altra + ', non a p. ' + c.pagina + '.' } : { ok: false, msg: 'Non è nel testo: ' + v.motivo };
+}
+async function chiediVerdetti() {
+  const l = vive(S()).filter(c => !verdetti.has(chiaveV(c))).map(c => ({ pagina: c.pagina, testo: c.testo })); if (!l.length) return;
+  try { const r = await chiama('/verifica', l); l.forEach((c, i) => verdetti.set(chiaveV(c), r[i])); } catch (e) { stato(e.message, true); return; }
+  for (const c of S().citazioni) if (c.dipingi) c.dipingi(); esame();
+}
+
+// ---------- salvataggio dei progressi: una scrittura alla volta
+const sporchi = new Set(); let inCorso = false, timerS;
+const pulito = id => { const s = st[id]; return { ...s, citazioni: s.citazioni.map(({ dipingi, ...c }) => c) }; };
+function stato(msg, errore) { $('salva').textContent = msg; $('salva').classList.toggle('err', !!errore); }
+function cambiato(id = tema) { if (st[id].esito !== 'in corso') return; sporchi.add(id); clearTimeout(timerS); timerS = setTimeout(salva, 500); }
+async function salva() {
+  if (inCorso || !sporchi.size) return; inCorso = true;
+  const id = [...sporchi][0]; sporchi.delete(id); let bene = true;
+  try { await chiama('/stato', { tema: id, stato: pulito(id) }); stato('Progressi salvati'); } catch (e) { bene = false; sporchi.add(id); stato('Non salvato. ' + e.message, true); }
+  inCorso = false; clearTimeout(timerS); if (sporchi.size) timerS = setTimeout(salva, bene ? 0 : 5000);
+}
+addEventListener('pagehide', () => { if (!st) return; fermaCrono(); for (const id of sporchi) chiama('/stato', { tema: id, stato: pulito(id) }, { keepalive: true }).catch(() => {}); });
+
+// ---------- cronometro: parte alla prima azione sul tema, dopo 5 minuti senza attività si ferma e non li conta
+let avvio = 0, ultima = 0, inPausa = false;
+const orologio = s => { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const aperta = () => !!st && !occupato && S().esito === 'in corso';
+function avviaCrono() { if (avvio || !aperta()) return; avvio = ultima = Date.now(); inPausa = false; $('cronoMsg').textContent = ''; mostraCrono(); }
+function fermaCrono(fino = Date.now()) { if (!avvio) return; S().secondi = Math.round(S().secondi + Math.max(0, fino - avvio) / 1000); avvio = 0; cambiato(); mostraCrono(); }
+function mostraCrono() {
+  const s = S().secondi + (avvio ? (Date.now() - avvio) / 1000 : 0);
+  $('tempo').textContent = orologio(s); $('tempo').classList.toggle('oltre', s > BUDGET);
+  $('cronoBtn').replaceChildren(avvio ? 'Pausa' : 'Avvia', el('kbd', {}, 'P')); $('cronoBtn').disabled = !aperta();
+}
+function inattivo() { if (avvio && Date.now() - ultima > FERMO * 1000) { fermaCrono(ultima); $('cronoMsg').textContent = 'In pausa: 5 minuti senza attività, non contati'; } }
+function attivita() { if (!st) return; inattivo(); ultima = Date.now(); if (!inPausa) avviaCrono(); }
+setInterval(() => { inattivo(); if (avvio) mostraCrono(); }, 1000);
+setInterval(() => { if (avvio) { const ora = Date.now(), s = Math.round((ora - avvio) / 1000); S().secondi += s; avvio += s * 1000; cambiato(); } }, 30000);
+function pausa() { if (avvio) { fermaCrono(); inPausa = true; $('cronoMsg').textContent = 'In pausa'; } else { inPausa = false; avviaCrono(); } }
+
+// ---------- temi
+function disegnaTemi() {
+  const chiusi = TEMI.filter(t => st[t.id].esito !== 'in corso' && st[t.id].secondi), tot = chiusi.reduce((n, t) => n + st[t.id].secondi, 0);
+  $('avanti').textContent = 'Verificati ' + TEMI.filter(t => st[t.id].esito === 'verificata').length + ' temi su ' + TEMI.length + (chiusi.length ? ' · media ' + orologio(tot / chiusi.length) + ', totale ' + orologio(tot) : '') + (F.sigle.length > 1 ? ' · ogni tema vale per ' + F.sigle.join(' e ') : '');
+  $('temi').replaceChildren(...TEMI.map(t => {
+    const s = st[t.id], viste = s.citazioni.filter(c => c.stato !== 'da vedere').length, e = s.esito;
+    const [segno, dice] = e === 'verificata' ? ['✓', 'verificata'] : e === 'bozza' ? ['–', 'lasciata in bozza'] : viste ? ['◐', viste + ' citazioni viste su ' + s.citazioni.length] : ['○', 'da rivedere'];
+    return el('a', { href: '#' + t.id, title: dice, 'aria-label': t.nome + ', ' + dice, 'aria-current': t.id === tema ? 'page' : null }, segno + ' ' + t.nome);
+  }));
+}
+
+// ---------- scheda
+let occupato = false;
+const S = () => st[tema], vive = s => s.citazioni.filter(c => c.stato !== 'tolta'), laAttiva = () => S().citazioni.find(c => c.k === attiva);
+// Una citazione tolta, aggiunta o cambiata può togliere il sostegno alla sintesi: va riletta
+function sintesiDaRileggere() { S().sintesi_ok = false; if ($('sintesiOk')) $('sintesiOk').checked = false; }
+function primaAttiva() { const c = S().citazioni.find(c => c.stato === 'da vedere') || vive(S())[0]; attiva = c ? c.k : null; }
+
+function disegnaScheda() {
+  const t = perId[tema], s = S(), chiusa = s.esito !== 'in corso', spento = !aperta();
+  const campo = (nome, etichetta, righe, dopo) => el('div', {}, el('label', { for: nome }, etichetta),
+    el('textarea', { id: nome, rows: righe, value: s[nome], disabled: spento, oninput: e => { s[nome] = e.target.value; if (dopo) dopo(); cambiato(); esame(); } }));
+  const tocca = () => { sintesiDaRileggere(); parole(); };
+  const prossimo = TEMI.slice(TEMI.indexOf(t) + 1).concat(TEMI).find(x => x.id !== tema && st[x.id].esito === 'in corso');
+  const citati = [...new Set([...t.nota.matchAll(/-(\d{4})(?!\d)/g)].map(m => m[1]))].map(i => PASS.find(p => p.id === i)).filter(Boolean);
+  $('scheda').replaceChildren(
+    el('section', {},
+      el('h2', {}, t.nome),
+      s.cambiata_fuori && el('p', { class: 'avviso' }, 'Il file della scheda è cambiato fuori da questa pagina: i giudizi sulle citazioni ripartono da capo.'),
+      t.nota && el('details', { open: /[Dd]a controllare/.test(t.nota) }, el('summary', {}, 'Nota della scheda'), el('p', { class: 'meta', style: 'font-size:14px;margin-top:4px' }, t.nota),
+        citati.length > 0 && el('div', { class: 'azioni' }, citati.map(p => el('button', { type: 'button', class: 'link', onclick: () => { scopri(p.e); dentro($('testo'), p.e, .3); vaiPdf(p.pagina); } }, 'Vedi il passaggio ' + p.id)))),
+      el('details', {}, el('summary', {}, 'Cosa sta in questo tema e cosa altrove'), el('div', { class: 'confini' },
+        el('div', {}, el('h3', {}, 'Dentro'), el('ul', {}, t.dentro.map(x => el('li', {}, x)))), el('div', {}, el('h3', {}, 'Altrove'), el('ul', {}, t.altrove.map(x => el('li', {}, x))))))),
+    el('section', {},
+      el('div', { class: 'capo' }, el('h3', { id: 'conta' }), el('span', { class: 'meta' }, 'Scorri', el('kbd', {}, 'J'), el('kbd', {}, 'K'))),
+      el('div', { class: 'cits', id: 'cits' }),
+      el('div', { class: 'azioni' }, el('span', { id: 'persi' }), el('button', { type: 'button', class: 'link', onclick: () => { $('filtro').value = 'persi'; filtra(); } }, 'Mostrali nel testo'))),
+    el('section', { id: 'vuote' }),
+    el('section', {},
+      el('h3', {}, 'Titolo e sintesi'), campo('titolo', 'Titolo', 1, tocca), campo('sintesi', 'Sintesi', 6, tocca),
+      el('div', { class: 'parole', id: 'parole' }),
+      el('label', { class: 'spunta', for: 'sintesiOk' }, el('input', { type: 'checkbox', id: 'sintesiOk', checked: s.sintesi_ok, disabled: spento, onchange: e => { s.sintesi_ok = e.target.checked; cambiato(); esame(); } }),
+        el('span', {}, t.posizione === 'assente' && !vive(s).length ? 'Ho cercato nel documento: il tema non c\'è' : 'Titolo e sintesi dicono solo quello che le citazioni sostengono'))),
+    el('section', {},
+      campo('nota', 'Nota interna della scheda. Frasi intere, per esempio «Revisione (#47): …»', 2),
+      el('p', { class: 'meta', id: 'notaVecchia' }),
+      chiusa
+        ? el('div', { class: 'azioni' }, el('strong', {}, s.esito === 'verificata' ? 'Scheda verificata' : 'Scheda lasciata in bozza', s.secondi ? ' in ' + orologio(s.secondi) : ''),
+            prossimo && el('a', { href: '#' + prossimo.id, id: 'prossimo' }, 'Prossimo: ' + prossimo.nome),
+            el('button', { type: 'button', disabled: occupato, onclick: () => manda('/riapri', {}) }, 'Riapri la revisione'))
+        : [el('p', { class: 'meta', id: 'manca', role: 'status' }),
+           el('div', { class: 'azioni' }, el('button', { type: 'button', class: 'pieno', id: 'ok', onclick: () => decidi('verificata') }, 'Segna verificata'), el('button', { type: 'button', id: 'no', onclick: () => decidi('bozza') }, 'Lascia in bozza'))],
+      el('p', { class: 'err', id: 'rifiuto', role: 'alert' })));
+  firmaV = ''; disegnaCits(); parole(); mostraCrono(); esame();
+}
+function decidi(esito) { fermaCrono(); sporchi.delete(tema); manda('/decidi', { stato: pulito(tema), esito }); }
+async function manda(dove, corpo) {
+  if (occupato) return; const id = tema; occupato = true; disegnaScheda(); let guasto = '';
+  while (inCorso) await new Promise(r => setTimeout(r, 30));
+  try { st[id] = await chiama(dove, { tema: id, ...corpo }); perId[id].nota = st[id].nota; stato(dove === '/decidi' ? 'Scheda scritta nel worktree' : 'Scheda riaperta, di nuovo in bozza'); } catch (e) { guasto = e.message; }
+  occupato = false; if (guasto) cambiato(id);
+  disegnaTemi(); if (id !== tema) return;
+  if (!laAttiva()) primaAttiva(); disegnaScheda(); segnaDoc(); $('rifiuto').textContent = guasto; if (!guasto && $('prossimo')) $('prossimo').focus();
+}
+function esame() {
+  const s = S(), v = vive(s), n = v.filter(c => c.stato === 'da vedere').length, vv = v.map(verifica), rotte = vv.filter(x => !x.ok && !x.attesa).length, par = v.reduce((x, c) => x + nParole(c.testo), 0), m = [];
+  if (!$('conta')) return;
+  disegnaVuote();
+  $('conta').textContent = v.length + (v.length === 1 ? ' citazione' : ' citazioni') + (n ? ', ' + n + ' da vedere' : '') + ' · ' + par + ' parole su ' + MAX_PAROLE;
+  $('conta').classList.toggle('err', par > MAX_PAROLE);
+  $('notaVecchia').textContent = aperta() && /[Dd]a controllare/.test(s.nota) ? 'La nota dice ancora «da controllare»: aggiornala se l\'hai risolto.' : '';
+  if (!$('ok')) return;
+  if (!v.length && perId[tema].posizione !== 'assente') m.push('serve almeno una citazione');
+  if (n) m.push(n + (n === 1 ? ' citazione da vedere' : ' citazioni da vedere'));
+  const nv = daControllare().length; if (nv) m.push(nv + (nv === 1 ? ' sotto-questione vuota' : ' sotto-questioni vuote') + ' da controllare');
+  if (rotte) m.push(rotte + (rotte === 1 ? ' citazione non corrisponde' : ' citazioni non corrispondono') + ' al testo');
+  if (par > MAX_PAROLE) m.push((par - MAX_PAROLE) + ' parole di citazione di troppo');
+  if (v.length && !s.titolo.trim()) m.push('manca il titolo');
+  if (!s.sintesi.trim()) m.push('manca la sintesi');
+  if (!s.sintesi_ok) m.push(v.length ? 'conferma titolo e sintesi' : 'conferma che il tema non c\'è');
+  $('manca').textContent = m.length ? 'Per segnarla verificata: ' + m.join(', ') + '.' : 'Tutto controllato.';
+  $('ok').disabled = !aperta() || m.length > 0 || vv.some(x => x.attesa);
+  const spiegata = s.nota.trim() && s.nota !== perId[tema].nota; $('no').disabled = !aperta() || !spiegata; $('no').title = spiegata ? '' : 'Scrivi prima nella nota che cosa resta da risolvere';
+}
+// Parole di titolo e sintesi che nessuna citazione viva contiene. Confronta l'inizio della parola, quindi segna anche le parafrasi
+const VUOTE = new Set('propone proposta proposte chiede prevede vuole intende partito documento programma inoltre infine anche attraverso nonché sostiene promuove punta particolare tramite sulla sulle sugli negli nelle dalla dalle dagli questo questa quella quello quelli essere della delle degli dello verso contro senza oltre mentre fronte tutti tutte altri altre ambito italia paese stato governo mira introdurre introduzione riguarda'.split(' '));
+const radice = p => { p = pari(p).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return /\d/.test(p) ? p.replace(/\.(?=\d{3})/g, '') : p.slice(0, 5); };
+const PAROLA = /\d+(?:[.,]\d+)*|\p{L}+/gu;
+function parole() {
+  const s = S(), note = new Set(); for (const c of vive(s)) for (const m of c.testo.matchAll(PAROLA)) note.add(radice(m[0]));
+  let n = 0;
+  const riga = testo => { const out = []; let i = 0;
+    for (const m of testo.matchAll(PAROLA)) { const p = m[0], conta = /\d/.test(p) || /^\p{Lu}{2,}$/u.test(p) || p.length >= 5;
+      if (!conta || VUOTE.has(p.toLowerCase()) || note.has(radice(p))) continue;
+      out.push(testo.slice(i, m.index), el('u', {}, p)); i = m.index + p.length; n++; }
+    out.push(testo.slice(i)); return el('p', {}, out); };
+  const r = [riga(s.titolo), riga(s.sintesi)]; r[0].style.fontWeight = 700;
+  $('parole').hidden = !vive(s).length;
+  $('parole').replaceChildren(el('p', { class: 'meta' }, n ? 'Sottolineate: ' + n + ' parole che nessuna citazione contiene. Parafrasi o aggiunte?' : 'Ogni parola di peso sta in una citazione.'), ...r);
+}
+
+// ---------- citazioni
+function altriTemi(c) {
+  const p = posto(c); if (!p) return [];
+  return TEMI.filter(t => t.id !== tema && vive(st[t.id]).some(x => { const q = posto(x); return q && Math.min(p.b, q.b) - Math.max(p.a, q.a) > 40; })).map(t => t.nome);
+}
+function disegnaCits() { for (const c of S().citazioni) c.dipingi = null; $('cits').replaceChildren(...S().citazioni.map(disegnaCit)); }
+function disegnaCit(c) {
+  const t = perId[tema], id = 'cit-' + c.k, sua = c.k === attiva, libera = aperta(), tolta = c.stato === 'tolta', altri = tolta ? [] : altriTemi(c);
+  const ferma = f => e => { e.stopPropagation(); f(); };
+  const giudizio = el('span', { class: 'meta', id: id + '-esito' });
+  const regge = el('button', { type: 'button', id: id + '-regge', onclick: ferma(() => giudica(c, 'regge')) });
+  const art = el('article', { id, tabindex: '-1', onclick: () => { if (attiva !== c.k) attivaCit(c.k); } });
+  c.dipingi = () => {
+    const v = tolta ? { ok: true, msg: 'Tolta dalla scheda' } : verifica(c), sì = c.stato === 'regge';
+    art.className = 'cit' + (sua ? ' attiva' : '') + (tolta ? ' tolta' : !v.ok && !v.attesa ? ' manca' : sì ? ' regge' : '');
+    giudizio.classList.toggle('err', !v.ok && !v.attesa);
+    giudizio.replaceChildren(v.msg, ...(v.altra != null && libera ? [' ', el('button', { type: 'button', class: 'link', onclick: ferma(() => { c.pagina = v.altra; cambiato(); attivaCit(c.k); }) }, 'Correggi la pagina')] : []));
+    regge.replaceChildren(sì ? '✓ Regge' : 'Regge', ...(sua ? [el('kbd', {}, 'R')] : [])); regge.setAttribute('aria-pressed', String(sì)); regge.disabled = !libera || !v.ok;
+  };
+  const modifica = () => { c.stato = 'da vedere'; sintesiDaRileggere(); cambiato(); c.dipingi(); esame(); parole(); clearTimeout(c_doc); c_doc = setTimeout(segnaDoc, 250); };
+  if (sua && libera && !tolta) art.append(
+    el('textarea', { id: id + '-testo', rows: 2, 'aria-label': 'Testo della citazione', value: c.testo, oninput: e => { c.testo = e.target.value; modifica(); } }),
+    el('div', { class: 'azioni' }, el('label', { for: id + '-pag' }, 'Pag.'), el('input', { type: 'text', id: id + '-pag', class: 'pag', value: c.pagina, oninput: e => { const x = e.target.value.trim(); c.pagina = /^\d+$/.test(x) ? +x : x; modifica(); } }),
+      el('select', { id: id + '-sq', 'aria-label': 'Sotto-questione', onchange: e => { c.sotto_questione = e.target.value; cambiato(); esame(); } }, ['', ...t.sotto_questioni].map(q => el('option', { value: q, selected: q === c.sotto_questione }, q || 'Altro nel tema')))));
+  else art.append(el('p', { class: 'testo-cit' }, c.testo), el('p', { class: 'meta' }, 'p. ' + c.pagina + ' · ' + (c.sotto_questione || 'Altro nel tema') + (c.aggiunta ? ' · aggiunta da te' : '')));
+  if (altri.length) art.append(el('p', { class: 'meta' }, 'Lo stesso testo è citato anche in ' + altri.join(', ')));
+  if (!tolta && nParole(c.testo) < 6) art.append(el('p', { class: 'meta' }, 'Frammento corto: si capisce da solo?'));
+  art.append(el('div', { class: 'azioni' },
+    tolta ? el('button', { type: 'button', disabled: !libera, onclick: ferma(() => { c.stato = 'da vedere'; sintesiDaRileggere(); cambiato(); parole(); attivaCit(c.k); }) }, 'Ripristina')
+      : [regge, el('button', { type: 'button', disabled: !libera, onclick: ferma(() => giudica(c, 'tolta')) }, 'Togli', sua && el('kbd', {}, 'T')),
+         sua && el('button', { type: 'button', disabled: !libera || !posto(c), onclick: ferma(() => allarga(c)) }, 'Allarga alla frase', el('kbd', {}, 'A'))],
+    giudizio));
+  c.dipingi(); return art;
+}
+let c_doc = 0;
+function attivaCit(k, tieni) {
+  if (!tieni && daVuota) pulisciRicerca();
+  attiva = k; disegnaCits(); segnaDoc(); esame();
+  const e = $('cit-' + k); if (!e) return;
+  e.focus({ preventScroll: true }); dentro($('scheda'), e, .25); vaiA(laAttiva());
+}
+function giudica(c, come) {
+  if (!aperta() || !c || (come === 'regge' && (c.stato === 'tolta' || !verifica(c).ok))) return;
+  if (come === 'tolta') sintesiDaRileggere();
+  c.stato = c.stato === come ? 'da vedere' : come;
+  cambiato(); parole(); disegnaTemi();
+  const l = S().citazioni, i = l.indexOf(c), poi = c.stato === 'da vedere' ? c : l.slice(i + 1).concat(l.slice(0, i)).find(x => x.stato === 'da vedere');
+  if (poi) attivaCit(poi.k); else { disegnaCits(); segnaDoc(); esame(); prossimaVuota(); }
+}
+function passo(d) { const l = S().citazioni; if (!l.length) return; const i = l.findIndex(c => c.k === attiva); attivaCit(l[(i + d + l.length) % l.length].k); }
+async function cambiaTesto(c, testo, pagina) {
+  const id = tema;
+  c.testo = testo; if (pagina) c.pagina = pagina; c.stato = 'da vedere'; sintesiDaRileggere(); cambiato(); parole(); disegnaTemi(); attivaCit(c.k, true);
+  // la pagina giusta, anche a cavallo di due, la dice la pipeline
+  try { const [v] = await chiama('/verifica', [{ pagina: c.pagina, testo: c.testo }]); if (c.testo !== testo || id !== tema) return; if (v.altra != null) { c.pagina = v.altra; cambiato(); attivaCit(c.k, true); } } catch (e) { stato(e.message, true); }
+}
+function allarga(c) {
+  const r = c && aperta() && c.stato !== 'tolta' && posto(c); if (!r) return;
+  const p = passaggioA(r.a), q = passaggioA(r.b - 1); let a = r.a - p.da, b = r.b - q.da;
+  const inizio = [...p.t.slice(0, a).matchAll(/[.!?;]["'»”’)]?\s+/g)].at(-1); a = inizio ? inizio.index + inizio[0].length : 0;
+  if (!/[.!?;]$/.test(q.t.slice(0, b))) { const m = /[.!?;](?=\s|$)/.exec(q.t.slice(b)); b = m ? b + m.index + 1 : q.t.length; }
+  const mezzo = PASS.slice(PASS.indexOf(p) + 1, PASS.indexOf(q)).map(x => x.t);
+  const nuovo = p === q ? p.t.slice(a, b) : [p.t.slice(a), ...mezzo, q.t.slice(0, b)].join(' ');
+  if (norma(nuovo) !== norma(c.testo)) cambiaTesto(c, nuovo, p.pagina);
+}
+function aggiungi(testo, pagina) {
+  if (!aperta()) return;
+  const c = { k: 'n' + Date.now().toString(36), id: null, fonte: F.id, pagina, sotto_questione: '', testo, stato: 'da vedere', aggiunta: true };
+  // un passaggio trovato cercando una sotto-questione vuota prende quella sotto-questione
+  const r = daVuota && posto(c); if (r && (trovati.has(passaggioA(r.a)) || trovati.has(passaggioA(r.b - 1)))) c.sotto_questione = daVuota;
+  S().citazioni.push(c); cambiaTesto(c, testo, pagina);
+}
+
+// ---------- sotto-questioni vuote: sulla mappa del sito dicono «nessuna proposta», quindi vanno cercate nel programma (#42)
+let daVuota = null, firmaV = '';
+const vuote = () => perId[tema].sotto_questioni.filter(q => !vive(S()).some(c => c.sotto_questione === q));
+const daControllare = () => vuote().filter(q => !S().vuote.includes(q));
+const piega = s => pari(s).replace(/[\u00C0-\u017F]/g, c => c.normalize('NFD')[0]).toLowerCase(); // anche qui un carattere per uno
+const esatta = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), LETTERE = '[\\p{L}\\p{N}]';
+function espressione(t) {
+  const intera = t.startsWith('='), pezzi = piega(t.replace(/^=/, '')).split(/[\s-]+/).filter(Boolean).map(esatta), coda = intera ? '' : LETTERE + '*';
+  return '(?<!' + LETTERE + ')' + pezzi.join(coda + '[\\s-]+') + coda + (intera ? '(?!' + LETTERE + ')' : '');
+}
+const trovate = new Map();
+/** I punti del documento che contengono uno dei termini, titoli di sezione compresi, in ordine di lettura */
+function trovaTermini(termini) {
+  const k = termini.join('|'); if (trovate.has(k)) return trovate.get(k);
+  const re = new RegExp(termini.map(espressione).join('|'), 'gu'), out = [];
+  for (const p of PASS) {
+    if (p.capoSez && piega(p.sezione).search(re) >= 0) out.push({ a: p.da, b: p.da, p, titolo: true });
+    for (const m of piega(p.t).matchAll(re)) out.push({ a: p.da + m.index, b: p.da + m.index + m[0].length, p });
+  }
+  trovate.set(k, out); return out;
+}
+const quanti = l => new Set(l.map(r => r.p)).size;
+function disegnaVuote() {
+  const s = S(), t = perId[tema], l = vuote(), libera = aperta(), n = daControllare().length, f = JSON.stringify([tema, l, s.vuote, daVuota, libera]);
+  if (f === firmaV) return; firmaV = f;
+  const fuoco = document.activeElement && document.activeElement.id;
+  $('vuote').hidden = !t.sotto_questioni.length;
+  $('vuote').replaceChildren(
+    el('div', { class: 'capo' }, el('h3', {}, 'Sotto-questioni vuote: ' + (l.length || 'nessuna') + (libera && n ? ', ' + n + ' da controllare' : '')),
+      l.length > 0 && el('span', { class: 'meta azioni', style: 'gap:2px 12px' }, [['Prossima', 'V'], ['Passaggio dopo', 'N'], ['Resta vuota', 'C']].map(([x, k]) => el('span', {}, x, el('kbd', {}, k))))),
+    ...(l.length ? [el('p', { class: 'meta' }, 'Il sito dirà «nessuna proposta». Spunta quelle che nel programma non ci sono; se trovi la proposta, aggiungila dal testo.')] : []),
+    ...l.map((q, i) => {
+      const termini = t.ricerche[q], r = trovaTermini(termini), c = quanti(r), sua = q === daVuota, vista = s.vuote.includes(q);
+      const utili = sua ? termini.map(x => [x, quanti(trovaTermini([x]))]).filter(x => x[1]) : [];
+      return el('div', { class: 'vuota' + (sua ? ' ora' : '') + (vista ? ' vista' : ''), id: 'vuota-' + i },
+        el('div', { class: 'azioni' },
+          el('label', { class: 'spunta', for: 'vuota-ok-' + i }, el('input', { type: 'checkbox', id: 'vuota-ok-' + i, checked: vista, disabled: !libera, 'aria-label': q + ': nel programma non c\'è', onchange: e => confermaVuota(q, e.target.checked) }), el('span', {}, q)),
+          el('span', { class: 'meta' }, c ? c + (c === 1 ? ' passaggio' : ' passaggi') : 'nessun passaggio'),
+          el('button', { type: 'button', id: 'vuota-cerca-' + i, 'aria-label': 'Cerca ' + q + ' nel testo', onclick: () => cercaVuota(q) }, 'Cerca')),
+        utili.length > 0 && el('p', { class: 'meta' }, utili.map(([x, k]) => el('button', { type: 'button', class: 'link', title: 'Mostra solo questi passaggi', onclick: () => cercaVuota(q, [x]) }, x.replace(/^=/, '') + ' ' + k))),
+        sua && el('details', {}, el('summary', { class: 'meta' }, 'Parole cercate: ' + termini.length), el('p', { class: 'meta', style: 'display:block' }, termini.map(x => x.replace(/^=/, '')).join(', '))));
+    }));
+  if (fuoco && /^vuota-/.test(fuoco) && $(fuoco)) $(fuoco).focus({ preventScroll: true });
+}
+function cercaVuota(q, termini = perId[tema].ricerche[q]) {
+  daVuota = q; $('cerca').value = ''; mettiRisultati(trovaTermini(termini), true);
+  $('filtro').value = risultati.length ? 'trovati' : 'tutto'; filtra(false);
+  if (risultati.length) vaiRisultato(0); else { segnaDoc(); $('trovati').textContent = 'Nessun risultato'; }
+  esame(); const i = vuote().indexOf(q); if (i < 0) return;
+  dentro($('scheda'), $('vuota-' + i), .3); $(aperta() ? 'vuota-ok-' + i : 'vuota-cerca-' + i).focus({ preventScroll: true });
+}
+function confermaVuota(q, sì) {
+  if (!aperta() || !q || !vuote().includes(q)) return;
+  const s = S(); s.vuote = s.vuote.filter(x => x !== q); if (sì) s.vuote.push(q);
+  cambiato(); esame(); if (sì) prossimaVuota();
+}
+/** La prossima da controllare; finite quelle, titolo e sintesi */
+function prossimaVuota() {
+  const l = vuote(), da = l.indexOf(daVuota), q = l.slice(da + 1).concat(l).find(x => aperta() ? !S().vuote.includes(x) : x !== daVuota);
+  if (q) return cercaVuota(q);
+  if (daVuota) { pulisciRicerca(); esame(); }
+  dentro($('scheda'), $('titolo'), .15); $('sintesiOk').focus({ preventScroll: true });
+}
+function pulisciRicerca() {
+  daVuota = null; mettiRisultati([]); $('trovati').textContent = '';
+  if ($('filtro').value === 'trovati') { $('filtro').value = 'tutto'; filtra(false); } segnaDoc();
+}
+
+// ---------- testo estratto
+function dentro(scatola, e, quota) { const a = e.getBoundingClientRect(), b = scatola.getBoundingClientRect(); scatola.scrollTop += a.top - b.top - b.height * quota; }
+// tappe: le posizioni a cui ci si ferma scorrendo. Per una sotto-questione una per passaggio, per la ricerca libera tutte
+let risultati = [], tappe = [], ora = -1; const trovati = new Set();
+function mettiRisultati(l, perPassaggio) {
+  risultati = l; ora = -1; trovati.clear(); for (const r of l) { trovati.add(r.p); if (r.b > r.a) trovati.add(passaggioA(r.b - 1)); }
+  tappe = l.map((r, i) => i).filter(i => !perPassaggio || !i || l[i].p !== l[i - 1].p);
+}
+function disegnaDoc() {
+  const out = []; let pag = 0, sez = null;
+  for (const p of PASS) {
+    if (p.pagina !== pag) { pag = p.pagina; const n = pag; out.push(p.capoPag = el('p', { class: 'pagina' }, el('span', {}, 'Pagina ' + n), el('button', { type: 'button', class: 'link', onclick: () => vaiPdf(n) }, 'Mostra nel PDF'))); }
+    if (p.sezione && p.sezione !== sez) { sez = p.sezione; out.push(p.capoSez = el('p', { class: 'sez' }, sez)); }
+    p.corpo = el('p'); p.info = el('span', { class: 'meta' });
+    p.piu = el('button', { type: 'button', class: 'link', onclick: () => aggiungi(p.t, p.pagina) }, 'Aggiungi alla scheda');
+    out.push(p.e = el('div', { class: 'par' }, p.corpo, el('div', { class: 'sotto' }, p.info, p.piu)));
+  }
+  $('testo').replaceChildren(...out);
+}
+function segnaDoc() {
+  const segni = new Map(), metti = (a, b, cl, dove) => { for (let i = PASS.indexOf(passaggioA(a)); i < PASS.length && PASS[i].da < b; i++) { const p = PASS[i], l = segni.get(p) || { m: [], temi: new Set() }; if (cl) l.m.push([Math.max(0, a - p.da), Math.min(p.t.length, b - p.da), cl]); if (dove) l.temi.add(dove); segni.set(p, l); } };
+  for (const t of TEMI) for (const c of vive(st[t.id])) { const r = posto(c); if (r) metti(r.a, r.b, t.id === tema ? (c.k === attiva ? 'attiva' : 'qui') : null, t); }
+  risultati.forEach((r, i) => metti(r.a, r.b, i === tappe[ora] ? 'trovata ora' : 'trovata'));
+  const titoli = new Map(risultati.filter(r => r.titolo).map(r => [r.p, r === risultati[tappe[ora]]]));
+  const mio = perId[tema]; let persi = 0;
+  for (const p of PASS) {
+    if (p.capoSez) { p.capoSez.classList.toggle('trovata', titoli.has(p)); p.capoSez.classList.toggle('ora', !!titoli.get(p)); }
+    const s = segni.get(p) || { m: [], temi: new Set() }, f = JSON.stringify(s.m);
+    if (p.firma !== f) {
+      p.firma = f; const tagli = [...new Set([0, p.t.length, ...s.m.flatMap(x => [x[0], x[1]])])].sort((x, y) => x - y), nodi = [];
+      for (let i = 0; i + 1 < tagli.length; i++) { const cl = s.m.filter(x => x[0] <= tagli[i] && x[1] >= tagli[i + 1]).map(x => x[2]), tx = p.t.slice(tagli[i], tagli[i + 1]); nodi.push(cl.length ? el('mark', { class: cl.join(' ') }, tx) : tx); }
+      p.corpo.replaceChildren(...nodi);
+    }
+    const qui = s.temi.has(mio), altri = [...s.temi].filter(t => t !== mio).map(t => t.nome), asseg = p.temi.includes(tema);
+    p.perso = asseg && !s.temi.size; if (p.perso) persi++;
+    p.e.classList.toggle('qui', qui); p.e.classList.toggle('tema', asseg);
+    p.info.textContent = p.id + ' · ' + [qui && 'in questa scheda', altri.length && 'citato in ' + altri.join(', '), !s.temi.size && (asseg ? 'assegnato al tema, non citato' : 'non citato')].filter(Boolean).join(' · ');
+    p.piu.hidden = !aperta();
+  }
+  if ($('persi')) $('persi').textContent = persi + (persi === 1 ? ' passaggio assegnato' : ' passaggi assegnati') + ' al tema, non citati in nessuna scheda.';
+}
+// Il filtro si applica quando lo scegli o cambi tema: un passaggio appena citato non sparisce sotto gli occhi
+function filtra(scorri = true) {
+  const f = $('filtro').value; let sez = null, pag = null, siP = false, siS = false;
+  for (const p of PASS) {
+    if (p.capoPag) { if (pag) pag.hidden = !siP; pag = p.capoPag; siP = false; }
+    if (p.capoSez) { if (sez) sez.hidden = !siS; sez = p.capoSez; siS = false; }
+    const v = f === 'tutto' || (f === 'tema' ? p.temi.includes(tema) : f === 'trovati' ? trovati.has(p) : p.perso);
+    p.e.hidden = !v; if (v) siP = siS = true;
+  }
+  if (sez) sez.hidden = !siS; if (pag) pag.hidden = !siP;
+  if (scorri) { if (f === 'tutto') vaiA(laAttiva()); else $('testo').scrollTop = 0; }
+}
+function scopri(e) { if (e.hidden) { $('filtro').value = 'tutto'; filtra(false); } }
+function vaiA(c) {
+  if (!c) return; const r = posto(c), [n] = pagineDi(c.pagina);
+  if (!r) { const p = PASS.find(p => p.pagina >= n); if (p) { scopri(p.e); dentro($('testo'), p.e, .1); } vaiPdf(n); return; }
+  const p = passaggioA(r.a); scopri(p.e); dentro($('testo'), p.corpo.querySelector('mark.attiva') || p.e, .35);
+  const sue = PASS.filter(x => x.pagina === p.pagina), da = sue[0].da, fine = sue.at(-1).da + sue.at(-1).t.length;
+  vaiPdf(p.pagina, (r.a - da) / Math.max(1, fine - da));
+}
+function cerca() {
+  const q = norma($('cerca').value).toLowerCase(), l = []; daVuota = null;
+  if (q.length > 1) { const fila = FILA.toLowerCase(); for (let i = fila.indexOf(q); i >= 0; i = fila.indexOf(q, i + q.length)) l.push({ a: i, b: i + q.length, p: passaggioA(i) }); }
+  mettiRisultati(l); if ($('filtro').value === 'trovati') { if (!l.length) $('filtro').value = 'tutto'; filtra(false); } esame();
+  if (risultati.length) vaiRisultato(0); else { segnaDoc(); $('trovati').textContent = q.length > 1 ? 'Nessun risultato' : ''; }
+}
+function vaiRisultato(i) {
+  if (!tappe.length) return;
+  ora = (i + tappe.length) % tappe.length; segnaDoc(); $('trovati').textContent = (ora + 1) + ' di ' + tappe.length;
+  const r = risultati[tappe[ora]], p = r.p; scopri(p.e); dentro($('testo'), r.titolo ? p.capoSez : p.corpo.querySelector('mark.ora') || p.e, .35); vaiPdf(p.pagina);
+}
+
+// ---------- PDF: la posizione nella pagina è una stima, dalla quota di testo che precede la citazione
+let zoom = 100;
+function disegnaPdf(rapporti) { $('pdf').replaceChildren(...rapporti.map((r, i) => el('figure', { id: 'pdf-' + (i + 1), style: 'aspect-ratio:' + 1 / r }, el('img', { src: '/pdf/' + (i + 1) + '.jpg', loading: 'lazy', alt: 'Pagina ' + (i + 1) + ' del PDF' }), el('figcaption', {}, 'Pagina ' + (i + 1))))); }
+let posPdf = [1, 0];
+function vaiPdf(n, quota = 0) {
+  posPdf = [n, quota]; const e = $('pdf-' + n), b = $('pdf'); if (!e || $('latoPdf').hidden) return;
+  const a = e.getBoundingClientRect(), t = b.getBoundingClientRect();
+  b.scrollTop += a.top - t.top - 8 + (quota ? Math.max(0, a.height * (.06 + .88 * quota) - t.height * .35) : 0);
+}
+function ingrandisci(d) { zoom = Math.min(260, Math.max(60, zoom + d)); $('pdf').style.setProperty('--zoom', zoom + '%'); vaiPdf(...posPdf); }
+function commutaPdf() { $('latoPdf').hidden = !$('latoPdf').hidden; if (!$('pdfApri')) $('latoTesto').querySelector('.azioni').append(el('button', { type: 'button', id: 'pdfApri', onclick: commutaPdf }, 'Mostra il PDF', el('kbd', {}, 'D'))); $('pdfApri').hidden = !$('latoPdf').hidden; vaiPdf(...posPdf); }
+$('meno').addEventListener('click', () => ingrandisci(-30)); $('piu').addEventListener('click', () => ingrandisci(30)); $('chiudiPdf').addEventListener('click', commutaPdf);
+
+// ---------- selezione nel testo
+let scelta = null;
+document.addEventListener('selectionchange', () => {
+  if (!st) return; const s = getSelection(); scelta = null;
+  if (s.rangeCount && !s.isCollapsed && $('testo').contains(s.anchorNode) && $('testo').contains(s.focusNode)) {
+    const r = s.getRangeAt(0), pezzi = PASS.filter(p => !p.e.hidden && r.intersectsNode(p.corpo)).map(p => { const x = r.cloneRange(); if (!p.corpo.contains(x.startContainer)) x.setStart(p.corpo, 0); if (!p.corpo.contains(x.endContainer)) x.setEnd(p.corpo, p.corpo.childNodes.length); return [p, x.toString()]; }).filter(x => x[1].trim());
+    if (pezzi.length) scelta = { testo: mostra(pezzi.map(x => x[1]).join(' ')), pagina: pezzi[0][0].pagina };
+  }
+  const a = laAttiva(); $('selAgg').disabled = !scelta || !aperta(); $('selSost').disabled = !scelta || !aperta() || !a || a.stato === 'tolta';
+});
+for (const id of ['selAgg', 'selSost']) $(id).addEventListener('mousedown', e => e.preventDefault());
+$('selAgg').addEventListener('click', () => { const s = scelta; if (s) { getSelection().removeAllRanges(); aggiungi(s.testo, s.pagina); } });
+$('selSost').addEventListener('click', () => { const s = scelta, c = laAttiva(); if (s && c) { getSelection().removeAllRanges(); cambiaTesto(c, s.testo, s.pagina); } });
+let attesa; $('cerca').addEventListener('input', () => { clearTimeout(attesa); attesa = setTimeout(cerca, 150); });
+$('cerca').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); vaiRisultato(ora + (e.shiftKey ? -1 : 1)); } if (e.key === 'Escape') { $('cerca').value = ''; cerca(); } });
+$('prec').addEventListener('click', () => vaiRisultato(ora - 1)); $('succ').addEventListener('click', () => vaiRisultato(ora + 1));
+$('filtro').addEventListener('change', () => filtra());
+$('vaiPag').addEventListener('change', e => { const n = +e.target.value, p = PASS.find(p => p.capoPag && p.pagina >= n); if (p) { scopri(p.e); dentro($('testo'), p.capoPag, .02); vaiPdf(n); } });
+$('cronoBtn').addEventListener('click', pausa);
+
+// ---------- tastiera e attività
+addEventListener('keydown', e => {
+  if (!st || e.ctrlKey || e.metaKey || e.altKey) return;
+  const x = e.target; if (/^(TEXTAREA|SELECT)$/.test(x.tagName) || (x.tagName === 'INPUT' && x.type !== 'checkbox')) { if (e.key === 'Escape') x.blur(); return; }
+  const f = { j: () => passo(1), k: () => passo(-1), r: () => giudica(laAttiva(), 'regge'), t: () => giudica(laAttiva(), 'tolta'), a: () => allarga(laAttiva()), d: commutaPdf, p: pausa, v: prossimaVuota, n: () => vaiRisultato(ora + (e.shiftKey ? -1 : 1)), c: () => confermaVuota(daVuota, true), '/': () => $('cerca').focus() }[e.key.toLowerCase()];
+  if (f) { e.preventDefault(); if (e.repeat && !/[jkn]/i.test(e.key)) return; f(); }
+});
+for (const t of ['pointerdown', 'keydown', 'wheel']) addEventListener(t, e => {
+  const x = e.target; if (x.closest && x.closest('.crono, nav')) return;
+  if (t === 'keydown' && /^p$/i.test(e.key) && !/^(TEXTAREA|INPUT)$/.test(x.tagName)) return; attivita();
+}, { passive: true, capture: true });
+
+// ---------- avvio
+function apri(id) {
+  if (!st[id]) id = (TEMI.find(t => st[t.id].esito === 'in corso') || TEMI[0]).id;
+  if (tema) fermaCrono();
+  if (daVuota) pulisciRicerca();
+  inPausa = false; $('cronoMsg').textContent = ''; tema = id; primaAttiva(); disegnaTemi(); disegnaScheda(); segnaDoc(); filtra(); $('scheda').scrollTop = 0;
+}
+addEventListener('hashchange', () => { if (st) apri(location.hash.slice(1)); });
+(async () => {
+  let d; try { d = await (await fetch('/dati')).json(); } catch (e) { stato('Il server locale non risponde: chiedi a Claude di riavviarlo.', true); return; }
+  F = d.fonte; MAX_PAROLE = d.max_parole; $('nome').textContent = document.title = 'Revisione ' + F.sigle.join('-') + ' ' + F.elezione;
+  $('ocr').textContent = F.ocr ? 'testo da OCR: confrontalo' : 'testo nativo';
+  PASS = d.passaggi; for (const p of PASS) { p.t = mostra(p.testo); p.da = FILA.length; FILA += pari(p.t) + ' '; }
+  TEMI = d.temi; perId = Object.fromEntries(TEMI.map(t => [t.id, t])); st = Object.fromEntries(TEMI.map(t => [t.id, copiaDi(t.stato)]));
+  disegnaDoc(); disegnaPdf(d.pdf); apri(location.hash.slice(1)); stato('Salva da solo in ' + d.worktree);
+})();
+})();
+</script>
+</body>
+</html>
