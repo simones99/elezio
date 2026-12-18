@@ -39,7 +39,7 @@ Di' all'utente in due righe le scorciatoie: J/K scorre, R regge, T togli, A alla
 
 Quando l'utente dice che ha finito:
 
-1. Dal worktree, in `pipeline/`, lancia `python -m elezio_pipeline verifica`. Riporta gli avvisi di citazioni sovrapposte di quel partito: sceglie l'utente.
+1. Dal worktree, in `pipeline/`, lancia `python -m elezio_pipeline verifica`. Riporta le citazioni sovrapposte di quel partito, errori e avvisi: l'utente sceglie il tema che tiene la frase, oppure li tiene tutti e due e tu aggiungi `anche_in` alle due citazioni (`docs/schema-scheda.md`, #132).
 2. Leggi `git diff` e segnala, senza correggere: sintesi che parlano di una citazione tolta, citazioni su argomenti che `temi.yaml` esclude, note che dicono ancora «da controllare». Le schede portano il nome dell'utente come revisore, quindi ogni parola cambiata dopo la sua revisione va approvata dall'utente.
 3. Commit, push e PR solo se l'utente lo chiede. Una PR per fonte, «Parte di #47», con i tempi presi dal file dei progressi: per tema, media e totale, contro il budget di 10 minuti a scheda, e con l'elenco delle sotto-questioni vuote. Prima di riportare un tempo che sembra strano (pochi secondi, valori uguali tra temi), guarda il suo `registro`.
 4. Ferma il server. Rimuovi il worktree solo a ramo unito e dopo averlo chiesto: con lui spariscono i tempi.

@@ -1,6 +1,6 @@
 # Schema dati: schede, partiti, documenti fonte, temi
 
-Ultimo aggiornamento: 17 dicembre 2026 (livello "lista comune", cerchio vuoto della mappa, citazioni illeggibili, #42). Prima: 7 dicembre 2026 (registro delle correzioni, #54), 13 novembre 2026 (contrassegno di un partito senza deposito, `fonte` dell'inclusione per parlamentari) e 27 ottobre 2026 (temi, campi della fonte per la pipeline, `id` delle citazioni e `sigla` dei partiti per il quiz). Decisioni di fondo in [ADR 0004](adr/0004-schema-dati-della-scheda.md); termini in [GLOSSARY.md](../GLOSSARY.md). Questo file è la vista campo per campo e cambia più spesso dell'ADR.
+Ultimo aggiornamento: 18 dicembre 2026 (`anche_in` della citazione, #132). Prima: 17 dicembre 2026 (livello "lista comune", cerchio vuoto della mappa, citazioni illeggibili, #42), 7 dicembre 2026 (registro delle correzioni, #54), 13 novembre 2026 (contrassegno di un partito senza deposito, `fonte` dell'inclusione per parlamentari) e 27 ottobre 2026 (temi, campi della fonte per la pipeline, `id` delle citazioni e `sigla` dei partiti per il quiz). Decisioni di fondo in [ADR 0004](adr/0004-schema-dati-della-scheda.md); termini in [GLOSSARY.md](../GLOSSARY.md). Questo file è la vista campo per campo e cambia più spesso dell'ADR.
 
 ## Layout dei file
 
@@ -44,6 +44,7 @@ Corpo del file: la sintesi, da 2 a 5 frasi in prosa semplice. Se la posizione è
 | `fonte` | sì | Slug di un documento fonte che elenca questo partito tra i `partiti` e ha la stessa `elezione` della scheda. |
 | `pagina` | sì | Numero di pagina del PDF ufficiale (intero, oppure intervallo `12-13`). |
 | `sotto_questione` | no | Una delle `sotto_questioni` del tema della scheda in `contenuti/temi.yaml`, scritta identica. Una sola per citazione: un pezzo che ne tocca due si divide in due citazioni. Assente se la citazione appartiene al tema ma a nessuna sotto-questione: il sito la mette nella riga "Altro nel tema" della mappa. La propone la pipeline, la conferma il revisore. `pipeline verifica` controlla che il valore sia del tema (#42). |
+| `anche_in` | no | Il tema di un'altra scheda dello stesso partito che cita lo stesso testo, quando la proposta è davvero di tutti e due i temi (#132). Va su tutte e due le citazioni, ciascuna con il tema dell'altra. Senza, due citazioni con 8 parole di fila in comune in temi diversi fanno fallire `pipeline verifica` ([pipeline.md](pipeline.md#citazioni-sovrapposte-in-più-temi)). Lo decide il revisore. |
 | `testo` | sì | Testo alla lettera dal documento. La pipeline verifica che esista nel testo estratto della fonte. |
 
 Non esiste uno stato per una citazione in attesa di verifica (#42). Se l'OCR ha reso illeggibile un passaggio, il dubbio si risolve prima di verificare la scheda, e finché resta aperto la scheda è una `bozza` ([pipeline.md](pipeline.md#correzioni-ocr)).
@@ -128,6 +129,7 @@ Il registro non è una collezione di Astro: lo legge `astro.config.mjs` (`sito/s
 - Ogni citazione punta a una fonte che include il partito della scheda e ha la stessa elezione.
 - Ogni testo di citazione esiste nel testo estratto della fonte indicata.
 - Le citazioni di una scheda non superano le 300 parole in totale.
+- Lo stesso testo citato in due temi dello stesso partito porta `anche_in` in tutte e due le citazioni (`pipeline verifica`, #132).
 - Ogni partito in `partiti/` ha `inclusione` compilata; non si pubblicano schede di partiti senza inclusione.
 - Non si pubblicano schede in stato `bozza`.
 - Ogni voce del registro delle correzioni ha data valida, scheda esistente e motivo.

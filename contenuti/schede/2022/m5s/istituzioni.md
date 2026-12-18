@@ -8,6 +8,7 @@ citazioni:
 - fonte: 2022-m5s-programma
   pagina: 6
   sotto_questione: Autonomia differenziata
+  anche_in: sanita
   testo: RIFORMA TITOLO V DELLA COSTITUZIONE PER RIPORTARE LA SALUTE ALLA GESTIONE DIRETTA DELLO STATO ed evitare le attuali disfunzioni dei 20 sistemi regionali, a maggior ragione emerse con la pandemia
 - fonte: 2022-m5s-programma
   pagina: 7
@@ -67,7 +68,7 @@ citazioni:
 stato: verificata
 verificata_il: 2026-12-17
 revisore: simones99
-aggiornata_il: 2026-12-17
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

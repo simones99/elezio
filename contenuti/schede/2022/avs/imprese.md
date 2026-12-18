@@ -22,10 +22,6 @@ citazioni:
   sotto_questione: Politica industriale e Made in Italy
   testo: adottare politiche industriali per le produzioni di componenti di veicoli elettrici
 - fonte: 2022-avs-programma
-  pagina: 12
-  sotto_questione: Concorrenza e banche
-  testo: impedire che la competizione fra imprese avvenga a scapito di salari e diritti dei lavoratori
-- fonte: 2022-avs-programma
   pagina: 15
   sotto_questione: Concorrenza e banche
   testo: MPS può rivestire nella definizione di un modello di credito orientato alle necessità di famiglie e imprese
@@ -56,7 +52,7 @@ aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Revisione (#47): la sintesi diceva cose che nessuna citazione nominava (#46). Allargate alla frase intera le citazioni sulle delocalizzazioni, sulla filiera della canapa e sulla Patente del Cibo. Tolte le citazioni sulla concorrenza sleale tra imprese europee e sui settori della robotica e dell''informatica, e con loro la fiscalità europea contro la concorrenza sleale e i «settori strategici» dalla sintesi. Tolte dalla sintesi anche le «norme sugli appalti», che la citazione di pagina 12 non nomina: il Codice degli Appalti è nella citazione di Lavoro.'
+note: 'Revisione (#47): la sintesi diceva cose che nessuna citazione nominava (#46). Allargate alla frase intera le citazioni sulle delocalizzazioni, sulla filiera della canapa e sulla Patente del Cibo. Tolte le citazioni sulla concorrenza sleale tra imprese europee e sui settori della robotica e dell''informatica, e con loro la fiscalità europea contro la concorrenza sleale e i «settori strategici» dalla sintesi. Citazioni sovrapposte (#132): tolta la citazione di pagina 12 sulla competizione fra imprese a scapito dei salari, che resta in Lavoro con il Codice degli Appalti, e con lei la frase della sintesi.'
 ---
 
-Il documento propone di sostenere le piccole e medie imprese impegnate nell'agricoltura ecologica della canapa. Chiede un forte intervento pubblico nell'economia, regole sulle delocalizzazioni che impongano la restituzione dei contributi pubblici e politiche industriali per la produzione di componenti di veicoli elettrici. Sul fronte della concorrenza e del credito, chiede che la competizione fra imprese non avvenga a scapito di salari e diritti dei lavoratori e un ruolo di MPS nel modello di credito per famiglie e imprese. Per l'agricoltura, prevede la riduzione drastica di pesticidi e l'aumento della superficie a biologico, lo sviluppo della filiera della canapa e l'introduzione della Patente del Cibo per garantire i diritti socio-lavorativi. Infine, invoca un governo sociale dell'innovazione che ne valuti le implicazioni sociali e ambientali.
+Il documento propone di sostenere le piccole e medie imprese impegnate nell'agricoltura ecologica della canapa. Chiede un forte intervento pubblico nell'economia, regole sulle delocalizzazioni che impongano la restituzione dei contributi pubblici e politiche industriali per la produzione di componenti di veicoli elettrici. Sul fronte del credito, chiede un ruolo di MPS nel modello di credito per famiglie e imprese. Per l'agricoltura, prevede la riduzione drastica di pesticidi e l'aumento della superficie a biologico, lo sviluppo della filiera della canapa e l'introduzione della Patente del Cibo per garantire i diritti socio-lavorativi. Infine, invoca un governo sociale dell'innovazione che ne valuti le implicazioni sociali e ambientali.

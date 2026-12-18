@@ -137,7 +137,7 @@ Il controllo che ogni citazione esista alla lettera, come sequenza contigua, nel
 _Avoid_: validazione, fact-check
 
 **Citazioni sovrapposte**:
-Due citazioni di schede diverse dello stesso partito che hanno in comune almeno 8 parole di fila: lo stesso testo del documento fonte è citato in due temi, contro la regola "ogni proposta un solo tema". `pipeline verifica` le segnala con un avviso, che non fa fallire la verifica; il revisore sceglie il tema. Non sono due passaggi: il passaggio è il paragrafo della classificazione, e due citazioni sovrapposte possono venire dallo stesso passaggio o da passaggi diversi.
+Due citazioni di schede diverse dello stesso partito che hanno in comune almeno 8 parole di fila: lo stesso testo del documento fonte è citato in due temi, contro la regola "ogni proposta un solo tema". Sono ammesse solo se tutte e due le citazioni lo dichiarano con `anche_in` (#132): altrimenti `pipeline verifica` fallisce, o dà un avviso se le due schede sono tutte e due in bozza. Il revisore sceglie il tema, o li tiene tutti e due con `anche_in`. Non sono due passaggi: il passaggio è il paragrafo della classificazione, e due citazioni sovrapposte possono venire dallo stesso passaggio o da passaggi diversi.
 _Avoid_: stesso passaggio in più temi, citazione duplicata
 
 **Correzione OCR**:

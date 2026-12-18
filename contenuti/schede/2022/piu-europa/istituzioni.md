@@ -32,6 +32,7 @@ citazioni:
 - fonte: 2022-piu-europa-programma
   pagina: 10
   sotto_questione: Pubblica amministrazione e digitalizzazione
+  anche_in: imprese
   testo: Ridurne il numero a meno della metà (in termini di numero di ore di lavoro necessarie per completare procedure e obblighi ora richiesti); è un obiettivo realistico per il 2027.
 - fonte: 2022-piu-europa-programma
   pagina: 11

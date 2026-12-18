@@ -16,7 +16,7 @@ citazioni:
 - fonte: 2022-azione-iv-programma
   pagina: 15
   sotto_questione: IRPEF e flat tax
-  testo: per i livelli di retribuzione inferiori al minimo esente, lo Stato integra la retribuzione del lavoratore in misura crescente con la retribuzione stessa.
+  testo: 'creazione della tassazione negativa, sul modello anglosassone: per i livelli di retribuzione inferiori al minimo esente, lo Stato integra la retribuzione del lavoratore in misura crescente con la retribuzione stessa.'
 - fonte: 2022-azione-iv-programma
   pagina: 16
   sotto_questione: IRPEF e flat tax
@@ -54,22 +54,15 @@ citazioni:
   sotto_questione: Debito e regole UE di bilancio
   testo: per dare maggiore capacità fiscale, per finanziare programmi di diretta competenza della Commissione
 - fonte: 2022-azione-iv-programma
-  pagina: 50
-  sotto_questione: Debito e regole UE di bilancio
-  testo: con la creazione di un safe asset europeo che metta al riparo la tenuta dell’area euro dagli eccessivi spread.
-- fonte: 2022-azione-iv-programma
-  pagina: 50
-  sotto_questione: Debito e regole UE di bilancio
-  testo: La regola dell’unanimità in Consiglio consente a piccoli Stati - anche in materia fiscale o di gestione dei flussi migratori - di tenere in ostaggio il resto dell’Unione e deve essere superata.
-- fonte: 2022-azione-iv-programma
   pagina: 52
   sotto_questione: Debito e regole UE di bilancio
   testo: riportiamo i consumi intermedi al livello in cui sarebbero stati se fossero rimasti costanti in termini reali.
 stato: bozza
-aggiornata_il: 2026-11-26
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Citazioni sovrapposte (#132): tolte le citazioni di pagina 50 sul safe asset europeo e sull''unanimità in Consiglio, che restano in Europa, e con loro le due proposte dalla sintesi. La citazione di pagina 15 sulla tassazione negativa ora è la frase intera, che stava in Famiglia e in Lavoro e resta solo qui.'
 ---
 
-Il documento propone una riforma dell'IRPEF che introduce un minimo esente, detassazioni per i giovani e una tassazione negativa per i redditi bassi, oltre a uno scivolo fiscale per i lavoratori autonomi oltre i 65.000 euro. Sul cuneo fiscale, prevede la detassazione completa dei premi di produttività e l'aumento dei fringe benefits a 2000 euro. Per l'evasione e la riscossione, propone di continuare la digitalizzazione, riformare la gestione dei crediti fiscali con criteri manageriali e destinare la riduzione del tax gap alla riduzione della pressione fiscale. In materia patrimoniale, prevede sconti sulle tasse di successione per edifici smart e la riduzione dell'IMU per gli italiani all'estero. Infine, sul debito e le regole UE, chiede maggiore capacità fiscale per l'UE, un safe asset europeo, l'abolizione dell'unanimità in materia fiscale e il controllo della spesa pubblica.
+Il documento propone una riforma dell'IRPEF che introduce un minimo esente, detassazioni per i giovani e una tassazione negativa per i redditi bassi, oltre a uno scivolo fiscale per i lavoratori autonomi oltre i 65.000 euro. Sul cuneo fiscale, prevede la detassazione completa dei premi di produttività e l'aumento dei fringe benefits a 2000 euro. Per l'evasione e la riscossione, propone di continuare la digitalizzazione, riformare la gestione dei crediti fiscali con criteri manageriali e destinare la riduzione del tax gap alla riduzione della pressione fiscale. In materia patrimoniale, prevede sconti sulle tasse di successione per edifici smart e la riduzione dell'IMU per gli italiani all'estero. Infine, sul debito e le regole UE, chiede maggiore capacità fiscale per l'UE e il controllo della spesa pubblica.

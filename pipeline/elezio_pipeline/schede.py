@@ -102,14 +102,21 @@ def _errori_percorso(f, p, temi):
     return e
 
 
-def _errori_citazioni(f, fonti_yaml, testi, sotto_questioni):
+def _errori_citazioni(f, fonti_yaml, testi, temi):
     e = []
     parole = 0
     visti = set()
+    sotto_questioni = temi.get(f.get("tema"), [])
     for c in f.get("citazioni") or []:
         sq = c.get("sotto_questione")
         if sq is not None and sq not in sotto_questioni:
             e.append(f"sotto-questione «{sq}» non è del tema {f.get('tema')}")
+        anche_in = c.get("anche_in")
+        if anche_in is not None:
+            if anche_in == f.get("tema"):
+                e.append(f"anche_in: {anche_in} è il tema della scheda")
+            elif anche_in not in temi:
+                e.append(f"anche_in: {anche_in} non è un tema")
         id_ = c.get("id")
         if id_ is not None:
             if id_ in visti:
@@ -164,17 +171,20 @@ def verifica(temi, fonti_yaml, fonti_dir):
             esito[p.relative_to(base).as_posix()] = [str(ex)]
             continue
         e = (_errori_campi(f, corpo) + _errori_percorso(f, p, temi)
-             + _errori_citazioni(f, fonti_yaml, testi, temi.get(f.get("tema"), [])))
+             + _errori_citazioni(f, fonti_yaml, testi, temi))
         if e:
             esito[p.relative_to(base).as_posix()] = e
     return esito
 
 
 class _Citata(NamedTuple):
-    """Una citazione di una scheda, con il tema della scheda: un lato di un avviso."""
+    """Una citazione di una scheda, con il tema della scheda: un lato di una sovrapposizione."""
     tema: str
     pagina: int | str | None
     testo: str
+    anche_in: str | None
+    in_bozza: bool
+    indice: int
 
 
 def _inizio(testo, parole=12):
@@ -184,14 +194,17 @@ def _inizio(testo, parole=12):
 
 
 def citazioni_sovrapposte():
-    """Avvisi sulle citazioni sovrapposte in temi diversi dello stesso partito (#92):
-    righe da stampare, che non fanno fallire la verifica.
+    """Le citazioni sovrapposte in temi diversi dello stesso partito (#92, #132):
+    (errori, avvisi), righe da stampare.
 
     Due citazioni di schede diverse dello stesso partito e della stessa elezione sono
     sovrapposte quando hanno almeno `sostegno.PAROLE_DI_FILA` parole di fila in comune:
-    lo stesso testo del documento fonte è citato in due temi. Le schede contano in ogni
-    stato. I partiti di una fonte condivisa hanno le stesse citazioni: la coppia si dice
-    una volta sola, con tutti i partiti.
+    lo stesso testo del documento fonte è citato in due temi. È ammesso solo se tutte e
+    due lo dichiarano, ciascuna con `anche_in` uguale al tema dell'altra. Una coppia non
+    dichiarata è un errore, o un avviso se le due schede sono tutte e due in bozza: le
+    bozze nascono un tema alla volta e la scelta si fa in revisione. È un errore anche un
+    `anche_in` che nessuna citazione di quel tema riprende. I partiti di una fonte condivisa
+    hanno le stesse citazioni: la riga si dice una volta sola, con tutti i partiti.
     """
     gruppi = {}
     for p in sorted(cartella().glob("*/*/*.md")):
@@ -199,16 +212,38 @@ def citazioni_sovrapposte():
             f, _ = leggi(p)
         except (ValueError, yaml.YAMLError):
             continue  # lo dice già la verifica
-        citate = [(_Citata(p.stem, c.get("pagina"), str(c.get("testo") or "")),
+        citate = [(_Citata(p.stem, c.get("pagina"), str(c.get("testo") or ""), c.get("anche_in"),
+                           f.get("stato") == "bozza", i),
                    sostegno.sequenze(str(c.get("testo") or "")))
-                  for c in f.get("citazioni") or [] if isinstance(c, dict)]
+                  for i, c in enumerate(f.get("citazioni") or []) if isinstance(c, dict)]
         gruppi.setdefault((p.parent.parent.name, p.parent.name), []).append(citate)
-    trovate = {}
+    righe = {}  # (elezione, riga senza partiti, è un errore) -> partiti
+
+    def di(elezione, partito, riga, errore):
+        righe.setdefault((elezione, riga, errore), []).append(partito)
+
     for (elezione, partito), schede_del_partito in gruppi.items():
+        riprese = set()  # (tema, indice) delle citazioni con anche_in ripreso nell'altro tema
         for cit_a, cit_b in itertools.combinations(schede_del_partito, 2):
             for (a, seq_a), (b, seq_b) in itertools.product(cit_a, cit_b):
-                if seq_a & seq_b:
-                    trovate.setdefault((elezione, a, b), []).append(partito)
-    return [f"{elezione}/{', '.join(partiti)}: citazioni sovrapposte in {a.tema} (pagina {a.pagina}) "
-            f"e in {b.tema} (pagina {b.pagina}): «{_inizio(a.testo)}»"
-            for (elezione, a, b), partiti in trovate.items()]
+                if not seq_a & seq_b:
+                    continue
+                if a.anche_in == b.tema:
+                    riprese.add((a.tema, a.indice))
+                if b.anche_in == a.tema:
+                    riprese.add((b.tema, b.indice))
+                if a.anche_in == b.tema and b.anche_in == a.tema:
+                    continue
+                riga = (f"citazioni sovrapposte in {a.tema} (pagina {a.pagina}) e in {b.tema} "
+                        f"(pagina {b.pagina}) senza anche_in: «{_inizio(a.testo)}»")
+                di(elezione, partito, riga, not (a.in_bozza and b.in_bozza))
+        for citate in schede_del_partito:
+            for c, _ in citate:
+                if c.anche_in and c.anche_in != c.tema and (c.tema, c.indice) not in riprese:
+                    riga = (f"la citazione di {c.tema} (pagina {c.pagina}) dichiara anche_in: {c.anche_in}, "
+                            f"ma {c.anche_in} non la cita: «{_inizio(c.testo)}»")
+                    di(elezione, partito, riga, True)
+    errori, avvisi = [], []
+    for (elezione, riga, errore), partiti in righe.items():
+        (errori if errore else avvisi).append(f"{elezione}/{', '.join(partiti)}: {riga}")
+    return errori, avvisi

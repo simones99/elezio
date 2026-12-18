@@ -20,6 +20,7 @@ citazioni:
 - fonte: 2022-avs-programma
   pagina: 29
   sotto_questione: Autonomia differenziata
+  anche_in: sanita
   testo: espellere il tema Sanità dalla eventuale attuazione dell'autonomia regionale differenziata
 - fonte: 2022-avs-programma
   pagina: 22

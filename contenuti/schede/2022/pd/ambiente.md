@@ -24,7 +24,11 @@ citazioni:
 - fonte: 2022-pd-programma
   pagina: 12
   sotto_questione: Gas, bollette e autosufficienza energetica
-  testo: introdurremo un nuovo contratto "luce sociale" per le famiglie con redditi medi e bassi. Si tratta di un contratto di fornitura energetica prodotta totalmente da fonti rinnovabili e acquistata direttamente dalla società pubblica Acquirente Unico. Il contratto di acquisto avrà durata decennale e ciò permetterà di spuntare prezzi molto bassi da girare poi alle famiglie.
+  testo: introdurremo un nuovo contratto "luce sociale" per le famiglie con redditi medi e bassi. Si tratta di un contratto di fornitura energetica prodotta totalmente da fonti rinnovabili e acquistata direttamente dalla società pubblica Acquirente Unico.
+- fonte: 2022-pd-programma
+  pagina: 12
+  sotto_questione: Gas, bollette e autosufficienza energetica
+  testo: fino ad un massimo di 1.350 KWh/anno per famiglia (pari al 50% del consumo medio), l'energia elettrica verrà fornita a costo zero, mentre, sulla parte di consumo eccedente, i prezzi saranno comunque calmierati.
 - fonte: 2022-pd-programma
   pagina: 4
   sotto_questione: Clima e Green Deal
@@ -39,10 +43,6 @@ citazioni:
   testo: con un Piano nazionale per l'acqua, la siccità e il dissesto idrogeologico che metta al centro la costruzione e dislocazione strategica territoriale di nuovi invasi e investimenti volti a ridurre della dispersione idrica.
 - fonte: 2022-pd-programma
   pagina: 12
-  sotto_questione: Suolo, acqua e dissesto idrogeologico
-  testo: il monitoraggio e la messa in sicurezza delle infrastrutture esistenti – in particolare ponti, viadotti e gallerie – attraverso azioni programmate di manutenzione e adattamento alle pressioni indotte dai cambiamenti climatici.
-- fonte: 2022-pd-programma
-  pagina: 12
   testo: la progressiva riduzione dei sussidi dannosi per l'ambiente e l'adeguamento – a parità di gettito – delle strutture e delle aliquote della tassazione indiretta
 - fonte: 2022-pd-programma
   pagina: 12
@@ -55,7 +55,8 @@ aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazione di pagina 11 sui rigassificatori rimessa a mano dal testo estratto (#46): il modello aveva scritto «smobiliti». Citazione di pagina 13 rimessa a mano dal testo estratto (#46): il modello aveva scritto «legge» al posto di «leggere». Controllato nel PDF in revisione (#47): «smobilati» era un errore OCR, corretto nel testo estratto con una correzione OCR (#91), e la citazione ora dice «smobilitati»; «una leggere sul consumo di suolo» è scritto così nel PDF, a pagina 13, quindi la citazione lo riporta com''è. In revisione la citazione di pagina 11 sul nucleare è tornata intera, quella di pagina 12 sulla luce sociale si ferma prima del costo zero, e la sintesi è stata riscritta per dire solo quello che le citazioni sostengono.'
+note: 'Citazione di pagina 11 sui rigassificatori rimessa a mano dal testo estratto (#46): il modello aveva scritto «smobiliti». Citazione di pagina 13 rimessa a mano dal testo estratto (#46): il modello aveva scritto «legge» al posto di «leggere». Controllato nel PDF in revisione (#47): «smobilati» era un errore OCR, corretto nel testo estratto con una correzione OCR (#91), e la citazione ora dice «smobilitati»; «una leggere sul consumo di suolo» è scritto così nel PDF, a pagina 13, quindi la citazione lo riporta com''è. In revisione la citazione di pagina 11 sul nucleare è tornata intera, quella di pagina 12 sulla luce sociale si ferma prima del costo zero, e la sintesi è stata riscritta per dire solo quello che le citazioni sostengono. Citazioni sovrapposte (#132): tolta la citazione di pagina 12 sulla messa in sicurezza delle infrastrutture, che resta in Casa sotto Grandi opere, e con lei la frase della sintesi. Il contratto «luce sociale» sta solo qui, perché temi.yaml mette il caro
+  bollette in Ambiente: la citazione si ferma all''Acquirente Unico e una seconda citazione riporta l''energia a costo zero fino a 1.350 KWh, che stava solo in Famiglia. Resta fuori la durata decennale del contratto.'
 ---
 
-Il partito propone di aumentare drasticamente la produzione di energia da fonti rinnovabili in Italia, con l'obiettivo di installare 85 GW in più entro il 2030. Esclude il ritorno al nucleare perché i tempi di realizzazione non sono compatibili con la riduzione delle emissioni entro il 2030. Sul fronte del gas e delle bollette, chiede di investire subito nell'energia pulita; considera i rigassificatori solo soluzioni-ponte da smobilitare prima del 2050 e propone un contratto luce sociale per le famiglie a reddito medio-basso. Sul clima, aderisce agli obiettivi del pacchetto FitFor55. Infine, per suolo e acqua, propone una legge sul consumo di suolo, un Piano nazionale per l'acqua, la siccità e il dissesto idrogeologico con nuovi invasi, e la messa in sicurezza delle infrastrutture esistenti contro i cambiamenti climatici.
+Il partito propone di aumentare drasticamente la produzione di energia da fonti rinnovabili in Italia, con l'obiettivo di installare 85 GW in più entro il 2030. Esclude il ritorno al nucleare perché i tempi di realizzazione non sono compatibili con la riduzione delle emissioni entro il 2030. Sul fronte del gas e delle bollette, chiede di investire subito nell'energia pulita; considera i rigassificatori solo soluzioni-ponte da smobilitare prima del 2050 e propone un contratto luce sociale per le famiglie a reddito medio-basso, con energia da fonti rinnovabili gratuita fino a 1.350 KWh l'anno. Sul clima, aderisce agli obiettivi del pacchetto FitFor55. Infine, per suolo e acqua, propone una legge sul consumo di suolo, un Piano nazionale per l'acqua, la siccità e il dissesto idrogeologico con nuovi invasi.

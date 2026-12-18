@@ -16,6 +16,7 @@ citazioni:
 - fonte: 2022-piu-europa-programma
   pagina: 10
   sotto_questione: PMI, burocrazia e partite IVA
+  anche_in: istituzioni
   testo: Ridurne il numero a meno della metà (in termini di numero di ore di lavoro necessarie per completare procedure e obblighi ora richiesti); è un obiettivo realistico per il 2027.
 - fonte: 2022-piu-europa-programma
   pagina: 6
@@ -56,6 +57,7 @@ citazioni:
 - fonte: 2022-piu-europa-programma
   pagina: 11
   sotto_questione: Innovazione digitale
+  anche_in: casa
   testo: la creazione di piattaforme digitali destinate all'e-commerce e destinate alle PMI dei piccoli comuni e dei comuni delle aree interne.
 stato: verificata
 verificata_il: 2026-12-18
