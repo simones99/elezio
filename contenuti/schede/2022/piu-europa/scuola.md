@@ -39,8 +39,10 @@ citazioni:
 - fonte: 2022-piu-europa-programma
   pagina: 3
   testo: una ottimizzazione del programma formativo e dell'organizzazione scolastica per agevolare l'inserimento più precoce dei giovani nel mercato del lavoro allineandosi alle best practices internazionali, attraverso la riduzione del ciclo scolastico da 13 a 12 anni, a parità di giorni di frequenza, e portando la scuola dell'obbligo a 18 anni per diminuire le disparità nelle conoscenze e ridurre il numero dei NEET
-stato: bozza
-aggiornata_il: 2026-11-27
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

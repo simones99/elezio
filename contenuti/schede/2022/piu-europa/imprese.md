@@ -57,8 +57,10 @@ citazioni:
   pagina: 11
   sotto_questione: Innovazione digitale
   testo: la creazione di piattaforme digitali destinate all'e-commerce e destinate alle PMI dei piccoli comuni e dei comuni delle aree interne.
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

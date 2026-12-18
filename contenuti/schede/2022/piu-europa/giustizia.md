@@ -49,8 +49,10 @@ citazioni:
   pagina: 4
   sotto_questione: Parità e violenza di genere
   testo: che il Ministero della Famiglia e delle Pari Opportunità faccia una ricognizione delle istituzioni e degli enti governati da organismi collegiali, al fine di mappare e poi monitorarne le presenze femminili.
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

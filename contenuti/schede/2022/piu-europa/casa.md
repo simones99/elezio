@@ -3,12 +3,8 @@ partito: piu-europa
 tema: casa
 elezione: 2022
 posizione: dichiarata
-titolo: Portale per affitti brevi, liberalizzazione dei trasporti e infrastrutture nelle aree interne
+titolo: Liberalizzazione dei trasporti e piattaforme digitali per le aree interne
 citazioni:
-- fonte: 2022-piu-europa-programma
-  pagina: 11
-  sotto_questione: Affitti ed edilizia pubblica
-  testo: di istituire un portale unico destinato agli operatori turistici, agli alberghi e a chi opera nel settore degli affitti brevi (case vacanze)
 - fonte: 2022-piu-europa-programma
   pagina: 7
   sotto_questione: Trasporto pubblico e ferrovie
@@ -28,15 +24,11 @@ citazioni:
 - fonte: 2022-piu-europa-programma
   pagina: 7
   sotto_questione: Trasporto pubblico e ferrovie
-  testo: di muoversi verso sistemi gnas out per le reti più integrate (città, regioni con integrazione tariffaria, etc.)
+  testo: di muoversi verso sistemi gross cost per le reti più integrate (città, regioni con integrazione tariffaria, etc.)
 - fonte: 2022-piu-europa-programma
   pagina: 7
   sotto_questione: Trasporto pubblico e ferrovie
   testo: di stimolare l'ente affidante a inserire nei contratti l'obbligo delle aziende a fornire al pianificatore e in forma open i dati di domanda e di ricavi dettagliati
-- fonte: 2022-piu-europa-programma
-  pagina: 6
-  sotto_questione: Mezzogiorno e aree interne
-  testo: in merito alle reti digitali e 5G l'accelerazione dell'infrastrutturazione nelle aree bianche e grigie
 - fonte: 2022-piu-europa-programma
   pagina: 11
   sotto_questione: Mezzogiorno e aree interne
@@ -46,15 +38,18 @@ citazioni:
   testo: lo sviluppo della mobilità elettrica, funzionale anche allo sviluppo della filiera dei veicoli elettrici
 - fonte: 2022-piu-europa-programma
   pagina: 6
-  testo: che le Autorità Portuali assumano un carattere imprenditoriale
+  testo: che le Autorità Portuali assumano un carattere imprenditoriale, che assicuri la definizione di strategie di sviluppo dell'attività e sua integrazione nel sistema logistico
 - fonte: 2022-piu-europa-programma
   pagina: 7
   testo: un'effettiva equiparazione (contratti di lavoro, assicurazione, obbligo di rientrare in rimessa dopo ogni prestazione etc) tra i servizi taxi e le altre forme di mobilità non di linea (NCC noleggio con conducente)
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Corretta a mano in revisione (#47): tolta la citazione di pagina 11 sul portale unico per gli affitti brevi, e con lei il portale nel titolo e nella sintesi. La citazione di pagina 6 sulle Autorità Portuali ora è la frase intera. La sintesi è riscritta su ciò che dicono le citazioni: parla di aree interne e non di Mezzogiorno, e l''obbligo di fornire i dati aperti lo inseriscono nei contratti gli enti affidanti. Nella citazione di pagina 7 «gnas out» era un errore OCR per «gross cost» (#91): la scansione dice «gross cost», e la citazione e il testo estratto sono corretti. La citazione di pagina 6 sul 5G nelle aree bianche e grigie è tolta e resta in Imprese: non nomina le aree interne, e nel programma sta tra le barriere all''entrata nei mercati.'
 ---
 
-Il documento propone di istituire un portale unico per gli operatori degli affitti brevi. Per il trasporto pubblico e le ferrovie, chiede la liberalizzazione del mercato ferroviario e del trasporto su gomma regionale, la separazione tra soggetto affidante e proprietà dell'incumbent, la riduzione dei lotti di gara e la messa a gara dei servizi marginali, il passaggio a sistemi per reti integrate e l'obbligo di fornire dati aperti. Sul Mezzogiorno e le aree interne, prevede l'accelerazione dell'infrastrutturazione 5G nelle aree bianche e grigie e la creazione di piattaforme digitali per le PMI dei comuni delle aree interne. Infine, propone lo sviluppo della mobilità elettrica, il carattere imprenditoriale delle Autorità Portuali e l'equiparazione tra taxi e NCC.
+Il documento chiede di liberalizzare il mercato ferroviario regionale e interregionale e il trasporto su gomma regionale: separare il soggetto affidante dalla proprietà dell'incumbent, ridurre la dimensione dei lotti di gara, mettere a gara almeno i servizi marginali, passare a sistemi gross cost per le reti più integrate e far inserire nei contratti l'obbligo per le aziende di fornire in forma aperta i dati di domanda e di ricavi. Per le aree interne prevede piattaforme di e-commerce per le PMI dei piccoli comuni e dei comuni delle aree interne. Propone inoltre lo sviluppo della mobilità elettrica, un carattere imprenditoriale per le Autorità Portuali e l'equiparazione tra taxi e NCC.
