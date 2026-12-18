@@ -29,7 +29,9 @@ citazioni:
   pagina: 16
   sotto_questione: Pensioni minime e pensioni dei giovani
   testo: Programma di incentivazione all’attivazione di piani di previdenza complementare per gli under 35.
-stato: bozza
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
 aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0

@@ -57,7 +57,9 @@ citazioni:
   pagina: 52
   sotto_questione: Debito e regole UE di bilancio
   testo: riportiamo i consumi intermedi al livello in cui sarebbero stati se fossero rimasti costanti in termini reali.
-stato: bozza
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
 aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
