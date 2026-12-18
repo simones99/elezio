@@ -30,10 +30,6 @@ citazioni:
   sotto_questione: Precariato e contratti
   testo: decriminalizzazione e regolamentazione del lavoro sessuale.
 - fonte: 2022-piu-europa-programma
-  pagina: 13
-  sotto_questione: Sicurezza sul lavoro
-  testo: c. Miglioramento delle retribuzioni e delle condizioni di lavoro del personale sanitario, ivi inclusa la sua sicurezza, che fa allinei alle migliori esperienze comunitarie;
-- fonte: 2022-piu-europa-programma
   pagina: 11
   sotto_questione: Età pensionabile e uscite anticipate
   testo: Che si possa scegliere di andare in pensione prima dei 67 anni (flessibilità in uscita) con una pensione in linea con i contributi versati, al netto delle deroghe previste dalla normativa (lavori usuranti, opzione donna, ecc.)
@@ -41,12 +37,14 @@ citazioni:
   pagina: 11
   sotto_questione: Pensioni minime e pensioni dei giovani
   testo: Introdurre a favore dei giovani neoassunti fino a 35 anni forme strutturali di decontribuzione di parte degli oneri sociali che consentano di destinare parte delle disponibilità così ottenute alla previdenza integrativa.
-stato: bozza
-aggiornata_il: 2026-11-27
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazione di pagina 3 sul Buono Lavoro rimessa a mano dal testo estratto (#46): il modello aveva scritto «régulation» al posto di «regolazione».'
+note: 'Citazione di pagina 3 sul Buono Lavoro rimessa a mano dal testo estratto (#46): il modello aveva scritto «régulation» al posto di «regolazione». Corretta a mano in revisione (#47): tolta la citazione di pagina 13 sul personale sanitario, che resta in Sanità; Sicurezza sul lavoro resta vuota e la sintesi non ne parla più.'
 ---
 
-Il documento propone l'introduzione di logiche di salario minimo con parametri tutelanti per i lavoratori e non penalizzanti per le imprese. Sul fronte dei contratti, prevede il potenziamento dell'apprendistato, l'introduzione del Buono Lavoro per i lavori estemporanei, un regime unico di ammortizzatori sociali per tutti i lavoratori e la creazione di un Testo Unico del Lavoro, oltre alla decriminalizzazione e regolamentazione del lavoro sessuale. Per la sicurezza sul lavoro, indica il miglioramento delle condizioni e della sicurezza del personale sanitario. In materia pensionistica, propone la possibilità di andare in pensione prima dei 67 anni e, per i giovani neoassunti fino a 35 anni, la decontribuzione per la previdenza integrativa.
+Il documento propone l'introduzione di logiche di salario minimo con parametri tutelanti per i lavoratori e non penalizzanti per le imprese. Sul fronte dei contratti, prevede il potenziamento dell'apprendistato, l'introduzione del Buono Lavoro per i lavori estemporanei, un regime unico di ammortizzatori sociali per tutti i lavoratori e la creazione di un Testo Unico del Lavoro, oltre alla decriminalizzazione e regolamentazione del lavoro sessuale. In materia pensionistica, propone la possibilità di andare in pensione prima dei 67 anni e, per i giovani neoassunti fino a 35 anni, la decontribuzione per la previdenza integrativa.

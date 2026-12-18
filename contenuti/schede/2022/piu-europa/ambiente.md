@@ -33,8 +33,10 @@ citazioni:
   pagina: 5
   sotto_questione: Clima e Green Deal
   testo: di promuovere una riforma fiscale ecologica attraverso l'eliminazione graduale di tutti i sussidi dannosi all'ambiente
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

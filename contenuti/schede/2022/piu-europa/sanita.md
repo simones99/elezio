@@ -28,7 +28,7 @@ citazioni:
 - fonte: 2022-piu-europa-programma
   pagina: 13
   sotto_questione: Personale sanitario
-  testo: c. Miglioramento delle retribuzioni e delle condizioni di lavoro del personale sanitario, ivi inclusa la sua sicurezza, che fa allinei alle migliori esperienze comunitarie;
+  testo: c. Miglioramento delle retribuzioni e delle condizioni di lavoro del personale sanitario, ivi inclusa la sua sicurezza, che lo allinei alle migliori esperienze comunitarie;
 - fonte: 2022-piu-europa-programma
   pagina: 13
   sotto_questione: Personale sanitario
@@ -56,7 +56,7 @@ aggiornata_il: 2026-12-11
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Revisione (#47): tolte le due citazioni che erano solo titoli di gruppo («in merito alla RIDEFINIZIONE…» e «in merito alla INNOVAZIONE…») e quella sui nuovi modelli di Farmaco di comunità. La citazione sui tre pilastri ora comincia dal titolo del gruppo a cui si riferisce, perché da sola non diceva quali fossero. Tolta anche la citazione di pagina 10 sull''autonomia differenziata: propone di usare il modello della sanità per le altre materie, quindi non è una proposta sulla sanità, e resta in Istituzioni. Titolo e sintesi corretti per dire solo quello che le citazioni sostengono. Citazione sovrapposta accettata: le retribuzioni del personale sanitario restano sia in Sanità sia in Lavoro.'
+note: 'Revisione (#47): tolte le due citazioni che erano solo titoli di gruppo («in merito alla RIDEFINIZIONE…» e «in merito alla INNOVAZIONE…») e quella sui nuovi modelli di Farmaco di comunità. La citazione sui tre pilastri ora comincia dal titolo del gruppo a cui si riferisce, perché da sola non diceva quali fossero. Tolta anche la citazione di pagina 10 sull''autonomia differenziata: propone di usare il modello della sanità per le altre materie, quindi non è una proposta sulla sanità, e resta in Istituzioni. Titolo e sintesi corretti per dire solo quello che le citazioni sostengono. Le retribuzioni del personale sanitario stavano anche in Lavoro, ma in revisione (#47) sono state tolte da lì: restano solo in Sanità. Nella citazione di pagina 13 sul personale sanitario «che fa allinei» era un errore OCR per «che lo allinei» (#91): la scansione dice «che lo allinei», e la citazione e il testo estratto sono corretti.'
 ---
 
 Il documento propone un finanziamento del SSN non inferiore alla media dei sistemi sanitari dell'UE. Per ridefinire i rapporti tra medicina ospedaliera, assistenza primaria e medicina territoriale chiede di adeguarle in modo integrato sul piano strutturale, finanziario e gestionale, e di potenziare la Medicina Generale con le aggregazioni professionali e nuovi modelli organizzativi. Per il personale prevede un sistema di formazione e gestione che premi il merito, un programma straordinario di assunzioni, retribuzioni e condizioni di lavoro migliori e la formazione alla telemedicina e alle tecnologie digitali. Tra Stato e Regioni propone di ridefinire le competenze, di rafforzare gli enti tecnici dello Stato (ISS, Agenas, AIFA), un Ente Regionale unico sul modello "Azienda Zero" e un sistema centralizzato di raccolta dei dati sanitari.

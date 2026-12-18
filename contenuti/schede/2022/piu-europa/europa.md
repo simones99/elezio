@@ -33,8 +33,10 @@ citazioni:
   pagina: 9
   sotto_questione: Difesa europea
   testo: questo passaggio è essenziale per arrivare, come sempre più necessario, ad una politica di difesa comune (quest'ultima non in alternativa ma complementare alla NATO);
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
