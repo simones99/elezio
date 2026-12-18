@@ -53,13 +53,15 @@ citazioni:
   pagina: 20
   sotto_questione: Difesa europea
   testo: Mozione per l'adesione dell'Italia al Trattato per la Proibizione delle Armi Nucleari (TPNW), come stato osservatore
-stato: bozza
-aggiornata_il: 2026-11-27
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
 note: 'Le citazioni facevano 341 parole, il massimo è 300 (#46): tolta la citazione di pagina 20 sull''aggressione della Russia all''Ucraina, che è una diagnosi e non una proposta; accorciate quella sull''autodeterminazione dei popoli, che continuava con «saremo sempre a fianco di chi contrasta sopraffazione e sfruttamento», e quella sull''Egitto, che cominciava con «emblematico in questo caso e». La citazione sulla via diplomatica ora comincia da «è necessario rilanciare» e arriva fino al «cessate il fuoco» generale, copiato dal testo estratto: al primo tentativo il modello l''aveva citato scrivendo «indispensable» al posto di «indispensabile», e al secondo l''aveva tolto, mentre la sintesi ne parlava. Sintesi corretta a mano (#46): parlava di cessate il fuoco «in Ucraina», di «escalation militare» e del debito verde «nel Patto di Stabilità», cose che nessuna citazione dice, e chiedeva l''adesione al Trattato sulle armi nucleari, mentre la citazione parla di una mozione per l''adesione
-  «come stato osservatore». Passaggi senza il punteggio del tema, da controllare: 2022-avs-programma-0396.'
+  «come stato osservatore».'
 ---
 
 Il documento chiede di rilanciare la via diplomatica e la trattativa a oltranza, con la premessa di un cessate il fuoco generale. Sostiene il diritto di autodeterminazione dei palestinesi e una politica dei diritti umani nei rapporti diplomatici, come nel caso dell'Egitto. Propone di riformare i Trattati UE rafforzando il Parlamento europeo e superando i veti nazionali, oltre a escludere il debito verde dal calcolo del debito pregresso. Critica l'aumento della spesa militare al 2% del PIL richiesto dalla NATO. Chiede una politica estera e di difesa comune europea, il disarmo globale, una mozione per l'adesione dell'Italia come stato osservatore al Trattato per la proibizione delle armi nucleari e l'istituzione di una difesa civile non armata.
