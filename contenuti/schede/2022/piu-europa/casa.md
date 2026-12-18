@@ -32,6 +32,7 @@ citazioni:
 - fonte: 2022-piu-europa-programma
   pagina: 11
   sotto_questione: Mezzogiorno e aree interne
+  anche_in: imprese
   testo: la creazione di piattaforme digitali destinate all'e-commerce e destinate alle PMI dei piccoli comuni e dei comuni delle aree interne
 - fonte: 2022-piu-europa-programma
   pagina: 6

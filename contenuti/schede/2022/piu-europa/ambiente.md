@@ -32,6 +32,7 @@ citazioni:
 - fonte: 2022-piu-europa-programma
   pagina: 5
   sotto_questione: Clima e Green Deal
+  anche_in: fisco
   testo: di promuovere una riforma fiscale ecologica attraverso l'eliminazione graduale di tutti i sussidi dannosi all'ambiente
 stato: verificata
 verificata_il: 2026-12-18

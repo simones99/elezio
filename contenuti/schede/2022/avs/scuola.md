@@ -34,10 +34,6 @@ citazioni:
   sotto_questione: Diritto allo studio e tasse universitarie
   testo: 'Contro l''aumento delle tasse e la retorica paternalista dell''aiuto ai meritevoli, noi proponiamo la gratuità della formazione dall''asilo all''università: la formazione è un diritto e una condizione di sviluppo, non è un costo.'
 - fonte: 2022-avs-programma
-  pagina: 31
-  sotto_questione: Diritto allo studio e tasse universitarie
-  testo: abolendo il numero chiuso in tutte la facoltà di ambito medico e infermieristico
-- fonte: 2022-avs-programma
   pagina: 27
   sotto_questione: Ricerca
   testo: Rilanciare l'investimento in ricerca, formazione, cultura, orientare questo investimento all'utilità sociale.
@@ -72,7 +68,7 @@ aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Revisione (#47): tolte le citazioni sulle norme che avevano aumentato il rapporto alunni/docente e sull''obiettivo del Trattato di Lisbona del «3% di investimenti in formazione e ricerca». Tolti dalla sintesi l''abrogazione di quelle norme e gli investimenti in ricerca «fino al 3% del PIL», che nessuna citazione sosteneva (#46).'
+note: 'Revisione (#47): tolte le citazioni sulle norme che avevano aumentato il rapporto alunni/docente e sull''obiettivo del Trattato di Lisbona del «3% di investimenti in formazione e ricerca». Tolti dalla sintesi l''abrogazione di quelle norme e gli investimenti in ricerca «fino al 3% del PIL», che nessuna citazione sosteneva (#46). Citazioni sovrapposte (#132): tolta la citazione di pagina 31 sul numero chiuso a Medicina, che resta in Sanità perché temi.yaml la mette lì, e con lei il numero chiuso dalla sintesi.'
 ---
 
-Il documento propone di assumere un numero molto più ampio di docenti a tempo indeterminato e stabilizzare i precari, riducendo il numero di alunni per classe a un massimo di 15. Chiede di estendere il tempo pieno in tutte le scuole e di recuperare spazi pubblici per nuove aule. Sul diritto allo studio, propone la gratuità dell'istruzione dal nido all'università e l'abolizione del numero chiuso nelle facoltà mediche. Per la ricerca, chiede di chiudere la precarizzazione dei ricercatori e garantire un governo democratico della ricerca pubblica. Infine, sulla formazione professionale, propone di cancellare la legislazione sui PCTO e di ripensare gli istituti tecnici e professionali al di là delle esigenze del mercato.
+Il documento propone di assumere un numero molto più ampio di docenti a tempo indeterminato e stabilizzare i precari, riducendo il numero di alunni per classe a un massimo di 15. Chiede di estendere il tempo pieno in tutte le scuole e di recuperare spazi pubblici per nuove aule. Sul diritto allo studio, propone la gratuità dell'istruzione dal nido all'università. Per la ricerca, chiede di chiudere la precarizzazione dei ricercatori e garantire un governo democratico della ricerca pubblica. Infine, sulla formazione professionale, propone di cancellare la legislazione sui PCTO e di ripensare gli istituti tecnici e professionali al di là delle esigenze del mercato.

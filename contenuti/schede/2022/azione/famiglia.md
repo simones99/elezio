@@ -42,10 +42,6 @@ citazioni:
   sotto_questione: Povertà e sostegno al reddito
   testo: Proponiamo che il sussidio venga tolto dopo il primo rifiuto di un’offerta di lavoro congrua e che ci sia un limite temporale di due anni per trovare un’occupazione, dopodiché l’importo dell’assegno deve essere ridotto di almeno un terzo e il beneficiario deve essere preso in carico dai servizi sociali del Comune
 - fonte: 2022-azione-iv-programma
-  pagina: 15
-  sotto_questione: Povertà e sostegno al reddito
-  testo: 'creazione della tassazione negativa, sul modello anglosassone: per i livelli di retribuzione inferiori al minimo esente, lo Stato integra la retribuzione del lavoratore in misura crescente con la retribuzione stessa'
-- fonte: 2022-azione-iv-programma
   pagina: 28
   sotto_questione: Terzo settore
   testo: rendere strutturale il contributo agli enti locali per la realizzazione dei centri estivi, con il coinvolgimento del Terzo settore
@@ -54,11 +50,11 @@ citazioni:
   sotto_questione: Terzo settore
   testo: dotare il non profit della giusta “cassetta degli attrezzi” per crescere in economie di scala, competenze, e valorizzare appieno la capacità economica di produrre beni e servizi nell’ottica dell’interesse generale
 stato: bozza
-aggiornata_il: 2026-11-27
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazione di pagina 28 rimessa a mano dal testo estratto (#46): il modello aveva scritto «psíquiche» al posto di «psichiche».'
+note: 'Citazione di pagina 28 rimessa a mano dal testo estratto (#46): il modello aveva scritto «psíquiche» al posto di «psichiche». Citazioni sovrapposte (#132): tolta la citazione di pagina 15 sulla tassazione negativa, che resta in Fisco, e con lei la tassazione negativa dalla sintesi.'
 ---
 
-Il documento propone di potenziare l'Assegno Unico Universale aumentando la maggiorazione per il secondo percettore di reddito e rivedendo l'ISEE. Propone inoltre di attuare il piano asili nido del PNRR, rendere il nido gratuito per i nuclei con ISEE inferiore a 25.000 euro e riformare i congedi parentali aumentando il congedo di paternità obbligatorio a un mese e introducendo 4 mesi facoltativi per il padre. Sul fronte della non autosufficienza e disabilità, prevede un rimborso per le spese dei figli con disabilità, programmi di vita indipendente, il riconoscimento del caregiver con un fondo dedicato e un rimborso per i costi di cura di anziani e disabili. Riguardo alla povertà, propone modifiche al Reddito di Cittadinanza che prevedono la sospensione dopo il primo rifiuto di lavoro congruo e un limite temporale di due anni, oltre alla creazione di una tassazione negativa per i redditi bassi. Infine, per il terzo settore, propone di rendere strutturali i contributi per i centri estivi e di dotare il non profit di strumenti per crescere in economie di scala.
+Il documento propone di potenziare l'Assegno Unico Universale aumentando la maggiorazione per il secondo percettore di reddito e rivedendo l'ISEE. Propone inoltre di attuare il piano asili nido del PNRR, rendere il nido gratuito per i nuclei con ISEE inferiore a 25.000 euro e riformare i congedi parentali aumentando il congedo di paternità obbligatorio a un mese e introducendo 4 mesi facoltativi per il padre. Sul fronte della non autosufficienza e disabilità, prevede un rimborso per le spese dei figli con disabilità, programmi di vita indipendente, il riconoscimento del caregiver con un fondo dedicato e un rimborso per i costi di cura di anziani e disabili. Riguardo alla povertà, propone modifiche al Reddito di Cittadinanza che prevedono la sospensione dopo il primo rifiuto di lavoro congruo e un limite temporale di due anni. Infine, per il terzo settore, propone di rendere strutturali i contributi per i centri estivi e di dotare il non profit di strumenti per crescere in economie di scala.

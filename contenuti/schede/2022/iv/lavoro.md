@@ -11,18 +11,6 @@ citazioni:
   testo: una legge sulla rappresentanza delle parti sociali che combatta il fenomeno dei contratti-pirata e assicuri che siano validi solo i contratti collettivi firmati da organizzazioni realmente rappresentative; la validità erga omnes dei contratti, assicurando la massima copertura di ogni tipologia di lavoro residuale, e la fissazione di un minimo di ultima istanza.
 - fonte: 2022-azione-iv-programma
   pagina: 12
-  sotto_questione: Salario minimo
-  testo: Stimolare la produttività del lavoro riducendo le tasse che si pagano sulla retribuzione erogata per premiare gli incrementi della produttività, detassando completamente i premi.
-- fonte: 2022-azione-iv-programma
-  pagina: 15
-  sotto_questione: Salario minimo
-  testo: 'creazione della tassazione negativa, sul modello anglosassone: per i livelli di retribuzione inferiori al minimo esente, lo Stato integra la retribuzione del lavoratore in misura crescente con la retribuzione stessa.'
-- fonte: 2022-azione-iv-programma
-  pagina: 26
-  sotto_questione: Salario minimo
-  testo: Proponiamo di aggiungere, all’interno delle Dichiarazioni Non Finanziarie che molte società devono già pubblicare, una sezione sulle retribuzioni, gli organici e le promozioni suddivise per genere.
-- fonte: 2022-azione-iv-programma
-  pagina: 12
   sotto_questione: Precariato e contratti
   testo: Il lavoro flessibile - quello che offre garanzie, tutele e opportunità di ingresso nel mercato del lavoro - viene contrastato dal sistema, mentre i contratti precari e illeciti si diffondono senza ostacoli efficaci.
 - fonte: 2022-azione-iv-programma
@@ -42,10 +30,11 @@ citazioni:
   sotto_questione: Pensioni minime e pensioni dei giovani
   testo: Programma di incentivazione all’attivazione di piani di previdenza complementare per gli under 35.
 stato: bozza
-aggiornata_il: 2026-11-26
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Citazioni sovrapposte (#132): tolte le citazioni di pagina 15 sulla tassazione negativa e di pagina 12 sulla detassazione dei premi di produttività, che restano in Fisco, e quella di pagina 26 sulle Dichiarazioni Non Finanziarie divise per genere, che resta in Giustizia sotto Parità e violenza di genere; tolte anche dalla sintesi.'
 ---
 
-Il documento propone di introdurre un salario minimo tramite una legge sulla rappresentanza delle parti sociali contro i contratti-pirata, la validità erga omnes dei contratti collettivi e un minimo di ultima istanza, insieme alla detassazione dei premi di produttività e a una tassazione negativa per i redditi bassi, oltre a un bilancio di genere per la trasparenza retributiva. Sul precariato, si propone di contrastare le forme illecite come false partite IVA e collaborazioni irregolari con più vigilanza e sanzioni, ripristinare i voucher per i lavori brevi e regolare i tirocini curriculari per renderli formativi. Per le pensioni dei giovani, prevede incentivi per piani di previdenza complementare per gli under 35.
+Il documento propone di introdurre un salario minimo tramite una legge sulla rappresentanza delle parti sociali contro i contratti-pirata, la validità erga omnes dei contratti collettivi e un minimo di ultima istanza. Sul precariato, si propone di contrastare le forme illecite come false partite IVA e collaborazioni irregolari con più vigilanza e sanzioni, ripristinare i voucher per i lavori brevi e regolare i tirocini curriculari per renderli formativi. Per le pensioni dei giovani, prevede incentivi per piani di previdenza complementare per gli under 35.

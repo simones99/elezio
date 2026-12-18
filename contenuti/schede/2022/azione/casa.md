@@ -12,6 +12,7 @@ citazioni:
 - fonte: 2022-azione-iv-programma
   pagina: 23
   sotto_questione: Affitti ed edilizia pubblica
+  anche_in: scuola
   testo: garantire un sostegno alla residenzialità per tutti gli studenti fuori-sede iscritti a università o ITS per un massimo di 4 anni
 - fonte: 2022-azione-iv-programma
   pagina: 25
@@ -66,7 +67,7 @@ citazioni:
   sotto_questione: Mezzogiorno e aree interne
   testo: implementare un’azione di riqualificazione delle infrastrutture a servizio delle aree interne, le quali versano in condizioni spesso precarie
 stato: bozza
-aggiornata_il: 2026-11-26
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

@@ -45,6 +45,7 @@ citazioni:
   testo: di semplificare drasticamente il codice fiscale, attraverso una semplificazione del calcolo delle basi imponibili e la relativa eliminazione di inutili trattamenti speciali.
 - fonte: 2022-piu-europa-programma
   pagina: 5
+  anche_in: ambiente
   testo: di promuovere una riforma fiscale ecologica attraverso l'eliminazione graduale di tutti i sussidi dannosi all'ambiente
 stato: verificata
 verificata_il: 2026-12-18

@@ -18,10 +18,6 @@ citazioni:
   sotto_questione: PMI, burocrazia e partite IVA
   testo: Proponiamo anche la proroga del contratto di espansione, per aiutare la riorganizzazione delle imprese in crisi con oltre 50 dipendenti.
 - fonte: 2022-pd-programma
-  pagina: 5
-  sotto_questione: Politica industriale e Made in Italy
-  testo: Vogliamo investire nella ricerca e nell'innovazione per superare le inefficienze e i problemi strutturali di bassa produttività del "Sistema Italia".
-- fonte: 2022-pd-programma
   pagina: 16
   sotto_questione: Politica industriale e Made in Italy
   testo: normative più stringenti contro le delocalizzazioni frutto di scelte meramente speculative, per garantire reali processi di reindustrializzazione, prevedendo premialità e sanzioni.
@@ -46,13 +42,9 @@ citazioni:
   sotto_questione: Agricoltura e pesca
   testo: disegnare l'agricoltura, l'allevamento e la pesca come motori della transizione ecologica, anche attraverso il potenziamento della digitalizzazione dei processi di tracciamento e monitoraggio.
 - fonte: 2022-pd-programma
-  pagina: 13
-  sotto_questione: Agricoltura e pesca
-  testo: interventi per la difesa dell'uso del suolo agricolo, per la transizione ecologica nel settore, con un Piano nazionale per l'acqua, la siccità e il dissesto idrogeologico
-- fonte: 2022-pd-programma
   pagina: 5
   sotto_questione: Innovazione digitale
-  testo: Vogliamo rimuovere gli ostacoli che frenano le famiglie e le imprese a migrare verso le reti di connettività a banda ultra-larga
+  testo: Vogliamo rimuovere gli ostacoli che frenano le famiglie e le imprese a migrare verso le reti di connettività a banda ultra-larga, attuali e future, e al pieno dispiego delle competenze e dei servizi digitali, ivi inclusi quelli offerti dalla Pubblica Amministrazione.
 - fonte: 2022-pd-programma
   pagina: 11
   sotto_questione: Innovazione digitale
@@ -68,6 +60,7 @@ aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Citazioni sovrapposte (#132): tolte le citazioni di pagina 13 sul suolo agricolo e il Piano nazionale per l''acqua, che restano in Ambiente, e di pagina 5 sulla ricerca e l''innovazione, che resta in Scuola, e con loro le frasi della sintesi. La citazione di pagina 5 sulla banda ultra-larga ora è la frase intera, che stava in Istituzioni e resta solo qui.'
 ---
 
-Il documento propone di rafforzare le imprese, i piccoli imprenditori, gli artigiani e i professionisti con misure di sostegno e semplificazione, e sostiene le partite IVA con un'opzione di autoliquidazione mensile delle imposte e la proroga del contratto di espansione per le imprese in crisi. Sul fronte della politica industriale, intende investire in ricerca e innovazione per aumentare la produttività del Sistema Italia, contrastare le delocalizzazioni speculative con norme più stringenti e rafforzare gli strumenti di politica industriale regionale. In materia di concorrenza e banche, chiede di contrastare monopoli e abusi di posizione dominante e di difendere le norme che incentivano il credito alle PMI, oltre a ripensare il trattamento dei crediti deteriorati per facilitare la rinegoziazione dei prestiti. Per agricoltura e pesca, propone di renderle motori della transizione ecologica con piani contro la siccità e la difesa del suolo agricolo. Infine, sull'innovazione digitale, vuole rimuovere gli ostacoli alla banda ultra-larga per le imprese, estendere il Piano Transizione 4.0 agli investimenti green e regolamentare big data e intelligenza artificiale.
+Il documento propone di rafforzare le imprese, i piccoli imprenditori, gli artigiani e i professionisti con misure di sostegno e semplificazione, e sostiene le partite IVA con un'opzione di autoliquidazione mensile delle imposte e la proroga del contratto di espansione per le imprese in crisi. Sul fronte della politica industriale, intende contrastare le delocalizzazioni speculative con norme più stringenti e rafforzare gli strumenti di politica industriale regionale. In materia di concorrenza e banche, chiede di contrastare monopoli e abusi di posizione dominante e di difendere le norme che incentivano il credito alle PMI, oltre a ripensare il trattamento dei crediti deteriorati per facilitare la rinegoziazione dei prestiti. Per agricoltura e pesca, propone di renderle motori della transizione ecologica, anche digitalizzando il tracciamento e il monitoraggio. Infine, sull'innovazione digitale, vuole rimuovere gli ostacoli che frenano famiglie e imprese verso la banda ultra-larga e i servizi digitali, estendere il Piano Transizione 4.0 agli investimenti green e regolamentare big data e intelligenza artificiale.
