@@ -202,24 +202,28 @@ async function salva() {
   try { await chiama('/stato', { tema: id, stato: pulito(id) }); stato('Progressi salvati'); } catch (e) { bene = false; sporchi.add(id); stato('Non salvato. ' + e.message, true); }
   inCorso = false; clearTimeout(timerS); if (sporchi.size) timerS = setTimeout(salva, bene ? 0 : 5000);
 }
-addEventListener('pagehide', () => { if (!st) return; fermaCrono(); for (const id of sporchi) chiama('/stato', { tema: id, stato: pulito(id) }, { keepalive: true }).catch(() => {}); });
+addEventListener('pagehide', () => { if (!st) return; inattivo(); fermaCrono('stop', 'chiusura della pagina'); for (const id of sporchi) chiama('/stato', { tema: id, stato: pulito(id) }, { keepalive: true }).catch(() => {}); });
 
-// ---------- cronometro: parte alla prima azione sul tema, dopo 5 minuti senza attività si ferma e non li conta
+// ---------- cronometro: parte all'apertura del tema, così conta anche la lettura. Dopo 5 minuti senza attività
+// si ferma all'ultima attività e toglie quei minuti, anche quelli già aggiunti dal salvataggio ogni 30 secondi.
+// Ogni avvio, pausa e stop va nel registro del tema, salvato con i progressi: un tempo strano si può ricostruire.
 let avvio = 0, ultima = 0, inPausa = false;
 const orologio = s => { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const aperta = () => !!st && !occupato && S().esito === 'in corso';
-function avviaCrono() { if (avvio || !aperta()) return; avvio = ultima = Date.now(); inPausa = false; $('cronoMsg').textContent = ''; mostraCrono(); }
-function fermaCrono(fino = Date.now()) { if (!avvio) return; S().secondi = Math.round(S().secondi + Math.max(0, fino - avvio) / 1000); avvio = 0; cambiato(); mostraCrono(); }
+function segna(evento, motivo, quando) { const s = S(); (s.registro ||= []).push({ quando: new Date(quando).toISOString(), evento, motivo, secondi: s.secondi }); }
+function avviaCrono(motivo) { if (avvio || !aperta()) return; avvio = ultima = Date.now(); inPausa = false; $('cronoMsg').textContent = ''; segna('avvio', motivo, avvio); cambiato(); mostraCrono(); }
+// fino può stare prima di avvio, se il salvataggio ogni 30 secondi ha già contato il tempo dopo fino: allora lo toglie
+function fermaCrono(evento, motivo, fino = Date.now()) { if (!avvio) return; S().secondi = Math.max(0, Math.round(S().secondi + (fino - avvio) / 1000)); avvio = 0; segna(evento, motivo, fino); cambiato(); mostraCrono(); }
 function mostraCrono() {
   const s = S().secondi + (avvio ? (Date.now() - avvio) / 1000 : 0);
   $('tempo').textContent = orologio(s); $('tempo').classList.toggle('oltre', s > BUDGET);
   $('cronoBtn').replaceChildren(avvio ? 'Pausa' : 'Avvia', el('kbd', {}, 'P')); $('cronoBtn').disabled = !aperta();
 }
-function inattivo() { if (avvio && Date.now() - ultima > FERMO * 1000) { fermaCrono(ultima); $('cronoMsg').textContent = 'In pausa: 5 minuti senza attività, non contati'; } }
-function attivita() { if (!st) return; inattivo(); ultima = Date.now(); if (!inPausa) avviaCrono(); }
+function inattivo() { if (avvio && Date.now() - ultima > FERMO * 1000) { fermaCrono('pausa', 'inattività', ultima); $('cronoMsg').textContent = 'In pausa: 5 minuti senza attività, non contati'; } }
+function attivita() { if (!st) return; inattivo(); ultima = Date.now(); if (!inPausa) avviaCrono('attività'); }
 setInterval(() => { inattivo(); if (avvio) mostraCrono(); }, 1000);
 setInterval(() => { if (avvio) { const ora = Date.now(), s = Math.round((ora - avvio) / 1000); S().secondi += s; avvio += s * 1000; cambiato(); } }, 30000);
-function pausa() { if (avvio) { fermaCrono(); inPausa = true; $('cronoMsg').textContent = 'In pausa'; } else { inPausa = false; avviaCrono(); } }
+function pausa() { if (avvio) { fermaCrono('pausa', 'tasto P'); inPausa = true; $('cronoMsg').textContent = 'In pausa'; } else { inPausa = false; avviaCrono('tasto P'); } }
 
 // ---------- temi
 function disegnaTemi() {
@@ -276,7 +280,7 @@ function disegnaScheda() {
       el('p', { class: 'err', id: 'rifiuto', role: 'alert' })));
   firmaV = ''; disegnaCits(); parole(); mostraCrono(); esame();
 }
-function decidi(esito) { fermaCrono(); sporchi.delete(tema); manda('/decidi', { stato: pulito(tema), esito }); }
+function decidi(esito) { fermaCrono('stop', esito === 'verificata' ? 'segnata verificata' : 'lasciata in bozza'); sporchi.delete(tema); manda('/decidi', { stato: pulito(tema), esito }); }
 async function manda(dove, corpo) {
   if (occupato) return; const id = tema; occupato = true; disegnaScheda(); let guasto = '';
   while (inCorso) await new Promise(r => setTimeout(r, 30));
@@ -284,6 +288,7 @@ async function manda(dove, corpo) {
   occupato = false; if (guasto) cambiato(id);
   disegnaTemi(); if (id !== tema) return;
   if (!laAttiva()) primaAttiva(); disegnaScheda(); segnaDoc(); $('rifiuto').textContent = guasto; if (!guasto && $('prossimo')) $('prossimo').focus();
+  if (!inPausa) avviaCrono(guasto ? 'decisione rifiutata' : 'riapertura');  // parte solo se il tema è di nuovo aperto
 }
 function esame() {
   const s = S(), v = vive(s), n = v.filter(c => c.stato === 'da vedere').length, vv = v.map(verifica), rotte = vv.filter(x => !x.ok && !x.attesa).length, par = v.reduce((x, c) => x + nParole(c.testo), 0), m = [];
@@ -584,9 +589,10 @@ for (const t of ['pointerdown', 'keydown', 'wheel']) addEventListener(t, e => {
 // ---------- avvio
 function apri(id) {
   if (!st[id]) id = (TEMI.find(t => st[t.id].esito === 'in corso') || TEMI[0]).id;
-  if (tema) fermaCrono();
+  if (tema) fermaCrono('stop', 'cambio tema');
   if (daVuota) pulisciRicerca();
   inPausa = false; $('cronoMsg').textContent = ''; tema = id; primaAttiva(); disegnaTemi(); disegnaScheda(); segnaDoc(); filtra(); $('scheda').scrollTop = 0;
+  avviaCrono('apertura del tema');  // anche la lettura fa parte della revisione; un tema già deciso non parte
 }
 addEventListener('hashchange', () => { if (st) apri(location.hash.slice(1)); });
 (async () => {
