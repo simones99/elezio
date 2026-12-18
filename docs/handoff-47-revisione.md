@@ -13,7 +13,7 @@ Il ticket #47 porta a verificata le 108 schede della beta 2022, una PR per docum
 | `2022-piu-europa-programma` | 12 | verificata, in PR (`task/47-revisione-piu-europa`, dopo simones99/elezio-fonti#3) |
 | `2022-azione-iv-programma` | 24 | solo Sanità verificata (#114), 11 per partito in bozza |
 | `2022-pd-programma` | 12 | verificata, in PR (`task/47-revisione-pd`, dopo simones99/elezio-fonti#2) |
-| `2022-avs-programma` | 12 | 11 verificate, in PR (`task/47-revisione-avs`); Casa in bozza, citazioni oltre le 300 parole |
+| `2022-avs-programma` | 12 | verificata, in PR (`task/47-revisione-avs`, #131) |
 
 Le verifiche di Sanità vengono dalla cronometrata di #38/#61, fatta l'11 dicembre.
 
