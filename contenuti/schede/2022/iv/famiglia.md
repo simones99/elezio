@@ -49,7 +49,9 @@ citazioni:
   pagina: 31
   sotto_questione: Terzo settore
   testo: dotare il non profit della giusta “cassetta degli attrezzi” per crescere in economie di scala, competenze, e valorizzare appieno la capacità economica di produrre beni e servizi nell’ottica dell’interesse generale
-stato: bozza
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
 aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0

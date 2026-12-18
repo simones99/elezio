@@ -57,8 +57,10 @@ citazioni:
   pagina: 12
   sotto_questione: Pubblica amministrazione e digitalizzazione
   testo: va lanciato un piano straordinario per la semplificazione, finalizzato a cancellare tutte le procedure e le regole inutili e inefficienti
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

@@ -62,7 +62,9 @@ citazioni:
   pagina: 23
   sotto_questione: Formazione professionale e ITS
   testo: ridisegnare la formazione professionale secondaria su modello degli ITS garantendo che gli studenti acquisiscano le competenze effettivamente richieste dal mercato del lavoro
-stato: bozza
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
 aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
