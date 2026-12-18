@@ -40,7 +40,7 @@ citazioni:
 - fonte: 2022-piu-europa-programma
   pagina: 12
   sotto_questione: Non autosufficienza e disabilità
-  testo: investimenti sull'assistenza residenziale e domiciliare per la popolazione fragile, anziani, non autosufficienti o con disabilità e su nuovi modelli di Farmaco di comunità.
+  testo: investimenti sull'assistenza residenziale e domiciliare per la popolazione fragile, anziani, non autosufficienti o con disabilità e su nuovi modelli di Farmacie di comunità.
 - fonte: 2022-piu-europa-programma
   pagina: 12
   sotto_questione: Non autosufficienza e disabilità
@@ -49,11 +49,17 @@ citazioni:
   pagina: 12
   sotto_questione: Non autosufficienza e disabilità
   testo: 'la creazione di un sistema informativo integrato: parallelamente ai Livelli Essenziali di Assistenza sanitaria, elaborazione di un elenco analogo di Livelli Essenziali di Assistenza sociale esigibili dai cittadini indipendentemente dal luogo di residenza'
-stato: bozza
-aggiornata_il: 2026-11-26
+- fonte: 2022-piu-europa-programma
+  pagina: 13
+  testo: Una sostanziale riforma della Legge 40 del 2004, in materia di Procreazione Medicalmente Assistita, anche con l'obiettivo di legalizzare la ricerca scientifica su zigoti ed embrioni
+stato: verificata
+verificata_il: 2026-12-17
+revisore: simones99
+aggiornata_il: 2026-12-17
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Revisione (#47): corretto l''errore OCR «Farmaco di comunità» in «Farmacie di comunità» e aggiunta la riforma della Legge 40. Tempo pieno, matrimonio egualitario e riconoscimento dei figli dei genitori LGBTI+ restano in Scuola e in Giustizia, secondo temi.yaml. Nessuna proposta su assegno unico, bonus natalità e terzo settore nel testo estratto.'
 ---
 
-Il documento propone di riservare un congedo parentale obbligatorio iniziale per entrambi i genitori retribuito al 100% del reddito e un congedo facoltativo fino ai 12 anni del figlio retribuito al 60%. Propone inoltre di rimodulare il Bonus Asilo Nido in base all'ISEE, di eliminare l'anticipazione della retta per le famiglie e di incentivare politiche di conciliazione e welfare adeguato alle esigenze familiari. Sul fronte della non autosufficienza, chiede investimenti nell'assistenza residenziale e domiciliare per anziani, non autosufficienti e persone con disabilità, l'unificazione della rete di servizi sociali e sanitari e la creazione di Livelli Essenziali di Assistenza sociale. Infine, propone di riformare il reddito di cittadinanza nella direzione indicata dal Governo Draghi.
+Il documento propone di riservare un congedo parentale obbligatorio iniziale per entrambi i genitori retribuito al 100% del reddito e un congedo facoltativo fino ai 12 anni del figlio retribuito al 60%. Propone inoltre di rimodulare il Bonus Asilo Nido in base all'ISEE, di eliminare l'anticipazione della retta per le famiglie e di incentivare politiche di conciliazione e welfare adeguato alle esigenze familiari. Sul fronte della non autosufficienza, chiede investimenti nell'assistenza residenziale e domiciliare per anziani, non autosufficienti e persone con disabilità, l'unificazione della rete di servizi sociali e sanitari e la creazione di Livelli Essenziali di Assistenza sociale. Infine, propone di riformare il reddito di cittadinanza nella direzione indicata dal Governo Draghi, e una sostanziale riforma della Legge 40 del 2004 sulla procreazione medicalmente assistita, anche per legalizzare la ricerca scientifica su zigoti ed embrioni.
