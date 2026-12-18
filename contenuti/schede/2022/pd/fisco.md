@@ -25,8 +25,14 @@ citazioni:
   pagina: 8
   sotto_questione: Debito e regole UE di bilancio
   testo: L'Italia deve essere leader nella riforma del Patto di Stabilità verso un nuovo Patto di Sostenibilità, che coniughi attenzione ai conti pubblici e promozione degli investimenti necessari a sostenere transizione ecologica e sviluppo. In questo nuovo quadro, le regole di riduzione del debito dovranno essere parametrate al contesto di ogni singolo Paese, così da non compromettere la crescita e non ripetere gli errori del passato.
-stato: bozza
-aggiornata_il: 2026-11-26
+- fonte: 2022-pd-programma
+  pagina: 15
+  sotto_questione: Cuneo fiscale
+  testo: Vogliamo aumentare gli stipendi netti fino a una mensilità in più con l'introduzione progressiva di una franchigia da 1.000 € sui contributi INPS a carico dei lavoratori dipendenti e assimilati (a invarianza di computo ai fini pensionistici), destinando a tale scopo il recupero di evasione fiscale fissato come obiettivo dal PNRR entro il 2024.
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

@@ -52,7 +52,7 @@ citazioni:
 - fonte: 2022-pd-programma
   pagina: 24
   sotto_questione: Antimafia
-  testo: legalizzare l'autoproduzione per uso personale e fare in modo che la cannabis terapeutica sia effettivamente garantita ai pazienti che ne hanno bisogno.
+  testo: Nell'ambito delle politiche di contrasto alle mafie e alla criminalità organizzata, riteniamo sia arrivato il momento di legalizzare l'autoproduzione per uso personale e fare in modo che la cannabis terapeutica sia effettivamente garantita ai pazienti che ne hanno bisogno.
 - fonte: 2022-pd-programma
   pagina: 7
   sotto_questione: Fine vita e autodeterminazione
@@ -73,8 +73,10 @@ citazioni:
   pagina: 7
   sotto_questione: Parità e violenza di genere
   testo: Non vogliamo che una donna debba rinunciare al proprio sviluppo professionale e personale alla nascita di una figlia o un figlio.
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

@@ -54,12 +54,18 @@ citazioni:
   pagina: 6
   sotto_questione: Formazione professionale e ITS
   testo: Vogliamo investire nella scuola e nell'istruzione universitaria e professionale
-stato: bozza
-aggiornata_il: 2026-11-27
+- fonte: 2022-pd-programma
+  pagina: 5
+  sotto_questione: Ricerca
+  testo: Vogliamo investire nella ricerca e nell'innovazione per superare le inefficienze e i problemi strutturali di bassa produttività del "Sistema Italia".
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazione delle pagine 13-14 rimessa a mano dal testo estratto (#46): il modello l''aveva copiata alla lettera, ma aveva indicato solo pagina 13 e la citazione continua a pagina 14 (#90). Da controllare (#46): la sintesi promette la gratuità del trasporto e dei libri senza condizioni, mentre le citazioni di pagina 19 la limitano alle famiglie a reddito medio e basso, in base all''ISEE.'
+note: 'Citazione delle pagine 13-14 rimessa a mano dal testo estratto (#46): il modello l''aveva copiata alla lettera, ma aveva indicato solo pagina 13 e la citazione continua a pagina 14 (#90). Controllato in revisione (#47): le citazioni di pagina 19 limitano la gratuità del trasporto e dei libri alle famiglie a reddito medio e basso, in base all''ISEE, e la sintesi ora lo dice.'
 ---
 
-Il documento propone di riportare gli stipendi dei docenti in linea con la media europea entro cinque anni, garantendo formazione continua e aumentando i docenti di sostegno e universitari. Sul fronte delle strutture scolastiche, chiede ambienti sicuri e sostenibili con sistemi di aerazione. Per il diritto allo studio, prevede la gratuità della scuola dell'infanzia, del trasporto, dei libri e l'acquisto di computer per gli studenti, oltre a livelli essenziali per l'università e potenziamento dell'edilizia universitaria. Infine, dichiara di voler investire nell'istruzione professionale.
+Il documento propone di riportare gli stipendi dei docenti in linea con la media europea entro cinque anni, garantendo formazione continua e aumentando i docenti di sostegno e universitari. Sul fronte delle strutture scolastiche, chiede ambienti sicuri e sostenibili con sistemi di aerazione. Per il diritto allo studio, prevede la gratuità della scuola dell'infanzia, il trasporto pubblico locale e i libri gratuiti per le famiglie a reddito medio e basso, in base all'ISEE, e l'acquisto di computer per gli studenti, oltre a livelli essenziali per l'università e potenziamento dell'edilizia universitaria. Infine, dichiara di voler investire nell'istruzione professionale.
