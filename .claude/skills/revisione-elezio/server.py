@@ -5,7 +5,7 @@
 
 Il testo delle citazioni lo giudica il codice della pipeline, lo stesso della CI. Una
 decisione scrive le schede nel worktree solo se la verifica della pipeline passa.
-I progressi (giudizi, secondi) stanno nella cartella git del worktree, mai nei commit.
+I progressi (giudizi, secondi, registro del cronometro) stanno nella cartella git del worktree, mai nei commit.
 """
 
 import argparse
@@ -127,23 +127,23 @@ class Revisione:
             raise SystemExit(f"{tema}: le schede di {', '.join(self.fonte['partiti'])} non sono uguali, vanno riviste a parte")
         return *lette[0], hashlib.sha256(self.percorsi(tema)[0].read_bytes()).hexdigest()[:12]
 
-    def stato_da_file(self, tema, secondi=0):
+    def stato_da_file(self, tema, secondi=0, registro=()):
         f, corpo, base = self.scheda(tema)
         fatta = f["stato"] != "bozza"
         return {"base": base, "esito": "verificata" if fatta else "in corso", "titolo": f.get("titolo") or "",
-                "sintesi": corpo, "nota": f.get("note") or "", "sintesi_ok": fatta, "secondi": secondi, "vuote": [],
+                "sintesi": corpo, "nota": f.get("note") or "", "sintesi_ok": fatta, "secondi": secondi, "registro": list(registro), "vuote": [],
                 "citazioni": [{"k": f"c{i}", "id": c.get("id"), "fonte": c["fonte"], "pagina": c["pagina"],
                                "sotto_questione": c.get("sotto_questione") or "", "testo": c["testo"],
                                "stato": "regge" if fatta else "da vedere", "aggiunta": False}
                               for i, c in enumerate(f.get("citazioni") or [])]}
 
     def stato(self, tema):
-        """I progressi salvati; se il file è cambiato fuori dalla pagina vale il file, e restano i secondi."""
+        """I progressi salvati; se il file è cambiato fuori dalla pagina vale il file, e restano secondi e registro."""
         s = self.stati.get(tema)
         base = self.scheda(tema)[2]
         if s and s["base"] == base:
             return {"vuote": []} | s  # i progressi salvati prima di questo controllo non hanno l'elenco
-        nuovo = self.stato_da_file(tema, s["secondi"] if s else 0)
+        nuovo = self.stato_da_file(tema, s["secondi"], s.get("registro") or ()) if s else self.stato_da_file(tema)
         if s:
             nuovo["cambiata_fuori"] = True
         return nuovo
