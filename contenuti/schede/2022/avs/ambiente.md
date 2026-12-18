@@ -40,7 +40,7 @@ citazioni:
 - fonte: 2022-avs-programma
   pagina: 14
   sotto_questione: Gas, bollette e autosufficienza energetica
-  testo: quegli extraprofitti siano tassati al 100%
+  testo: Tassazione degli extraprofitti dei colossi energetici
 - fonte: 2022-avs-programma
   pagina: 2
   sotto_questione: Clima e Green Deal
@@ -65,12 +65,13 @@ citazioni:
   pagina: 19
   sotto_questione: Suolo, acqua e dissesto idrogeologico
   testo: conservazione ed estensione di aree umide sono fondamentali per rendere la città resiliente e resistente a possibili alluvioni lampo
-stato: bozza
-aggiornata_il: 2026-11-27
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Passaggi senza il punteggio del tema, da controllare: 2022-avs-programma-0396.'
 ---
 
-Il partito propone di accelerare la produzione di energia rinnovabile fino a 15 GW all'anno e di raggiungere l'80% di energia elettrica da fonti pulite entro il 2030, riorganizzando la rete per gestire il 100% di energia rinnovabile e promuovendo le comunità energetiche. Si oppone al nucleare in base al mandato dei referendum. Propone l'abbandono definitivo del gas metano entro il 2035, un tetto temporaneo al prezzo del gas, l'abolizione dei sussidi fossili entro il 2025 e la tassazione al 100% degli extraprofitti delle società energetiche. Fissa l'obiettivo di ridurre le emissioni del 70% entro il 2030 e raggiungere la neutralità climatica entro il 2045, con una legge per il clima e un Green Deal più ambizioso. Prevede di arrestare il consumo di suolo, difendere il territorio dal dissesto idrogeologico e tutelare foreste e aree umide.
+Il partito propone di accelerare la produzione di energia rinnovabile fino a 15 GW all'anno e di raggiungere l'80% di energia elettrica da fonti pulite entro il 2030, riorganizzando la rete per gestire il 100% di energia rinnovabile e promuovendo le comunità energetiche. Si oppone al nucleare in base al mandato dei referendum. Propone l'abbandono definitivo del gas metano entro il 2035, un tetto temporaneo al prezzo del gas, l'abolizione dei sussidi fossili entro il 2025 e la tassazione degli extraprofitti dei colossi energetici. Fissa l'obiettivo di ridurre le emissioni del 70% entro il 2030 e raggiungere la neutralità climatica entro il 2045, con una legge per il clima e un Green Deal più ambizioso. Prevede di arrestare il consumo di suolo, difendere il territorio dal dissesto idrogeologico e tutelare foreste e aree umide.

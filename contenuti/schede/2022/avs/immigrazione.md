@@ -36,7 +36,7 @@ citazioni:
 - fonte: 2022-avs-programma
   pagina: 22
   sotto_questione: Asilo, sbarchi e ONG
-  testo: superamento del sistema di Dublino
+  testo: Promuovere la costruzione di un piano Europeo per le migrazioni che preveda il superamento del sistema di Dublino e parametri uniformi nel sistema di accoglienza basato sul ricollocamento pro quota.
 - fonte: 2022-avs-programma
   pagina: 22
   sotto_questione: Asilo, sbarchi e ONG
@@ -61,12 +61,14 @@ citazioni:
   pagina: 34
   sotto_questione: Forze dell'ordine e ordine pubblico
   testo: Abrogazione della aggravante di clandestinità, introdotta dalla legge 125/08 (conversione del D.L. 92/08) all'art. 61 comma 11-bis c.p.
-stato: bozza
-aggiornata_il: 2026-11-27
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazione di pagina 22 rimessa a mano dal testo estratto (#46): il modello aveva scritto «l''emploi» al posto di «l''impiego». Passaggi senza il punteggio del tema, da controllare: 2022-avs-programma-0396.'
+note: 'Citazione di pagina 22 rimessa a mano dal testo estratto (#46): il modello aveva scritto «l''emploi» al posto di «l''impiego».'
 ---
 
 Il partito propone di creare canali di migrazione legali e sicuri e di facilitare i permessi di soggiorno per lavoro e ricongiungimento familiare. Sul diritto d'asilo chiede il rispetto del principio di non respingimento, la fine degli accordi con la Libia e dei CPR, il superamento del sistema di Dublino, missioni pubbliche di salvataggio in mare e l'estensione della protezione ai rifugiati climatici. Vuole una nuova legge sulla cittadinanza con ius soli e ius scholae. Per l'integrazione propone parità di diritti, figure professionali dedicate e consulte comunali per stranieri. Infine chiede l'abrogazione dell'aggravante di clandestinità.

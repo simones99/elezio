@@ -46,10 +46,6 @@ citazioni:
   sotto_questione: Povertà e sostegno al reddito
   testo: difendere e rafforzare il reddito di cittadinanza, secondo le previsioni del rapporto elaborato dalla Commissione presieduta da Chiara Saraceno, con l'obiettivo strategico di arrivare ad un vero Reddito Universale di Base
 - fonte: 2022-avs-programma
-  pagina: 14
-  sotto_questione: Povertà e sostegno al reddito
-  testo: restituiti alle lavoratrici e ai lavoratori con una elargizione straordinaria di 1.200 euro a famiglia
-- fonte: 2022-avs-programma
   pagina: 34
   sotto_questione: Terzo settore
   testo: Creazione del Ministero del Terzo Settore
@@ -65,12 +61,14 @@ citazioni:
   pagina: 32
   sotto_questione: Terzo settore
   testo: Deve essere valorizzato il ruolo del Terzo Settore, in grado di coadiuvare efficacemente il SSN, con incentivi economici e di servizi
-stato: bozza
-aggiornata_il: 2026-11-27
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazione di pagina 10 rimessa a mano dal testo estratto (#46): il modello aveva scritto «territories» al posto di «territoriali». Passaggi senza il punteggio del tema, da controllare: 2022-avs-programma-0396. Sintesi corretta a mano (#46): conteneva «territories», parola straniera presa dalla citazione sugli asili nido, al posto di «territoriali».'
+note: 'Citazione di pagina 10 rimessa a mano dal testo estratto (#46): il modello aveva scritto «territories» al posto di «territoriali». Sintesi corretta a mano (#46): conteneva «territories», parola straniera presa dalla citazione sugli asili nido, al posto di «territoriali».'
 ---
 
-Il documento propone di rendere gli asili nido pubblici e gratuiti su tutto il territorio nazionale e di cancellare gli ostacoli di reddito e di limiti territoriali nell'accesso agli asili nido, oltre a prevedere babysitter pagati dallo stato. Sul fronte dei congedi, chiede un congedo di maternità obbligatorio retribuito al 100% per almeno 2 mesi prima e 6 dopo il parto, un congedo del padre non alternativo e di maggiore durata, e l'estensione del congedo parentale a 16 settimane in modo paritario e obbligatorio per entrambi i genitori. Per le persone non autosufficienti e con disabilità, propone di riconoscere l'indennità di caregiver, di assistere anziani e disabili a casa loro con supporti ai familiari, di superare la contenzione fisica o farmacologica e di promuovere lo sport adattato. Sul fronte della povertà, intende difendere e rafforzare il reddito di cittadinanza mirando a un vero reddito universale di base e propone un'elargizione straordinaria di 1.200 euro a famiglia. Infine, per il terzo settore propone la creazione del Ministero del Terzo Settore, l'aumento delle dotazioni finanziarie per i CSV, la ricostituzione dell'Agenzia per il Terzo settore e la valorizzazione del suo ruolo a fianco del SSN con incentivi economici.
+Il documento propone di rendere gli asili nido pubblici e gratuiti su tutto il territorio nazionale e di cancellare gli ostacoli di reddito e di limiti territoriali nell'accesso agli asili nido, oltre a prevedere babysitter pagati dallo stato. Sul fronte dei congedi, chiede un congedo di maternità obbligatorio retribuito al 100% per almeno 2 mesi prima e 6 dopo il parto, un congedo del padre non alternativo e di maggiore durata, e l'estensione del congedo parentale a 16 settimane in modo paritario e obbligatorio per entrambi i genitori. Per le persone non autosufficienti e con disabilità, propone di riconoscere l'indennità di caregiver, di assistere anziani e disabili a casa loro con supporti ai familiari, di superare la contenzione fisica o farmacologica e di promuovere lo sport adattato. Sul fronte della povertà, intende difendere e rafforzare il reddito di cittadinanza mirando a un vero reddito universale di base. Infine, per il terzo settore propone la creazione del Ministero del Terzo Settore, l'aumento delle dotazioni finanziarie per i CSV, la ricostituzione dell'Agenzia per il Terzo settore e la valorizzazione del suo ruolo a fianco del SSN con incentivi economici.

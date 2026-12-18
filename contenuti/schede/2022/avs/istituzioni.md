@@ -33,12 +33,13 @@ citazioni:
   pagina: 6
   sotto_questione: Pubblica amministrazione e digitalizzazione
   testo: Non si possono inoltre più rimandare forme minime ed uniformi sul territorio nazionale (regioni, città metropolitane e Comuni) di strutture amministrative per implementare le politiche nazionali e produrre soluzioni autonome.
-stato: bozza
-aggiornata_il: 2026-11-27
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Passaggi senza il punteggio del tema, da controllare: 2022-avs-programma-0396.'
 ---
 
 Il documento rifiuta ogni forma di presidenzialismo e si schiera a difesa della Costituzione repubblicana. Si oppone all'autonomia differenziata, chiedendo in particolare di escludere la sanità dalla sua attuazione e denunciando i rischi di frantumazione del sistema scolastico. Propone di riformare la rappresentanza parlamentare e consultiva degli italiani all'estero. Sul fronte della pubblica amministrazione, chiede di rafforzare i ministeri con nuovo personale, completare la riforma del MITE integrando industria e infrastrutture, istituire una cabina di regia a Palazzo Chigi e creare strutture amministrative uniformi sul territorio nazionale.
