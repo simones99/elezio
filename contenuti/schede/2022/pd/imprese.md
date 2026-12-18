@@ -8,7 +8,7 @@ citazioni:
 - fonte: 2022-pd-programma
   pagina: 5
   sotto_questione: PMI, burocrazia e partite IVA
-  testo: Vogliamo rafforzare il grande potenziale delle nostre imprese, dei piccoli imprenditori, delle start-up innovative, del mondo degli artigiani e dei professionisti, attraverso misure di sostegno e di semplificazione
+  testo: Vogliamo rafforzare il grande potenziale delle nostre imprese, dei piccoli imprenditori, delle start-up innovative, del mondo degli artigiani e dei professionisti, attraverso misure di sostegno e di semplificazione, favorendo la transizione 4.0 in uno scenario che coniughi innovazione, concorrenza e sostenibilità.
 - fonte: 2022-pd-programma
   pagina: 14
   sotto_questione: PMI, burocrazia e partite IVA
@@ -28,7 +28,7 @@ citazioni:
 - fonte: 2022-pd-programma
   pagina: 18
   sotto_questione: Politica industriale e Made in Italy
-  testo: Credito di imposta per investimenti, incentivi potenziati per R&S, Fondo "Cresci al Sud" per la crescita dimensionale delle imprese
+  testo: Dobbiamo anche spingere per un rafforzamento strutturale degli strumenti di politica industriale regionale
 - fonte: 2022-pd-programma
   pagina: 5
   sotto_questione: Concorrenza e banche
@@ -61,11 +61,13 @@ citazioni:
   pagina: 14
   sotto_questione: Innovazione digitale
   testo: regolamentare l'utilizzo di big data e dell'intelligenza artificiale a fini di sicurezza
-stato: bozza
-aggiornata_il: 2026-11-26
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
 ---
 
-Il documento propone di rafforzare le imprese, i piccoli imprenditori, gli artigiani e i professionisti con misure di sostegno e semplificazione, e sostiene le partite IVA con un'opzione di autoliquidazione mensile delle imposte e la proroga del contratto di espansione per le imprese in crisi. Sul fronte della politica industriale, intende investire in ricerca e innovazione per aumentare la produttività del Sistema Italia, contrastare le delocalizzazioni speculative con norme più stringenti e rafforzare gli strumenti di politica industriale regionale come il credito d'imposta per investimenti e il Fondo Cresci al Sud. In materia di concorrenza e banche, chiede di contrastare monopoli e abusi di posizione dominante e di difendere le norme che incentivano il credito alle PMI, oltre a ripensare il trattamento dei crediti deteriorati per facilitare la rinegoziazione dei prestiti. Per agricoltura e pesca, propone di renderle motori della transizione ecologica con piani contro la siccità e la difesa del suolo agricolo. Infine, sull'innovazione digitale, vuole rimuovere gli ostacoli alla banda ultra-larga per le imprese, estendere il Piano Transizione 4.0 agli investimenti green e regolamentare big data e intelligenza artificiale.
+Il documento propone di rafforzare le imprese, i piccoli imprenditori, gli artigiani e i professionisti con misure di sostegno e semplificazione, e sostiene le partite IVA con un'opzione di autoliquidazione mensile delle imposte e la proroga del contratto di espansione per le imprese in crisi. Sul fronte della politica industriale, intende investire in ricerca e innovazione per aumentare la produttività del Sistema Italia, contrastare le delocalizzazioni speculative con norme più stringenti e rafforzare gli strumenti di politica industriale regionale. In materia di concorrenza e banche, chiede di contrastare monopoli e abusi di posizione dominante e di difendere le norme che incentivano il credito alle PMI, oltre a ripensare il trattamento dei crediti deteriorati per facilitare la rinegoziazione dei prestiti. Per agricoltura e pesca, propone di renderle motori della transizione ecologica con piani contro la siccità e la difesa del suolo agricolo. Infine, sull'innovazione digitale, vuole rimuovere gli ostacoli alla banda ultra-larga per le imprese, estendere il Piano Transizione 4.0 agli investimenti green e regolamentare big data e intelligenza artificiale.

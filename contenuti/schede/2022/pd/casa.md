@@ -37,8 +37,10 @@ citazioni:
   pagina: 18
   sotto_questione: Mezzogiorno e aree interne
   testo: I servizi di prossimità devono essere assicurati su tutto il territorio nazionale, ricorrendo a soluzioni diverse da quelle delle città metropolitane. Per questo, sosterremo l'apertura di 1.000 bar e edicole multifunzione in 1.000 piccoli comuni, che offrano funzioni base affinché tutta Italia abbia accesso ai servizi di cittadinanza più importanti
-stato: bozza
-aggiornata_il: 2026-11-27
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md

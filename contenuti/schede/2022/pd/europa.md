@@ -22,6 +22,10 @@ citazioni:
   sotto_questione: Riforma dell'UE e bilancio comune
   testo: L'Italia deve essere leader nella riforma del Patto di Stabilità verso un nuovo Patto di Sostenibilità, che coniughi attenzione ai conti pubblici e promozione degli investimenti necessari a sostenere transizione ecologica e sviluppo.
 - fonte: 2022-pd-programma
+  pagina: 8
+  sotto_questione: Riforma dell'UE e bilancio comune
+  testo: Dobbiamo investire con decisione sulla vocazione mediterranea dell'Europa, quale chiave di una nuova centralità del nostro Paese nel progetto europeo. Trasformare il Sud in un hub naturale dell'Europa e dell'Italia sul Mediterraneo è anche la principale opportunità per colmare le profonde disuguaglianze territoriali che ancora attraversano l'Italia e l'UE.
+- fonte: 2022-pd-programma
   pagina: 7
   sotto_questione: NATO e spesa militare
   testo: Dentro questo quadro, vogliamo che Unione europea, NATO e ONU rimangano le organizzazioni internazionali di riferimento per l'Italia, dove svolgere un ruolo autorevole e da protagonisti.
@@ -33,8 +37,10 @@ citazioni:
   pagina: 8
   sotto_questione: Difesa europea
   testo: Occorre che sia condivisa l'analisi delle minacce, che vi sia una agenda europea, che si gestiscano insieme strumenti e risorse.
-stato: bozza
-aggiornata_il: 2026-11-27
+stato: verificata
+verificata_il: 2026-12-18
+revisore: simones99
+aggiornata_il: 2026-12-18
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
