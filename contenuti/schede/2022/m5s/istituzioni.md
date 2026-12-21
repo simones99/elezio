@@ -66,6 +66,9 @@ citazioni:
 - fonte: 2022-m5s-programma
   pagina: 10
   testo: PROMOZIONE DELLO STRUMENTO DEL REFERENDUM CONSULTIVO
+- fonte: 2022-m5s-programma
+  pagina: 13
+  testo: RIFORMA DEL SISTEMA RADIO-TELEVISIVO, con nuova governance che tenga fuori i partiti e assicuri il pieno recupero della sua funzione sociale con garanzia di correttezza e pluralismo dell’informazione
 stato: verificata
 verificata_il: 2026-12-21
 revisore: simones99
@@ -73,7 +76,7 @@ aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Corretta a mano in revisione (#47): aggiunta la citazione sul voto ai sedicenni e precisato nella sintesi che il limite dei due mandati va esteso a tutti i partiti. Dopo la revisione (#47): la citazione di pagina 7 sul voto ai sedicenni passa da «Altro nel tema» a «Legge elettorale», che risultava senza proposte, come il voto dei fuori sede per Azione, IV e +Europa. Sintesi adeguata a mano (#47): il voto ai sedicenni viene prima del Parlamento.'
+note: 'Corretta a mano in revisione (#47): aggiunta la citazione sul voto ai sedicenni e precisato nella sintesi che il limite dei due mandati va esteso a tutti i partiti. Dopo la revisione (#47): la citazione di pagina 7 sul voto ai sedicenni passa da «Altro nel tema» a «Legge elettorale», che risultava senza proposte, come il voto dei fuori sede per Azione, IV e +Europa. Sintesi adeguata a mano (#47): il voto ai sedicenni viene prima del Parlamento. Dopo la revisione (#47): aggiunta la citazione di pagina 13 sulla riforma del sistema radiotelevisivo, che mancava. Nessun tema la prevede: sta qui, in «Altro nel tema», per decisione del revisore, perché riguarda la governance di un servizio pubblico. Sintesi adeguata a mano (#47): non dice più «rafforzare il Presidente del Consiglio», che era un''interpretazione, e parla anche di accesso alla rete e banda ultralarga, che erano citati ma non detti.'
 ---
 
-Il partito propone di rafforzare il Presidente del Consiglio con la sfiducia costruttiva e il potere di revoca dei ministri. Chiede la riforma del Titolo V per riportare la salute allo Stato centrale, superando i sistemi regionali. Sul voto, propone di estendere il diritto di voto ai sedicenni. Per il Parlamento, prevede limiti alla decretazione d'urgenza, valutazione di impatto delle leggi e norme contro i cambi di casacca. Sul fronte della pubblica amministrazione, sostiene la digitalizzazione con PA in cloud, carta dei diritti digitali, banca dati nazionale e amministrazione partecipata. Propone inoltre il limite dei due mandati esteso a tutti i partiti, leggi su conflitto di interessi e lobby, e il referendum consultivo.
+Il partito propone la sfiducia costruttiva e il potere del Presidente del Consiglio di revocare i ministri. Chiede la riforma del Titolo V per riportare la salute allo Stato centrale, superando i sistemi regionali. Sul voto, propone di estendere il diritto di voto ai sedicenni. Per il Parlamento, prevede limiti alla decretazione d'urgenza, valutazione di impatto delle leggi e norme contro i cambi di casacca. Sul fronte della pubblica amministrazione, sostiene la digitalizzazione con PA in cloud, una carta dei diritti digitali che riconosca l'accesso alla rete come diritto costituzionale, la banda ultralarga in tutto il Paese, una banca dati nazionale e l'amministrazione partecipata. Propone inoltre il limite dei due mandati esteso a tutti i partiti, leggi su conflitto di interessi e lobby, e il referendum consultivo. Infine, vuole riformare il sistema radiotelevisivo con una governance che tenga fuori i partiti e garantisca il pluralismo dell'informazione.

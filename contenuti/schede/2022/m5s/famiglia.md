@@ -29,13 +29,17 @@ citazioni:
   pagina: 3
   sotto_questione: Povertà e sostegno al reddito
   testo: RAFFORZAMENTO DEL REDDITO DI CITTADINANZA Misure per rendere più efficiente il sistema delle politiche attive. Monitoraggio delle misure antifrode
+- fonte: 2022-m5s-programma
+  pagina: 7
+  testo: ‘SILVER COHOUSING’ E SOCIO BONUS per creare condizioni di vita migliori per gli anziani
 stato: verificata
-verificata_il: 2026-12-17
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-17
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Dopo la revisione (#47): aggiunta la citazione di pagina 7 sugli anziani, che mancava. Sta in «Altro nel tema», perché nessuna sotto-questione la comprende. Sintesi adeguata a mano (#47): finisce con questa proposta.'
 ---
 
-Il documento propone l'equiparazione dei tempi di congedo di paternità e maternità. Sul fronte della disabilità, prevede di completare l'incremento delle pensioni di invalidità per le persone con disabilità, potenziare gli strumenti per i percorsi di vita indipendente delle persone con disabilità e non autosufficienti, attuare la legge delega in tema di disabilità e definire e potenziare le tutele per i caregiver. Inoltre, propone il rafforzamento del reddito di cittadinanza con misure per rendere più efficiente il sistema delle politiche attive e il monitoraggio delle misure antifrode.
+Il documento propone l'equiparazione dei tempi di congedo di paternità e maternità. Sul fronte della disabilità, prevede di completare l'incremento delle pensioni di invalidità per le persone con disabilità, potenziare gli strumenti per i percorsi di vita indipendente delle persone con disabilità e non autosufficienti, attuare la legge delega in tema di disabilità e definire e potenziare le tutele per i caregiver. Inoltre, propone il rafforzamento del reddito di cittadinanza con misure per rendere più efficiente il sistema delle politiche attive e il monitoraggio delle misure antifrode. Infine, propone il «silver cohousing» e il «socio bonus» per migliorare le condizioni di vita degli anziani.
