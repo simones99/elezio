@@ -219,7 +219,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Finanziamento del SSN e liste d'attesa | 3 | 3 | 2 | 1 | 1 | 1 | sì |
-| Medicina territoriale | 3 | 3 | 1 | – | 3 | 2 | no |
+| Medicina territoriale | 3 | 3 | 1 | – | 4 | 2 | no |
 | Personale sanitario | 3 | 2 | 2 | 1 | 2 | 4 | sì |
 | Salute mentale | 3 | 1 | – | – | 3 | – | no |
 | Pubblico e privato convenzionato | 3 | 1 | – | – | – | – | no |
