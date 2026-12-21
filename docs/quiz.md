@@ -198,11 +198,11 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Salario minimo | 2 | 1 | – | 1 | 4 | 1 | no |
-| Precariato e contratti | 3 | 5 | 4 | 9 | 7 | 5 | sì |
+| Salario minimo | 2 | 1 | – | 1 | 5 | 1 | no |
+| Precariato e contratti | 3 | 5 | 4 | 9 | 6 | 5 | sì |
 | Sicurezza sul lavoro | 2 | 1 | 1 | 1 | – | – | no |
 | Età pensionabile e uscite anticipate | 1 | – | 1 | 3 | 3 | 1 | no |
-| Pensioni minime e pensioni dei giovani | 1 | 1 | 1 | 1 | 3 | 1 | sì |
+| Pensioni minime e pensioni dei giovani | 1 | 1 | 1 | 1 | 2 | 1 | sì |
 
 ### Imprese ed economia
 
@@ -212,7 +212,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Politica industriale e Made in Italy | 4 | 3 | 5 | 6 | 3 | 2 | sì |
 | Concorrenza e banche | 1 | 4 | 2 | 1 | 3 | 5 | sì |
 | Agricoltura e pesca | 4 | 1 | 5 | 5 | 1 | – | no |
-| Innovazione digitale | 1 | 2 | 2 | 1 | 3 | 3 | sì |
+| Innovazione digitale | 1 | 2 | 2 | 1 | 4 | 3 | sì |
 
 ### Sanità
 
@@ -230,7 +230,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Docenti e stipendi | 3 | 4 | 1 | 1 | 4 | 3 | sì |
-| Tempo pieno ed edilizia scolastica | 2 | 3 | 1 | – | 1 | 1 | no |
+| Tempo pieno ed edilizia scolastica | 2 | 3 | 1 | – | 2 | 1 | no |
 | Diritto allo studio e tasse universitarie | 2 | 2 | 3 | 2 | 4 | 1 | sì |
 | Ricerca | 4 | 2 | 1 | 2 | 1 | 1 | sì |
 | Formazione professionale e ITS | 3 | 4 | 1 | 1 | 1 | 1 | sì |
@@ -241,8 +241,8 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Assegno unico e bonus natalità | – | 1 | 3 | – | – | – | no |
 | Nidi e congedi parentali | 5 | 4 | 3 | 1 | 1 | 7 | sì |
-| Non autosufficienza e disabilità | 4 | 3 | 3 | 4 | 1 | 3 | sì |
-| Povertà e sostegno al reddito | 1 | 1 | 4 | 1 | 3 | 1 | sì |
+| Non autosufficienza e disabilità | 4 | 3 | 3 | 4 | 2 | 3 | sì |
+| Povertà e sostegno al reddito | 1 | 1 | 4 | 1 | 4 | 1 | sì |
 | Terzo settore | 4 | 2 | 1 | – | 3 | – | no |
 
 ### Immigrazione e sicurezza
@@ -273,17 +273,17 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Prima casa e mutui | – | – | 1 | 3 | – | – | no |
 | Grandi opere | 1 | 3 | 2 | 1 | 2 | – | no |
 | Trasporto pubblico e ferrovie | 7 | 7 | 2 | 2 | 2 | 6 | sì |
-| Mezzogiorno e aree interne | – | 2 | 1 | 1 | 3 | 1 | no |
+| Mezzogiorno e aree interne | – | 2 | 1 | 1 | 4 | 1 | no |
 
 ### Giustizia e diritti civili
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Processo penale e carriere dei magistrati | 1 | 5 | 3 | 1 | 4 | 3 | sì |
-| Carceri | 2 | 4 | 1 | – | 2 | 2 | no |
-| Antimafia | 3 | 2 | 1 | 4 | 6 | 2 | sì |
-| Fine vita e autodeterminazione | 1 | – | – | – | 2 | 1 | no |
-| Diritti LGBT+ | 2 | 1 | – | 1 | 2 | 2 | no |
+| Processo penale e carriere dei magistrati | 1 | 5 | 3 | 1 | 5 | 3 | sì |
+| Carceri | 2 | 4 | 1 | – | 3 | 2 | no |
+| Antimafia | 3 | 2 | 1 | 4 | 5 | 2 | sì |
+| Fine vita e autodeterminazione | 1 | – | – | – | 1 | 1 | no |
+| Diritti LGBT+ | 2 | 1 | – | 1 | 1 | 2 | no |
 | Parità e violenza di genere | 2 | 3 | 1 | 2 | 1 | 1 | sì |
 
 ### Europa, esteri e difesa

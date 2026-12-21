@@ -33,14 +33,17 @@ citazioni:
   pagina: 8
   sotto_questione: Difesa europea
   testo: Occorre che sia condivisa l'analisi delle minacce, che vi sia una agenda europea, che si gestiscano insieme strumenti e risorse.
+- fonte: 2022-pd-programma
+  pagina: 8
+  testo: incrementare le spese per la cooperazione allo sviluppo allo 0,7% del PIL
 stato: verificata
-verificata_il: 2026-12-18
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazione di pagina 7 rimessa a mano dal testo estratto (#46): il modello aveva scritto «protagonist» al posto di «protagonisti». Citazioni sovrapposte (#132): tolta la citazione di pagina 8 sul Patto di Stabilità, che resta in Fisco perché temi.yaml mette lì le regole UE di bilancio, e con lei la frase della sintesi.'
+note: 'Citazione di pagina 7 rimessa a mano dal testo estratto (#46): il modello aveva scritto «protagonist» al posto di «protagonisti». Citazioni sovrapposte (#132): tolta la citazione di pagina 8 sul Patto di Stabilità, che resta in Fisco perché temi.yaml mette lì le regole UE di bilancio, e con lei la frase della sintesi. Dopo la revisione (#47): aggiunta la citazione di pagina 8 sulla cooperazione allo sviluppo, che mancava. Sta in «Altro nel tema», perché nessuna sotto-questione la comprende. Sintesi adeguata a mano (#47): finisce con questa proposta.'
 ---
 
-Il documento propone di mantenere l'Italia al fianco dei Paesi che difendono il diritto contro l'aggressione russa e di continuare l'iniziativa diplomatica franco-tedesco-italiana per la fine del conflitto e negoziati di pace. Chiede una riforma dei Trattati UE con l'abolizione del diritto di veto. Vuole che UE, NATO e ONU restino le organizzazioni internazionali di riferimento per l'Italia. Infine, propone un progetto di integrazione della politica di difesa europea con analisi condivisa delle minacce e gestione comune di strumenti e risorse.
+Il documento propone di mantenere l'Italia al fianco dei Paesi che difendono il diritto contro l'aggressione russa e di continuare l'iniziativa diplomatica franco-tedesco-italiana per la fine del conflitto e negoziati di pace. Chiede una riforma dei Trattati UE con l'abolizione del diritto di veto. Vuole che UE, NATO e ONU restino le organizzazioni internazionali di riferimento per l'Italia. Propone un progetto di integrazione della politica di difesa europea con analisi condivisa delle minacce e gestione comune di strumenti e risorse. Infine, vuole portare le spese per la cooperazione allo sviluppo allo 0,7% del PIL.

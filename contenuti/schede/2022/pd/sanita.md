@@ -8,7 +8,7 @@ citazioni:
 - fonte: 2022-pd-programma
   pagina: 21
   sotto_questione: Finanziamento del SSN e liste d'attesa
-  testo: Ci impegniamo a dimezzare al 2027 i tempi massimi delle liste di attesa per esami diagnostici e interventi
+  testo: Ci impegniamo a dimezzare al 2027 i tempi massimi delle liste di attesa per esami diagnostici e interventi, riformando l'attuale Piano Nazionale Governo Liste d'Attesa con l'introduzione di un sistema di incentivi-sanzioni e di mobilità tra strutture sanitarie
 - fonte: 2022-pd-programma
   pagina: 20
   sotto_questione: Medicina territoriale
@@ -45,13 +45,13 @@ citazioni:
   pagina: 6
   testo: Vogliamo investire nella sanità pubblica e universale, perché a nessuno siano negati diritti essenziali
 stato: verificata
-verificata_il: 2026-12-11
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-11
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Revisione (#47): tolta la citazione di pagina 20 sui 10 miliardi al Fondo Sanitario Nazionale, perché racconta una misura già fatta nella pandemia e non una proposta; tolta anche la citazione di pagina 20 «Investiremo, sulle Case della Comunità». La citazione di pagina 6 sulla sanità pubblica e universale non tocca il rapporto tra pubblico e privato convenzionato e resta senza sotto-questione. Titolo e sintesi corretti per dire solo quello che le citazioni sostengono.'
+note: 'Revisione (#47): tolta la citazione di pagina 20 sui 10 miliardi al Fondo Sanitario Nazionale, perché racconta una misura già fatta nella pandemia e non una proposta; tolta anche la citazione di pagina 20 «Investiremo, sulle Case della Comunità». La citazione di pagina 6 sulla sanità pubblica e universale non tocca il rapporto tra pubblico e privato convenzionato e resta senza sotto-questione. Titolo e sintesi corretti per dire solo quello che le citazioni sostengono. Dopo la revisione (#47): la citazione di pagina 21 sulle liste d''attesa ora dice anche come dimezzarle. Nel testo estratto «incentivi sanzioni» era un errore OCR: il PDF scrive «incentivi-sanzioni» ed è stato corretto con una correzione OCR (#91). Sintesi adeguata a mano (#47): parla anche di incentivi, sanzioni e mobilità tra strutture.'
 ---
 
-Il documento si impegna a rafforzare il Servizio Sanitario Nazionale e a potenziare la medicina del territorio, e a dimezzare al 2027 i tempi massimi delle liste d'attesa per esami diagnostici e interventi. Vuole valorizzare telemedicina, teleassistenza e teleconsulto e sviluppare la farmacia dei servizi come struttura di prossimità, in raccordo con le Case di Comunità. Prevede un nuovo piano di assunzione di Medici di Medicina Generale e contratti di lavoro formativo con le opportune tutele. Lancia un piano straordinario per la salute mentale con Centri di Salute Mentale di piccola scala e l'istituzione di uno psicologo per le cure primarie. Vuole inoltre investire nella sanità pubblica e universale.
+Il documento si impegna a rafforzare il Servizio Sanitario Nazionale e a potenziare la medicina del territorio, e a dimezzare al 2027 i tempi massimi delle liste d'attesa per esami diagnostici e interventi, con un sistema di incentivi e sanzioni e la mobilità tra strutture sanitarie. Vuole valorizzare telemedicina, teleassistenza e teleconsulto e sviluppare la farmacia dei servizi come struttura di prossimità, in raccordo con le Case di Comunità. Prevede un nuovo piano di assunzione di Medici di Medicina Generale e contratti di lavoro formativo con le opportune tutele. Lancia un piano straordinario per la salute mentale con Centri di Salute Mentale di piccola scala e l'istituzione di uno psicologo per le cure primarie. Vuole inoltre investire nella sanità pubblica e universale.
