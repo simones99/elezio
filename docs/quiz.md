@@ -1,6 +1,6 @@
 # Quiz: affermazioni, risposte dei partiti, configurazione di Open Election Compass
 
-Ultimo aggiornamento: 14 dicembre 2026 (righe del quiz che tacciono, regole e testi, #109). Prima: 11 dicembre 2026, affinità sul massimo della riga (#108); 7 dicembre 2026, quiz costruito su affermazioni di prova (#50). Decisioni di fondo in [ADR 0007](adr/0007-modello-del-quiz.md) e [ADR 0008](adr/0008-righe-del-quiz-che-tacciono.md), che lo supera in parte; termini in [GLOSSARY.md](../GLOSSARY.md); deciso nel ticket [Modello del quiz di orientamento](https://github.com/simones99/elezio/issues/8), con il passaggio al quiz 2027 deciso nel ticket [Playbook Fase 2](https://github.com/simones99/elezio/issues/12). Questo file è la vista operativa e cambia più spesso dell'ADR.
+Ultimo aggiornamento: 21 dicembre 2026 (matrice di fattibilità sulle schede verificate e proposte contese, #51). Prima: 14 dicembre 2026, righe del quiz che tacciono, regole e testi (#109); 11 dicembre 2026, affinità sul massimo della riga (#108); 7 dicembre 2026, quiz costruito su affermazioni di prova (#50). Decisioni di fondo in [ADR 0007](adr/0007-modello-del-quiz.md) e [ADR 0008](adr/0008-righe-del-quiz-che-tacciono.md), che lo supera in parte; termini in [GLOSSARY.md](../GLOSSARY.md); deciso nel ticket [Modello del quiz di orientamento](https://github.com/simones99/elezio/issues/8), con il passaggio al quiz 2027 deciso nel ticket [Playbook Fase 2](https://github.com/simones99/elezio/issues/12). Questo file è la vista operativa e cambia più spesso dell'ADR.
 
 ## Layout dei file
 
@@ -178,29 +178,29 @@ Fonti nel sorgente della v2.0.0-alpha.5: `src/store/modules/parties/calculatePoi
 
 ## Matrice di fattibilità 2022
 
-Calcolata il 3 dicembre 2026 per il ticket [#65](https://github.com/simones99/elezio/issues/65), prima di costruire il quiz (#50) e di scrivere le 24 affermazioni (#51). Dice dove tutte le sei righe del quiz 2022 hanno qualcosa di citabile sulla stessa sotto-questione.
+Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99/elezio/issues/51), sulle 108 schede verificate. Dice dove le sei righe del quiz 2022 hanno qualcosa di citabile sulla stessa sotto-questione, e su quali proposte si dividono. Sostituisce la matrice del 3 dicembre ([#65](https://github.com/simones99/elezio/issues/65)), calcolata sulle bozze: con la sua lettura dei disaccordi per sotto-questione resta in un [commento di #51](https://github.com/simones99/elezio/issues/51#issuecomment-7386643815).
 
 **Metodo.** `pipeline matrice --elezione 2022` legge le schede di `contenuti/schede/2022/` e conta, per ogni sotto-questione di `contenuti/temi.yaml` e per ogni riga del quiz, le citazioni che portano quel campo `sotto_questione` (deciso in #42). Le righe sono i partiti del quiz raggruppati per fonte: senza affermazioni non si possono ancora derivare dalle risposte. Per una riga con più partiti conta la scheda con più citazioni, non la somma. Una citazione senza sotto-questione ("Altro nel tema") non entra nella matrice.
 
-**Limiti.** Le 108 schede sono tutte bozze, quindi la matrice è un segnale e non una verifica. La sotto-questione l'ha assegnata il modello e nessun revisore l'ha ancora confermata: in revisione sono già usciti casi di sotto-questione scelta perché «la più vicina» ([pipeline.md](pipeline.md#cosa-sbagliano-le-bozze)). Una cella piena dice che la riga parla di quella sotto-questione, non che risponde a una stessa affermazione: per questo sotto la matrice ci sono le note sui disaccordi.
+**Limiti.** Una cella piena dice che la riga parla di quella sotto-questione, non che risponde a una stessa affermazione: per questo sotto la matrice ci sono le proposte contese. La matrice vale per le schede di quel giorno: se cambiano, si rilancia il comando.
 
 ### Fisco e conti pubblici
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| IRPEF e flat tax | 2 | 4 | 3 | – | 3 | – | no |
-| Cuneo fiscale | – | 2 | 3 | 1 | – | – | no |
+| IRPEF e flat tax | 2 | 4 | 2 | – | 3 | – | no |
+| Cuneo fiscale | – | 2 | 2 | 1 | 1 | – | no |
 | Evasione e riscossione | 6 | 3 | 4 | 2 | 1 | 4 | sì |
 | Patrimoniale e successioni | 3 | 2 | 1 | – | – | – | no |
-| Debito e regole UE di bilancio | 2 | 4 | 1 | 3 | 1 | 4 | sì |
+| Debito e regole UE di bilancio | 2 | 2 | 1 | 1 | 1 | 4 | sì |
 
 ### Lavoro e pensioni
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Salario minimo | 3 | 4 | – | 1 | 4 | 1 | no |
-| Precariato e contratti | 3 | 4 | 6 | 7 | 7 | 5 | sì |
-| Sicurezza sul lavoro | 2 | – | 2 | 1 | – | 1 | no |
+| Salario minimo | 2 | 1 | – | 1 | 4 | 1 | no |
+| Precariato e contratti | 3 | 4 | 4 | 9 | 7 | 5 | sì |
+| Sicurezza sul lavoro | 2 | – | 1 | 1 | – | – | no |
 | Età pensionabile e uscite anticipate | 1 | – | 1 | 3 | 3 | 1 | no |
 | Pensioni minime e pensioni dei giovani | 1 | 1 | 1 | 1 | 3 | 1 | sì |
 
@@ -209,71 +209,71 @@ Calcolata il 3 dicembre 2026 per il ticket [#65](https://github.com/simones99/el
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | PMI, burocrazia e partite IVA | 1 | 1 | 5 | 3 | 3 | 3 | sì |
-| Politica industriale e Made in Italy | 3 | 2 | 5 | 7 | 3 | 2 | sì |
-| Concorrenza e banche | 3 | 1 | 2 | 1 | 3 | 5 | sì |
-| Agricoltura e pesca | 4 | 1 | 5 | 5 | 2 | – | no |
-| Innovazione digitale | 2 | 2 | 2 | 1 | 3 | 3 | sì |
+| Politica industriale e Made in Italy | 3 | 2 | 5 | 6 | 2 | 2 | sì |
+| Concorrenza e banche | 1 | 1 | 2 | 1 | 3 | 5 | sì |
+| Agricoltura e pesca | 4 | 1 | 5 | 5 | 1 | – | no |
+| Innovazione digitale | 1 | 2 | 2 | 1 | 3 | 3 | sì |
 
 ### Sanità
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Finanziamento del SSN e liste d'attesa | 3 | 3 | 2 | 2 | 2 | 1 | sì |
-| Medicina territoriale | 3 | 3 | 1 | – | 4 | 4 | no |
+| Finanziamento del SSN e liste d'attesa | 3 | 3 | 2 | 1 | 1 | 1 | sì |
+| Medicina territoriale | 3 | 3 | 1 | – | 3 | 2 | no |
 | Personale sanitario | 3 | 2 | 2 | 1 | 2 | 4 | sì |
-| Salute mentale | 2 | 1 | – | 1 | 3 | – | no |
-| Pubblico e privato convenzionato | 3 | 1 | – | – | 1 | – | no |
-| Governo della sanità tra Stato e Regioni | 1 | 2 | 2 | 2 | – | 6 | no |
+| Salute mentale | 3 | 1 | – | – | 3 | – | no |
+| Pubblico e privato convenzionato | 3 | 1 | – | – | – | – | no |
+| Governo della sanità tra Stato e Regioni | 1 | 2 | 2 | 2 | – | 4 | no |
 
 ### Scuola, università e ricerca
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Docenti e stipendi | 4 | 4 | 1 | 1 | 4 | 3 | sì |
+| Docenti e stipendi | 3 | 4 | 1 | 1 | 4 | 3 | sì |
 | Tempo pieno ed edilizia scolastica | 2 | 3 | 1 | – | 1 | 1 | no |
-| Diritto allo studio e tasse universitarie | 3 | 2 | 4 | 3 | 4 | 1 | sì |
-| Ricerca | 5 | 2 | – | 3 | – | 1 | no |
-| Formazione professionale e ITS | 3 | 3 | 1 | 1 | 1 | 1 | sì |
+| Diritto allo studio e tasse universitarie | 2 | 2 | 3 | 2 | 4 | 1 | sì |
+| Ricerca | 4 | 2 | 1 | 2 | 1 | 1 | sì |
+| Formazione professionale e ITS | 3 | 4 | 1 | 1 | 1 | 1 | sì |
 
 ### Famiglia, natalità e welfare
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Assegno unico e bonus natalità | – | 1 | 3 | – | – | – | no |
-| Nidi e congedi parentali | 5 | 4 | 3 | 1 | 3 | 7 | sì |
-| Non autosufficienza e disabilità | 4 | 3 | 3 | 4 | 2 | 3 | sì |
-| Povertà e sostegno al reddito | 2 | 2 | 4 | 1 | 5 | 1 | sì |
+| Nidi e congedi parentali | 5 | 4 | 3 | 1 | 1 | 7 | sì |
+| Non autosufficienza e disabilità | 4 | 3 | 3 | 4 | 1 | 3 | sì |
+| Povertà e sostegno al reddito | 1 | 1 | 4 | 1 | 3 | 1 | sì |
 | Terzo settore | 4 | 2 | 1 | – | 3 | – | no |
 
 ### Immigrazione e sicurezza
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Ingressi regolari e decreto flussi | 3 | 6 | 1 | 1 | 2 | 3 | sì |
-| Asilo, sbarchi e ONG | 6 | 4 | 4 | 1 | 3 | 1 | sì |
+| Ingressi regolari e decreto flussi | 3 | 6 | 1 | 1 | 2 | 2 | sì |
+| Asilo, sbarchi e ONG | 6 | 4 | 4 | 1 | 3 | – | no |
 | Cittadinanza | 1 | 2 | – | 1 | 2 | 1 | no |
 | Integrazione | 3 | 2 | 1 | 1 | 1 | – | no |
-| Forze dell'ordine e ordine pubblico | 1 | – | 1 | 1 | – | – | no |
+| Forze dell'ordine e ordine pubblico | 1 | 1 | 1 | 1 | – | – | no |
 
 ### Ambiente ed energia
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Rinnovabili | 4 | 4 | 2 | 2 | 1 | 1 | sì |
+| Rinnovabili | 4 | 3 | 2 | 1 | 2 | 1 | sì |
 | Nucleare | 1 | 1 | 1 | – | 1 | 2 | no |
-| Gas, bollette e autosufficienza energetica | 4 | 4 | 5 | 4 | 5 | 2 | sì |
-| Clima e Green Deal | 3 | 2 | 2 | 1 | 3 | 2 | sì |
-| Suolo, acqua e dissesto idrogeologico | 3 | 6 | 4 | 3 | 3 | – | no |
+| Gas, bollette e autosufficienza energetica | 5 | 5 | 5 | 2 | 4 | 2 | sì |
+| Clima e Green Deal | 3 | 2 | 2 | 1 | 1 | 2 | sì |
+| Suolo, acqua e dissesto idrogeologico | 3 | 6 | 3 | 3 | 2 | – | no |
 
 ### Casa, infrastrutture e trasporti
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Affitti ed edilizia pubblica | 7 | 4 | 2 | 2 | 1 | 1 | sì |
+| Affitti ed edilizia pubblica | 7 | 4 | 2 | 2 | 1 | – | no |
 | Prima casa e mutui | – | – | 1 | 3 | – | – | no |
 | Grandi opere | 1 | 3 | 2 | – | 2 | – | no |
-| Trasporto pubblico e ferrovie | 6 | 7 | 2 | 2 | 2 | 6 | sì |
-| Mezzogiorno e aree interne | – | 1 | 1 | 1 | 3 | 2 | no |
+| Trasporto pubblico e ferrovie | 7 | 7 | 2 | 2 | 2 | 6 | sì |
+| Mezzogiorno e aree interne | – | 1 | 1 | 1 | 3 | 1 | no |
 
 ### Giustizia e diritti civili
 
@@ -292,7 +292,7 @@ Calcolata il 3 dicembre 2026 per il ticket [#65](https://github.com/simones99/el
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Russia e guerra in Ucraina | 1 | 2 | 1 | – | 2 | 2 | no |
 | Israele, Palestina e Medio Oriente | 2 | – | – | – | – | – | no |
-| Riforma dell'UE e bilancio comune | 4 | 3 | 1 | 2 | 2 | 3 | sì |
+| Riforma dell'UE e bilancio comune | 3 | 2 | 1 | 2 | 2 | 3 | sì |
 | NATO e spesa militare | 1 | 1 | 1 | 1 | 1 | 1 | sì |
 | Difesa europea | 4 | 4 | – | 1 | 2 | 1 | no |
 
@@ -304,7 +304,7 @@ Calcolata il 3 dicembre 2026 per il ticket [#65](https://github.com/simones99/el
 | Autonomia differenziata | 2 | 4 | 1 | 1 | 2 | 1 | sì |
 | Legge elettorale | – | 2 | – | – | 2 | 3 | no |
 | Parlamento e bicameralismo | 1 | 1 | – | 4 | 1 | – | no |
-| Pubblica amministrazione e digitalizzazione | 2 | 4 | 4 | 4 | 3 | 5 | sì |
+| Pubblica amministrazione e digitalizzazione | 2 | 4 | 4 | 4 | 2 | 5 | sì |
 
 ### Conteggi 2022
 
@@ -314,67 +314,124 @@ Calcolata il 3 dicembre 2026 per il ticket [#65](https://github.com/simones99/el
 | Lavoro e pensioni | 5 | 2 |
 | Imprese ed economia | 5 | 4 |
 | Sanità | 6 | 2 |
-| Scuola, università e ricerca | 5 | 3 |
+| Scuola, università e ricerca | 5 | 4 |
 | Famiglia, natalità e welfare | 5 | 3 |
-| Immigrazione e sicurezza | 5 | 2 |
+| Immigrazione e sicurezza | 5 | 1 |
 | Ambiente ed energia | 5 | 3 |
-| Casa, infrastrutture e trasporti | 5 | 2 |
+| Casa, infrastrutture e trasporti | 5 | 1 |
 | Giustizia e diritti civili | 6 | 3 |
 | Europa, esteri e difesa | 5 | 2 |
 | Istituzioni e riforme | 5 | 2 |
 
-Temi con almeno 2 sotto-questioni coperte da tutte le righe: 12 su 12.
-Temi con 1: 0.
+Temi con almeno 2 sotto-questioni coperte da tutte le righe: 10 su 12.
+Temi con 1: 2.
 Temi con 0: 0.
-Affermazioni possibili, al massimo 2 per tema: 24 su 24.
+Affermazioni possibili, al massimo 2 per tema: 22 su 24.
 
-Le sotto-questioni coperte da tutte le righe sono 30 su 62. Ogni tema ne ha almeno 2, quindi il conteggio da solo non ferma il quiz: 24 è però un tetto, perché una cella piena non è ancora una risposta.
+Le sotto-questioni coperte da tutte le righe sono 29 su 62. 22 è un tetto, perché una cella piena non è ancora una risposta. E dal 7 dicembre una riga può tacere ([ADR 0008](adr/0008-righe-del-quiz-che-tacciono.md)): bastano 3 righe, quindi conta la lettura delle proposte, non il numero di celle piene.
 
-### Dove un disaccordo è citabile
+| Conteggio | Bozze, 3 dicembre | Verificate, 21 dicembre |
+| --- | --- | --- |
+| Sotto-questioni coperte da tutte le righe | 30 su 62 | 29 su 62 |
+| Temi con almeno 2 | 12 su 12 | 10 su 12 (Immigrazione e Casa ne hanno 1) |
+| Tetto teorico di affermazioni | 24 | 22 |
 
-ADR 0007 vuole che ogni riga risponda `accordo` o `disaccordo` con una citazione, e i criteri di formulazione scartano le affermazioni su cui tutti rispondono uguale. Per le 30 sotto-questioni coperte, la tabella dice su quale proposta le citazioni delle bozze si dividono e quali righe non ne parlano. È una lettura proposta dall'agente sulle sole citazioni di quella sotto-questione, non controllata sui documenti fonte: una riga che qui «tace» può avere la frase nel programma e non nella bozza. Le righe sono AVS, Azione-IV, centrodestra (FdI, FI, Lega), M5S, PD, +Europa.
+Entra Ricerca. Escono «Asilo, sbarchi e ONG» e «Affitti ed edilizia pubblica», dove +Europa ora non ha citazioni.
 
-| Tema | Sotto-questione | Proposta su cui le citazioni si dividono | Righe che tacciono |
-| --- | --- | --- | --- |
-| Fisco | Evasione e riscossione | Limite al contante: il centrodestra lo alza, AVS, M5S e PD puntano sui pagamenti tracciabili. Condoni: il centrodestra propone pace fiscale e saldo e stralcio, AVS e +Europa li escludono. | Sul contante Azione-IV e +Europa; sui condoni Azione-IV, M5S e PD. |
-| Fisco | Debito e regole UE di bilancio | Nessuna: tutte chiedono di rivedere il Patto di stabilità o il debito comune. | Nessun disaccordo citabile. |
-| Lavoro | Precariato e contratti | Decreto Dignità e causali: AVS, M5S e PD in accordo, Azione-IV in disaccordo. Voucher: Azione-IV, centrodestra e +Europa in accordo. | Sulle causali centrodestra e +Europa; sui voucher AVS, M5S e PD, senza un disaccordo scritto. |
-| Lavoro | Pensioni minime e pensioni dei giovani | Nessuna: strumenti diversi (pensioni minime, pensione di garanzia, previdenza complementare). | Nessun disaccordo citabile. |
-| Imprese | PMI, burocrazia e partite IVA | Nessuna: tutte per la semplificazione. | Nessun disaccordo citabile. |
-| Imprese | Politica industriale e Made in Italy | Stato nel capitale delle imprese: AVS e M5S in accordo, +Europa in disaccordo con una citazione di Concorrenza e banche. | Azione-IV, centrodestra, PD. |
-| Imprese | Concorrenza e banche | Privatizzazioni e gare: +Europa in accordo (ITA, partecipazioni pubbliche), AVS in disaccordo (MPS). | Azione-IV, centrodestra, M5S, PD. |
-| Imprese | Innovazione digitale | Nessuna. | Nessun disaccordo citabile. |
-| Sanità | Finanziamento del SSN e liste d'attesa | Nessuna: tutte per più risorse. Il MES sanitario è solo di Azione-IV. | Nessun disaccordo citabile. |
-| Sanità | Personale sanitario | Nessuna: tutte per assunzioni o stipendi. Il numero chiuso a Medicina lo abolisce solo AVS. | Nessun disaccordo citabile. |
-| Scuola | Docenti e stipendi | Nessuna. Gli stipendi legati al merito sono solo di +Europa. | Nessun disaccordo citabile. |
-| Scuola | Diritto allo studio e tasse universitarie | Università gratuita per tutti: AVS in accordo e contro l'aiuto ai soli meritevoli, che è la proposta del centrodestra. | Azione-IV, M5S, PD, +Europa. |
-| Scuola | Formazione professionale e ITS | Alternanza scuola-lavoro: AVS la cancella. | Tutte le altre cinque. |
-| Famiglia | Nidi e congedi parentali | Nessuna: nidi gratuiti e congedi più lunghi per i padri sono condivisi. | Nessun disaccordo citabile. |
-| Famiglia | Non autosufficienza e disabilità | Nessuna. | Nessun disaccordo citabile. |
-| Famiglia | Povertà e sostegno al reddito | Reddito di cittadinanza: AVS, M5S e PD lo tengono o lo rafforzano, il centrodestra lo sostituisce. | Nessuna, ma Azione-IV e +Europa hanno una posizione condizionata (stretta sulle offerte rifiutate, riforma «nella direzione indicata dal Governo Draghi»). |
-| Immigrazione | Ingressi regolari e decreto flussi | Nessuna: abolire la Bossi-Fini (AVS, PD) e sponsor (Azione-IV, +Europa) non hanno un disaccordo scritto. | Nessun disaccordo citabile. |
-| Immigrazione | Asilo, sbarchi e ONG | Blocco degli sbarchi: centrodestra in accordo, AVS e PD in disaccordo. Richieste d'asilo valutate fuori dall'UE: centrodestra in accordo, Azione-IV in disaccordo. | M5S e +Europa su entrambe. |
-| Ambiente | Rinnovabili | Nessuna. | Nessun disaccordo citabile. |
-| Ambiente | Gas, bollette e autosufficienza energetica | Nuovi pozzi di gas nazionale: Azione-IV e centrodestra in accordo, AVS e M5S in disaccordo. | PD e +Europa, che parlano solo di rigassificatori. |
-| Ambiente | Clima e Green Deal | Nessuna: tutte confermano gli obiettivi di riduzione delle emissioni. | Nessun disaccordo citabile. |
-| Casa | Affitti ed edilizia pubblica | Nessuna sull'edilizia pubblica. Sgombero delle case occupate: centrodestra in accordo, AVS vuole abolire l'articolo 5 del decreto Lupi. | Azione-IV, M5S, PD, +Europa. |
-| Casa | Trasporto pubblico e ferrovie | Torino-Lione: Azione-IV in accordo, AVS in disaccordo. | Centrodestra, M5S, PD, +Europa. |
-| Giustizia | Processo penale e carriere dei magistrati | Separazione delle carriere: Azione-IV, centrodestra e +Europa in accordo. | AVS, M5S e PD, senza un disaccordo scritto. |
-| Giustizia | Antimafia | Cannabis per uso personale: AVS, M5S, PD e +Europa in accordo. | Azione-IV e centrodestra, senza un disaccordo scritto. |
-| Giustizia | Parità e violenza di genere | Nessuna. | Nessun disaccordo citabile. |
-| Europa | Riforma dell'UE e bilancio comune | Nessuna: superare il veto (AVS, Azione-IV, PD, +Europa) e debito comune non hanno un disaccordo scritto. | Centrodestra e M5S sul veto. |
-| Europa | NATO e spesa militare | Spesa militare al 2% del PIL: Azione-IV e centrodestra in accordo, AVS in disaccordo. | M5S e PD; +Europa parla di capacità di difesa senza la cifra. |
-| Istituzioni | Autonomia differenziata | Attuare l'autonomia differenziata: centrodestra in accordo, AVS in disaccordo, M5S e Azione-IV riportano competenze allo Stato. | Nessuna, ma PD e +Europa hanno una posizione condizionata (legge quadro e livelli essenziali prima). |
-| Istituzioni | Pubblica amministrazione e digitalizzazione | Nessuna. | Nessun disaccordo citabile. |
+### Proposte contese
+
+Le proposte e le posizioni «a favore» e «contro» sono una **lettura dell'agente**, che il maintainer deve ancora confermare. Le citazioni sono copiate dalle schede verificate. Affermazioni e risposte le scrive il maintainer (#51).
+
+Le righe sono AVS, Azione-IV, centrodestra (FdI, FI, Lega), M5S, PD, +Europa. Le righe non nominate non hanno trovato posto a favore o contro: il loro `assente` si scrive solo dopo la ricerca nel documento fonte.
+
+#### Con almeno tre righe nette
+
+**1. Flat tax** (Fisco)
+- A favore, centrodestra, p. 6: «Estensione della flat tax per le partite IVA fino a 100.000 euro di fatturato, flat tax su incremento di reddito rispetto alle annualità precedenti, con la prospettiva di ulteriore ampliamento per famiglie e imprese»
+- Contro, PD, p. 14: «Le flat tax proposte dalle destre sono propaganda elettorale sulla pelle di chi ha meno»
+- Contro, AVS, p. 13: «tutte le fonti di reddito debbano essere cumulate e tassate alla stessa maniera, con un'imposta unica e progressiva»
+
+**2. Condoni fiscali** (Fisco)
+- A favore, centrodestra, p. 6: «Pace fiscale e "saldo e stralcio": accordo tra cittadini ed Erario per la risoluzione del pregresso»
+- Contro, AVS, p. 14: «negare qualsiasi spazio a condoni»
+- Contro, +Europa, p. 10: «di non introdurre condoni fiscali di alcun genere.»
+
+**3. Limiti ai contratti a termine** (Lavoro)
+- A favore, AVS, p. 12: «il contratto a termine, ma solo per causali che ne giustifichino l’impiego.»
+- A favore, M5S, p. 2: «Rafforzamento delle misure del decreto dignità»
+- A favore, PD, p. 16: «riproponendo la necessità di introdurre la causale fin dall'inizio del rapporto di lavoro»
+- Contro, Azione-IV, p. 12: «Il Decreto Dignità ha perseguito un obiettivo giusto (combattere il precariato) in maniera totalmente sbagliata, perseguendo il lavoro flessibile regolare»
+
+**4. Nuovi pozzi di gas** (Ambiente)
+- A favore, centrodestra, p. 13: «Pieno utilizzo delle risorse nazionali, anche attraverso la riattivazione e nuova realizzazione di pozzi di gas naturale»
+- A favore, Azione-IV, p. 36: «programmare impianti eolici offshore e impianti di estrazione gas;»
+- Contro, AVS, p. 3: «Stop a nuove trivelle permanente e piano graduale di uscita dalla produzione fossile nazionale entro il 2045»
+- Contro, M5S, p. 6: «STOP A NUOVE TRIVELLAZIONI E A NUOVI INCENERITORI»
+- Nota: a p. 7 Azione-IV parla di riattivare e potenziare gli impianti già esistenti. La citazione sui nuovi è quella di p. 36.
+
+**5. Alternanza scuola-lavoro** (Scuola)
+- A favore, +Europa, p. 2: «rafforzando e qualificando maggiormente i programmi di Alternanza Scuola/Lavoro»
+- A favore, Azione-IV, p. 5: «promuovere la formazione professionale sul campo attraverso l’alternanza scuola-lavoro e l’apprendistato duale»
+- Contro, AVS, p. 25: «Cancellare l’attuale legislazione relativa ai PCTO (alternanza scuola-lavoro),»
+- Nota: per Azione-IV la frase sta tra le misure per le piccole imprese artigiane. Senza questa riga le risposte sono solo 2.
+
+#### Da formulare o da confermare
+
+**6. Reddito di cittadinanza** (Famiglia)
+- Per mantenerlo, AVS, p. 33: «difendere e rafforzare il reddito di cittadinanza»
+- Per mantenerlo, M5S, p. 3: «RAFFORZAMENTO DEL REDDITO DI CITTADINANZA»
+- Per mantenerlo, PD, p. 17: «del Reddito di Cittadinanza (che andrà opportunamente ricalibrato secondo le indicazioni elaborate dalla Commissione Saraceno»
+- Per sostituirlo, centrodestra, p. 11: «Sostituzione dell'attuale reddito di cittadinanza con misure più efficaci di inclusione sociale»
+- Da sciogliere, Azione-IV, p. 13: «Proponiamo che il sussidio venga tolto dopo il primo rifiuto di un’offerta di lavoro congrua»
+- Da sciogliere, +Europa, p. 3: «di riformare il reddito di cittadinanza nella direzione indicata dal Governo Draghi»
+- Problema: Azione-IV e +Europa hanno una posizione condizionata, che [ADR 0008](adr/0008-righe-del-quiz-che-tacciono.md) non ammette. La formulazione deve renderle nette, altrimenti la proposta si scarta.
+
+**7. Nucleare** (Ambiente)
+- A favore, Azione-IV, p. 7: «includere il nucleare nel mix energetico per arrivare ad “emissioni zero” nel 2050»
+- Contro, AVS, p. 3: «No al nucleare, come da mandato dei due referendum.»
+- Contro, PD, p. 11: «smetterla di inseguire la discussione sulla costruzione di centrali nucleari»
+- Da sciogliere, centrodestra, p. 13: «valutando anche il ricorso al nucleare pulito e sicuro»
+- Da sciogliere, +Europa, p. 5: «valutare la possibilità di inserire il nucleare nel mix di fonti energetiche nazionali con tecnologie intrinsecamente sicure.»
+- Problema: centrodestra e +Europa si fermano al «valutare». Se la formulazione resta su quel verbo, le righe che rispondono sono 5.
+
+**8. Blocco degli sbarchi** (Immigrazione)
+- A favore, centrodestra, p. 8: «controllo delle frontiere e blocco degli sbarchi»
+- Contro, PD, p. 22: «Siamo stati, siamo e saremo sempre contro politiche di respingimenti, apparenti "chiusure dei nostri porti" o, addirittura, non meglio precisati "blocchi navali"»
+- Contro da confermare, AVS, p. 22: «a partire dal principio di non respingimento» e «vada ripristinata una missione pubblica (italiana ed europea) di salvataggio in mare»
+- Problema: AVS non nomina il blocco, quindi il suo no è dedotto. Senza AVS le righe sono 2. Azione-IV (p. 46, «Vogliamo sempre garantire il salvataggio in mare») è ancora meno esplicita.
+
+**9. Aumento della spesa militare** (Europa)
+- A favore, Azione-IV, p. 47: «Per raggiungere tale obiettivo entro il 2025, dobbiamo aumentare la spesa militare di 2,6 mld l’ anno.»
+- Contro, AVS, p. 27: «Mentre si è scelto, irresponsabilmente, l'aumento delle spese militari fino al 2% del PIL»
+- A favore da confermare, centrodestra, p. 3: «Rispetto degli impegni assunti nell'Alleanza Atlantica, anche in merito all'adeguamento degli stanziamenti per la difesa»
+- Contro da confermare, M5S, p. 13: «NO ALLA CORSA AL RIARMO»
+- Problema: il 2% lo scrivono solo Azione-IV e AVS. Sull'aumento, senza la cifra, le righe possono essere 4.
+
+**10. Stato nel capitale delle imprese** (Imprese)
+- A favore, M5S, p. 4: «consente allo Stato di entrare nel capitale delle aziende in crisi per un ammontare massimo di 10 milioni di Euro»
+- A favore da confermare, AVS, p. 15: «un forte e diretto intervento pubblico nell’economia»
+- Contro, +Europa, p. 6: «di ridurre, significativamente, sia la spesa che le partecipazioni pubbliche»
+- Problema: è la più debole. M5S parla solo di aziende in crisi, AVS di intervento pubblico in generale.
+
+### Equilibrio per riga
+
+Se tutte e dieci reggono:
+
+- **+Europa** è la più a rischio: risponde a condoni, alternanza e Stato nel capitale, cioè il minimo di 3. Nucleare e reddito di cittadinanza dipendono dalla formulazione.
+- **Azione-IV** ha un solo disaccordo netto, sui contratti a termine. Se quella proposta cade, ne serve un altro, per esempio dalla formulazione sul reddito di cittadinanza.
+- Fisco e Ambiente sono già al massimo di 2.
+
+### Proposte di riserva
+
+**Patrimoniale** (Fisco): potrebbe solo sostituire una delle due di Fisco. AVS è a favore e il centrodestra contro. Azione-IV scrive a p. 2 del programma «Non serve inventare nuove tasse, sognare la patrimoniale», ma la frase non è nella scheda.
+
+Si fermano invece a 2 righe nette Ponte sullo Stretto, Torino-Lione e autonomia differenziata.
 
 ### Cosa ne esce
 
-- In 2 sotto-questioni su 30 tutte le sei righe parlano della stessa proposta e almeno una è in disaccordo: reddito di cittadinanza e autonomia differenziata. In entrambe due righe hanno una posizione condizionata, che ADR 0007 non ammette come risposta: l'affermazione va scritta in modo che anche quelle righe siano nette, oppure scartata.
-- In 11 sotto-questioni un disaccordo è citabile, ma da 2 a 5 righe tacciono: evasione, precariato, politica industriale, concorrenza, diritto allo studio, formazione professionale, asilo, gas, affitti, trasporti, spesa militare.
-- In 17 sotto-questioni le citazioni vanno tutte nella stessa direzione oppure propongono strumenti diversi: un'affermazione sarebbe unanime, o chiederebbe di dedurre il disaccordo da una proposta diversa.
-- Le righe che tacciono più spesso sono il centrodestra e il M5S, i due documenti brevi, ma anche PD e +Europa tacciono dove la proposta è di una parte sola.
-
-Con le bozze di oggi le affermazioni che rispettano ADR 0007 così com'è sono molte meno di 20. Il conteggio delle celle (24 su 24) e la lettura delle citazioni (2, forse qualcuna in più dopo la revisione delle schede) non dicono la stessa cosa, e conta la seconda. Prima di lavorare a #50 il maintainer sceglie tra le strade del [piano di riserva](#piano-di-riserva).
+- Sulle bozze del 3 dicembre, con la regola di ADR 0007 (rispondono tutte le righe), restavano 2 affermazioni: reddito di cittadinanza e autonomia differenziata. È il dato che ha portato ad [ADR 0008](adr/0008-righe-del-quiz-che-tacciono.md).
+- Le proposte contese che possono reggere sono dieci, cioè esattamente la soglia di pubblicazione, senza margine. In 5 almeno tre righe hanno una posizione netta per iscritto; le altre 5 dipendono dalla formulazione o dalla conferma di una riga.
+- La regola delle 3 righe per ora non si riapre: si decide dopo aver provato a formulare le 5 incerte. Se le affermazioni restano meno di 10, si riapre quella regola e non la soglia, e la scelta si scrive in #51.
 
 ## Piano di riserva
 
