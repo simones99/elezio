@@ -35,14 +35,17 @@ citazioni:
 - fonte: 2022-m5s-programma
   pagina: 11
   testo: POTENZIARE L'INSEGNAMENTO DELLE MATERIE STEM SIN DAI PRIMI GRADI SCOLASTICI E INVESTIRE NELLE COMPETENZE TECNICHE AVANZATE E IMPRENDITORIALI
+- fonte: 2022-m5s-programma
+  pagina: 9
+  testo: EDUCAZIONE SESSUALE E AFFETTIVA NELLE SCUOLE
 stato: verificata
-verificata_il: 2026-12-17
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-17
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazioni e sintesi corrette a mano in revisione (#47): le due metà della proposta sui fondi per università e ricerca sono ora una citazione sola; la proposta sull’ecosistema dell’innovazione resta solo in Imprese.'
+note: 'Citazioni e sintesi corrette a mano in revisione (#47): le due metà della proposta sui fondi per università e ricerca sono ora una citazione sola; la proposta sull’ecosistema dell’innovazione resta solo in Imprese. Dopo la revisione (#47): aggiunta la citazione di pagina 9 sull''educazione sessuale e affettiva, che mancava. Il riscatto della laurea resta qui e non in Lavoro, perché il programma lo presenta come incentivo allo studio universitario. Sintesi adeguata a mano (#47): non mette più il riscatto della laurea sotto l''accesso all''università e dice anche di psicologi, pedagogisti e materie STEM, che erano citati ma non detti.'
 ---
 
-Il documento propone l'adeguamento degli stipendi degli insegnanti ai livelli europei. Sul fronte dell'accesso all'università, chiede il riscatto gratuito della laurea e la riduzione del numero chiuso. Per la ricerca, prevede maggiori fondi per università e ricerca, a favore di studenti, ricercatori e personale tecnico e amministrativo, e l'accesso aperto ai risultati delle ricerche. Infine, introduce una 'scuola dei mestieri' per valorizzare l'artigianato italiano.
+Il documento propone l'adeguamento degli stipendi degli insegnanti ai livelli europei. Per l'università, chiede il riscatto gratuito della laurea, come incentivo allo studio, e la riduzione del numero chiuso. Per la ricerca, prevede maggiori fondi per università e ricerca, a favore di studenti, ricercatori e personale tecnico e amministrativo, e l'accesso aperto ai risultati delle ricerche. Introduce una 'scuola dei mestieri' per valorizzare l'artigianato italiano. Infine, vuole più psicologi e pedagogisti a scuola, l'educazione sessuale e affettiva e più insegnamento delle materie STEM fin dai primi gradi scolastici.

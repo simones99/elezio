@@ -199,7 +199,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Salario minimo | 2 | 1 | – | 1 | 5 | 1 | no |
-| Precariato e contratti | 3 | 5 | 4 | 9 | 6 | 5 | sì |
+| Precariato e contratti | 3 | 5 | 4 | 10 | 6 | 5 | sì |
 | Sicurezza sul lavoro | 2 | 1 | 1 | 1 | – | – | no |
 | Età pensionabile e uscite anticipate | 1 | – | 1 | 3 | 3 | 1 | no |
 | Pensioni minime e pensioni dei giovani | 1 | 1 | 1 | 1 | 2 | 1 | sì |
@@ -211,7 +211,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | PMI, burocrazia e partite IVA | 1 | 1 | 5 | 3 | 3 | 3 | sì |
 | Politica industriale e Made in Italy | 4 | 3 | 5 | 6 | 3 | 2 | sì |
 | Concorrenza e banche | 1 | 4 | 2 | 1 | 3 | 5 | sì |
-| Agricoltura e pesca | 4 | 1 | 5 | 5 | 1 | – | no |
+| Agricoltura e pesca | 4 | 1 | 5 | 6 | 1 | – | no |
 | Innovazione digitale | 1 | 2 | 2 | 1 | 4 | 3 | sì |
 
 ### Sanità
@@ -262,7 +262,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Rinnovabili | 4 | 3 | 2 | 1 | 2 | 1 | sì |
 | Nucleare | 1 | 1 | 1 | – | 1 | 2 | no |
 | Gas, bollette e autosufficienza energetica | 5 | 5 | 5 | 2 | 4 | 2 | sì |
-| Clima e Green Deal | 3 | 2 | 2 | 1 | 1 | 2 | sì |
+| Clima e Green Deal | 3 | 2 | 2 | 2 | 1 | 2 | sì |
 | Suolo, acqua e dissesto idrogeologico | 3 | 6 | 3 | 3 | 2 | – | no |
 
 ### Casa, infrastrutture e trasporti

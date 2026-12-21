@@ -56,6 +56,10 @@ citazioni:
 - fonte: 2022-m5s-programma
   pagina: 12
   sotto_questione: Agricoltura e pesca
+  testo: CEDIBILITÀ DEI CREDITI FISCALI PER GLI AGRICOLTORI CHE INVESTONO, nella scia del modello del Superbonus.
+- fonte: 2022-m5s-programma
+  pagina: 12
+  sotto_questione: Agricoltura e pesca
   testo: NO AL SISTEMA DI ETICHETTATURA DEI PRODOTTI ALIMENTARI 'NUTRISCORE' E PROMOZIONE DEL MECCANISMO ALTERNATIVO DENOMINATO 'NUTRINFORM BATTERY'
 - fonte: 2022-m5s-programma
   pagina: 12
@@ -70,13 +74,13 @@ citazioni:
   sotto_questione: Innovazione digitale
   testo: INVESTIRE NELL'ECOSISTEMA DELL'INNOVAZIONE ITALIANO Startup e imprese innovative, scuola, università, centri di ricerca, talenti e professionisti, investitori
 stato: verificata
-verificata_il: 2026-12-17
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-17
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Sintesi corretta a mano (#46): conteneva «反对», due caratteri cinesi che significano «contro», al posto di una parola italiana. Citazione sulla Scuola dei mestieri tolta in revisione (#47): resta solo in Scuola; sintesi adeguata.'
+note: 'Sintesi corretta a mano (#46): conteneva «反对», due caratteri cinesi che significano «contro», al posto di una parola italiana. Citazione sulla Scuola dei mestieri tolta in revisione (#47): resta solo in Scuola; sintesi adeguata. Dopo la revisione (#47): aggiunta la citazione di pagina 12 sui crediti fiscali degli agricoltori, che mancava. Sintesi adeguata a mano (#47): parla anche di questa proposta.'
 ---
 
-Il documento propone incentivi per l'imprenditoria giovanile e femminile, la sburocratizzazione delle startup e uno statuto per dare certezza di regole alle imprese. Sul piano industriale, prevede il salvataggio delle imprese in crisi tramite l'ingresso dello Stato nel capitale e da parte dei lavoratori, misure contro le delocalizzazioni, il sostegno alle imprese energivore, lo sviluppo dell'economia del mare e un piano industriale basato su tecnologie strategiche, oltre al rafforzamento del fondo di garanzia per l'accesso al credito delle PMI. Nel settore agricolo, sostiene l'uso di tecnologie satellitari, il ricambio generazionale, la filiera corta e i prodotti DOP e IGP, e si oppone al sistema Nutriscore. Per l'innovazione, investe nell'ecosistema delle startup e imprese innovative.
+Il documento propone incentivi per l'imprenditoria giovanile e femminile, la sburocratizzazione delle startup e uno statuto per dare certezza di regole alle imprese. Sul piano industriale, prevede il salvataggio delle imprese in crisi tramite l'ingresso dello Stato nel capitale e da parte dei lavoratori, misure contro le delocalizzazioni, il sostegno alle imprese energivore, lo sviluppo dell'economia del mare e un piano industriale basato su tecnologie strategiche, oltre al rafforzamento del fondo di garanzia per l'accesso al credito delle PMI. Nel settore agricolo, sostiene l'uso di tecnologie satellitari, il ricambio generazionale, la cedibilità dei crediti fiscali per gli agricoltori che investono, la filiera corta e i prodotti DOP e IGP, e si oppone al sistema Nutriscore. Per l'innovazione, investe nell'ecosistema delle startup e imprese innovative.

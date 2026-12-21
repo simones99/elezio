@@ -21,7 +21,7 @@ citazioni:
 - fonte: 2022-m5s-programma
   pagina: 2
   sotto_questione: Precariato e contratti
-  testo: Prevedere pertanto un compenso minimo per i tirocinanti
+  testo: Prevedere pertanto un compenso minimo per i tirocinanti e il riconoscimento del periodo di tirocinio ai fini pensionistici
 - fonte: 2022-m5s-programma
   pagina: 3
   sotto_questione: Precariato e contratti
@@ -42,6 +42,10 @@ citazioni:
   pagina: 3
   sotto_questione: Precariato e contratti
   testo: PROROGA DELLO SGRAVIO CONTRIBUTIVO AL 100% PER L’ASSUNZIONE DI DONNE DISOCCUPATE
+- fonte: 2022-m5s-programma
+  pagina: 3
+  sotto_questione: Precariato e contratti
+  testo: SGRAVI PER L’ASSUNZIONE DELLE DONNE IN GRAVIDANZA
 - fonte: 2022-m5s-programma
   pagina: 2
   sotto_questione: Precariato e contratti
@@ -67,13 +71,13 @@ citazioni:
   sotto_questione: Pensioni minime e pensioni dei giovani
   testo: PENSIONE GARANZIA GIOVANI Un aiuto concreto a tutti quei giovani con carriere intermittenti che fanno fatica ad avere una pensione
 stato: verificata
-verificata_il: 2026-12-17
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-17
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Corretta a mano in revisione (#47): aggiunte le citazioni sugli ammortizzatori sociali e su Decontribuzione Sud, riprese anche nella sintesi.'
+note: 'Corretta a mano in revisione (#47): aggiunte le citazioni sugli ammortizzatori sociali e su Decontribuzione Sud, riprese anche nella sintesi. Dopo la revisione (#47): aggiunta la citazione di pagina 3 sulle donne in gravidanza, che mancava; quella di pagina 2 sui tirocinanti arriva fino ai fini pensionistici. Sintesi adeguata a mano (#47): dice che la riduzione dell''orario è una sperimentazione, come nella citazione.'
 ---
 
-Il documento propone un salario minimo legale di nove euro lordi l'ora. Sul fronte del precariato e dei contratti, prevede il rafforzamento del decreto dignità per agevolare i contratti a tempo indeterminato, lo stop agli stage e tirocini gratuiti con un compenso minimo per i tirocinanti, uno statuto dei lavori che garantisca gli stessi diritti a dipendenti e autonomi, la riforma degli ammortizzatori sociali in senso universale, la riduzione dell'orario di lavoro a parità di salario, sgravi per l'assunzione di giovani under 36 e donne disoccupate e la stabilizzazione di Decontribuzione Sud. Prevede inoltre il rafforzamento della sicurezza nei luoghi di lavoro con l'istituzione di una procura nazionale del lavoro. Sulle pensioni, propone di evitare il ritorno alla legge Fornero ampliando le categorie dei lavori gravosi e introducendo meccanismi di uscita flessibile, la proroga di Opzione Donna e la pensione anticipata per le mamme lavoratrici, e una pensione di garanzia per i giovani con carriere intermittenti.
+Il documento propone un salario minimo legale di nove euro lordi l'ora. Sul fronte del precariato e dei contratti, prevede il rafforzamento del decreto dignità per agevolare i contratti a tempo indeterminato, lo stop agli stage e tirocini gratuiti con un compenso minimo per i tirocinanti e il tirocinio riconosciuto ai fini della pensione, uno statuto dei lavori che garantisca gli stessi diritti a dipendenti e autonomi, la riforma degli ammortizzatori sociali in senso universale, la sperimentazione di una riduzione dell'orario di lavoro a parità di salario, soprattutto nei settori a più alta intensità tecnologica, sgravi per l'assunzione di giovani under 36, donne disoccupate e donne in gravidanza e la stabilizzazione di Decontribuzione Sud. Prevede inoltre il rafforzamento della sicurezza nei luoghi di lavoro con l'istituzione di una procura nazionale del lavoro. Sulle pensioni, propone di evitare il ritorno alla legge Fornero ampliando le categorie dei lavori gravosi e introducendo meccanismi di uscita flessibile, la proroga di Opzione Donna e la pensione anticipata per le mamme lavoratrici, e una pensione di garanzia per i giovani con carriere intermittenti.

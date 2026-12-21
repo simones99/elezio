@@ -12,7 +12,7 @@ citazioni:
 - fonte: 2022-m5s-programma
   pagina: 13
   sotto_questione: Asilo, sbarchi e ONG
-  testo: E LE OPERAZIONI DI PRIMO INTERVENTO, NONCHÉ LA SUCCESSIVA ACCOGLIENZA, RIPARTIZIONE E DISTRIBUZIONE TRA I PAESE MEMBRI DELL'UNIONE EUROPEA
+  testo: ADOZIONE DI UN MECCANISMO COMUNITARIO PER DEFINIRE LA GESTIONE DEI FLUSSI MIGRATORI E LE OPERAZIONI DI PRIMO INTERVENTO, NONCHÉ LA SUCCESSIVA ACCOGLIENZA, RIPARTIZIONE E DISTRIBUZIONE TRA I PAESE MEMBRI DELL'UNIONE EUROPEA
 - fonte: 2022-m5s-programma
   pagina: 9
   sotto_questione: Cittadinanza
@@ -26,13 +26,13 @@ citazioni:
   sotto_questione: Forze dell'ordine e ordine pubblico
   testo: LOTTA ALLA TRATTA DI ESSERE UMANI
 stato: verificata
-verificata_il: 2026-12-17
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-17
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Sintesi corretta a mano in revisione (#47): diceva «cicli di studi in Italia», ma il programma non precisa dove.'
+note: 'Sintesi corretta a mano in revisione (#47): diceva «cicli di studi in Italia», ma il programma non precisa dove. Dopo la revisione (#47): la citazione di pagina 13 sul primo intervento era un frammento senza soggetto: ora è la frase intera, che comincia come quella sui flussi migratori. Sintesi adeguata a mano (#47): dice che il meccanismo comunitario è uno solo.'
 ---
 
-Il documento propone l'adozione di un meccanismo comunitario per definire la gestione dei flussi migratori. Propone inoltre un meccanismo per le operazioni di primo intervento, l'accoglienza e la ripartizione tra i paesi membri dell'Unione Europea. Sul tema della cittadinanza, sostiene lo ius scholae per il minore straniero che abbia completato regolarmente uno o più cicli di studi. Chiede il rafforzamento delle politiche di inclusione e integrazione sociale e culturale. Infine, prevede la lotta alla tratta di esseri umani.
+Il documento propone l'adozione di un meccanismo comunitario per definire la gestione dei flussi migratori. Lo stesso meccanismo deve definire anche le operazioni di primo intervento, l'accoglienza e la ripartizione tra i paesi membri dell'Unione Europea. Sul tema della cittadinanza, sostiene lo ius scholae per il minore straniero che abbia completato regolarmente uno o più cicli di studi. Chiede il rafforzamento delle politiche di inclusione e integrazione sociale e culturale. Infine, prevede la lotta alla tratta di esseri umani.
