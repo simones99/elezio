@@ -22,6 +22,10 @@ citazioni:
   sotto_questione: Legge elettorale
   testo: garantire concretamente il diritto di voto anche ai lavoratori e agli studenti cd. fuori sede
 - fonte: 2022-piu-europa-programma
+  pagina: 9
+  sotto_questione: Parlamento e bicameralismo
+  testo: di migliorare l'iter di approvazione dell'annuale legge italiana di delegazione europea, così da farla intervenire tempestivamente a dettare principi e criteri di attuazione delle norme europee
+- fonte: 2022-piu-europa-programma
   pagina: 10
   sotto_questione: Pubblica amministrazione e digitalizzazione
   testo: I ministri devono ricevere obiettivi quinquennali, in linea con il PNRR per le aree rilevanti (per esempio, ridurre la durata dei processi civili), con traguardi intermedi.
@@ -43,14 +47,14 @@ citazioni:
   sotto_questione: Pubblica amministrazione e digitalizzazione
   testo: che le competenze sulla sicurezza digitale diventino diffuse e trasversali a tutti i livelli del personale pubblico e degli utenti dei servizi, potenziando programmi e strutture in materia di cybersecurity per le amministrazioni pubbliche.
 stato: verificata
-verificata_il: 2026-12-18
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
 note: 'Le citazioni facevano 307 parole, il massimo è 300 (#46): accorciata quella di pagina 4 sul voto dei fuori sede, che continuava con «– che attualmente sono circa cinque milioni di italiani – innanzitutto prevedendo la possibilità che gli stessi possano votare per i candidati dei collegi nei quali si trovano». Sintesi corretta a mano (#46): diceva che il partito vuole «riservare la competizione politica alle forze già rappresentate in Parlamento», il contrario del documento. Nel PDF, a pagina 4, il partito chiede di estendere la firma digitale alle liste elettorali «per evitare che la competizione politica sia riservata alle forze politiche già rappresentati in Parlamento», ma dove passa il timbro l''OCR ha letto «per contro», e la citazione del modello cominciava subito dopo. La citazione ora comincia dalla legge sui partiti; la parte tolta cominciava con «che la competizione politica sia riservata alle forze politiche già rappresentati in Parlamentà e». La firma digitale per le liste
-  non ha citazione e la sintesi non ne parla. Controllato in revisione (#47): nella citazione sul voto dei fuori sede «ed.» era un errore OCR per «cd.» (#91). La scansione di pagina 4 dice «cd.», e la citazione e il testo estratto sono corretti.'
+  non ha citazione e la sintesi non ne parla. Controllato in revisione (#47): nella citazione sul voto dei fuori sede «ed.» era un errore OCR per «cd.» (#91). La scansione di pagina 4 dice «cd.», e la citazione e il testo estratto sono corretti. Dopo la revisione (#47): aggiunta la citazione di pagina 9 sull''iter della legge di delegazione europea, perché «Parlamento e bicameralismo» risultava senza proposte; si ferma prima di «com''è suo compito» per restare entro le 300 parole. Sintesi adeguata a mano (#47): parla anche della legge di delegazione europea.'
 ---
 
-Il documento propone di riformare l'autonomia regionale differenziata adottando il modello sanitario, con risorse fornite dallo Stato ma gestite dalle regioni sotto il vincolo di livelli essenziali di qualità dei servizi. Sul fronte elettorale, chiede di riformare la normativa su referendum e proposte di legge di iniziativa popolare, di approvare una legge sui partiti che ne assicuri la democraticità interna e di garantire il voto ai lavoratori e studenti fuori sede. Riguardo alla pubblica amministrazione, propone di fissare obiettivi quinquennali per i ministri e misurare sistematicamente i risultati, di ridurre a meno della metà le ore di lavoro necessarie per completare procedure e obblighi entro il 2027, e di rafforzare la digitalizzazione facendo aderire le amministrazioni alle piattaforme nazionali come SPID e al cloud nazionale potenziando la cybersecurity.
+Il documento propone di riformare l'autonomia regionale differenziata adottando il modello sanitario, con risorse fornite dallo Stato ma gestite dalle regioni sotto il vincolo di livelli essenziali di qualità dei servizi. Sul fronte elettorale, chiede di riformare la normativa su referendum e proposte di legge di iniziativa popolare, di approvare una legge sui partiti che ne assicuri la democraticità interna e di garantire il voto ai lavoratori e studenti fuori sede. Propone inoltre di migliorare l'iter di approvazione della legge annuale di delegazione europea, perché fissi in tempo i criteri di attuazione delle norme europee. Riguardo alla pubblica amministrazione, propone di fissare obiettivi quinquennali per i ministri e misurare sistematicamente i risultati, di ridurre a meno della metà le ore di lavoro necessarie per completare procedure e obblighi entro il 2027, e di rafforzare la digitalizzazione facendo aderire le amministrazioni alle piattaforme nazionali come SPID e al cloud nazionale potenziando la cybersecurity.

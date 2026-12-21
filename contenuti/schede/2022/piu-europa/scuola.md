@@ -24,6 +24,7 @@ citazioni:
 - fonte: 2022-piu-europa-programma
   pagina: 3
   sotto_questione: Diritto allo studio e tasse universitarie
+  anche_in: casa
   testo: di aumentare l'attrattività verso i percorsi universitari attraverso il sostegno alla residenzialità per gli studenti fuori sede
 - fonte: 2022-piu-europa-programma
   pagina: 2-3
@@ -42,11 +43,11 @@ citazioni:
 stato: verificata
 verificata_il: 2026-12-18
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazione delle pagine 2-3 sugli investimenti in ricerca rimessa a mano dal testo estratto (#46): il modello l''aveva copiata alla lettera, ma aveva indicato solo pagina 2 e la citazione continua a pagina 3 (#90). Intera avrebbe portato le citazioni a 327 parole, oltre il massimo di 300 (#46), quindi è accorciata: cominciava con «una maggiore flessibilità nella formazione del livello terziario e» e continuava con «da ripartirsi su finanziamento a progetti e ricerca, finanziamento a strutture di ricerca e promozione dei dottorati di ricerca».'
+note: 'Citazione delle pagine 2-3 sugli investimenti in ricerca rimessa a mano dal testo estratto (#46): il modello l''aveva copiata alla lettera, ma aveva indicato solo pagina 2 e la citazione continua a pagina 3 (#90). Intera avrebbe portato le citazioni a 327 parole, oltre il massimo di 300 (#46), quindi è accorciata: cominciava con «una maggiore flessibilità nella formazione del livello terziario e» e continuava con «da ripartirsi su finanziamento a progetti e ricerca, finanziamento a strutture di ricerca e promozione dei dottorati di ricerca». Dopo la revisione (#47): la citazione di pagina 3 sulla residenzialità degli studenti fuori sede sta anche in Casa, con «anche_in» in tutte e due; testo e sintesi non cambiano.'
 ---
 
 Il documento propone di ridurre i compiti burocratici degli insegnanti e di riformare il loro percorso retributivo legandolo al merito, oltre a ridurre il precariato. Suggerisce di estendere il tempo pieno a tutte le scuole primarie e di sostenere la residenzialità degli studenti universitari fuori sede. Chiede di aumentare gli investimenti in ricerca fino all'1,5% del PIL e di creare un canale unico di formazione professionale. Propone inoltre di aumentare la spesa per la pubblica istruzione di almeno l'1% del PIL e di ridurre il ciclo scolastico da 13 a 12 anni portando l'obbligo a 18 anni.
