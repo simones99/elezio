@@ -63,17 +63,21 @@ citazioni:
   sotto_questione: Trasporto pubblico e ferrovie
   testo: Occorre migliorare la sicurezza della Rete Ferroviaria Italiana, in particolare ampliando l’utilizzo del cd. “Sistema Controllo Marcia Treno”
 - fonte: 2022-azione-iv-programma
+  pagina: 6
+  sotto_questione: Mezzogiorno e aree interne
+  testo: Il Governo Draghi ha potenziato la defiscalizzazione nel Mezzogiorno. Questo percorso deve proseguire con maggiore intensità introducendo benefici fiscali differenziati per incentivare la crescita dimensionale delle imprese
+- fonte: 2022-azione-iv-programma
   pagina: 35
   sotto_questione: Mezzogiorno e aree interne
   testo: implementare un’azione di riqualificazione delle infrastrutture a servizio delle aree interne, le quali versano in condizioni spesso precarie
 stato: verificata
-verificata_il: 2026-12-18
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Sintesi corretta in revisione (#47): tolto il completamento di tratte di Alta Velocità, che nessuna citazione nomina.'
+note: 'Sintesi corretta in revisione (#47): tolto il completamento di tratte di Alta Velocità, che nessuna citazione nomina. Dopo la revisione (#47): aggiunta la citazione di pagina 6 sulla defiscalizzazione nel Mezzogiorno, che mancava: la sotto-questione aveva solo le aree interne, mentre il programma ha un capitolo sul Mezzogiorno. Sintesi adeguata a mano (#47): la riqualificazione delle infrastrutture riguarda solo le aree interne, come dice la citazione.'
 ---
 
-Il documento propone un piano di ristrutturazione e efficientamento energetico per l’edilizia pubblica, un sostegno alla residenzialità per gli studenti fuori sede e interventi per l’abitare civile e l’accessibilità degli edifici pubblici. Sul fronte delle grandi opere, prevede la creazione di una rete dei porti meridionali, la definizione di un documento unico per le manutenzioni e l’esclusione di opere non necessarie come i “ponti verso il nulla”. Per i trasporti indica il potenziamento dei treni regionali, l’aumento di metropolitane e tramvie, lo svecchiamento del parco autobus e treni, incentivi per car e bike sharing e il miglioramento della sicurezza ferroviaria. Infine, per il Mezzogiorno e le aree interne, indica la riqualificazione delle infrastrutture a loro servizio.
+Il documento propone un piano di ristrutturazione e efficientamento energetico per l’edilizia pubblica, un sostegno alla residenzialità per gli studenti fuori sede e interventi per l’abitare civile e l’accessibilità degli edifici pubblici. Sul fronte delle grandi opere, prevede la creazione di una rete dei porti meridionali, la definizione di un documento unico per le manutenzioni e l’esclusione di opere non necessarie come i “ponti verso il nulla”. Per i trasporti indica il potenziamento dei treni regionali, l’aumento di metropolitane e tramvie, lo svecchiamento del parco autobus e treni, incentivi per car e bike sharing e il miglioramento della sicurezza ferroviaria. Infine, per il Mezzogiorno vuole proseguire la defiscalizzazione con benefici differenziati che facciano crescere le imprese, e per le aree interne la riqualificazione delle infrastrutture.
