@@ -178,7 +178,7 @@ Fonti nel sorgente della v2.0.0-alpha.5: `src/store/modules/parties/calculatePoi
 
 ## Matrice di fattibilità 2022
 
-Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99/elezio/issues/51), sulle 108 schede verificate. Dice dove le sei righe del quiz 2022 hanno qualcosa di citabile sulla stessa sotto-questione, e su quali proposte si dividono. Sostituisce la matrice del 3 dicembre ([#65](https://github.com/simones99/elezio/issues/65)), calcolata sulle bozze: con la sua lettura dei disaccordi per sotto-questione resta in un [commento di #51](https://github.com/simones99/elezio/issues/51#issuecomment-7386643815).
+Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99/elezio/issues/51), sulle 108 schede verificate, e aggiornata lo stesso giorno dopo la PR [#140](https://github.com/simones99/elezio/pull/140). Dice dove le sei righe del quiz 2022 hanno qualcosa di citabile sulla stessa sotto-questione, e su quali proposte si dividono. Sostituisce la matrice del 3 dicembre ([#65](https://github.com/simones99/elezio/issues/65)), calcolata sulle bozze: con la sua lettura dei disaccordi per sotto-questione resta in un [commento di #51](https://github.com/simones99/elezio/issues/51#issuecomment-7386643815).
 
 **Metodo.** `pipeline matrice --elezione 2022` legge le schede di `contenuti/schede/2022/` e conta, per ogni sotto-questione di `contenuti/temi.yaml` e per ogni riga del quiz, le citazioni che portano quel campo `sotto_questione` (deciso in #42). Le righe sono i partiti del quiz raggruppati per fonte: senza affermazioni non si possono ancora derivare dalle risposte. Per una riga con più partiti conta la scheda con più citazioni, non la somma. Una citazione senza sotto-questione ("Altro nel tema") non entra nella matrice.
 
@@ -209,7 +209,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | PMI, burocrazia e partite IVA | 1 | 1 | 5 | 3 | 3 | 3 | sì |
-| Politica industriale e Made in Italy | 3 | 2 | 5 | 6 | 2 | 2 | sì |
+| Politica industriale e Made in Italy | 4 | 2 | 5 | 6 | 3 | 2 | sì |
 | Concorrenza e banche | 1 | 1 | 2 | 1 | 3 | 5 | sì |
 | Agricoltura e pesca | 4 | 1 | 5 | 5 | 1 | – | no |
 | Innovazione digitale | 1 | 2 | 2 | 1 | 3 | 3 | sì |
@@ -340,7 +340,7 @@ Entra Ricerca. Escono «Asilo, sbarchi e ONG» e «Affitti ed edilizia pubblica�
 
 ### Proposte contese
 
-Le proposte e le posizioni «a favore» e «contro» sono una **lettura dell'agente**, che il maintainer deve ancora confermare. Le citazioni sono copiate dalle schede verificate. Affermazioni e risposte le scrive il maintainer (#51).
+Le proposte e le posizioni «a favore» e «contro» sono una **lettura dell'agente**, che il maintainer deve ancora confermare; della n. 10 il maintainer ha scelto il verso, non ancora le risposte. Le citazioni sono copiate dalle schede verificate. Affermazioni e risposte le scrive il maintainer (#51).
 
 Le righe sono AVS, Azione-IV, centrodestra (FdI, FI, Lega), M5S, PD, +Europa. Le righe non nominate non hanno trovato posto a favore o contro: il loro `assente` si scrive solo dopo la ricerca nel documento fonte.
 
@@ -407,17 +407,19 @@ Le righe sono AVS, Azione-IV, centrodestra (FdI, FI, Lega), M5S, PD, +Europa. Le
 - Contro da confermare, M5S, p. 13: «NO ALLA CORSA AL RIARMO»
 - Problema: il 2% lo scrivono solo Azione-IV e AVS. Sull'aumento, senza la cifra, le righe possono essere 4.
 
-**10. Stato nel capitale delle imprese** (Imprese)
-- A favore, M5S, p. 4: «consente allo Stato di entrare nel capitale delle aziende in crisi per un ammontare massimo di 10 milioni di Euro»
-- A favore da confermare, AVS, p. 15: «un forte e diretto intervento pubblico nell’economia»
-- Contro, +Europa, p. 6: «di ridurre, significativamente, sia la spesa che le partecipazioni pubbliche»
-- Problema: è la più debole. M5S parla solo di aziende in crisi, AVS di intervento pubblico in generale.
+**10. Ridurre le partecipazioni pubbliche** (Imprese)
+- A favore, +Europa, p. 6: «di ridurre, significativamente, sia la spesa che le partecipazioni pubbliche»
+- Contro, AVS, p. 15: «Riteniamo inoltre che sia tempo di ripensare ad un ritorno al controllo pubblico di tutte le reti infrastrutturali e di servizi essenziali del paese» oppure, su MPS, «una volta superata la sciagurata idea della privatizzazione»
+- Contro da confermare, PD, p. 13: «l'istituzione di un coordinamento strategico per la valorizzazione del ruolo e del contributo delle imprese a partecipazione pubblica nelle strategie di politica industriale»
+- Contro da confermare, M5S, p. 4: «consente allo Stato di entrare nel capitale delle aziende in crisi per un ammontare massimo di 10 milioni di Euro»
+- Nota: il verso l'ha scelto il maintainer il 21 dicembre 2026. Prima la proposta era «Stato nel capitale delle imprese», dove la terza riga poteva essere solo M5S.
+- Problema: per arrivare a 3 righe va confermato il no del PD o di M5S. Il PD vuole valorizzare quelle imprese, ma non dice di no a ridurle. M5S parla solo di aziende in crisi.
 
 ### Equilibrio per riga
 
 Se tutte e dieci reggono:
 
-- **+Europa** è la più a rischio: risponde a condoni, alternanza e Stato nel capitale, cioè il minimo di 3. Nucleare e reddito di cittadinanza dipendono dalla formulazione.
+- **+Europa** è la più a rischio: risponde a condoni, alternanza e partecipazioni pubbliche, cioè il minimo di 3. Nucleare e reddito di cittadinanza dipendono dalla formulazione.
 - **Azione-IV** ha un solo disaccordo netto, sui contratti a termine. Se quella proposta cade, ne serve un altro, per esempio dalla formulazione sul reddito di cittadinanza.
 - Fisco e Ambiente sono già al massimo di 2.
 
@@ -431,7 +433,7 @@ Si fermano invece a 2 righe nette Ponte sullo Stretto, Torino-Lione e autonomia 
 
 - Sulle bozze del 3 dicembre, con la regola di ADR 0007 (rispondono tutte le righe), restavano 2 affermazioni: reddito di cittadinanza e autonomia differenziata. È il dato che ha portato ad [ADR 0008](adr/0008-righe-del-quiz-che-tacciono.md).
 - Le proposte contese che possono reggere sono dieci, cioè esattamente la soglia di pubblicazione, senza margine. In 5 almeno tre righe hanno una posizione netta per iscritto; le altre 5 dipendono dalla formulazione o dalla conferma di una riga.
-- Conviene formulare per prima la n. 10, poi la n. 6 e la n. 7. Se cade la n. 10, le proposte scendono a 9, sotto la soglia, e +Europa resta con 2 risposte nette, sotto il minimo di 3. La patrimoniale non aiuta, perché può solo sostituire una proposta di Fisco.
+- Conviene formulare per prima la n. 10, poi la n. 6 e la n. 7. La n. 10 cade se non si conferma né il no del PD né quello di M5S. In quel caso le proposte scendono a 9, sotto la soglia, e +Europa resta con 2 risposte nette, sotto il minimo di 3. La patrimoniale non aiuta, perché può solo sostituire una proposta di Fisco.
 - La regola delle 3 righe per ora non si riapre: si decide dopo aver provato a formulare le 5 incerte. Se le affermazioni restano meno di 10, si riapre quella regola e non la soglia, e la scelta si scrive in #51.
 
 ## Piano di riserva
