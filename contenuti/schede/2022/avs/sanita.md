@@ -3,7 +3,7 @@ partito: avs
 tema: sanita
 elezione: 2022
 posizione: dichiarata
-titolo: Più fondi e personale al SSN pubblico, contro una sanità privata per chi può pagarla
+titolo: Più fondi e personale al SSN pubblico, contro il doppio binario tra pubblico e privato
 citazioni:
 - fonte: 2022-avs-programma
   pagina: 30
@@ -71,13 +71,13 @@ citazioni:
   anche_in: istituzioni
   testo: necessità di una solida cornice unitaria dei servizi sanitari regionali e di un potenziamento della capacità – politica e tecnica – di indirizzo programmatorio nazionale; è pertanto indispensabile espellere il tema Sanità dalla eventuale attuazione dell'autonomia regionale differenziata.
 stato: verificata
-verificata_il: 2026-12-11
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Revisione (#47): tre citazioni erano fuori contesto e sono state allargate o sostituite. Quella di pagina 29 sulla privatizzazione dei servizi pubblici locali riportava una critica al Ddl Concorrenza, non una proposta, e non riguardava la sanità: al suo posto la citazione di pagina 30 sul doppio binario tra pubblico e privato. Quella sulla gestione diretta (pagina 31) ora riporta la frase intera sulla revisione dei servizi esternalizzati, quella sulla cornice unitaria (pagina 29) arriva fino alla richiesta di escludere la sanità dall''autonomia differenziata. Alcune citazioni sono accorciate all''inizio o alla fine per restare nel tetto di 300 parole. Rimesse con IA (Claude) le due citazioni scartate per una parola straniera, sugli psicologi (pagina 33) e sull''autonomia differenziata, che entra nella citazione sulla cornice unitaria. Titolo e sintesi modificati con IA (Claude) su richiesta del revisore (#47): dicono solo quello che le citazioni sostengono. Citazione sovrapposta accettata, con anche_in (#132): l''esclusione della sanità
+note: 'Revisione (#47): tre citazioni erano fuori contesto e sono state allargate o sostituite. Quella di pagina 29 sulla privatizzazione dei servizi pubblici locali riportava una critica al Ddl Concorrenza, non una proposta, e non riguardava la sanità: al suo posto la citazione di pagina 30 sul doppio binario tra pubblico e privato. Quella sulla gestione diretta (pagina 31) ora riporta la frase intera sulla revisione dei servizi esternalizzati, quella sulla cornice unitaria (pagina 29) arriva fino alla richiesta di escludere la sanità dall''autonomia differenziata. Alcune citazioni sono accorciate all''inizio o alla fine per restare nel tetto di 300 parole. Rimesse con IA (Claude) le due citazioni scartate per una parola straniera, sugli psicologi (pagina 33) e sull''autonomia differenziata, che entra nella citazione sulla cornice unitaria. Titolo e sintesi modificati con IA (Claude), approvati dal revisore (#47): dicono solo quello che le citazioni sostengono. Titolo modificato con IA (Claude), approvato dal revisore (#47): dice «doppio binario», come la citazione, perché prima sembrava contrario alla sanità privata in generale. Citazione sovrapposta accettata, con anche_in (#132): l''esclusione della sanità
   dall''autonomia differenziata resta sia in Sanità sia in Istituzioni, perché riguarda tutti e due i temi. Il numero chiuso a Medicina è tolto da Scuola (#132), perché temi.yaml lo mette dentro Sanità.'
 ---
 
