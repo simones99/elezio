@@ -199,7 +199,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Salario minimo | 2 | 1 | – | 1 | 5 | 1 | no |
-| Precariato e contratti | 3 | 5 | 4 | 10 | 6 | 5 | sì |
+| Precariato e contratti | 3 | 5 | 6 | 10 | 6 | 5 | sì |
 | Sicurezza sul lavoro | 2 | 1 | 1 | 1 | – | – | no |
 | Età pensionabile e uscite anticipate | 1 | – | 1 | 3 | 3 | 1 | no |
 | Pensioni minime e pensioni dei giovani | 1 | 1 | 1 | 1 | 2 | 1 | sì |
@@ -209,10 +209,10 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | PMI, burocrazia e partite IVA | 1 | 1 | 5 | 3 | 3 | 3 | sì |
-| Politica industriale e Made in Italy | 4 | 3 | 5 | 6 | 3 | 2 | sì |
-| Concorrenza e banche | 1 | 4 | 2 | 1 | 3 | 5 | sì |
-| Agricoltura e pesca | 4 | 1 | 5 | 6 | 1 | – | no |
-| Innovazione digitale | 1 | 2 | 2 | 1 | 4 | 3 | sì |
+| Politica industriale e Made in Italy | 4 | 3 | 4 | 6 | 3 | 2 | sì |
+| Concorrenza e banche | 1 | 4 | 3 | 1 | 3 | 5 | sì |
+| Agricoltura e pesca | 4 | 1 | 7 | 6 | 1 | – | no |
+| Innovazione digitale | 1 | 2 | 3 | 1 | 4 | 3 | sì |
 
 ### Sanità
 
@@ -253,13 +253,13 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Asilo, sbarchi e ONG | 6 | 4 | 4 | 1 | 3 | – | no |
 | Cittadinanza | 1 | 2 | – | 1 | 2 | 1 | no |
 | Integrazione | 3 | 2 | 1 | 1 | 1 | 1 | sì |
-| Forze dell'ordine e ordine pubblico | 1 | 1 | 1 | 1 | – | – | no |
+| Forze dell'ordine e ordine pubblico | 1 | 1 | 5 | 1 | – | – | no |
 
 ### Ambiente ed energia
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Rinnovabili | 4 | 3 | 2 | 1 | 2 | 1 | sì |
+| Rinnovabili | 4 | 3 | 1 | 1 | 2 | 1 | sì |
 | Nucleare | 1 | 1 | 1 | – | 1 | 2 | no |
 | Gas, bollette e autosufficienza energetica | 5 | 5 | 5 | 2 | 4 | 2 | sì |
 | Clima e Green Deal | 3 | 2 | 2 | 2 | 1 | 2 | sì |
@@ -281,7 +281,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Processo penale e carriere dei magistrati | 1 | 5 | 3 | 1 | 5 | 3 | sì |
 | Carceri | 2 | 4 | 1 | – | 3 | 2 | no |
-| Antimafia | 3 | 2 | 1 | 4 | 5 | 2 | sì |
+| Antimafia | 3 | 2 | 2 | 4 | 5 | 2 | sì |
 | Fine vita e autodeterminazione | 1 | – | – | – | 1 | 1 | no |
 | Diritti LGBT+ | 2 | 1 | – | 1 | 1 | 2 | no |
 | Parità e violenza di genere | 2 | 3 | 1 | 2 | 1 | 1 | sì |

@@ -32,14 +32,31 @@ citazioni:
 - fonte: 2022-cdx-accordo
   pagina: 8
   sotto_questione: Forze dell'ordine e ordine pubblico
+  testo: Decreti sicurezza
+- fonte: 2022-cdx-accordo
+  pagina: 8
+  sotto_questione: Forze dell'ordine e ordine pubblico
   testo: Adeguamento dell'organico e delle dotazioni delle Forze dell'Ordine e dei Vigili del Fuoco, fattiva collaborazione di questi con la Polizia locale e le Forze armate per consentire un capillare controllo del territorio
+- fonte: 2022-cdx-accordo
+  pagina: 8
+  sotto_questione: Forze dell'ordine e ordine pubblico
+  testo: 'Implementazione della sicurezza nelle città: rafforzamento operazione strade sicure, poliziotto di quartiere e videosorveglianza'
+- fonte: 2022-cdx-accordo
+  pagina: 8
+  sotto_questione: Forze dell'ordine e ordine pubblico
+  testo: Contrasto al fenomeno delle baby gang e alla microcriminalità
+- fonte: 2022-cdx-accordo
+  pagina: 8
+  sotto_questione: Forze dell'ordine e ordine pubblico
+  testo: Riqualificazione di quartieri, edifici, stazioni, strade e parchi in stato di degrado e di illegalità diffusa. Norme più severe per gli atti contro il decoro
 stato: verificata
-verificata_il: 2026-12-17
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-17
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Dopo la revisione (#47): aggiunte quattro citazioni di pagina 8 sulla sicurezza, che mancavano. «Decreti sicurezza» è un punto del programma senza verbo: è citato così com''è, e la sintesi dice solo che il programma li richiama. Sintesi adeguata a mano (#47): parla di queste proposte.'
 ---
 
-Il partito propone la gestione ordinata dei flussi legali di immigrazione e il contrasto all'immigrazione irregolare. Sul fronte dell'asilo e degli sbarchi, chiede la difesa dei confini nazionali ed europei con controllo delle frontiere e blocco degli sbarchi, in accordo con le autorità del nord Africa, e la creazione di hot-spot extra-europei gestiti dall'UE per valutare le richieste d'asilo, oltre a garantire risorse ai Comuni per i minori non accompagnati. Per l'integrazione, prevede di favorire l'inclusione sociale e lavorativa degli immigrati regolari. Sul piano della sicurezza, propone l'adeguamento dell'organico e delle dotazioni delle Forze dell'Ordine e dei Vigili del Fuoco con collaborazione tra questi, la Polizia locale e le Forze armate per il controllo del territorio.
+Il partito propone la gestione ordinata dei flussi legali di immigrazione e il contrasto all'immigrazione irregolare. Sul fronte dell'asilo e degli sbarchi, chiede la difesa dei confini nazionali ed europei con controllo delle frontiere e blocco degli sbarchi, in accordo con le autorità del nord Africa, e la creazione di hot-spot extra-europei gestiti dall'UE per valutare le richieste d'asilo, oltre a garantire risorse ai Comuni per i minori non accompagnati. Per l'integrazione, prevede di favorire l'inclusione sociale e lavorativa degli immigrati regolari. Sul piano della sicurezza, propone l'adeguamento dell'organico e delle dotazioni delle Forze dell'Ordine e dei Vigili del Fuoco con collaborazione tra questi, la Polizia locale e le Forze armate per il controllo del territorio. Richiama inoltre i «Decreti sicurezza» e prevede il rafforzamento dell'operazione strade sicure, il poliziotto di quartiere, la videosorveglianza, il contrasto alle baby gang e alla microcriminalità, la riqualificazione delle aree in stato di degrado e norme più severe per gli atti contro il decoro.
