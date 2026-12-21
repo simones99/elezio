@@ -283,7 +283,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Carceri | 2 | 4 | 1 | – | 2 | 2 | no |
 | Antimafia | 3 | 2 | 1 | 4 | 6 | 2 | sì |
 | Fine vita e autodeterminazione | 1 | – | – | – | 2 | 1 | no |
-| Diritti LGBT+ | 1 | 1 | – | 1 | 2 | 2 | no |
+| Diritti LGBT+ | 2 | 1 | – | 1 | 2 | 2 | no |
 | Parità e violenza di genere | 2 | 3 | 1 | 2 | 1 | 1 | sì |
 
 ### Europa, esteri e difesa
@@ -293,7 +293,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Russia e guerra in Ucraina | 1 | 2 | 1 | – | 2 | 2 | no |
 | Israele, Palestina e Medio Oriente | 2 | – | – | – | – | – | no |
 | Riforma dell'UE e bilancio comune | 3 | 2 | 1 | 2 | 2 | 3 | sì |
-| NATO e spesa militare | 1 | 1 | 1 | 1 | 1 | 1 | sì |
+| NATO e spesa militare | 2 | 1 | 1 | 1 | 1 | 1 | sì |
 | Difesa europea | 4 | 4 | – | 1 | 2 | 1 | no |
 
 ### Istituzioni e riforme

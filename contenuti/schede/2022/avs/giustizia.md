@@ -38,6 +38,10 @@ citazioni:
   sotto_questione: Diritti LGBT+
   testo: Una legge contro l’omolesbobitransfobia e l’abilismo che non lasci indietro nessuno, che tuteli le persone lgbtqia+ e le persone disabili e che garantisca ad ognun il diritto ad autodeterminarsi.
 - fonte: 2022-avs-programma
+  pagina: 9
+  sotto_questione: Diritti LGBT+
+  testo: matrimonio egualitario, accesso alle adozioni per persone single e per le coppie dello stesso sesso, accesso ai percorsi di procreazione medicalmente assistita, riconoscimento di pari diritti per i figli e le figlie con genitori dello stesso sesso
+- fonte: 2022-avs-programma
   pagina: 8
   sotto_questione: Parità e violenza di genere
   testo: Siamo qui a difendere la legge che consente l’interruzione volontaria di gravidanza e soprattutto la sua possibile e corretta applicazione in tutte le nostre città.
@@ -46,12 +50,13 @@ citazioni:
   sotto_questione: Parità e violenza di genere
   testo: in caso di violenza maschile contro le donne, riconoscimento del pericolo che non comporti l’isolamento della vittima ma che preveda l’allontanamento del maltrattante.
 stato: verificata
-verificata_il: 2026-12-18
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Dopo la revisione (#47): aggiunta la citazione di pagina 9 su matrimonio egualitario, adozioni, procreazione assistita e pari diritti dei figli, che mancava: «Diritti LGBT+» aveva solo la legge contro l’omolesbobitransfobia. Sintesi adeguata a mano (#47): sui diritti LGBT+ dice anche queste proposte.'
 ---
 
-Il documento propone di seguire l’attuazione della delega al governo nel campo della giustizia riparativa. Sulle carceri, adotta cinque proposte di Antigone per ridurre il sovraffollamento e un nuovo regolamento penitenziario che preveda più contatti telefonici e visivi e riduca l’uso dell’isolamento. Sull’antimafia, propone una legge che legalizzi la coltivazione della cannabis per uso personale per colpire gli interessi della criminalità organizzata, sostiene la confisca facilitata dei beni mafiosi per riutilizzo sociale e chiede leggi contro le agromafie e il saccheggio del patrimonio culturale. Sul fine vita chiede una legge che consenta di mettere fine alla propria vita con dignità, mentre sui diritti LGBT+ propone una legge contro l’omolesbobitransfobia e l’abilismo. Sulla parità e la violenza di genere, difende la legge sull’interruzione volontaria di gravidanza e propone che in caso di violenza maschile contro le donne si preveda l’allontanamento del maltrattante anziché l’isolamento della vittima.
+Il documento propone di seguire l’attuazione della delega al governo nel campo della giustizia riparativa. Sulle carceri, adotta cinque proposte di Antigone per ridurre il sovraffollamento e un nuovo regolamento penitenziario che preveda più contatti telefonici e visivi e riduca l’uso dell’isolamento. Sull’antimafia, propone una legge che legalizzi la coltivazione della cannabis per uso personale per colpire gli interessi della criminalità organizzata, sostiene la confisca facilitata dei beni mafiosi per riutilizzo sociale e chiede leggi contro le agromafie e il saccheggio del patrimonio culturale. Sul fine vita chiede una legge che consenta di mettere fine alla propria vita con dignità. Sui diritti LGBT+ propone una legge contro l’omolesbobitransfobia e l’abilismo, il matrimonio egualitario, l’accesso alle adozioni per le persone single e per le coppie dello stesso sesso, l’accesso alla procreazione medicalmente assistita e pari diritti per i figli con genitori dello stesso sesso. Sulla parità e la violenza di genere, difende la legge sull’interruzione volontaria di gravidanza e propone che in caso di violenza maschile contro le donne si preveda l’allontanamento del maltrattante anziché l’isolamento della vittima.
