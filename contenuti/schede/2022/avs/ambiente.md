@@ -37,7 +37,8 @@ citazioni:
   pagina: 3
   sotto_questione: Gas, bollette e autosufficienza energetica
   testo: vanno aboliti i sussidi fossili, dal valore di oltre 20 miliardi l’anno, entro il 2025
-- fonte: 2022-avs-programma
+- id: stop-nuove-trivelle
+  fonte: 2022-avs-programma
   pagina: 3
   sotto_questione: Gas, bollette e autosufficienza energetica
   testo: Stop a nuove trivelle permanente e piano graduale di uscita dalla produzione fossile nazionale entro il 2045

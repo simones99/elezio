@@ -29,7 +29,8 @@ citazioni:
   pagina: 2-3
   sotto_questione: Ricerca
   testo: investimento sulla ricerca aperta e ibrida tra università, centri di ricerca, incubatori e imprese attraverso un forte aumento degli investimenti in ricerca di base e applicata fino a raggiungere l'1,5% del PIL
-- fonte: 2022-piu-europa-programma
+- id: rafforzare-alternanza
+  fonte: 2022-piu-europa-programma
   pagina: 2
   sotto_questione: Formazione professionale e ITS
   testo: di ridurre il disallineamento tra domanda e offerta di competenze di Scuola, Università e mondo del Lavoro attraverso la creazione di un canale unico di Istruzione e Formazione Professionale (IeFP), trasformando i corsi di istruzione professionale statale in corsi di formazione professionale regionale per semplificare l'offerta formativa e rispondere meglio alle esigenze dei territori, rafforzando e qualificando maggiormente i programmi di Alternanza Scuola/Lavoro coinvolgendo nell'offerta anche le piccole-medie imprese.

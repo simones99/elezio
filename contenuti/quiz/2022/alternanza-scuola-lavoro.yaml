@@ -1,0 +1,25 @@
+elezione: 2022
+tema: scuola
+sotto_questione: Formazione professionale e ITS
+ordine: 6
+testo: DA SCRIVERE
+risposte:
+  piu-europa:
+    risposta: accordo
+    citazione: rafforzare-alternanza
+  azione:
+    risposta: accordo
+    citazione: promuovere-alternanza
+  iv:
+    risposta: accordo
+    citazione: promuovere-alternanza
+  avs:
+    risposta: disaccordo
+    citazione: cancellare-alternanza
+stato: bozza
+aggiornata_il: 2026-12-21
+note: >-
+  Proposta contesa n. 5 di docs/quiz.md (#51). Le risposte valgono se il testo propone di
+  mantenere o rafforzare l'alternanza scuola-lavoro; se il verso cambia, vanno invertite.
+  Da fare: il testo, che scrive il maintainer; le voci di FdI, FI, Lega, M5S e PD,
+  dopo la ricerca nel documento fonte.

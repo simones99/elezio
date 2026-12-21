@@ -25,7 +25,8 @@ citazioni:
   pagina: 13
   sotto_questione: Gas, bollette e autosufficienza energetica
   testo: Diversificazione degli approvvigionamenti energetici e realizzazione di un piano per l'autosufficienza energetica
-- fonte: 2022-cdx-accordo
+- id: nuovi-pozzi-gas
+  fonte: 2022-cdx-accordo
   pagina: 13
   sotto_questione: Gas, bollette e autosufficienza energetica
   testo: Pieno utilizzo delle risorse nazionali, anche attraverso la riattivazione e nuova realizzazione di pozzi di gas naturale in un'ottica di utilizzo sostenibile delle fonti

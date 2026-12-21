@@ -1,0 +1,28 @@
+elezione: 2022
+tema: lavoro
+sotto_questione: Precariato e contratti
+ordine: 3
+testo: DA SCRIVERE
+risposte:
+  avs:
+    risposta: accordo
+    citazione: contratto-a-termine-causali
+  m5s:
+    risposta: accordo
+    citazione: rafforzare-decreto-dignita
+  pd:
+    risposta: accordo
+    citazione: causale-contratti-a-termine
+  azione:
+    risposta: disaccordo
+    citazione: critica-decreto-dignita
+  iv:
+    risposta: disaccordo
+    citazione: critica-decreto-dignita
+stato: bozza
+aggiornata_il: 2026-12-21
+note: >-
+  Proposta contesa n. 3 di docs/quiz.md (#51). Le risposte valgono se il testo propone di
+  mettere limiti ai contratti a termine; se il verso cambia, vanno invertite.
+  Da fare: il testo, che scrive il maintainer; le voci di FdI, FI, Lega e +Europa,
+  dopo la ricerca nel documento fonte.

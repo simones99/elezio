@@ -5,7 +5,8 @@ elezione: 2022
 posizione: dichiarata
 titolo: Fisco equo e progressivo, lotta all'evasione e riforma del Patto di Stabilità UE
 citazioni:
-- fonte: 2022-pd-programma
+- id: contro-flat-tax
+  fonte: 2022-pd-programma
   pagina: 14
   sotto_questione: IRPEF e flat tax
   testo: 'Un sistema fiscale equo e progressivo è alla base del nostro patto di cittadinanza. Le flat tax proposte dalle destre sono propaganda elettorale sulla pelle di chi ha meno: avvantaggiano solo i redditi più alti e sottraggono risorse per il welfare.'

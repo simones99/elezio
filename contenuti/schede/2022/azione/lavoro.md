@@ -13,7 +13,8 @@ citazioni:
   pagina: 12
   sotto_questione: Precariato e contratti
   testo: Il lavoro flessibile - quello che offre garanzie, tutele e opportunità di ingresso nel mercato del lavoro - viene contrastato dal sistema, mentre i contratti precari e illeciti si diffondono senza ostacoli efficaci.
-- fonte: 2022-azione-iv-programma
+- id: critica-decreto-dignita
+  fonte: 2022-azione-iv-programma
   pagina: 12
   sotto_questione: Precariato e contratti
   testo: Il Decreto Dignità ha perseguito un obiettivo giusto (combattere il precariato) in maniera totalmente sbagliata, perseguendo il lavoro flessibile regolare e fallendo nel contrastare le peggiori forme di precariato (false partite IVA, collaborazioni irregolari, false cooperative, falsi tirocini, appalti illeciti).

@@ -13,7 +13,8 @@ citazioni:
   pagina: 7
   sotto_questione: Rinnovabili
   testo: rilanciare il ruolo del c.d. “Prosumer” sia a livello delle Comunità Energetiche (famiglie e pubblica amministrazione)
-- fonte: 2022-azione-iv-programma
+- id: impianti-estrazione-gas
+  fonte: 2022-azione-iv-programma
   pagina: 36
   sotto_questione: Gas, bollette e autosufficienza energetica
   testo: programmare impianti eolici offshore e impianti di estrazione gas;
