@@ -9,7 +9,8 @@ citazioni:
   pagina: 2
   sotto_questione: Salario minimo
   testo: SALARIO MINIMO Nove euro lordi l’ora di salario minimo legale per dire stop alle paghe da fame e dare dignità ai lavoratori che oggi percepiscono di meno
-- fonte: 2022-m5s-programma
+- id: rafforzare-decreto-dignita
+  fonte: 2022-m5s-programma
   pagina: 2
   sotto_questione: Precariato e contratti
   testo: CONTRASTO DEL PRECARIATO Rafforzamento delle misure del decreto dignità per mettere i lavoratori, in particolare i giovani, in condizione di sviluppare progetti di vita agevolando i contratti a tempo indeterminato

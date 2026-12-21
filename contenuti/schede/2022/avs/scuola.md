@@ -53,7 +53,8 @@ citazioni:
   pagina: 4
   sotto_questione: Formazione professionale e ITS
   testo: politiche per l'istruzione che prevedono percorsi formativi a tutti i livelli.
-- fonte: 2022-avs-programma
+- id: cancellare-alternanza
+  fonte: 2022-avs-programma
   pagina: 25
   sotto_questione: Formazione professionale e ITS
   testo: Cancellare l’attuale legislazione relativa ai PCTO (alternanza scuola-lavoro),

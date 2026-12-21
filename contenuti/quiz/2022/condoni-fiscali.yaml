@@ -1,0 +1,28 @@
+elezione: 2022
+tema: fisco
+sotto_questione: Evasione e riscossione
+ordine: 4
+testo: DA SCRIVERE
+risposte:
+  fdi:
+    risposta: accordo
+    citazione: pace-fiscale-saldo-stralcio
+  fi:
+    risposta: accordo
+    citazione: pace-fiscale-saldo-stralcio
+  lega:
+    risposta: accordo
+    citazione: pace-fiscale-saldo-stralcio
+  avs:
+    risposta: disaccordo
+    citazione: niente-condoni
+  piu-europa:
+    risposta: disaccordo
+    citazione: niente-condoni-fiscali
+stato: bozza
+aggiornata_il: 2026-12-21
+note: >-
+  Proposta contesa n. 2 di docs/quiz.md (#51). Le risposte valgono se il testo propone di
+  fare condoni fiscali; se il verso cambia, vanno invertite.
+  Da fare: il testo, che scrive il maintainer; le voci di Azione, IV, M5S e PD,
+  dopo la ricerca nel documento fonte.

@@ -62,7 +62,8 @@ citazioni:
   pagina: 23
   sotto_questione: Formazione professionale e ITS
   testo: ridisegnare la formazione professionale secondaria su modello degli ITS garantendo che gli studenti acquisiscano le competenze effettivamente richieste dal mercato del lavoro
-- fonte: 2022-azione-iv-programma
+- id: promuovere-alternanza
+  fonte: 2022-azione-iv-programma
   pagina: 5
   sotto_questione: Formazione professionale e ITS
   testo: promuovere la formazione professionale sul campo attraverso l’alternanza scuola-lavoro e l’apprendistato duale
