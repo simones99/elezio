@@ -178,7 +178,7 @@ Fonti nel sorgente della v2.0.0-alpha.5: `src/store/modules/parties/calculatePoi
 
 ## Matrice di fattibilità 2022
 
-Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99/elezio/issues/51), sulle 108 schede verificate, e aggiornata lo stesso giorno dopo le PR [#140](https://github.com/simones99/elezio/pull/140) e [#141](https://github.com/simones99/elezio/pull/141). Dice dove le sei righe del quiz 2022 hanno qualcosa di citabile sulla stessa sotto-questione, e su quali proposte si dividono. Sostituisce la matrice del 3 dicembre ([#65](https://github.com/simones99/elezio/issues/65)), calcolata sulle bozze: con la sua lettura dei disaccordi per sotto-questione resta in un [commento di #51](https://github.com/simones99/elezio/issues/51#issuecomment-7386643815).
+Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99/elezio/issues/51), sulle 108 schede verificate, e aggiornata lo stesso giorno dopo le PR [#140](https://github.com/simones99/elezio/pull/140) e [#141](https://github.com/simones99/elezio/pull/141) e dopo la correzione di cinque schede di +Europa ([#47](https://github.com/simones99/elezio/issues/47)). Dice dove le sei righe del quiz 2022 hanno qualcosa di citabile sulla stessa sotto-questione, e su quali proposte si dividono. Sostituisce la matrice del 3 dicembre ([#65](https://github.com/simones99/elezio/issues/65)), calcolata sulle bozze: con la sua lettura dei disaccordi per sotto-questione resta in un [commento di #51](https://github.com/simones99/elezio/issues/51#issuecomment-7386643815).
 
 **Metodo.** `pipeline matrice --elezione 2022` legge le schede di `contenuti/schede/2022/` e conta, per ogni sotto-questione di `contenuti/temi.yaml` e per ogni riga del quiz, le citazioni che portano quel campo `sotto_questione` (deciso in #42). Le righe sono i partiti del quiz raggruppati per fonte: senza affermazioni non si possono ancora derivare dalle risposte. Per una riga con più partiti conta la scheda con più citazioni, non la somma. Una citazione senza sotto-questione ("Altro nel tema") non entra nella matrice.
 
@@ -188,7 +188,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| IRPEF e flat tax | 2 | 4 | 2 | – | 3 | – | no |
+| IRPEF e flat tax | 2 | 4 | 2 | – | 3 | 1 | no |
 | Cuneo fiscale | – | 2 | 2 | 1 | 1 | – | no |
 | Evasione e riscossione | 6 | 3 | 4 | 2 | 1 | 4 | sì |
 | Patrimoniale e successioni | 3 | 2 | 1 | – | – | – | no |
@@ -252,7 +252,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Ingressi regolari e decreto flussi | 3 | 6 | 1 | 1 | 2 | 2 | sì |
 | Asilo, sbarchi e ONG | 6 | 4 | 4 | 1 | 3 | – | no |
 | Cittadinanza | 1 | 2 | – | 1 | 2 | 1 | no |
-| Integrazione | 3 | 2 | 1 | 1 | 1 | – | no |
+| Integrazione | 3 | 2 | 1 | 1 | 1 | 1 | sì |
 | Forze dell'ordine e ordine pubblico | 1 | 1 | 1 | 1 | – | – | no |
 
 ### Ambiente ed energia
@@ -269,7 +269,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Affitti ed edilizia pubblica | 7 | 4 | 2 | 2 | 1 | – | no |
+| Affitti ed edilizia pubblica | 7 | 4 | 2 | 2 | 1 | 1 | sì |
 | Prima casa e mutui | – | – | 1 | 3 | – | – | no |
 | Grandi opere | 1 | 3 | 2 | – | 2 | – | no |
 | Trasporto pubblico e ferrovie | 7 | 7 | 2 | 2 | 2 | 6 | sì |
@@ -303,7 +303,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Premierato e presidenzialismo | 2 | 2 | 1 | 2 | 1 | – | no |
 | Autonomia differenziata | 2 | 4 | 1 | 1 | 2 | 1 | sì |
 | Legge elettorale | – | 2 | – | – | 2 | 3 | no |
-| Parlamento e bicameralismo | 1 | 1 | 1 | 4 | 1 | – | no |
+| Parlamento e bicameralismo | 1 | 1 | 1 | 4 | 1 | 1 | sì |
 | Pubblica amministrazione e digitalizzazione | 2 | 4 | 4 | 4 | 2 | 5 | sì |
 
 ### Conteggi 2022
@@ -316,27 +316,27 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Sanità | 6 | 2 |
 | Scuola, università e ricerca | 5 | 4 |
 | Famiglia, natalità e welfare | 5 | 3 |
-| Immigrazione e sicurezza | 5 | 1 |
+| Immigrazione e sicurezza | 5 | 2 |
 | Ambiente ed energia | 5 | 3 |
-| Casa, infrastrutture e trasporti | 5 | 1 |
+| Casa, infrastrutture e trasporti | 5 | 2 |
 | Giustizia e diritti civili | 6 | 3 |
 | Europa, esteri e difesa | 5 | 2 |
-| Istituzioni e riforme | 5 | 2 |
+| Istituzioni e riforme | 5 | 3 |
 
-Temi con almeno 2 sotto-questioni coperte da tutte le righe: 10 su 12.
-Temi con 1: 2.
+Temi con almeno 2 sotto-questioni coperte da tutte le righe: 12 su 12.
+Temi con 1: 0.
 Temi con 0: 0.
-Affermazioni possibili, al massimo 2 per tema: 22 su 24.
+Affermazioni possibili, al massimo 2 per tema: 24 su 24.
 
-Le sotto-questioni coperte da tutte le righe sono 29 su 62. 22 è un tetto, perché una cella piena non è ancora una risposta. E dal 7 dicembre una riga può tacere ([ADR 0008](adr/0008-righe-del-quiz-che-tacciono.md)): bastano 3 righe, quindi conta la lettura delle proposte, non il numero di celle piene.
+Le sotto-questioni coperte da tutte le righe sono 32 su 62. 24 è un tetto, perché una cella piena non è ancora una risposta. E dal 7 dicembre una riga può tacere ([ADR 0008](adr/0008-righe-del-quiz-che-tacciono.md)): bastano 3 righe, quindi conta la lettura delle proposte, non il numero di celle piene.
 
 | Conteggio | Bozze, 3 dicembre | Verificate, 21 dicembre |
 | --- | --- | --- |
-| Sotto-questioni coperte da tutte le righe | 30 su 62 | 29 su 62 |
-| Temi con almeno 2 | 12 su 12 | 10 su 12 (Immigrazione e Casa ne hanno 1) |
-| Tetto teorico di affermazioni | 24 | 22 |
+| Sotto-questioni coperte da tutte le righe | 30 su 62 | 32 su 62 |
+| Temi con almeno 2 | 12 su 12 | 12 su 12 |
+| Tetto teorico di affermazioni | 24 | 24 |
 
-Entra Ricerca. Escono «Asilo, sbarchi e ONG» e «Affitti ed edilizia pubblica», dove +Europa ora non ha citazioni.
+Entrano Ricerca, Integrazione e «Parlamento e bicameralismo». Esce «Asilo, sbarchi e ONG», dove +Europa ora non ha citazioni.
 
 ### Proposte contese
 
