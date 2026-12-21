@@ -3,7 +3,7 @@ partito: avs
 tema: istituzioni
 elezione: 2022
 posizione: dichiarata
-titolo: Rifiuto del presidenzialismo, opposizione all'autonomia differenziata e riforma della pubblica amministrazione e della rappresentanza parlamentare
+titolo: Rifiuto del presidenzialismo, opposizione all'autonomia differenziata e riforma della pubblica amministrazione e della rappresentanza degli italiani all'estero
 citazioni:
 - fonte: 2022-avs-programma
   pagina: 1
@@ -35,12 +35,13 @@ citazioni:
   sotto_questione: Pubblica amministrazione e digitalizzazione
   testo: Non si possono inoltre più rimandare forme minime ed uniformi sul territorio nazionale (regioni, città metropolitane e Comuni) di strutture amministrative per implementare le politiche nazionali e produrre soluzioni autonome.
 stato: verificata
-verificata_il: 2026-12-18
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Titolo e sintesi modificati con IA (Claude), approvati dal revisore (#47): il titolo dice che la rappresentanza da riformare è quella degli italiani all''estero, come la citazione di pagina 22; la sintesi dice che la cabina di regia è per la transizione ecologica. Le citazioni non cambiano.'
 ---
 
-Il documento rifiuta ogni forma di presidenzialismo e si schiera a difesa della Costituzione repubblicana. Si oppone all'autonomia differenziata, chiedendo in particolare di escludere la sanità dalla sua attuazione e denunciando i rischi di frantumazione del sistema scolastico. Propone di riformare la rappresentanza parlamentare e consultiva degli italiani all'estero. Sul fronte della pubblica amministrazione, chiede di rafforzare i ministeri con nuovo personale, completare la riforma del MITE integrando industria e infrastrutture, istituire una cabina di regia a Palazzo Chigi e creare strutture amministrative uniformi sul territorio nazionale.
+Il documento rifiuta ogni forma di presidenzialismo e si schiera a difesa della Costituzione repubblicana. Si oppone all'autonomia differenziata, chiedendo in particolare di escludere la sanità dalla sua attuazione e denunciando i rischi di frantumazione del sistema scolastico. Propone di riformare la rappresentanza parlamentare e consultiva degli italiani all'estero. Sul fronte della pubblica amministrazione, chiede di rafforzare i ministeri con nuovo personale, completare la riforma del MITE integrando industria e infrastrutture, istituire una cabina di regia per la transizione ecologica a Palazzo Chigi e creare strutture amministrative uniformi sul territorio nazionale.

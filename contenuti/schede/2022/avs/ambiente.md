@@ -28,7 +28,7 @@ citazioni:
 - fonte: 2022-avs-programma
   pagina: 2
   sotto_questione: Gas, bollette e autosufficienza energetica
-  testo: definitivo abbandono del gas metano dal sistema energetico nazionale e garantisca l'uscita dalla generazione a gas nel sistema elettrico entro il 2035
+  testo: un piano che definisca tempi e quantità per il definitivo abbandono del gas metano dal sistema energetico nazionale e garantisca l'uscita dalla generazione a gas nel sistema elettrico entro il 2035
 - fonte: 2022-avs-programma
   pagina: 3
   sotto_questione: Gas, bollette e autosufficienza energetica
@@ -45,7 +45,7 @@ citazioni:
 - fonte: 2022-avs-programma
   pagina: 14
   sotto_questione: Gas, bollette e autosufficienza energetica
-  testo: Tassazione degli extraprofitti dei colossi energetici
+  testo: Noi proponiamo che quegli extraprofitti siano tassati al 100% e restituiti alle lavoratrici e ai lavoratori con una elargizione straordinaria di 1.200 euro a famiglia.
 - fonte: 2022-avs-programma
   pagina: 2
   sotto_questione: Clima e Green Deal
@@ -70,6 +70,16 @@ citazioni:
   pagina: 19
   sotto_questione: Suolo, acqua e dissesto idrogeologico
   testo: conservazione ed estensione di aree umide sono fondamentali per rendere la città resiliente e resistente a possibili alluvioni lampo
+- fonte: 2022-avs-programma
+  pagina: 4
+  sotto_questione: Suolo, acqua e dissesto idrogeologico
+  testo: Un piano di investimenti contro la dispersione idrica dei nostri acquedotti
+- fonte: 2022-avs-programma
+  pagina: 5
+  testo: considerare la termovalorizzazione solo come una soluzione di ultima istanza
+- fonte: 2022-avs-programma
+  pagina: 15
+  testo: gli obiettivi del 30% di aree protette, delle quali il 10% di aree a stretta protezione
 stato: verificata
 verificata_il: 2026-12-21
 revisore: simones99
@@ -77,7 +87,7 @@ aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Sintesi modificata con IA (Claude), approvata dal revisore (#47): sugli extraprofitti dice «dei colossi energetici», come la citazione, e non più «al 100%». Citazione di pagina 3 sulle nuove trivelle aggiunta dopo la revisione (#51): mancava, e la sintesi ora ne parla.'
+note: 'Sintesi modificata con IA (Claude), approvata dal revisore (#47): sugli extraprofitti dice «dei colossi energetici», come la citazione, e non più «al 100%». Citazione di pagina 3 sulle nuove trivelle aggiunta dopo la revisione (#51): mancava, e la sintesi ora ne parla. Dopo la revisione (#47): aggiunte le citazioni di pagina 4 sulla dispersione idrica, di pagina 5 sulla termovalorizzazione e di pagina 15 sulle aree protette, che mancavano. La citazione di pagina 14 sugli extraprofitti era solo il titolo del paragrafo: ora è la frase con la proposta, che dice «al 100%». Quella di pagina 2 sul gas metano comincia da «un piano che definisca tempi e quantità». Sintesi modificata con IA (Claude), approvata dal revisore (#47): parla di queste proposte, dice di nuovo «al 100%», perché ora è nella citazione, e lega il 2035 alla generazione elettrica a gas e non all''abbandono del metano.'
 ---
 
-Il partito propone di accelerare la produzione di energia rinnovabile fino a 15 GW all'anno e di raggiungere l'80% di energia elettrica da fonti pulite entro il 2030, riorganizzando la rete per gestire il 100% di energia rinnovabile e promuovendo le comunità energetiche. Si oppone al nucleare in base al mandato dei referendum. Propone l'abbandono definitivo del gas metano entro il 2035, un tetto temporaneo al prezzo del gas, l'abolizione dei sussidi fossili entro il 2025, lo stop permanente a nuove trivelle con un'uscita graduale dalla produzione fossile nazionale entro il 2045 e la tassazione degli extraprofitti dei colossi energetici. Fissa l'obiettivo di ridurre le emissioni del 70% entro il 2030 e raggiungere la neutralità climatica entro il 2045, con una legge per il clima e un Green Deal più ambizioso. Prevede di arrestare il consumo di suolo, difendere il territorio dal dissesto idrogeologico e tutelare foreste e aree umide.
+Il partito propone di accelerare la produzione di energia rinnovabile fino a 15 GW all'anno e di raggiungere l'80% di energia elettrica da fonti pulite entro il 2030, riorganizzando la rete per gestire il 100% di energia rinnovabile e promuovendo le comunità energetiche. Si oppone al nucleare in base al mandato dei referendum. Propone un piano con tempi e quantità per l'abbandono definitivo del gas metano, l'uscita dalla generazione elettrica a gas entro il 2035, un tetto temporaneo al prezzo del gas, l'abolizione dei sussidi fossili entro il 2025, lo stop permanente a nuove trivelle con un'uscita graduale dalla produzione fossile nazionale entro il 2045 e la tassazione al 100% degli extraprofitti, da restituire ai lavoratori con 1.200 euro a famiglia. Fissa l'obiettivo di ridurre le emissioni del 70% entro il 2030 e raggiungere la neutralità climatica entro il 2045, con una legge per il clima e un Green Deal più ambizioso. Prevede di arrestare il consumo di suolo, difendere il territorio dal dissesto idrogeologico, tutelare foreste e aree umide e investire contro la dispersione idrica degli acquedotti. Infine, considera la termovalorizzazione dei rifiuti solo una soluzione di ultima istanza e vuole il 30% di aree protette, con il 10% a stretta protezione.

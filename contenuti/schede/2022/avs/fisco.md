@@ -60,12 +60,13 @@ citazioni:
   sotto_questione: Debito e regole UE di bilancio
   testo: Occorre mettere a regime la solidarizzazione del debito, come elemento di base per contenere gli attacchi speculativi e favorire politiche economiche espansive
 stato: verificata
-verificata_il: 2026-12-18
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Sintesi modificata con IA (Claude), approvata dal revisore (#47): il 15% è l''aliquota fissata dal G7, da raddoppiare, e non il punto di arrivo; dice anche la soglia dei 5 milioni della patrimoniale, che era citata ma non detta. Le citazioni non cambiano.'
 ---
 
-Il documento propone di riformare l'IRPEF cumulando tutte le fonti di reddito in un'unica imposta progressiva, con una quota esente di 1.000 euro e aliquote crescenti fino al 65% per i redditi oltre i 10 milioni. Sul fronte dell'evasione, che supera i 100 miliardi all'anno, si propone la tracciabilità assoluta dei pagamenti tramite moneta elettronica, l'incrocio dei dati tramite banche dati, il rifiuto di condoni e la certezza della pena, oltre a misure contro l'elusione delle multinazionali come la rendicontazione pubblica paese per paese e il raddoppio dell'aliquota al 15%. In materia patrimoniale, si chiede di abolire IMU e imposta di bollo sugli investimenti per introdurre un'imposta patrimoniale progressiva unica, con tassazione fino al 2% oltre i 50 milioni, dato che i grandi patrimoni sono quasi esenti anche sulle successioni. Sul debito pubblico, si propone di escludere il debito verde dal calcolo del debito pregresso e di mettere a regime la solidarizzazione del debito a livello europeo.
+Il documento propone di riformare l'IRPEF cumulando tutte le fonti di reddito in un'unica imposta progressiva, con una quota esente di 1.000 euro e aliquote crescenti fino al 65% per i redditi oltre i 10 milioni. Sul fronte dell'evasione, che supera i 100 miliardi all'anno, si propone la tracciabilità assoluta dei pagamenti tramite moneta elettronica, l'incrocio dei dati tramite banche dati, il rifiuto di condoni e la certezza della pena, oltre a misure contro l'elusione delle multinazionali come la rendicontazione pubblica paese per paese e il raddoppio dell'aliquota del 15% fissata dal G7. In materia patrimoniale, si chiede di abolire IMU e imposta di bollo sugli investimenti per introdurre un'imposta patrimoniale progressiva unica, con una tassazione più alta sopra i 5 milioni, che cresce fino al 2% oltre i 50 milioni, dato che i grandi patrimoni sono quasi esenti anche sulle successioni. Sul debito pubblico, si propone di escludere il debito verde dal calcolo del debito pregresso e di mettere a regime la solidarizzazione del debito a livello europeo.

@@ -16,6 +16,10 @@ citazioni:
 - fonte: 2022-piu-europa-programma
   pagina: 3
   sotto_questione: Precariato e contratti
+  testo: di definire in modo più oggettivo, chiaro e trasparente la normativa in materia di licenziamenti discriminatori e reintegrazione, per ridurre i livelli di discrezionalità nell'interesse sia delle imprese che dei lavoratori
+- fonte: 2022-piu-europa-programma
+  pagina: 3
+  sotto_questione: Precariato e contratti
   testo: di introdurre il Buono Lavoro quale strumento di disciplina e regolazione dei lavori estemporanei, per assicurare le opportune garanzie e favorire opzioni di reale occupabilità
 - fonte: 2022-piu-europa-programma
   pagina: 3
@@ -38,13 +42,13 @@ citazioni:
   sotto_questione: Pensioni minime e pensioni dei giovani
   testo: Introdurre a favore dei giovani neoassunti fino a 35 anni forme strutturali di decontribuzione di parte degli oneri sociali che consentano di destinare parte delle disponibilità così ottenute alla previdenza integrativa.
 stato: verificata
-verificata_il: 2026-12-18
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazione di pagina 3 sul Buono Lavoro rimessa con IA (Claude) dal testo estratto (#46): il modello aveva scritto «régulation» al posto di «regolazione». Scheda modificata con IA (Claude), approvata dal revisore (#47): tolta la citazione di pagina 13 sul personale sanitario, che resta in Sanità; Sicurezza sul lavoro resta vuota e la sintesi non ne parla più.'
+note: 'Citazione di pagina 3 sul Buono Lavoro rimessa con IA (Claude) dal testo estratto (#46): il modello aveva scritto «régulation» al posto di «regolazione». Scheda modificata con IA (Claude), approvata dal revisore (#47): tolta la citazione di pagina 13 sul personale sanitario, che resta in Sanità; Sicurezza sul lavoro resta vuota e la sintesi non ne parla più. Dopo la revisione (#47): aggiunta la citazione di pagina 3 su licenziamenti discriminatori e reintegrazione, che mancava. Sintesi modificata con IA (Claude), approvata dal revisore (#47): parla di questa proposta e dice che la pensione anticipata è in linea con i contributi versati, che era citato ma non detto.'
 ---
 
-Il documento propone l'introduzione di logiche di salario minimo con parametri tutelanti per i lavoratori e non penalizzanti per le imprese. Sul fronte dei contratti, prevede il potenziamento dell'apprendistato, l'introduzione del Buono Lavoro per i lavori estemporanei, un regime unico di ammortizzatori sociali per tutti i lavoratori e la creazione di un Testo Unico del Lavoro, oltre alla decriminalizzazione e regolamentazione del lavoro sessuale. In materia pensionistica, propone la possibilità di andare in pensione prima dei 67 anni e, per i giovani neoassunti fino a 35 anni, la decontribuzione per la previdenza integrativa.
+Il documento propone l'introduzione di logiche di salario minimo con parametri tutelanti per i lavoratori e non penalizzanti per le imprese. Sul fronte dei contratti, prevede il potenziamento dell'apprendistato, una normativa più oggettiva, chiara e trasparente su licenziamenti discriminatori e reintegrazione, l'introduzione del Buono Lavoro per i lavori estemporanei, un regime unico di ammortizzatori sociali per tutti i lavoratori e la creazione di un Testo Unico del Lavoro, oltre alla decriminalizzazione e regolamentazione del lavoro sessuale. In materia pensionistica, propone la possibilità di andare in pensione prima dei 67 anni, con una pensione in linea con i contributi versati, e, per i giovani neoassunti fino a 35 anni, la decontribuzione per la previdenza integrativa.

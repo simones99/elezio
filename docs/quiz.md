@@ -199,7 +199,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Salario minimo | 2 | 1 | – | 1 | 5 | 1 | no |
-| Precariato e contratti | 3 | 5 | 6 | 10 | 6 | 5 | sì |
+| Precariato e contratti | 4 | 5 | 6 | 10 | 6 | 6 | sì |
 | Sicurezza sul lavoro | 2 | 1 | 1 | 1 | – | – | no |
 | Età pensionabile e uscite anticipate | 1 | – | 1 | 3 | 3 | 1 | no |
 | Pensioni minime e pensioni dei giovani | 1 | 1 | 1 | 1 | 2 | 1 | sì |
@@ -208,10 +208,10 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| PMI, burocrazia e partite IVA | 1 | 1 | 5 | 3 | 3 | 3 | sì |
+| PMI, burocrazia e partite IVA | 2 | 1 | 5 | 3 | 3 | 3 | sì |
 | Politica industriale e Made in Italy | 4 | 3 | 4 | 6 | 3 | 2 | sì |
 | Concorrenza e banche | 1 | 4 | 3 | 1 | 3 | 5 | sì |
-| Agricoltura e pesca | 4 | 1 | 7 | 6 | 1 | – | no |
+| Agricoltura e pesca | 5 | 1 | 7 | 6 | 1 | – | no |
 | Innovazione digitale | 1 | 2 | 3 | 1 | 4 | 3 | sì |
 
 ### Sanità
@@ -250,7 +250,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Ingressi regolari e decreto flussi | 3 | 6 | 1 | 1 | 2 | 2 | sì |
-| Asilo, sbarchi e ONG | 6 | 4 | 4 | 1 | 3 | – | no |
+| Asilo, sbarchi e ONG | 7 | 4 | 4 | 1 | 3 | – | no |
 | Cittadinanza | 1 | 2 | – | 1 | 2 | 1 | no |
 | Integrazione | 3 | 2 | 1 | 1 | 1 | 1 | sì |
 | Forze dell'ordine e ordine pubblico | 1 | 1 | 5 | 1 | – | – | no |
@@ -263,7 +263,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Nucleare | 1 | 1 | 1 | – | 1 | 2 | no |
 | Gas, bollette e autosufficienza energetica | 5 | 5 | 5 | 2 | 4 | 2 | sì |
 | Clima e Green Deal | 3 | 2 | 2 | 2 | 1 | 2 | sì |
-| Suolo, acqua e dissesto idrogeologico | 3 | 6 | 3 | 3 | 2 | – | no |
+| Suolo, acqua e dissesto idrogeologico | 4 | 6 | 3 | 3 | 2 | – | no |
 
 ### Casa, infrastrutture e trasporti
 
@@ -279,12 +279,12 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Processo penale e carriere dei magistrati | 1 | 5 | 3 | 1 | 5 | 3 | sì |
+| Processo penale e carriere dei magistrati | 1 | 5 | 3 | 1 | 5 | 4 | sì |
 | Carceri | 2 | 4 | 1 | – | 3 | 2 | no |
 | Antimafia | 3 | 2 | 2 | 4 | 5 | 2 | sì |
 | Fine vita e autodeterminazione | 1 | – | – | – | 1 | 1 | no |
 | Diritti LGBT+ | 2 | 1 | – | 1 | 1 | 2 | no |
-| Parità e violenza di genere | 2 | 3 | 1 | 2 | 1 | 1 | sì |
+| Parità e violenza di genere | 3 | 3 | 1 | 2 | 1 | 3 | sì |
 
 ### Europa, esteri e difesa
 
@@ -292,7 +292,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Russia e guerra in Ucraina | 1 | 2 | 1 | – | 2 | 2 | no |
 | Israele, Palestina e Medio Oriente | 2 | – | – | – | – | – | no |
-| Riforma dell'UE e bilancio comune | 3 | 3 | 1 | 2 | 2 | 3 | sì |
+| Riforma dell'UE e bilancio comune | 3 | 3 | 1 | 2 | 2 | 5 | sì |
 | NATO e spesa militare | 2 | 1 | 1 | 1 | 1 | 1 | sì |
 | Difesa europea | 4 | 4 | – | 1 | 2 | 1 | no |
 
@@ -304,7 +304,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Autonomia differenziata | 2 | 4 | 1 | 1 | 2 | 1 | sì |
 | Legge elettorale | – | 2 | – | 1 | 2 | 3 | no |
 | Parlamento e bicameralismo | 1 | 1 | 1 | 4 | 1 | 1 | sì |
-| Pubblica amministrazione e digitalizzazione | 2 | 4 | 4 | 4 | 2 | 5 | sì |
+| Pubblica amministrazione e digitalizzazione | 2 | 4 | 4 | 4 | 2 | 6 | sì |
 
 ### Conteggi 2022
 

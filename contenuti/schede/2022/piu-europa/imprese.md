@@ -29,15 +29,15 @@ citazioni:
 - fonte: 2022-piu-europa-programma
   pagina: 6
   sotto_questione: Concorrenza e banche
-  testo: Aprire i mercati a più e nuovi soggetti in concorrenza tra loro porta ad accrescere investimenti privati, innovazione, produttività, occupazione, efficienza, domanda e crescita.
-- fonte: 2022-piu-europa-programma
-  pagina: 6
-  sotto_questione: Concorrenza e banche
   testo: che venga esteso il ruolo di stimolo e controllo all'Autorità della Concorrenza e alle Autorità di regolazione dei settori economici
 - fonte: 2022-piu-europa-programma
   pagina: 6
   sotto_questione: Concorrenza e banche
   testo: di aprire alla concorrenza i servizi pubblici locali e le attività strumentali delle amministrazioni locali.
+- fonte: 2022-piu-europa-programma
+  pagina: 6
+  sotto_questione: Concorrenza e banche
+  testo: che non si proceda a proroga per le concessioni in scadenza o già scadute
 - id: ridurre-partecipazioni-pubbliche
   fonte: 2022-piu-europa-programma
   pagina: 6
@@ -61,12 +61,13 @@ citazioni:
   anche_in: casa
   testo: la creazione di piattaforme digitali destinate all'e-commerce e destinate alle PMI dei piccoli comuni e dei comuni delle aree interne.
 stato: verificata
-verificata_il: 2026-12-18
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Dopo la revisione (#47): aggiunta la citazione di pagina 6 sulle concessioni, che mancava. Per restare entro le 300 parole tolta quella di pagina 6 che comincia con «Aprire i mercati a più e nuovi soggetti», che è una premessa e non una proposta, e con lei la frase della sintesi. Sintesi modificata con IA (Claude), approvata dal revisore (#47): parla delle concessioni e dice «a meno della metà» in ore di lavoro, come la citazione di pagina 10, e non più «dimezzare».'
 ---
 
-Il documento propone di ridurre il peso della burocrazia sulle piccole e medie imprese, che secondo il testo spendono 35 miliardi l'anno per compilare moduli, con l'obiettivo di dimezzare le procedure entro il 2027 e di tutelare i lavoratori indipendenti e le partite IVA. Sul fronte della politica industriale, il partito chiede interventi per incentivare la crescita dimensionale delle imprese e facilitare aggregazioni e accesso al capitale di private equity. In materia di concorrenza, il documento chiede di aprire i mercati a nuovi soggetti, estendere il ruolo dell'Autorità della concorrenza, aprire alla concorrenza i servizi pubblici locali e ridurre le partecipazioni pubbliche, oltre a completare la vendita di ITA Airways. Infine, per l'innovazione digitale, propone di accelerare l'infrastrutturazione delle reti 5G nelle aree bianche e grigie, incentivare le reti a banda ultralarga tramite gara e creare piattaforme digitali di e-commerce per le PMI dei piccoli comuni.
+Il documento propone di ridurre il peso della burocrazia sulle piccole e medie imprese, che secondo il testo spendono 35 miliardi l'anno per compilare moduli, con l'obiettivo di ridurre a meno della metà entro il 2027 le ore di lavoro necessarie per completare procedure e obblighi, e di tutelare i lavoratori indipendenti e le partite IVA. Sul fronte della politica industriale, il partito chiede interventi per incentivare la crescita dimensionale delle imprese e facilitare aggregazioni e accesso al capitale di private equity. In materia di concorrenza, il documento chiede di estendere il ruolo dell'Autorità della concorrenza, aprire alla concorrenza i servizi pubblici locali, non prorogare le concessioni scadute o in scadenza e ridurre le partecipazioni pubbliche, oltre a completare la vendita di ITA Airways. Infine, per l'innovazione digitale, propone di accelerare l'infrastrutturazione delle reti 5G nelle aree bianche e grigie, incentivare le reti a banda ultralarga tramite gara e creare piattaforme digitali di e-commerce per le PMI dei piccoli comuni.
