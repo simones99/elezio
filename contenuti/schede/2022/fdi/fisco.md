@@ -69,13 +69,13 @@ citazioni:
   pagina: 10
   testo: Riduzione IVA sui prodotti energetici
 stato: verificata
-verificata_il: 2026-12-07
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-07
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazione di pagina 10 sul contrasto al lavoro irregolare tolta in revisione (#47): è la stessa della scheda Lavoro, dove resta. Citazione di pagina 5 sul federalismo fiscale e Roma Capitale tolta in revisione (#47): è la stessa della scheda Istituzioni, dove resta. Sintesi corretta a mano (#47): senza i costi della sicurezza sul lavoro e il federalismo fiscale, che venivano dalle due citazioni tolte. Sotto-questione tolta in revisione (#47): la citazione di pagina 10 sui bonus edilizi va nella riga «Altro nel tema», non in IRPEF e flat tax.'
+note: 'Citazione di pagina 10 sul contrasto al lavoro irregolare tolta in revisione (#47): è la stessa della scheda Lavoro, dove resta. Citazione di pagina 5 sul federalismo fiscale e Roma Capitale tolta in revisione (#47): è la stessa della scheda Istituzioni, dove resta. Sintesi corretta a mano (#47): senza i costi della sicurezza sul lavoro e il federalismo fiscale, che venivano dalle due citazioni tolte. Sotto-questione tolta in revisione (#47): la citazione di pagina 10 sui bonus edilizi va nella riga «Altro nel tema», non in IRPEF e flat tax. Sintesi adeguata a mano (#47): dice anche della flat tax sull''incremento di reddito, della riforma della giustizia tributaria e del riordino dei bonus edilizi, che erano citati ma non detti. Le citazioni non cambiano.'
 ---
 
-Il documento propone l'estensione della flat tax alle partite IVA fino a 100.000 euro e l'introduzione del quoziente familiare, oltre a salvaguardare i bonus edilizi in essere. Chiede il taglio del cuneo fiscale per imprese e lavoratori e la defiscalizzazione del welfare aziendale. Sul fronte dell'evasione e riscossione, prevede pace fiscale con saldo e stralcio, onere della prova a carico dello Stato, conto unico fiscale e innalzamento del limite del contante. Si oppone alle patrimoniali e chiede la revisione del Patto di stabilità UE. Infine, propone riduzione generale della pressione fiscale, abolizione dei micro tributi, semplificazione tributaria e interventi IVA su infanzia, beni di prima necessità ed energia.
+Il documento propone l'estensione della flat tax alle partite IVA fino a 100.000 euro di fatturato, una flat tax sull'incremento di reddito rispetto agli anni precedenti, con la prospettiva di ampliarla a famiglie e imprese, e l'introduzione progressiva del quoziente familiare. Chiede il taglio del cuneo fiscale per imprese e lavoratori e la defiscalizzazione del welfare aziendale. Sul fronte dell'evasione e riscossione, prevede pace fiscale con saldo e stralcio, onere della prova a carico dello Stato, riforma della giustizia tributaria, conto unico fiscale e innalzamento del limite del contante. Si oppone alle patrimoniali e chiede la revisione del Patto di stabilità UE. Sui bonus edilizi, vuole salvaguardare le situazioni in essere e riordinare gli incentivi. Infine, propone riduzione generale della pressione fiscale, abolizione dei micro tributi, semplificazione tributaria e interventi IVA su infanzia, beni di prima necessità ed energia.
