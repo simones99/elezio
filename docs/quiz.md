@@ -199,7 +199,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Salario minimo | 2 | 1 | – | 1 | 5 | 1 | no |
-| Precariato e contratti | 4 | 5 | 6 | 10 | 6 | 6 | sì |
+| Precariato e contratti | 4 | 5 | 6 | 9 | 6 | 6 | sì |
 | Sicurezza sul lavoro | 2 | 1 | 1 | 1 | – | – | no |
 | Età pensionabile e uscite anticipate | 1 | – | 1 | 3 | 3 | 1 | no |
 | Pensioni minime e pensioni dei giovani | 1 | 1 | 1 | 1 | 2 | 1 | sì |
