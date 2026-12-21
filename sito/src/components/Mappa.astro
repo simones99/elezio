@@ -1,0 +1,493 @@
+---
+// Mappa "chi parla di cosa" (DESIGN.md, "Mappa"; #42, #45): a blocchi su
+// telefono, a griglia da 900px. È HTML statico: la questione è un `details`, e
+// ogni punto è un link alle parole di quel partito, che il browser apre da
+// solo. Con JavaScript il punto apre invece il pop-up (src/lib/pop-up-mappa.ts),
+// riempito con lo stesso contenuto della riga.
+import type { SchedaMostrata } from '../lib/dati';
+import { righeDellaMappa } from '../lib/mappa';
+import Azione from './Azione.astro';
+import Citazione from './Citazione.astro';
+
+interface Props {
+  sottoQuestioni: string[];
+  schede: SchedaMostrata[];
+}
+
+const { sottoQuestioni, schede } = Astro.props;
+const righe = righeDellaMappa(sottoQuestioni, schede);
+const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: "nient'altro" };
+---
+
+<section class="blocco" aria-labelledby="mappa" data-mappa>
+  <h2 id="mappa">Chi parla di cosa</h2>
+
+  <div class="mappa" style={`--partiti: ${schede.length}`}>
+    <div class="testa" aria-hidden="true">
+      <span class="meta">Questione</span>
+      {
+        schede.map(({ partito, contrassegno }) => (
+          <span class="sigla">
+            <img src={contrassegno} alt="" width="30" height="30" loading="lazy" decoding="async" />
+            {partito.sigla}
+          </span>
+        ))
+      }
+    </div>
+
+    {
+      righe.map((riga, r) => (
+        <div class="riga">
+          <details>
+            <summary>
+              <span>{riga.nome}</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.6" fill="none" />
+              </svg>
+            </summary>
+            <ul class="parole">
+              {riga.celle.map(({ scheda, segno, citazioni }) => (
+                <li id={`mappa-${r + 1}-${scheda.partito.id}`}>
+                  <div class="chi">
+                    <img src={scheda.contrassegno} alt="" width="32" height="32" loading="lazy" decoding="async" />
+                    <span class="sigla" data-sigla>{scheda.partito.sigla}</span>
+                  </div>
+                  <div class="detto" data-detto>
+                    {citazioni.map((c) => (
+                      <Citazione citazione={c} />
+                    ))}
+                    {segno === 'vuoto' && (
+                      <>
+                        <p class="nessuna">Nel programma non abbiamo trovato una proposta su questa questione.</p>
+                        <Azione href={scheda.documentoDaAprire.url}>Controlla tu: apri il programma</Azione>
+                      </>
+                    )}
+                    {segno === 'niente' && <p class="nessuna">Nient'altro su questo tema.</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </details>
+          <ul class="punti" aria-label={`${riga.nome}: i partiti`}>
+            {riga.celle.map(({ scheda, segno }) => {
+              const { id, sigla } = scheda.partito;
+              const etichetta = `${sigla}, ${riga.nome}: ${DESCRIZIONE[segno]}`;
+              return (
+                <li>
+                  {segno === 'niente' ? (
+                    <span class="punto" role="img" aria-label={etichetta}>
+                      <span class="segno">–</span>
+                      <span class="sigla">{sigla}</span>
+                    </span>
+                  ) : (
+                    <a
+                      class="punto"
+                      href={`#mappa-${r + 1}-${id}`}
+                      aria-label={`${etichetta}. Apri`}
+                      data-questione={riga.nome}
+                      data-scheda={scheda.ancora}
+                    >
+                      <span class:list={['segno', segno]} />
+                      <span class="sigla">{sigla}</span>
+                    </a>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="legenda">
+    <span><span class="segno pieno" aria-hidden="true"></span><span>ne parla</span></span>
+    <span><span class="segno vuoto" aria-hidden="true"></span><span>nessuna proposta</span></span>
+  </p>
+  <p class="aiuto">Tocca un punto per leggere le parole del partito. Tocca una questione per aprirla.</p>
+
+  <dialog class="pop-up" aria-labelledby="pop-up-sigla pop-up-titolo">
+    <div class="pop-up-testa">
+      <img data-contrassegno alt="" width="40" height="40" />
+      <div>
+        <p class="pop-up-sigla" id="pop-up-sigla" data-sigla></p>
+        <h2 class="pop-up-titolo" id="pop-up-titolo" data-titolo></h2>
+      </div>
+      <button type="button" aria-label="Chiudi" data-chiudi>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" fill="none"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="pop-up-corpo" data-corpo></div>
+    <p class="pop-up-piede"><a class="link-caps" href="#mappa" data-vai>Vai alla scheda completa</a></p>
+  </dialog>
+</section>
+
+<script>
+  import '../lib/pop-up-mappa';
+</script>
+
+<style>
+  .blocco {
+    margin: 34px var(--gutter) 0;
+    container-type: inline-size;
+  }
+
+  h2 {
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: 21px;
+    line-height: 1.22;
+    margin-bottom: 14px;
+  }
+
+  .mappa {
+    border-top: 1px solid var(--inchiostro);
+  }
+
+  .testa {
+    display: none;
+  }
+
+  .riga {
+    border-bottom: 1px solid var(--linea);
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 8px 0 4px;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    transition: transform 0.3s var(--curva);
+  }
+
+  details[open] > summary {
+    font-weight: 700;
+  }
+
+  details[open] > summary svg {
+    transform: rotate(45deg);
+  }
+
+  /* due file da 5, ogni partito sempre nello stesso posto */
+  .punti {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding-bottom: 8px;
+  }
+
+  /* riga aperta: le parole al posto dei punti */
+  .riga:has(> details[open]) > .punti {
+    display: none;
+  }
+
+  .punto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .sigla {
+    font-weight: 700;
+    font-stretch: 118%;
+    font-size: 11.5px;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+  }
+
+  .segno {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
+    color: var(--inchiostro-2);
+  }
+
+  .segno.pieno,
+  .segno.vuoto {
+    border: 1.3px solid var(--inchiostro);
+    border-radius: 50%;
+  }
+
+  .segno.pieno {
+    background: var(--inchiostro);
+  }
+
+  @media (forced-colors: active) {
+    .segno.pieno {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+
+  .parole {
+    padding-bottom: 10px;
+  }
+
+  .parole > li {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr); /* ci sta "+Europa" */
+    gap: 10px;
+    padding: 14px 0;
+    border-top: 1px dashed var(--linea);
+    scroll-margin-top: 16px;
+  }
+
+  .chi {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .chi img,
+  .testa img {
+    border-radius: 50%;
+  }
+
+  .detto {
+    --cit-corpo: 14.5px;
+    --cit-fondo: none;
+    --cit-margini: 0;
+    --azione-tondo: none;
+    --azione-stacco: 0;
+    max-width: 62ch;
+  }
+
+  .detto > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .nessuna {
+    font-size: 14.5px;
+    color: var(--inchiostro-2);
+  }
+
+  .legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--inchiostro-2);
+  }
+
+  .legenda > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .aiuto {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--inchiostro-2);
+  }
+
+  /* Pop-up: foglio dal basso su telefono, finestra centrata da 900px. */
+  .pop-up {
+    border: 0;
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 86dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--carta);
+    color: var(--inchiostro);
+  }
+
+  .pop-up::backdrop {
+    background: rgba(39, 16, 2, 0.42);
+  }
+
+  .pop-up[open] {
+    animation: sale 0.34s var(--curva);
+  }
+
+  :global(html:has(dialog[open])) {
+    overflow: hidden;
+  }
+
+  @keyframes sale {
+    from {
+      transform: translateY(40%);
+    }
+  }
+
+  @keyframes entra {
+    from {
+      transform: translateY(18px);
+      opacity: 0;
+    }
+  }
+
+  .pop-up-testa {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 20px 14px;
+    background: var(--carta);
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .pop-up-testa img {
+    border-radius: 50%;
+    flex: none;
+  }
+
+  .pop-up-sigla {
+    font-weight: 700;
+    font-stretch: 118%;
+    font-size: 15px;
+    letter-spacing: 0.03em;
+  }
+
+  .pop-up-titolo {
+    margin: 0;
+    font-family: var(--capitali);
+    font-weight: 500;
+    font-size: 19px;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .pop-up-testa button {
+    margin-left: auto;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--inchiostro);
+    color: var(--carta);
+    cursor: pointer;
+  }
+
+  .pop-up-testa button svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .pop-up-corpo {
+    padding: 4px 20px 0;
+  }
+
+  .pop-up-corpo .nessuna {
+    margin-top: 14px;
+    font-size: 16px;
+    color: inherit;
+  }
+
+  .pop-up-piede {
+    padding: 14px 20px 22px;
+  }
+
+  .pop-up-piede a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (min-width: 900px) {
+    .pop-up {
+      width: 560px;
+      margin: auto;
+    }
+
+    .pop-up[open] {
+      animation-name: entra;
+    }
+  }
+
+  /* Griglia: 200px alla questione e almeno 44px a ognuno dei 10 partiti.
+     Dove non ci stanno restano i blocchi. */
+  @media (min-width: 900px) {
+    @container (min-width: 640px) {
+      .testa,
+      .riga {
+        display: grid;
+        grid-template-columns: minmax(200px, 2.4fr) repeat(var(--partiti), minmax(0, 1fr));
+        align-items: center;
+      }
+
+      .testa {
+        align-items: end;
+        padding: 12px 0 10px;
+        border-bottom: 1px solid var(--linea);
+      }
+
+      .testa .sigla {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+      }
+
+      .riga {
+        min-height: 54px;
+      }
+
+      summary {
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        padding: 8px 8px 8px 0;
+        font-size: 14.5px;
+      }
+
+      .riga:has(> details[open]) > details {
+        grid-column: 1 / -1;
+      }
+
+      .punti {
+        grid-column: 2 / -1;
+        grid-template-columns: repeat(var(--partiti), 1fr);
+        padding: 0;
+      }
+
+      .punto {
+        width: 44px;
+        margin-inline: auto;
+        border-radius: 50%;
+      }
+
+      a.punto:hover {
+        background: var(--pietra-2);
+      }
+
+      .punto .sigla {
+        display: none;
+      }
+    }
+  }
+</style>

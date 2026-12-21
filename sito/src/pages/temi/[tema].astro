@@ -1,9 +1,10 @@
 ---
-// Pagina tema (DESIGN.md, "Layout"): titolo, definizione, nota, poi le schede
-// dei partiti in ordine alfabetico. Mappa "chi parla di cosa", copertina e
-// azione verso il confronto arrivano con #45 e #48.
+// Pagina tema (DESIGN.md, "Layout"): titolo, definizione, nota, mappa "chi
+// parla di cosa", poi le schede dei partiti in ordine alfabetico. Copertina e
+// azione verso il confronto arrivano con #53 e #48.
 import type { GetStaticPaths } from 'astro';
 import type { CollectionEntry } from 'astro:content';
+import Mappa from '../../components/Mappa.astro';
 import Scheda from '../../components/Scheda.astro';
 import Base from '../../layouts/Base.astro';
 import { schedeDelTema } from '../../lib/dati';
@@ -36,6 +37,8 @@ const schede = await schedeDelTema(tema.id);
 
   {
     schede.length > 0 ? (
+      <>
+      <Mappa sottoQuestioni={tema.data.sotto_questioni} schede={schede} />
       <ol class="elenco">
         {schede.map((scheda) => (
           <li>
@@ -43,6 +46,7 @@ const schede = await schedeDelTema(tema.id);
           </li>
         ))}
       </ol>
+      </>
     ) : (
       <p class="vuoto">Le schede di questo tema sono ancora in revisione.</p>
     )

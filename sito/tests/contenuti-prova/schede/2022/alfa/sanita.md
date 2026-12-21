@@ -8,6 +8,7 @@ citazioni:
 - id: medici-di-base
   fonte: 2022-alfa-programma
   pagina: 7
+  sotto_questione: Medicina territoriale
   testo: Apriremo una casa della salute in ogni quartiere con almeno dieci medici di base.
 - fonte: 2022-alfa-programma
   pagina: 8-9
