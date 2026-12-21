@@ -27,10 +27,14 @@ citazioni:
   testo: Vogliamo supportare la creazione di "ambienti di apprendimento sostenibili", accessibili, sicuri (anche dal punto di vista sanitario, con l'installazione di sistemi di aerazione), innovativi,
 - fonte: 2022-pd-programma
   pagina: 19
+  sotto_questione: Tempo pieno ed edilizia scolastica
+  testo: lavoreremo affinchè le scuole siano sempre più luoghi sicuri, belli, aperti tutto il giorno, coinvolgenti
+- fonte: 2022-pd-programma
+  pagina: 19
   testo: rendendo obbligatoria la scuola dell'infanzia e garantendone la gratuità nell'accesso
 - fonte: 2022-pd-programma
   pagina: 19
-  testo: il tempo libero nel doposcuola
+  testo: Proponiamo la costituzione di un Fondo nazionale che va ad integrare il finanziamento regionale per i viaggi-studio, le gite scolastiche, il tempo libero nel doposcuola e l'acquisto di attrezzature sportive e strumenti musicali.
 - fonte: 2022-pd-programma
   pagina: 19
   sotto_questione: Diritto allo studio e tasse universitarie
@@ -58,14 +62,17 @@ citazioni:
   pagina: 5
   sotto_questione: Ricerca
   testo: Vogliamo investire nella ricerca e nell'innovazione per superare le inefficienze e i problemi strutturali di bassa produttività del "Sistema Italia".
+- fonte: 2022-pd-programma
+  pagina: 19
+  testo: garantire a tutte le studentesse e gli studenti delle scuole medie e superiori il pieno accesso ai servizi psicopedagogici
 stato: verificata
-verificata_il: 2026-12-18
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazione delle pagine 13-14 rimessa a mano dal testo estratto (#46): il modello l''aveva copiata alla lettera, ma aveva indicato solo pagina 13 e la citazione continua a pagina 14 (#90). Controllato in revisione (#47): le citazioni di pagina 19 limitano la gratuità del trasporto e dei libri alle famiglie a reddito medio e basso, in base all''ISEE, e la sintesi ora lo dice.'
+note: 'Citazione delle pagine 13-14 rimessa a mano dal testo estratto (#46): il modello l''aveva copiata alla lettera, ma aveva indicato solo pagina 13 e la citazione continua a pagina 14 (#90). Controllato in revisione (#47): le citazioni di pagina 19 limitano la gratuità del trasporto e dei libri alle famiglie a reddito medio e basso, in base all''ISEE, e la sintesi ora lo dice. Dopo la revisione (#47): aggiunte le citazioni di pagina 19 sulle scuole aperte tutto il giorno e sui servizi psicopedagogici, che mancavano. «Affinchè» è scritto così nel PDF. La citazione di pagina 19 sul doposcuola era solo «il tempo libero nel doposcuola» e non diceva la proposta: ora è la frase intera sul Fondo nazionale. Sintesi adeguata a mano (#47): dice anche queste proposte e che la scuola dell''infanzia diventa obbligatoria: prima diceva solo gratuita.'
 ---
 
-Il documento propone di riportare gli stipendi dei docenti in linea con la media europea entro cinque anni, garantendo formazione continua e aumentando i docenti di sostegno e universitari. Sul fronte delle strutture scolastiche, chiede ambienti sicuri e sostenibili con sistemi di aerazione. Per il diritto allo studio, prevede la gratuità della scuola dell'infanzia, il trasporto pubblico locale e i libri gratuiti per le famiglie a reddito medio e basso, in base all'ISEE, e l'acquisto di computer per gli studenti, oltre a livelli essenziali per l'università e potenziamento dell'edilizia universitaria. Infine, dichiara di voler investire nell'istruzione professionale.
+Il documento propone di riportare gli stipendi dei docenti in linea con la media europea entro cinque anni, garantendo formazione continua e aumentando i docenti di sostegno e universitari. Sul fronte delle strutture scolastiche, chiede ambienti sicuri e sostenibili con sistemi di aerazione e scuole aperte tutto il giorno. Per il diritto allo studio, prevede il trasporto pubblico locale e i libri gratuiti per le famiglie a reddito medio e basso, in base all'ISEE, e l'acquisto di computer per gli studenti, oltre a livelli essenziali per l'università e potenziamento dell'edilizia universitaria. Dichiara di voler investire nell'istruzione professionale. Infine, vuole rendere obbligatoria e gratuita la scuola dell'infanzia, creare un Fondo nazionale per viaggi-studio, gite, doposcuola, attrezzature sportive e strumenti musicali, e garantire i servizi psicopedagogici a tutti gli studenti delle scuole medie e superiori.
