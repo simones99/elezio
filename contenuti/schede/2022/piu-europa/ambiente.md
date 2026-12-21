@@ -20,7 +20,7 @@ citazioni:
 - fonte: 2022-piu-europa-programma
   pagina: 5
   sotto_questione: Gas, bollette e autosufficienza energetica
-  testo: inclusi gli impianti di rigassificazione necessari per diversificare le fonti di approvvigionamento dei gas, superare la concentrazione delle forniture frutto delle scelte passate
+  testo: inclusi gli impianti di rigassificazione necessari per diversificare le fonti di approvvigionamento del gas e superare la concentrazione delle forniture frutto delle scelte passate
 - fonte: 2022-piu-europa-programma
   pagina: 5
   sotto_questione: Gas, bollette e autosufficienza energetica
@@ -28,19 +28,23 @@ citazioni:
 - fonte: 2022-piu-europa-programma
   pagina: 5
   sotto_questione: Clima e Green Deal
-  testo: di promuovere la transizione energetica attraverso l'aggiornamento del PNIEC (Panel Nazionale Integrato Energia e Clima) per accelerare la riduzione delle emissioni in tutti i settori in coerenza con gli obiettivi europei di riduzione delle emissioni di gas serra del 55% al 2030
+  testo: di promuovere la transizione energetica attraverso l'aggiornamento del PNIEC (Piano Nazionale Integrato Energia e Clima) per accelerare la riduzione delle emissioni in tutti i settori in coerenza con gli obiettivi europei di riduzione delle emissioni di gas serra del 55% al 2030
 - fonte: 2022-piu-europa-programma
   pagina: 5
   sotto_questione: Clima e Green Deal
   anche_in: fisco
   testo: di promuovere una riforma fiscale ecologica attraverso l'eliminazione graduale di tutti i sussidi dannosi all'ambiente
+- fonte: 2022-piu-europa-programma
+  pagina: 5
+  testo: di avviare la realizzazione di un termovalorizzatore a beneficio della città di Roma
 stato: verificata
-verificata_il: 2026-12-18
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Dopo la revisione (#47): nelle citazioni di pagina 5 «Panel Nazionale» era un errore OCR per «Piano Nazionale» e «dei gas, superare» per «del gas e superare» (#91): le citazioni e il testo estratto sono corretti sulla scansione. Aggiunta la citazione di pagina 5 sul termovalorizzatore di Roma, che mancava; sta in «Altro nel tema», come per Azione e IV. Sintesi modificata con IA (Claude), approvata dal revisore (#47): parla di questa proposta.'
 ---
 
-Il documento propone di ridurre drasticamente i passaggi burocratici che frenano lo sviluppo delle fonti rinnovabili, efficientando le procedure autorizzative e riducendo i tempi per le infrastrutture energetiche. Propone inoltre di rafforzare la ricerca sui reattori a fusione nucleare e, in prospettiva di medio periodo, di valutare l'inserimento del nucleare nel mix energetico nazionale con tecnologie sicure, oltre a realizzare il sito unico per le scorie. Sul fronte del gas e dei prezzi, prevede impianti di rigassificazione per diversificare le forniture e strumenti competitivi per contenere la variabilità dei prezzi dei mercati energetici. In materia di clima, chiede l'aggiornamento del PNIEC per accelerare la riduzione delle emissioni in coerenza con gli obiettivi europei del 55% al 2030 e una riforma fiscale ecologica che elimini i sussidi dannosi all'ambiente.
+Il documento propone di ridurre drasticamente i passaggi burocratici che frenano lo sviluppo delle fonti rinnovabili, efficientando le procedure autorizzative e riducendo i tempi per le infrastrutture energetiche. Propone inoltre di rafforzare la ricerca sui reattori a fusione nucleare e, in prospettiva di medio periodo, di valutare l'inserimento del nucleare nel mix energetico nazionale con tecnologie sicure, oltre a realizzare il sito unico per le scorie. Sul fronte del gas e dei prezzi, prevede impianti di rigassificazione per diversificare le forniture e strumenti competitivi per contenere la variabilità dei prezzi dei mercati energetici. In materia di clima, chiede l'aggiornamento del PNIEC per accelerare la riduzione delle emissioni in coerenza con gli obiettivi europei del 55% al 2030 e una riforma fiscale ecologica che elimini i sussidi dannosi all'ambiente. Infine, vuole avviare la realizzazione di un termovalorizzatore a beneficio della città di Roma.
