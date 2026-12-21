@@ -26,6 +26,10 @@ citazioni:
   sotto_questione: Politica industriale e Made in Italy
   testo: Dobbiamo anche spingere per un rafforzamento strutturale degli strumenti di politica industriale regionale
 - fonte: 2022-pd-programma
+  pagina: 13
+  sotto_questione: Politica industriale e Made in Italy
+  testo: l'istituzione di un coordinamento strategico per la valorizzazione del ruolo e del contributo delle imprese a partecipazione pubblica nelle strategie di politica industriale
+- fonte: 2022-pd-programma
   pagina: 5
   sotto_questione: Concorrenza e banche
   testo: rilanciando la responsabilità strategica dell'intervento pubblico nei tanti ambiti di fallimento di mercato esposti all'esercizio di monopoli, abusi di posizione dominante e di cartelli, anche su scala globale.
@@ -54,13 +58,13 @@ citazioni:
   sotto_questione: Innovazione digitale
   testo: regolamentare l'utilizzo di big data e dell'intelligenza artificiale a fini di sicurezza
 stato: verificata
-verificata_il: 2026-12-18
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazioni sovrapposte (#132): tolte le citazioni di pagina 13 sul suolo agricolo e il Piano nazionale per l''acqua, che restano in Ambiente, e di pagina 5 sulla ricerca e l''innovazione, che resta in Scuola, e con loro le frasi della sintesi. La citazione di pagina 5 sulla banda ultra-larga ora è la frase intera, che stava in Istituzioni e resta solo qui.'
+note: 'Citazioni sovrapposte (#132): tolte le citazioni di pagina 13 sul suolo agricolo e il Piano nazionale per l''acqua, che restano in Ambiente, e di pagina 5 sulla ricerca e l''innovazione, che resta in Scuola, e con loro le frasi della sintesi. La citazione di pagina 5 sulla banda ultra-larga ora è la frase intera, che stava in Istituzioni e resta solo qui. Dopo la revisione (#51): aggiunta la citazione di pagina 13 sulle imprese a partecipazione pubblica, che mancava, e la sintesi ora ne parla. Per restare entro 300 parole la citazione si ferma prima di «in particolare per la transizione ecologica e digitale».'
 ---
 
-Il documento propone di rafforzare le imprese, i piccoli imprenditori, gli artigiani e i professionisti con misure di sostegno e semplificazione, e sostiene le partite IVA con un'opzione di autoliquidazione mensile delle imposte e la proroga del contratto di espansione per le imprese in crisi. Sul fronte della politica industriale, intende contrastare le delocalizzazioni speculative con norme più stringenti e rafforzare gli strumenti di politica industriale regionale. In materia di concorrenza e banche, chiede di contrastare monopoli e abusi di posizione dominante e di difendere le norme che incentivano il credito alle PMI, oltre a ripensare il trattamento dei crediti deteriorati per facilitare la rinegoziazione dei prestiti. Per agricoltura e pesca, propone di renderle motori della transizione ecologica, anche digitalizzando il tracciamento e il monitoraggio. Infine, sull'innovazione digitale, vuole rimuovere gli ostacoli che frenano famiglie e imprese verso la banda ultra-larga e i servizi digitali, estendere il Piano Transizione 4.0 agli investimenti green e regolamentare big data e intelligenza artificiale.
+Il documento propone di rafforzare le imprese, i piccoli imprenditori, gli artigiani e i professionisti con misure di sostegno e semplificazione, e sostiene le partite IVA con un'opzione di autoliquidazione mensile delle imposte e la proroga del contratto di espansione per le imprese in crisi. Sul fronte della politica industriale, intende contrastare le delocalizzazioni speculative con norme più stringenti, rafforzare gli strumenti di politica industriale regionale e istituire un coordinamento strategico che valorizzi le imprese a partecipazione pubblica. In materia di concorrenza e banche, chiede di contrastare monopoli e abusi di posizione dominante e di difendere le norme che incentivano il credito alle PMI, oltre a ripensare il trattamento dei crediti deteriorati per facilitare la rinegoziazione dei prestiti. Per agricoltura e pesca, propone di renderle motori della transizione ecologica, anche digitalizzando il tracciamento e il monitoraggio. Infine, sull'innovazione digitale, vuole rimuovere gli ostacoli che frenano famiglie e imprese verso la banda ultra-larga e i servizi digitali, estendere il Piano Transizione 4.0 agli investimenti green e regolamentare big data e intelligenza artificiale.
