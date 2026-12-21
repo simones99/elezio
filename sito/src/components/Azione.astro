@@ -1,0 +1,50 @@
+---
+// Bottone tondo con l'etichetta accanto (DESIGN.md, "Bottone tondo"): tutto il
+// gruppo è il link. Con --azione-tondo: none resta la sola etichetta.
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a class="azione" href={href}>
+  <span class="tondo" aria-hidden="true">
+    <svg viewBox="0 0 20 20">
+      <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none"></path>
+    </svg>
+  </span>
+  <span class="link-caps"><slot /></span>
+</a>
+
+<style>
+  .azione {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 44px;
+    text-decoration: none;
+    margin-top: var(--azione-stacco, 28px);
+  }
+
+  .link-caps {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  .tondo {
+    display: var(--azione-tondo, inline-grid);
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--inchiostro);
+    color: var(--carta);
+    flex: none;
+  }
+
+  .tondo svg {
+    width: 20px;
+    height: 20px;
+  }
+</style>

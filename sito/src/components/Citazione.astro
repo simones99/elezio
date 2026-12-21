@@ -1,0 +1,64 @@
+---
+// Riquadro di una citazione (DESIGN.md, "Citazione"): lo stesso nella scheda,
+// nella riga aperta della mappa e nel pop-up. Chi lo contiene cambia corpo,
+// fondo e margini con le proprietà --cit-*.
+import type { CitazioneMostrata } from '../lib/dati';
+
+interface Props {
+  citazione: CitazioneMostrata;
+  /** Mostra la sotto-questione sopra il testo: solo dove non è già nel titolo. */
+  conSottoQuestione?: boolean;
+}
+
+const { citazione, conSottoQuestione = false } = Astro.props;
+---
+
+<figure class="citazione">
+  {conSottoQuestione && citazione.sottoQuestione && <p class="sotto-questione">{citazione.sottoQuestione}</p>}
+  <blockquote>«{citazione.testo}»</blockquote>
+  <figcaption class="meta rif">
+    <span>{citazione.documento}</span>
+    <a href={citazione.href}>{citazione.pagina}</a>
+  </figcaption>
+</figure>
+
+<style>
+  .citazione {
+    background: var(--cit-fondo, var(--pietra-2));
+    padding: var(--cit-margini, 16px 18px);
+    margin-top: 12px;
+  }
+
+  .sotto-questione {
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--inchiostro-2);
+  }
+
+  blockquote {
+    font-size: var(--cit-corpo, 16px);
+    line-height: 1.55;
+    overflow-wrap: break-word;
+  }
+
+  .rif {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  /* area di tocco di 44px senza allargare la riga */
+  .rif a {
+    color: var(--inchiostro);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 44px;
+    min-height: 44px;
+    margin-block: -12px;
+    padding-inline: 4px;
+    margin-inline-end: -4px;
+  }
+</style>

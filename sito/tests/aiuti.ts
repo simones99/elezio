@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, join, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 
 // Controlli comuni alle pagine, come in smoke.spec.ts.
 
@@ -57,59 +57,56 @@ export async function linkDa44px(zona: Locator) {
 }
 
 /**
- * Una cartella nuova per la build di un test, dentro sito/ (`dist-*` è
- * ignorata da git). Con `--outDir` fuori da sito/ Astro mette i file intermedi
- * in sito/.astro/.prerender, la stessa cartella per tutte le build: due test
- * che costruiscono in parallelo se li cancellano a vicenda. Va cancellata dal
- * test, come la copia dei contenuti.
+ * Costruisce il sito da una copia di `sito/`, in una cartella sua (`dist-test-*`,
+ * ignorata da git). Astro scrive i file dei contenuti, con la mappa delle
+ * immagini, in `.astro/` dentro la radice del sito, e nessuna opzione la
+ * sposta: due build in parallelo sulla stessa radice se li scambiano, e un
+ * contrassegno può arrivare alla pagina come testo invece che come immagine
+ * (#45, come in #108). I pacchetti si trovano risalendo a `sito/node_modules`.
+ * Senza `contenuti` si usano quelli veri. Tutto si cancella con `pulisci`.
  */
-export function distDiUnaBuild(): string {
-  return resolve(mkdtempSync('dist-test-'));
-}
+export function costruisci(contenuti?: string, ambiente: Record<string, string> = {}) {
+  const cartella = resolve(mkdtempSync('dist-test-'));
+  const radice = join(cartella, 'sito');
+  for (const parte of ['src', 'public', 'astro.config.mjs', 'package.json', 'tsconfig.json']) {
+    cpSync(parte, join(radice, parte), { recursive: true });
+  }
+  cpSync('../CREDITS.md', join(cartella, 'CREDITS.md'));
+  if (!contenuti) cpSync('../contenuti', join(cartella, 'contenuti'), { recursive: true });
 
-/**
- * Copia `origine` in una cartella temporanea. Il nome della copia è unico, e
- * con lui la cache di Astro che ne deriva (astro.config.mjs): due copie
- * costruite in parallelo con la stessa cache si scambiano i contenuti. `pulisci`
- * cancella copia e cache.
- */
-export function copiaDeiContenuti(origine = 'tests/contenuti-prova') {
-  const cartella = mkdtempSync(join(tmpdir(), 'elezio-copia-'));
-  const contenuti = join(cartella, `contenuti-${basename(cartella)}`);
-  cpSync(origine, contenuti, { recursive: true });
-  return {
-    contenuti,
-    pulisci: () => {
-      rmSync(cartella, { recursive: true, force: true });
-      rmSync(`node_modules/.astro-${basename(cartella)}`, { recursive: true, force: true });
-    },
-  };
-}
-
-/**
- * Costruisce il sito da una copia dei contenuti di prova modificata da
- * `modifica`, come in partiti.spec.ts. Restituisce l'esito della build, la sua
- * uscita senza i colori del terminale e una funzione per leggere una pagina
- * costruita. La copia si cancella con `pulisci`.
- */
-export function buildDaUnaCopia(modifica: (contenuti: string) => void, ambiente: Record<string, string> = {}) {
-  const copia = copiaDeiContenuti();
-  const { contenuti } = copia;
-  const dist = distDiUnaBuild();
-  modifica(contenuti);
-  const build = spawnSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--outDir', dist], {
-    env: { ...process.env, ...ambiente, ELEZIO_CONTENUTI: contenuti },
+  const env: NodeJS.ProcessEnv = { ...process.env, ...ambiente };
+  if (contenuti) env['ELEZIO_CONTENUTI'] = resolve(contenuti);
+  else delete env['ELEZIO_CONTENUTI'];
+  const dist = join(radice, 'dist');
+  const build = spawnSync(process.execPath, [resolve('node_modules/astro/bin/astro.mjs'), 'build', '--outDir', dist], {
+    cwd: radice,
+    env,
     encoding: 'utf8',
   });
   return {
     riuscita: build.status === 0,
+    /** Uscita della build, senza i colori del terminale. */
     uscita: (build.stdout + build.stderr).replace(/\x1b\[[0-9;]*m/g, ''),
     dist,
-    pulisci: () => {
-      copia.pulisci();
-      rmSync(dist, { recursive: true, force: true });
-    },
+    pulisci: () => rmSync(cartella, { recursive: true, force: true }),
   };
+}
+
+/** Come `costruisci`, da una copia dei contenuti di `origine` cambiata da `modifica`. */
+export function buildDaUnaCopia(
+  modifica: (contenuti: string) => void,
+  ambiente: Record<string, string> = {},
+  origine = 'tests/contenuti-prova',
+) {
+  const cartella = mkdtempSync(join(tmpdir(), 'elezio-copia-'));
+  try {
+    const contenuti = join(cartella, 'contenuti-copia');
+    cpSync(origine, contenuti, { recursive: true });
+    modifica(contenuti);
+    return costruisci(contenuti, ambiente);
+  } finally {
+    rmSync(cartella, { recursive: true, force: true });
+  }
 }
 
 // Un link o un nome di file dentro una frase ha uno spazio prima: il

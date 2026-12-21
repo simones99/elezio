@@ -2,22 +2,23 @@
 // Scheda di un partito su un tema (DESIGN.md, "Scheda del partito"): stessa
 // sequenza e stesso spazio per una posizione dichiarata e per un'assenza.
 import { render } from 'astro:content';
-import type { SchedaMostrata } from '../lib/dati';
+import { AVVISO_CONTESTATA, type SchedaMostrata } from '../lib/dati';
+import Azione from './Azione.astro';
+import Citazione from './Citazione.astro';
 
 interface Props {
   scheda: SchedaMostrata;
 }
 
 const { scheda } = Astro.props;
-const { partito } = scheda;
-const idTitolo = `scheda-${scheda.id.replaceAll('/', '-')}`;
+const { partito, ancora: idTitolo } = scheda;
 const { Content } = await render(scheda.entry);
 const numeroCitazioni = scheda.citazioni.length;
 ---
 
 <article class="scheda" aria-labelledby={idTitolo}>
   <div class="chi">
-    <img src={partito.logo.src} alt="" width="40" height="40" decoding="async" />
+    <img src={scheda.contrassegno} alt="" width="40" height="40" decoding="async" />
     <div>
       <p class="sigla">{partito.sigla}</p>
       <p class="nome">{partito.nome}</p>
@@ -50,7 +51,7 @@ const numeroCitazioni = scheda.citazioni.length;
   </p>
   {
     scheda.stato === 'contestata' && (
-      <p class="avviso">Questa scheda è stata contestata ed è in revisione: il testo può cambiare.</p>
+      <p class="avviso">{AVVISO_CONTESTATA}</p>
     )
   }
 
@@ -66,24 +67,11 @@ const numeroCitazioni = scheda.citazioni.length;
           </svg>
         </summary>
         {scheda.citazioni.map((c) => (
-          <figure class="citazione">
-            <blockquote>«{c.testo}»</blockquote>
-            <figcaption class="meta rif">
-              <span>{c.documento}</span>
-              <a href={c.href}>{c.pagina}</a>
-            </figcaption>
-          </figure>
+          <Citazione citazione={c} conSottoQuestione />
         ))}
       </details>
     ) : (
-      <a class="azione" href={scheda.documentoDaAprire!.url}>
-        <span class="tondo" aria-hidden="true">
-          <svg viewBox="0 0 20 20">
-            <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none" />
-          </svg>
-        </span>
-        <span class="link-caps">Controlla tu: apri il programma</span>
-      </a>
+      <Azione href={scheda.documentoDaAprire.url}>Controlla tu: apri il programma</Azione>
     )
   }
 </article>
@@ -128,6 +116,7 @@ const numeroCitazioni = scheda.citazioni.length;
     margin-top: 16px;
     text-wrap: balance;
     overflow-wrap: break-word;
+    scroll-margin-top: 88px; /* chi arriva dal link vede anche il partito */
   }
 
   .titolo.assente {
@@ -181,8 +170,7 @@ const numeroCitazioni = scheda.citazioni.length;
     display: none;
   }
 
-  summary .link-caps,
-  .azione .link-caps {
+  summary .link-caps {
     border-bottom: 1px solid currentColor;
   }
 
@@ -194,60 +182,5 @@ const numeroCitazioni = scheda.citazioni.length;
 
   details[open] summary svg {
     transform: rotate(45deg);
-  }
-
-  .citazione {
-    background: var(--pietra-2);
-    padding: 16px 18px;
-    margin-top: 12px;
-  }
-
-  .citazione blockquote {
-    font-size: 16px;
-    line-height: 1.55;
-    overflow-wrap: break-word;
-  }
-
-  .rif {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 10px;
-  }
-
-  /* area di tocco di 44px senza allargare la riga */
-  .rif a {
-    color: var(--inchiostro);
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-block: -12px;
-    padding-inline: 4px;
-    margin-inline-end: -4px;
-  }
-
-  .azione {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    text-decoration: none;
-    margin-top: 28px;
-  }
-
-  .tondo {
-    display: inline-grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: var(--inchiostro);
-    color: var(--carta);
-    flex: none;
-  }
-
-  .tondo svg {
-    width: 20px;
-    height: 20px;
   }
 </style>

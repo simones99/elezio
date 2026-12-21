@@ -1,9 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { distDiUnaBuild } from './aiuti';
+import { buildDaUnaCopia } from './aiuti';
 
 // Schema zod delle affermazioni (docs/quiz.md, «Controlli»): un file sbagliato
 // ferma la build. Ogni test costruisce il sito da una copia dei contenuti del
@@ -12,27 +10,19 @@ import { distDiUnaBuild } from './aiuti';
 const ORIGINALE = 'tests/contenuti-quiz/quiz/2022/prova-01.yaml';
 
 function buildCon(cambia: (yaml: string) => string): string {
-  const cartella = mkdtempSync(join(tmpdir(), 'elezio-schema-quiz-'));
-  const dist = distDiUnaBuild();
-  try {
-    // il nome decide la cache di Astro (astro.config.mjs): diversa da quella degli altri test
-    const contenuti = join(cartella, 'contenuti-schema-quiz');
-    cpSync('tests/contenuti-quiz', contenuti, { recursive: true });
-    const file = join(contenuti, 'quiz', '2022', 'prova-01.yaml');
-    const prima = readFileSync(ORIGINALE, 'utf8');
-    const dopo = cambia(prima);
-    expect(dopo, 'il cambio deve toccare il file').not.toBe(prima);
-    writeFileSync(file, dopo);
-    const build = spawnSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--outDir', dist], {
-      env: { ...process.env, ELEZIO_CONTENUTI: contenuti },
-      encoding: 'utf8',
-    });
-    expect(build.status, 'la build doveva fallire').not.toBe(0);
-    return (build.stdout + build.stderr).replace(/\x1b\[[0-9;]*m/g, '');
-  } finally {
-    rmSync(cartella, { recursive: true, force: true });
-    rmSync(dist, { recursive: true, force: true });
-  }
+  const copia = buildDaUnaCopia(
+    (contenuti) => {
+      const prima = readFileSync(ORIGINALE, 'utf8');
+      const dopo = cambia(prima);
+      expect(dopo, 'il cambio deve toccare il file').not.toBe(prima);
+      writeFileSync(join(contenuti, 'quiz', '2022', 'prova-01.yaml'), dopo);
+    },
+    {},
+    'tests/contenuti-quiz',
+  );
+  copia.pulisci();
+  expect(copia.riuscita, 'la build doveva fallire').toBe(false);
+  return copia.uscita;
 }
 
 const testo = (nuovo: string) => (y: string) => y.replace(/^testo: .*$/m, `testo: '${nuovo}'`);

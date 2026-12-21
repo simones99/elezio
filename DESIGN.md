@@ -266,6 +266,8 @@ La copertina della home è una sequenza: lo scorrimento infila la scheda nell'ur
 - Al massimo 80 KB per la copertina servita a un telefono; al massimo 250 KB per l'intera pagina tema su telefono, PDF linkati esclusi (i due font pesano circa 115 KB).
 - Nessuna priorità alta né preload sulla copertina: testo e font arrivano prima. `decoding="async"`.
 - Riferimento misurato sul prototipo: ritaglio 4:5 a 780 px, 16 KB in AVIF e 29 KB in WebP, prima della posterizzazione (che sui fotogrammi della home aggiunge circa il 20% in AVIF).
+- Contrassegni: la build ne serve una copia in WebP (qualità 90) alla dimensione del file del Ministero, 100px, senza ritagli né ricolorazioni; l'originale resta in `contenuti/`. Gli 8 della beta passano da 138 a 42 KB.
+- Misura del 21 dicembre 2026, senza copertina: circa 180 KB a pagina tema, 116 di font. Con una copertina da 80 KB si va a circa 260: il margine va trovato in #53. Lo controlla `sito/tests/produzione.spec.ts`.
 
 ### Anteprime social
 Copertine tipografiche generate in build, senza foto e senza contrassegni: il nome del tema in Cinzel su carta crema con il marchio elezio. Una per tema e una per la home; il confronto usa quella del suo tema, la pagina partito quella generica.
@@ -322,14 +324,17 @@ Il riquadro della prova.
 
 ### Mappa "chi parla di cosa"
 Il componente distintivo: sotto-questioni in riga, partiti in colonna.
-- **Su telefono, a blocchi:** per ogni questione il nome a tutta larghezza con il "più" a destra; sotto, i partiti in ordine alfabetico su due file da 5, ognuno con il segno e la sigla sotto, senza contrassegno. Ogni partito sta nello stesso posto in tutti i blocchi, così si segue in verticale. Si vedono tutti i partiti insieme, senza scorrimento orizzontale, senza scelte iniziali e senza JavaScript. Altezza stimata circa 120px a questione: si controlla su un telefono vero in #45.
+- **Su telefono, a blocchi:** per ogni questione il nome a tutta larghezza con il "più" a destra; sotto, i partiti in ordine alfabetico su due file da 5, ognuno con il segno e la sigla sotto, senza contrassegno. Ogni partito sta nello stesso posto in tutti i blocchi, così si segue in verticale. Si vedono tutti i partiti insieme, senza scorrimento orizzontale, senza scelte iniziali e senza JavaScript. Ogni questione è alta circa 141px, cioè il nome e due file da 44px, il minimo per toccare un punto: la stima di 120px di #42 non ci stava. Con i dati 2022 la mappa intera va da 967 a 1108px a 390px di schermo (#45). Provate e scartate in #45 una griglia a 9 colonne con la testa ferma (più bassa del 37%, ma con colonne da 39px, 35px con 10 partiti) e un elenco a parole, dove si perde il confronto in verticale (ramo `prototipo/45-mappa`).
 - **Da 900px, a griglia:** "Questione" in meta maiuscolo a sinistra; per ogni partito una colonna con contrassegno (30px) e sigla in testa. Filetto inchiostro sopra. Vale la larghezza minima scritta in Layout.
 - **Nel confronto:** sempre a griglia, ristretta ai 2 o 3 partiti scelti.
 - **Vocabolario degli stati:** punto pieno = ne parla; cerchio vuoto = nessuna proposta; trattino = niente da segnare, solo nella riga "Altro nel tema", che non è una sotto-questione. Una legenda sotto la mappa ripete il punto e il cerchio con le parole. Non c'è un segno per "da verificare": una scheda con un dubbio aperto resta bozza e non si pubblica (#42).
 - **Punto:** bottone tondo da 44px con il segno a 16px; al passaggio del puntatore un alone pietra chiara. L'etichetta accessibile dice partito, questione e stato ("AVS, Medicina territoriale: ne parla. Apri"; "M5S, Medicina territoriale: nessuna proposta. Apri").
 - **Tocco su un punto:** apre il pop-up con le citazioni di quel partito su quella questione.
 - **Tocco su un cerchio vuoto:** apre lo stesso pop-up con la frase "Nel programma non abbiamo trovato una proposta su questa questione" e l'azione "Controlla tu: apri il programma".
-- **Tocco sulla questione:** la riga si apre, il "più" diventa croce, il nome passa a 700 e al posto dei punti compaiono le frasi dei partiti con la pagina. Su telefono ogni partito diventa una sotto-riga a tutta larghezza (contrassegno 32px e sigla a sinistra, frase a destra) separata da un filetto tratteggiato.
+- **Tocco sulla questione:** la riga si apre, il "più" diventa croce, il nome passa a 700 e al posto dei punti compaiono le frasi dei partiti con la pagina. Ogni partito diventa una sotto-riga a tutta larghezza (contrassegno 32px e sigla a sinistra, frase a destra, massimo 62ch) separata da un filetto tratteggiato. Nella pagina tema vale anche da 900px: con 9 o 10 partiti una colonna è larga circa 100px, troppo poco per una frase (#45).
+- **Senza JavaScript:** la questione è un `details` e il punto è un link alle parole di quel partito, che apre la riga. Il pop-up copia il contenuto della riga: le citazioni della mappa stanno nella pagina una volta sola.
+- **Citazioni nella riga aperta:** senza il riquadro pietra chiara, con documento e pagina sotto ognuna: una riga ne mette in fila anche venti e le separano i filetti tra i partiti. Nel pop-up e nella scheda il riquadro c'è.
+- **Scheda contestata:** l'avviso della scheda sta anche sotto le sue citazioni, nella riga aperta e nel pop-up.
 
 ### Pop-up della citazione
 - **Telefono (sotto 900px):** foglio che sale dal basso, a tutta larghezza, alto al massimo l'86% dello schermo; entra con una salita del 40% in 0.34s.
@@ -349,7 +354,7 @@ Una sola curva, `cubic-bezier(.16,1,.3,1)`: rotazione del "più" (0.25-0.3s) ed 
 - **Do** identificare ogni partito con sigla scritta più contrassegno ufficiale, piccolo (30-40px) e inalterato, sempre con un'alternativa testuale.
 - **Do** elencare i partiti in ordine alfabetico, ovunque: schede, colonne della mappa, scelta del confronto.
 - **Do** esprimere lo stato di una posizione con un segno (punto pieno, cerchio vuoto, trattino) e ripeterlo a parole in legenda ed etichetta accessibile.
-- **Do** mostrare ogni citazione nel riquadro pietra chiara, tra caporali «», con documento e "p. N" come link al PDF ufficiale a quella pagina.
+- **Do** mostrare ogni citazione nel riquadro pietra chiara (tranne nella riga aperta della mappa), tra caporali «», con documento e "p. N" come link al PDF ufficiale a quella pagina.
 - **Do** dare a una posizione assente la stessa sequenza, lo stesso spazio e lo stesso posto in elenco di una posizione dichiarata.
 - **Do** aprire il pop-up come foglio dal basso su telefono e come finestra centrata da 900px in su.
 - **Do** tenere schede, citazioni e confronto leggibili senza JavaScript; la mappa interattiva è un arricchimento.

@@ -7,10 +7,6 @@ import { temiInOrdine } from './temi';
 
 type Tema = CollectionEntry<'temi'>['data'];
 
-export interface CitazioneInRevisione extends CitazioneMostrata {
-  sottoQuestione: string | undefined;
-}
-
 export interface SchedaInRevisione {
   entry: CollectionEntry<'schede'>;
   partito: Partito;
@@ -18,7 +14,7 @@ export interface SchedaInRevisione {
   /** Percorso del file da modificare, dalla radice del repo. */
   file: string;
   href: string;
-  citazioni: CitazioneInRevisione[];
+  citazioni: CitazioneMostrata[];
 }
 
 export interface FonteInRevisione {
@@ -78,7 +74,7 @@ export async function fontiInRevisione(): Promise<FonteInRevisione[]> {
               const citata = fonteDa.get(c.fonte);
               if (!citata) throw new Error(`${entry.id}: la citazione punta alla fonte "${c.fonte}", che non esiste`);
               const sigle = citata.partiti.map((id) => partito(id, entry.id).sigla).join(' - ');
-              return { ...citazioneMostrata(c, citata, sigle), sottoQuestione: c.sotto_questione };
+              return citazioneMostrata(c, citata, sigle);
             }),
           };
         });
