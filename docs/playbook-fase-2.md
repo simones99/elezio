@@ -65,7 +65,7 @@ Unità di lavoro e di pubblicazione: un tema, con tutti i partiti disponibili. O
 Una PR per tema contiene:
 
 1. le schede 2027 del tema, una per partito disponibile, portate a `verificata` con la checklist di [pipeline.md](pipeline.md#revisione);
-2. le affermazioni del quiz 2027 del tema, al massimo 2, con le risposte dei partiti (`assente` per chi non ne parla), scritte a mano dopo la verifica delle schede ([quiz.md](quiz.md#criteri-di-formulazione)).
+2. le affermazioni del quiz 2027 del tema, al massimo 2, con le risposte dei partiti (`assente` per chi non ne parla), dopo la verifica delle schede: un modello legge le posizioni nelle citazioni, il maintainer scrive i testi, senza modelli, e controlla ogni risposta sul programma ([quiz.md](quiz.md#criteri-di-formulazione)).
 
 Il merge pubblica il tema. Dentro un tema non si taglia la verifica: il tema esce intero o non esce.
 

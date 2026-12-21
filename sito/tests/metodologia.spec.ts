@@ -54,6 +54,14 @@ test('dice che le correzioni dopo la bozza le ha scritte Claude e il revisore de
   await expect(sezione(page, 'Costo di generazione')).toContainText("né l'uso di Claude");
 });
 
+test('dice che nel quiz un modello legge le posizioni e il maintainer scrive i testi e controlla le risposte', async ({ page }) => {
+  await page.goto('/metodologia/');
+  const ruolo = sezione(page, 'Il ruolo del modello');
+  await expect(ruolo).toContainText('Per il quiz, un modello propone i temi su cui i partiti si dividono');
+  await expect(ruolo).toContainText('Il testo delle affermazioni lo scrive il maintainer, senza modelli');
+  await expect(ruolo).not.toContainText('le risposte dei partiti le scrive sempre a mano');
+});
+
 test('pubblica la via di inclusione di ogni partito, con data e fonte', async ({ page }) => {
   await page.goto('/metodologia/');
   const partiti = sezione(page, 'Quali partiti').locator('.partiti > li');

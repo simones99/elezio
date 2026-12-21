@@ -92,7 +92,7 @@ Pubblicati nella pagina metodologia.
 4. Discriminazione: almeno 3 righe del quiz rispondono a ogni affermazione, e tra chi risponde c'è almeno un accordo e un disaccordo. Ogni riga (partito o raggruppamento) risponde a più di un quarto delle affermazioni verificate e ad almeno 3, con almeno un accordo e un disaccordo (ADR 0008).
 5. Linguaggio da terza media, al massimo 20 parole.
 
-Copertura: al massimo 2 affermazioni per tema, e un tema può non averne; l'introduzione del quiz dice quali temi copre. Due affermazioni sulla stessa sotto-questione sono ammesse se riguardano proposte diverse. Ordine fisso con i temi alternati, mai due affermazioni dello stesso tema di seguito. Affermazioni e risposte si scrivono a mano, senza LLM, dopo che le schede del tema sono verificate (dal 2027 nella stessa PR del tema).
+Copertura: al massimo 2 affermazioni per tema, e un tema può non averne; l'introduzione del quiz dice quali temi copre. Due affermazioni sulla stessa sotto-questione sono ammesse se riguardano proposte diverse. Ordine fisso con i temi alternati, mai due affermazioni dello stesso tema di seguito. Un modello propone i temi su cui i partiti si dividono e legge nelle citazioni chi è a favore e chi è contro. Il testo delle affermazioni lo scrive il maintainer, senza modelli, e controlla ogni risposta sul programma prima di pubblicarla. Si comincia dopo che le schede del tema sono verificate (dal 2027 nella stessa PR del tema).
 
 ## Controlli
 
@@ -340,7 +340,7 @@ Entrano Ricerca, Integrazione e «Parlamento e bicameralismo». Esce «Asilo, sb
 
 ### Proposte contese
 
-Le proposte e le posizioni «a favore» e «contro» sono una **lettura dell'agente**, che il maintainer deve ancora confermare; della n. 10 il maintainer ha scelto il verso e confermato il no del PD. Le citazioni sono copiate dalle schede verificate. Affermazioni e risposte le scrive il maintainer (#51).
+Le proposte e le posizioni «a favore» e «contro» sono una **lettura dell'agente**, che il maintainer deve ancora confermare; della n. 10 il maintainer ha scelto il verso e confermato il no del PD. Le citazioni sono copiate dalle schede verificate. Il testo delle affermazioni lo scrive il maintainer, che controlla ogni risposta sul programma prima di pubblicarla (#51).
 
 Le righe sono AVS, Azione-IV, centrodestra (FdI, FI, Lega), M5S, PD, +Europa. Le righe non nominate non hanno trovato posto a favore o contro: il loro `assente` si scrive solo dopo la ricerca nel documento fonte.
 

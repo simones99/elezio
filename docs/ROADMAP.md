@@ -34,7 +34,7 @@ Il lavoro è diviso nei ticket da [#37](https://github.com/simones99/elezio/issu
 - Scaffolding del sito: Astro in `sito/`, contenuti letti da `contenuti/`, Open Election Compass self-hostato in `/quiz/`, deploy su Cloudflare Pages (ADR 0006, `docs/stack.md`).
 - Pipeline: dal PDF alla bozza di scheda con LLM, revisione umana, pubblicazione. Budget di revisione: circa 10 minuti per scheda, 108 schede 2022, circa 18 ore.
 - Pagine: elenco partiti, pagina tema con schede, confronto tra 2-3 partiti, quiz, risultato del quiz, metodologia, crediti.
-- Quiz 2022: almeno 10 affermazioni, al massimo 2 per tema, scritte a mano con le risposte dei partiti, circa 6-8 ore dopo la verifica delle schede (ADR 0007 e 0008, `docs/quiz.md`).
+- Quiz 2022: almeno 10 affermazioni, al massimo 2 per tema, circa 6-8 ore dopo la verifica delle schede. Un modello propone i temi e legge le posizioni dei partiti nelle citazioni; il maintainer scrive i testi, senza modelli, e controlla ogni risposta sul programma (ADR 0007 e 0008, `docs/quiz.md`).
 - Analytics senza cookie con l'evento "quiz completato".
 - Beta pubblica: condividere con 10-20 persone di fiducia, raccogliere correzioni nel registro pubblico.
 
