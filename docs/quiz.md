@@ -178,7 +178,7 @@ Fonti nel sorgente della v2.0.0-alpha.5: `src/store/modules/parties/calculatePoi
 
 ## Matrice di fattibilità 2022
 
-Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99/elezio/issues/51), sulle 108 schede verificate, e aggiornata lo stesso giorno dopo la PR [#140](https://github.com/simones99/elezio/pull/140). Dice dove le sei righe del quiz 2022 hanno qualcosa di citabile sulla stessa sotto-questione, e su quali proposte si dividono. Sostituisce la matrice del 3 dicembre ([#65](https://github.com/simones99/elezio/issues/65)), calcolata sulle bozze: con la sua lettura dei disaccordi per sotto-questione resta in un [commento di #51](https://github.com/simones99/elezio/issues/51#issuecomment-7386643815).
+Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99/elezio/issues/51), sulle 108 schede verificate, e aggiornata lo stesso giorno dopo le PR [#140](https://github.com/simones99/elezio/pull/140) e [#141](https://github.com/simones99/elezio/pull/141). Dice dove le sei righe del quiz 2022 hanno qualcosa di citabile sulla stessa sotto-questione, e su quali proposte si dividono. Sostituisce la matrice del 3 dicembre ([#65](https://github.com/simones99/elezio/issues/65)), calcolata sulle bozze: con la sua lettura dei disaccordi per sotto-questione resta in un [commento di #51](https://github.com/simones99/elezio/issues/51#issuecomment-7386643815).
 
 **Metodo.** `pipeline matrice --elezione 2022` legge le schede di `contenuti/schede/2022/` e conta, per ogni sotto-questione di `contenuti/temi.yaml` e per ogni riga del quiz, le citazioni che portano quel campo `sotto_questione` (deciso in #42). Le righe sono i partiti del quiz raggruppati per fonte: senza affermazioni non si possono ancora derivare dalle risposte. Per una riga con più partiti conta la scheda con più citazioni, non la somma. Una citazione senza sotto-questione ("Altro nel tema") non entra nella matrice.
 
@@ -303,7 +303,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Premierato e presidenzialismo | 2 | 2 | 1 | 2 | 1 | – | no |
 | Autonomia differenziata | 2 | 4 | 1 | 1 | 2 | 1 | sì |
 | Legge elettorale | – | 2 | – | – | 2 | 3 | no |
-| Parlamento e bicameralismo | 1 | 1 | – | 4 | 1 | – | no |
+| Parlamento e bicameralismo | 1 | 1 | 1 | 4 | 1 | – | no |
 | Pubblica amministrazione e digitalizzazione | 2 | 4 | 4 | 4 | 2 | 5 | sì |
 
 ### Conteggi 2022
