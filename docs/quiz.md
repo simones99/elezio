@@ -340,7 +340,7 @@ Entra Ricerca. Escono «Asilo, sbarchi e ONG» e «Affitti ed edilizia pubblica�
 
 ### Proposte contese
 
-Le proposte e le posizioni «a favore» e «contro» sono una **lettura dell'agente**, che il maintainer deve ancora confermare; della n. 10 il maintainer ha scelto il verso, non ancora le risposte. Le citazioni sono copiate dalle schede verificate. Affermazioni e risposte le scrive il maintainer (#51).
+Le proposte e le posizioni «a favore» e «contro» sono una **lettura dell'agente**, che il maintainer deve ancora confermare; della n. 10 il maintainer ha scelto il verso e confermato il no del PD. Le citazioni sono copiate dalle schede verificate. Affermazioni e risposte le scrive il maintainer (#51).
 
 Le righe sono AVS, Azione-IV, centrodestra (FdI, FI, Lega), M5S, PD, +Europa. Le righe non nominate non hanno trovato posto a favore o contro: il loro `assente` si scrive solo dopo la ricerca nel documento fonte.
 
@@ -410,10 +410,11 @@ Le righe sono AVS, Azione-IV, centrodestra (FdI, FI, Lega), M5S, PD, +Europa. Le
 **10. Ridurre le partecipazioni pubbliche** (Imprese)
 - A favore, +Europa, p. 6: «di ridurre, significativamente, sia la spesa che le partecipazioni pubbliche»
 - Contro, AVS, p. 15: «Riteniamo inoltre che sia tempo di ripensare ad un ritorno al controllo pubblico di tutte le reti infrastrutturali e di servizi essenziali del paese» oppure, su MPS, «una volta superata la sciagurata idea della privatizzazione»
-- Contro da confermare, PD, p. 13: «l'istituzione di un coordinamento strategico per la valorizzazione del ruolo e del contributo delle imprese a partecipazione pubblica nelle strategie di politica industriale»
+- Contro, PD, p. 13: «l'istituzione di un coordinamento strategico per la valorizzazione del ruolo e del contributo delle imprese a partecipazione pubblica nelle strategie di politica industriale»
 - Contro da confermare, M5S, p. 4: «consente allo Stato di entrare nel capitale delle aziende in crisi per un ammontare massimo di 10 milioni di Euro»
 - Nota: il verso l'ha scelto il maintainer il 21 dicembre 2026. Prima la proposta era «Stato nel capitale delle imprese», dove la terza riga poteva essere solo M5S.
-- Problema: per arrivare a 3 righe va confermato il no del PD o di M5S. Il PD vuole valorizzare quelle imprese, ma non dice di no a ridurle. M5S parla solo di aziende in crisi.
+- Il no del PD l'ha confermato il maintainer il 21 dicembre 2026: il PD vuole valorizzare quelle imprese, anche se non dice di no a ridurle. Con +Europa e AVS le righe sono 3. M5S sarebbe la quarta, ma parla solo di aziende in crisi.
+- Bozza: `contenuti/quiz/2022/partecipazioni-pubbliche.yaml`, con il testo ancora da scrivere.
 
 ### Equilibrio per riga
 
@@ -432,9 +433,9 @@ Si fermano invece a 2 righe nette Ponte sullo Stretto, Torino-Lione e autonomia 
 ### Cosa ne esce
 
 - Sulle bozze del 3 dicembre, con la regola di ADR 0007 (rispondono tutte le righe), restavano 2 affermazioni: reddito di cittadinanza e autonomia differenziata. È il dato che ha portato ad [ADR 0008](adr/0008-righe-del-quiz-che-tacciono.md).
-- Le proposte contese che possono reggere sono dieci, cioè esattamente la soglia di pubblicazione, senza margine. In 5 almeno tre righe hanno una posizione netta per iscritto; le altre 5 dipendono dalla formulazione o dalla conferma di una riga.
-- Conviene formulare per prima la n. 10, poi la n. 6 e la n. 7. La n. 10 cade se non si conferma né il no del PD né quello di M5S. In quel caso le proposte scendono a 9, sotto la soglia, e +Europa resta con 2 risposte nette, sotto il minimo di 3. La patrimoniale non aiuta, perché può solo sostituire una proposta di Fisco.
-- La regola delle 3 righe per ora non si riapre: si decide dopo aver provato a formulare le 5 incerte. Se le affermazioni restano meno di 10, si riapre quella regola e non la soglia, e la scelta si scrive in #51.
+- Le proposte contese che possono reggere sono dieci, cioè esattamente la soglia di pubblicazione, senza margine. In 5 almeno tre righe hanno una posizione netta per iscritto; nella n. 10 la terza riga l'ha confermata il maintainer; le altre 4 dipendono dalla formulazione o dalla conferma di una riga.
+- Conviene formulare per prima la n. 10, poi la n. 6 e la n. 7. La n. 10 ha 3 righe, il minimo: se una formulazione ne perde una e M5S non la sostituisce, le proposte scendono a 9, sotto la soglia, e +Europa resta con 2 risposte nette, sotto il minimo di 3. La patrimoniale non aiuta, perché può solo sostituire una proposta di Fisco.
+- La regola delle 3 righe per ora non si riapre: si decide dopo aver provato a formulare la n. 10 e le 4 ancora incerte. Se le affermazioni restano meno di 10, si riapre quella regola e non la soglia, e la scelta si scrive in #51.
 
 ## Piano di riserva
 

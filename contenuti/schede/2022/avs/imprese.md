@@ -13,7 +13,8 @@ citazioni:
   pagina: 15
   sotto_questione: Politica industriale e Made in Italy
   testo: un forte e diretto intervento pubblico nell’economia
-- fonte: 2022-avs-programma
+- id: controllo-pubblico-reti
+  fonte: 2022-avs-programma
   pagina: 15
   sotto_questione: Politica industriale e Made in Italy
   testo: Riteniamo inoltre che sia tempo di ripensare ad un ritorno al controllo pubblico di tutte le reti infrastrutturali e di servizi essenziali del paese, a partire dall’acqua e dall’energia.
