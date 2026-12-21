@@ -25,7 +25,8 @@ citazioni:
   pagina: 18
   sotto_questione: Politica industriale e Made in Italy
   testo: Dobbiamo anche spingere per un rafforzamento strutturale degli strumenti di politica industriale regionale
-- fonte: 2022-pd-programma
+- id: imprese-partecipazione-pubblica
+  fonte: 2022-pd-programma
   pagina: 13
   sotto_questione: Politica industriale e Made in Italy
   testo: l'istituzione di un coordinamento strategico per la valorizzazione del ruolo e del contributo delle imprese a partecipazione pubblica nelle strategie di politica industriale

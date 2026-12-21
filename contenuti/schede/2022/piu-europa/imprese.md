@@ -38,7 +38,8 @@ citazioni:
   pagina: 6
   sotto_questione: Concorrenza e banche
   testo: di aprire alla concorrenza i servizi pubblici locali e le attività strumentali delle amministrazioni locali.
-- fonte: 2022-piu-europa-programma
+- id: ridurre-partecipazioni-pubbliche
+  fonte: 2022-piu-europa-programma
   pagina: 6
   sotto_questione: Concorrenza e banche
   testo: di ridurre, significativamente, sia la spesa che le partecipazioni pubbliche così come di allargare il ricorso alle gare se è vero, come è vero, che il 93% dei servizi pubblici attivi oggi è stato affidato senza gara

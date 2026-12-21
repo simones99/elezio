@@ -1,0 +1,21 @@
+elezione: 2022
+tema: imprese
+sotto_questione: Politica industriale e Made in Italy
+ordine: 1
+testo: DA SCRIVERE
+risposte:
+  piu-europa:
+    risposta: accordo
+    citazione: ridurre-partecipazioni-pubbliche
+  avs:
+    risposta: disaccordo
+    citazione: controllo-pubblico-reti
+  pd:
+    risposta: disaccordo
+    citazione: imprese-partecipazione-pubblica
+stato: bozza
+aggiornata_il: 2026-12-21
+note: >-
+  Proposta contesa n. 10 di docs/quiz.md, «Ridurre le partecipazioni pubbliche» (#51).
+  Da fare: il testo, che scrive il maintainer; la voce di M5S (disaccordo da confermare);
+  le voci di Azione, IV, FdI, FI e Lega, dopo la ricerca nel documento fonte.
