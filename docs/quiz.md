@@ -431,6 +431,7 @@ Si fermano invece a 2 righe nette Ponte sullo Stretto, Torino-Lione e autonomia 
 
 - Sulle bozze del 3 dicembre, con la regola di ADR 0007 (rispondono tutte le righe), restavano 2 affermazioni: reddito di cittadinanza e autonomia differenziata. È il dato che ha portato ad [ADR 0008](adr/0008-righe-del-quiz-che-tacciono.md).
 - Le proposte contese che possono reggere sono dieci, cioè esattamente la soglia di pubblicazione, senza margine. In 5 almeno tre righe hanno una posizione netta per iscritto; le altre 5 dipendono dalla formulazione o dalla conferma di una riga.
+- Conviene formulare per prima la n. 10, poi la n. 6 e la n. 7. Se cade la n. 10, le proposte scendono a 9, sotto la soglia, e +Europa resta con 2 risposte nette, sotto il minimo di 3. La patrimoniale non aiuta, perché può solo sostituire una proposta di Fisco.
 - La regola delle 3 righe per ora non si riapre: si decide dopo aver provato a formulare le 5 incerte. Se le affermazioni restano meno di 10, si riapre quella regola e non la soglia, e la scelta si scrive in #51.
 
 ## Piano di riserva
