@@ -44,7 +44,7 @@ aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Dopo la revisione (#47): la citazione di pagina 4 sul ponte era un frammento: ora è la frase intera, che comincia come quella sull''alta velocità. Sintesi adeguata a mano (#47): dice «anche attraverso» l''edilizia pubblica, come la citazione, e «vuole garantire» le misure per il Sud, perché è una promessa.'
+note: 'Dopo la revisione (#47): la citazione di pagina 4 sul ponte era un frammento: ora è la frase intera, che comincia come quella sull''alta velocità. Sintesi modificata con IA (Claude), approvata dal revisore (#47): dice «anche attraverso» l''edilizia pubblica, come la citazione, e «vuole garantire» le misure per il Sud, perché è una promessa.'
 ---
 
 Il documento propone un piano straordinario di riqualificazione delle periferie, anche attraverso il rilancio dell'edilizia residenziale pubblica, e la tutela della casa con lo sgombero immediato delle occupazioni abusive. Per l'acquisto della prima casa prevede agevolazioni sull'accesso al mutuo per le giovani coppie. Sul fronte delle infrastrutture, mira a realizzare le grandi opere e l'ammodernamento della rete, incluso il ponte sullo Stretto, e a potenziare l'alta velocità ferroviaria per collegare Nord e Sud fino alla Sicilia. Incentiva inoltre l'uso del trasporto pubblico e la mobilità urbana sostenibile. Infine, vuole garantire la piena attuazione delle misure previste per il Sud Italia e le aree svantaggiate.

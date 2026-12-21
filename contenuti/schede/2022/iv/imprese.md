@@ -56,7 +56,7 @@ aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Dopo la revisione (#47): aggiunte le citazioni di pagina 4 su Industria 4.0, leggi annuali sulla concorrenza, concessioni balneari e taxi e NCC, che mancavano: «Concorrenza e banche» aveva solo i PIR. Nella citazione su taxi e NCC «dei trasporto» è scritto così nel programma. Sintesi adeguata a mano (#47): dice anche queste proposte.'
+note: 'Dopo la revisione (#47): aggiunte le citazioni di pagina 4 su Industria 4.0, leggi annuali sulla concorrenza, concessioni balneari e taxi e NCC, che mancavano: «Concorrenza e banche» aveva solo i PIR. Nella citazione su taxi e NCC «dei trasporto» è scritto così nel programma. Sintesi modificata con IA (Claude), approvata dal revisore (#47): dice anche queste proposte.'
 ---
 
 Il documento propone di innalzare le soglie dimensionali per i vincoli burocratici del lavoro a favore delle imprese e di concentrare le risorse su strumenti fiscali automatici per gli investimenti, ripristinando e potenziando Industria 4.0. Sostiene il Made in Italy attraverso le piccole imprese artigiane. Sulla concorrenza, vuole approvare una legge ogni anno, attuare la riforma delle concessioni balneari e liberalizzare il trasporto pubblico non di linea (taxi e NCC); rafforza inoltre il sistema finanziario con i PIR. Per l'agricoltura propone l'agricoltura 4.0 e la formazione tecnica. Sul fronte digitale, sostiene la nascita di aziende innovative e la transizione 4.0 delle imprese esistenti.

@@ -31,10 +31,20 @@ Markdown con frontmatter YAML. Il frontmatter porta i campi strutturati, il corp
 | `verificata_il` | se stato ≠ bozza | data ISO | Data dell'ultima verifica del revisore. |
 | `revisore` | se stato ≠ bozza | stringa | Handle GitHub del revisore. |
 | `aggiornata_il` | sì | data ISO | Ultima modifica al contenuto. |
-| `bozza_da` | no | oggetto `{modello, prompt}` | Modello LLM e versione del prompt che ha generato la bozza. Pubblicato nella pagina metodologia. Assente se scritta a mano. |
-| `note` | no | stringa | Note interne del revisore e della pipeline. Non pubblicate. Sono frasi, con iniziale maiuscola e punto finale, separate da uno spazio; ognuna comincia con un'etichetta: «Da controllare:» per un problema aperto, con il numero del ticket se c'è («Da controllare (#46):»), «Sintesi corretta a mano (#46):» e simili per una correzione. La pipeline scrive sempre «Da controllare:», senza numero. `pipeline verifica` controlla maiuscola e punto finale (#93). |
+| `bozza_da` | no | oggetto `{modello, prompt}` | Modello LLM e versione del prompt che ha generato la bozza. Pubblicato nella pagina metodologia. Assente se scritta a mano. Non dice chi ha modificato la scheda dopo la bozza: lo dicono le `note`. |
+| `note` | no | stringa | Note interne del revisore e della pipeline. Non pubblicate. Sono frasi, con iniziale maiuscola e punto finale, separate da uno spazio; ognuna comincia con un'etichetta: «Da controllare:» per un problema aperto, con il numero del ticket se c'è («Da controllare (#46):»), «Sintesi modificata con IA (Claude), approvata dal revisore (#47):» e simili per una correzione. L'etichetta dice chi ha scritto il testo, non solo chi lo ha approvato: vedi [Chi ha scritto una correzione](#chi-ha-scritto-una-correzione). La pipeline scrive sempre «Da controllare:», senza numero. `pipeline verifica` controlla maiuscola e punto finale (#93). |
 
 Corpo del file: la sintesi, da 2 a 5 frasi in prosa semplice. Se la posizione è assente, il corpo dice che il documento fonte del partito non tratta il tema; il sito mostra lo stesso testo per tutte le schede assenti.
+
+### Chi ha scritto una correzione
+
+Una correzione dopo la bozza ha due ruoli, e la nota li nomina tutti e due: chi ha scritto il testo e chi lo ha approvato.
+
+- **Scritta da un modello:** «Sintesi modificata con IA (Claude), approvata dal revisore (#47):». Vale anche se il revisore ha chiesto la modifica e ha controllato ogni frase. Per altre parti cambia solo l'inizio: «Titolo e sintesi modificati con IA (Claude), approvati dal revisore (#47):», «Citazione di pagina 6 rimessa con IA (Claude) dal testo estratto (#46):».
+- **Scritta da un modello, senza un'approvazione registrata del testo:** «Titolo e sintesi modificati con IA (Claude) su richiesta del revisore (#47):». Quando il revisore ha riletto e approvato il testo, l'etichetta diventa quella sopra.
+- **Scritta dal revisore:** «Sintesi corretta a mano (#46):». «A mano» si usa solo quando il testo lo ha scritto una persona.
+
+Le note del 2022 dicevano «a mano» anche per i testi scritti da Claude. Sono state corrette il 21 dicembre 2026, cercando nelle sessioni di lavoro chi aveva scritto ogni testo. Di alcuni testi la sessione non è stata trovata, e la nota non dice che li ha scritti Claude: le correzioni del 7 dicembre a Fisco del centrodestra e a Sanità del M5S, che dicono ancora «a mano», la Legge 40 in Famiglia di +Europa (17 dicembre) e le aggiunte per il quiz del 21 dicembre (#51).
 
 ### Citazione
 

@@ -44,6 +44,16 @@ test('elenca modello e prompt delle schede pubblicate, senza le bozze', async ({
   );
 });
 
+test('dice che le correzioni dopo la bozza le ha scritte Claude e il revisore decide quali pubblicare', async ({ page }) => {
+  await page.goto('/metodologia/');
+  const ruolo = sezione(page, 'Il ruolo del modello');
+  await expect(ruolo.getByRole('heading', { level: 3, name: 'Le correzioni dopo la bozza' })).toBeVisible();
+  await expect(ruolo).toContainText('Claude di Anthropic');
+  await expect(ruolo).toContainText('Il revisore decide quali modifiche pubblicare');
+  await expect(sezione(page, 'Modelli e prompt')).toContainText('claude-opus-5-5');
+  await expect(sezione(page, 'Costo di generazione')).toContainText("né l'uso di Claude");
+});
+
 test('pubblica la via di inclusione di ogni partito, con data e fonte', async ({ page }) => {
   await page.goto('/metodologia/');
   const partiti = sezione(page, 'Quali partiti').locator('.partiti > li');

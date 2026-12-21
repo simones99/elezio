@@ -1,7 +1,7 @@
 ---
 // Metodologia (#54). Ogni affermazione viene dai documenti del repository:
 // ADR 0003, 0004, 0005, 0007 e 0008, GLOSSARY.md, docs/pipeline.md, docs/quiz.md,
-// CONTRIBUTING.md. Due parti si generano dai contenuti: modello e prompt delle
+// docs/schema-scheda.md, CONTRIBUTING.md. Due parti si generano dai contenuti: modello e prompt delle
 // schede pubblicate (`bozza_da`) e il criterio di inclusione di ogni partito.
 // Un dato che i documenti non hanno resta un segnaposto `DaCompilare`.
 import { getCollection } from 'astro:content';
@@ -111,13 +111,26 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
       Il modello si può cambiare, e il lavoro si può fare anche senza: allora le schede si scrivono a mano. Le
       affermazioni del quiz e le risposte dei partiti le scrive sempre a mano il maintainer, senza modelli.
     </p>
+    <h3>Le correzioni dopo la bozza</h3>
+    <p>
+      La bozza non è il testo finale. Sulle schede del 2022 ha lavorato anche un altro modello, Claude di Anthropic, su
+      richiesta del revisore: ha cercato nei programmi le proposte che mancavano, ha aggiunto o completato citazioni e ha
+      riscritto titoli e sintesi. Al 21 dicembre 2026, 94 schede su 108 hanno titolo o sintesi diversi dalla prima bozza.
+      In almeno 91 il testo nuovo, tutto o in parte, l'ha scritto Claude: lo dicono le note nei file delle schede.
+    </p>
+    <p>
+      Il revisore decide quali modifiche pubblicare, e le citazioni nuove passano dallo stesso controllo automatico
+      delle altre. Queste correzioni nascono da una conversazione, non da un prompt pubblicato: chi vuole
+      controllarle parte dalle citazioni e dal PDF. Le regole per scrivere le note sono in{' '}
+      <a href={fileNelRepository('docs/schema-scheda.md')}>docs/schema-scheda.md</a>.
+    </p>
   </section>
 
   <section>
     <h2>Modelli e prompt</h2>
     <p>
-      Ogni scheda generata porta scritti il modello e il prompt che l'hanno prodotta. Le schede pubblicate oggi vengono
-      da:
+      Ogni scheda generata porta scritti il modello e il prompt che hanno prodotto la bozza. Le bozze delle schede
+      pubblicate oggi vengono da:
     </p>
     {
       schede.length === 0 ? (
@@ -147,6 +160,10 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
       <dt>OCR delle scansioni</dt>
       <dd>Mistral OCR</dd>
     </dl>
+    <p>
+      I testi modificati da Claude dopo la bozza vengono dai modelli <code>claude-opus-5-5</code> e{' '}
+      <code>claude-fable-5-2</code>, senza un prompt pubblicato.
+    </p>
     <p>
       Tutti i prompt, anche quelli non più in uso, sono pubblici in{' '}
       <a href={`${REPOSITORY}/tree/main/pipeline/prompts`}>pipeline/prompts</a>. Un prompt già usato non si modifica: se
@@ -305,8 +322,8 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
       <dd>3,12 dollari</dd>
     </dl>
     <p class="nota">
-      Non sono comprese le prove fatte per scegliere modelli, regole e la copia dell'accordo di centrodestra. Il
-      dettaglio è in{' '}
+      Non sono comprese le prove fatte per scegliere modelli, regole e la copia dell'accordo di centrodestra, né l'uso di
+      Claude per le correzioni dopo la bozza. Il dettaglio è in{' '}
       <a href={fileNelRepository('docs/pipeline.md')}>docs/pipeline.md</a>, sezione Costi.
     </p>
   </section>
