@@ -59,7 +59,7 @@ aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Dopo la revisione (#47): aggiunta la citazione di pagina 5 sulla deduzione delle rette degli asili, perché «IRPEF e flat tax» risultava senza proposte; la frase non nomina l''IRPEF e sta nel capitolo sulla genitorialità, ma temi.yaml manda in Fisco le detrazioni per i figli. Sintesi adeguata a mano (#47): comincia dalla deduzione.'
+note: 'Dopo la revisione (#47): aggiunta la citazione di pagina 5 sulla deduzione delle rette degli asili, perché «IRPEF e flat tax» risultava senza proposte; la frase non nomina l''IRPEF e sta nel capitolo sulla genitorialità, ma temi.yaml manda in Fisco le detrazioni per i figli. Sintesi modificata con IA (Claude), approvata dal revisore (#47): comincia dalla deduzione.'
 ---
 
 Il partito propone di dedurre i costi delle rette degli asili privati e parificati, fino a un risparmio fiscale di 3.000 euro per famiglia. Vuole contrastare l'evasione fiscale attraverso il pieno incrocio delle banche dati, un sistema centralizzato dell'Agenzia delle Entrate e il divieto di condoni fiscali, oltre a rendere più semplice il pagamento delle imposte tramite PagoPA. Si impegna a ridurre gradualmente il rapporto debito/Pil mantenendo la crescita della spesa primaria al di sotto di quella del Pil e chiede nuove regole europee basate su piani quinquennali di riduzione del debito e la revisione del Patto di Stabilità. Inoltre, intende ridurre le spese fiscali, semplificare drasticamente il codice fiscale e promuovere una riforma fiscale ecologica eliminando i sussidi dannosi all'ambiente.
