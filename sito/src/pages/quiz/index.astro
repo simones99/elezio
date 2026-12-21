@@ -4,6 +4,7 @@
 // Open Election Compass self-hostato, con il JSON generato in build inline;
 // il calcolo resta nel browser e nulla viene salvato. Altrimenti è una pagina
 // del sito con l'avviso di sospensione, senza il bundle.
+import Azione from '../../components/Azione.astro';
 import Base from '../../layouts/Base.astro';
 import { LINGUA_ITALIANA, quiz, VERSIONE_OEC } from '../../lib/quiz/dati';
 import { ID_LINGUA_ITALIANA, jsonPerScriptInline } from '../../lib/quiz/genera';
@@ -57,14 +58,7 @@ const descrizione = 'Confronta le tue risposte con i programmi depositati dai pa
           affermazione rispondono almeno tre partiti, o gruppi di partiti con lo stesso documento, ognuno con una citazione;
           se il programma di un partito non ne parla, il quiz lo dice. Per ora le affermazioni non bastano.
         </p>
-        <a class="azione" href="/">
-          <span class="tondo" aria-hidden="true">
-            <svg viewBox="0 0 20 20">
-              <path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none" />
-            </svg>
-          </span>
-          <span class="link-caps">Leggi i programmi per tema</span>
-        </a>
+        <Azione href="/">Leggi i programmi per tema</Azione>
       </section>
     </Base>
   )
@@ -87,34 +81,6 @@ const descrizione = 'Confronta le tue risposte con i programmi depositati dai pa
     margin-top: 18px;
     max-width: 52ch;
     font-size: 17px;
-  }
-
-  .azione {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    text-decoration: none;
-    margin-top: 28px;
-  }
-
-  .azione .link-caps {
-    border-bottom: 1px solid currentColor;
-  }
-
-  .tondo {
-    display: inline-grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: var(--inchiostro);
-    color: var(--carta);
-    flex: none;
-  }
-
-  .tondo svg {
-    width: 20px;
-    height: 20px;
   }
 
   .senza-script {

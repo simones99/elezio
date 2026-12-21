@@ -23,6 +23,9 @@ export const ETICHETTA_TIPO: Record<Fonte['tipo'], string> = {
   documento_programmatico: 'Documento programmatico',
 };
 
+/** Accompagna ogni testo di una scheda contestata, ovunque compaia. */
+export const AVVISO_CONTESTATA = 'Questa scheda è stata contestata ed è in revisione: il testo può cambiare.';
+
 const ETICHETTA_TIPO_BREVE: Record<Fonte['tipo'], string> = {
   programma: 'Programma',
   programma_esteso: 'Programma esteso',

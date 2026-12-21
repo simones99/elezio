@@ -38,14 +38,14 @@ const schede = await schedeDelTema(tema.id);
   {
     schede.length > 0 ? (
       <>
-      <Mappa sottoQuestioni={tema.data.sotto_questioni} schede={schede} />
-      <ol class="elenco">
-        {schede.map((scheda) => (
-          <li>
-            <Scheda scheda={scheda} />
-          </li>
-        ))}
-      </ol>
+        <Mappa sottoQuestioni={tema.data.sotto_questioni} schede={schede} />
+        <ol class="elenco">
+          {schede.map((scheda) => (
+            <li>
+              <Scheda scheda={scheda} />
+            </li>
+          ))}
+        </ol>
       </>
     ) : (
       <p class="vuoto">Le schede di questo tema sono ancora in revisione.</p>

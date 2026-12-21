@@ -24,6 +24,7 @@ test.describe('senza JavaScript', () => {
     await expect(mappa.getByRole('link', { name: 'Beta, Medicina territoriale: nessuna proposta. Apri' })).toBeVisible();
     await expect(mappa.getByRole('link', { name: 'Alfa, Altro nel tema: ne parla. Apri' })).toBeVisible();
     await expect(mappa.getByRole('link', { name: /^Beta, Altro nel tema/ })).toHaveCount(0);
+    await expect(mappa.getByRole('img', { name: 'Beta, Altro nel tema: niente da segnare' })).toBeVisible();
     await expect(mappa).not.toContainText('Gamma');
     await expect(mappa.getByText('ne parla', { exact: true })).toBeVisible();
     await expect(mappa.getByText('nessuna proposta', { exact: true })).toBeVisible();
@@ -52,6 +53,14 @@ test.describe('senza JavaScript', () => {
     const tagliate = await mappa.locator('.parole .sigla').evaluateAll((e) => e.filter((x) => x.getBoundingClientRect().left < 20).length);
     expect(tagliate, 'sigle fuori dal margine della pagina').toBe(0);
     await senzaScorrimentoOrizzontale(page);
+  });
+
+  test('nella riga "Altro nel tema" un partito che non tratta il tema non risulta averne parlato', async ({ page }) => {
+    await page.goto('/temi/sanita/');
+    const mappa = page.getByRole('region', { name: 'Chi parla di cosa' });
+    await mappa.getByText('Altro nel tema', { exact: true }).click();
+    await expect(mappa.getByText('Il programma non tratta il tema.').filter({ visible: true })).toHaveCount(1);
+    await expect(mappa.getByText("Nient'altro su questo tema.")).toHaveCount(0);
   });
 
   test('il tocco su un punto porta alle parole di quel partito, nella riga aperta', async ({ page }) => {

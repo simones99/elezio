@@ -2,7 +2,7 @@
 // Scheda di un partito su un tema (DESIGN.md, "Scheda del partito"): stessa
 // sequenza e stesso spazio per una posizione dichiarata e per un'assenza.
 import { render } from 'astro:content';
-import type { SchedaMostrata } from '../lib/dati';
+import { AVVISO_CONTESTATA, type SchedaMostrata } from '../lib/dati';
 import Azione from './Azione.astro';
 import Citazione from './Citazione.astro';
 
@@ -51,7 +51,7 @@ const numeroCitazioni = scheda.citazioni.length;
   </p>
   {
     scheda.stato === 'contestata' && (
-      <p class="avviso">Questa scheda è stata contestata ed è in revisione: il testo può cambiare.</p>
+      <p class="avviso">{AVVISO_CONTESTATA}</p>
     )
   }
 

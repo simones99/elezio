@@ -1,29 +1,22 @@
 import { expect, test } from '@playwright/test';
-import { spawnSync } from 'node:child_process';
-import { readdirSync, readFileSync, rmSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { distDiUnaBuild } from './aiuti';
+import { costruisci } from './aiuti';
 
 // Controlli sulla build dei contenuti veri (../contenuti), una sola per tutto il file.
 
-test.describe.configure({ mode: 'serial' });
-
+let sito: ReturnType<typeof costruisci>;
 let dist: string;
 
 test.beforeAll(() => {
   test.setTimeout(180_000);
-  dist = distDiUnaBuild();
-  const ambiente = { ...process.env };
-  delete ambiente['ELEZIO_CONTENUTI'];
-  const build = spawnSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--outDir', dist], {
-    env: ambiente,
-    encoding: 'utf8',
-  });
-  expect(build.status, build.stdout + build.stderr).toBe(0);
+  sito = costruisci();
+  dist = sito.dist;
+  expect(sito.riuscita, sito.uscita).toBe(true);
 });
 
-test.afterAll(() => rmSync(dist, { recursive: true, force: true }));
+test.afterAll(() => sito.pulisci());
 
 // Le affermazioni di prova (tests/contenuti-quiz) non entrano nella build di
 // produzione, che legge solo ../contenuti. Con i contenuti veri di oggi il quiz

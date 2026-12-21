@@ -22,6 +22,7 @@
   --carta: #faf8f1; /* valore fissato dall'utente: non va schiarito */
   --pietra-2: #ece7df;
   --linea: rgba(39, 16, 2, 0.18);
+  --velo: rgba(39, 16, 2, 0.42);
 
   --capitali: 'Cinzel', serif;
   --testo: 'Archivo', sans-serif;

@@ -13,6 +13,7 @@ for (const mappa of document.querySelectorAll<HTMLElement>('[data-mappa]')) {
   const contrassegno = trova<HTMLImageElement>(popUp, '[data-contrassegno]');
   const sigla = trova<HTMLElement>(popUp, '[data-sigla]');
   const titolo = trova<HTMLElement>(popUp, '[data-titolo]');
+  const scorre = trova<HTMLElement>(popUp, '[data-scorre]');
   const corpo = trova<HTMLElement>(popUp, '[data-corpo]');
   const vaiAllaScheda = trova<HTMLAnchorElement>(popUp, '[data-vai]');
 
@@ -29,14 +30,20 @@ for (const mappa of document.querySelectorAll<HTMLElement>('[data-mappa]')) {
       corpo.replaceChildren(...trova(parole, '[data-detto]').cloneNode(true).childNodes);
       vaiAllaScheda.hash = punto.dataset['scheda'] ?? '';
       popUp.showModal();
-      popUp.scrollTop = 0;
+      scorre.scrollTop = 0;
     });
   }
 
+  trova(popUp, '[data-chiudi]').addEventListener('click', () => popUp.close());
+  // Il contenuto copre tutto il pop-up: un tocco sul `dialog` stesso è sul velo.
+  // Conta dove il tocco comincia: chi seleziona una citazione e finisce sul velo
+  // non vuole chiudere.
+  let iniziatoSulVelo = false;
+  popUp.addEventListener('pointerdown', (evento) => {
+    iniziatoSulVelo = evento.target === popUp;
+  });
   popUp.addEventListener('click', (evento) => {
-    // Il contenuto copre tutto il pop-up: un tocco sul `dialog` stesso è sul velo.
-    const suChiudi = evento.target instanceof Element && evento.target.closest('[data-chiudi]');
-    if (evento.target === popUp || suChiudi) popUp.close();
+    if (evento.target === popUp && iniziatoSulVelo) popUp.close();
   });
   vaiAllaScheda.addEventListener('click', () => popUp.close());
 }

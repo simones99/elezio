@@ -4,7 +4,7 @@
 // ogni punto è un link alle parole di quel partito, che il browser apre da
 // solo. Con JavaScript il punto apre invece il pop-up (src/lib/pop-up-mappa.ts),
 // riempito con lo stesso contenuto della riga.
-import type { SchedaMostrata } from '../lib/dati';
+import { AVVISO_CONTESTATA, type SchedaMostrata } from '../lib/dati';
 import { righeDellaMappa } from '../lib/mappa';
 import Azione from './Azione.astro';
 import Citazione from './Citazione.astro';
@@ -16,7 +16,7 @@ interface Props {
 
 const { sottoQuestioni, schede } = Astro.props;
 const righe = righeDellaMappa(sottoQuestioni, schede);
-const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: "nient'altro" };
+const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: 'niente da segnare' };
 ---
 
 <section class="blocco" aria-labelledby="mappa" data-mappa>
@@ -62,7 +62,12 @@ const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: "nie
                         <Azione href={scheda.documentoDaAprire.url}>Controlla tu: apri il programma</Azione>
                       </>
                     )}
-                    {segno === 'niente' && <p class="nessuna">Nient'altro su questo tema.</p>}
+                    {segno === 'niente' && (
+                      <p class="nessuna">
+                        {scheda.posizione === 'assente' ? 'Il programma non tratta il tema.' : "Nient'altro su questo tema."}
+                      </p>
+                    )}
+                    {segno === 'pieno' && scheda.stato === 'contestata' && <p class="avviso">{AVVISO_CONTESTATA}</p>}
                   </div>
                 </li>
               ))}
@@ -119,8 +124,10 @@ const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: "nie
         </svg>
       </button>
     </div>
-    <div class="pop-up-corpo" data-corpo></div>
-    <p class="pop-up-piede"><a class="link-caps" href="#mappa" data-vai>Vai alla scheda completa</a></p>
+    <div class="pop-up-scorre" data-scorre>
+      <div data-corpo></div>
+      <p class="pop-up-piede"><a class="link-caps" href="#mappa" data-vai>Vai alla scheda completa</a></p>
+    </div>
   </dialog>
 </section>
 
@@ -212,8 +219,7 @@ const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: "nie
   .sigla {
     font-weight: 700;
     font-stretch: 118%;
-    font-size: 11.5px;
-    letter-spacing: 0.03em;
+    font-size: 12px;
     line-height: 1.2;
   }
 
@@ -286,6 +292,12 @@ const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: "nie
     color: var(--inchiostro-2);
   }
 
+  .avviso {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--inchiostro-2);
+  }
+
   .legenda {
     display: flex;
     flex-wrap: wrap;
@@ -314,22 +326,25 @@ const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: "nie
     width: 100%;
     max-width: 100%;
     max-height: 86dvh;
-    overflow-y: auto;
-    overscroll-behavior: contain;
     background: var(--carta);
     color: var(--inchiostro);
   }
 
   .pop-up::backdrop {
-    background: rgba(39, 16, 2, 0.42);
+    background: var(--velo);
   }
 
+  /* La testa sta ferma perché scorre solo il resto: un link a fuoco non ci
+     finisce mai sotto. */
   .pop-up[open] {
+    display: flex;
+    flex-direction: column;
     animation: sale 0.34s var(--curva);
   }
 
   :global(html:has(dialog[open])) {
     overflow: hidden;
+    scrollbar-gutter: stable;
   }
 
   @keyframes sale {
@@ -346,13 +361,11 @@ const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: "nie
   }
 
   .pop-up-testa {
-    position: sticky;
-    top: 0;
+    flex: none;
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 20px 20px 14px;
-    background: var(--carta);
     border-bottom: 1px solid var(--linea);
   }
 
@@ -398,18 +411,21 @@ const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: "nie
     height: 20px;
   }
 
-  .pop-up-corpo {
+  .pop-up-scorre {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 4px 20px 0;
   }
 
-  .pop-up-corpo .nessuna {
+  .pop-up-scorre .nessuna {
     margin-top: 14px;
     font-size: 16px;
     color: inherit;
   }
 
   .pop-up-piede {
-    padding: 14px 20px 22px;
+    padding: 14px 0 22px;
   }
 
   .pop-up-piede a {
@@ -451,7 +467,6 @@ const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: "nie
         flex-direction: column;
         align-items: center;
         gap: 4px;
-        font-size: 12px;
       }
 
       .riga {
