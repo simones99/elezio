@@ -4,6 +4,7 @@
 // azione verso il confronto arrivano con #45 e #48.
 import type { GetStaticPaths } from 'astro';
 import type { CollectionEntry } from 'astro:content';
+import ProtoMappa from '../../prototipo/ProtoMappa.astro'; // PROTOTIPO #45
 import Scheda from '../../components/Scheda.astro';
 import Base from '../../layouts/Base.astro';
 import { schedeDelTema } from '../../lib/dati';
@@ -33,6 +34,8 @@ const schede = await schedeDelTema(tema.id);
     <p class="definizione">{tema.data.definizione}</p>
     <p class="nota">Tema {numero} di {totale} · partiti in ordine alfabetico</p>
   </div>
+
+  <ProtoMappa questioni={tema.data.sotto_questioni} schede={schede} />
 
   {
     schede.length > 0 ? (

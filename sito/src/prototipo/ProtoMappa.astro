@@ -1,0 +1,106 @@
+---
+// PROTOTIPO USA E GETTA (#45): tre forme della mappa "chi parla di cosa" su
+// telefono, sulla pagina tema vera con le schede vere. ?variant=A|B|C.
+// A: blocchi con due file da 5 (DESIGN.md, #42). B: griglia a 9 colonne con la
+// testa dei contrassegni ferma in alto. C: elenco a parole, senza segni.
+// Domanda: quanto è alta e quanto si legge con i dati veri?
+import type { SchedaMostrata } from '../lib/dati';
+interface Props { questioni: string[]; schede: SchedaMostrata[] }
+const { questioni, schede } = Astro.props;
+const cit = (s: SchedaMostrata, q: string | undefined) => s.entry.data.citazioni.filter((c) => c.sotto_questione === q);
+const haAltro = schede.some((s) => cit(s, undefined).length > 0);
+const righe = [...questioni.map((q) => ({ q, id: q as string | undefined })), ...(haAltro ? [{ q: 'Altro nel tema', id: undefined }] : [])]
+  .map((r) => ({ ...r, celle: schede.map((s) => ({ s, n: cit(s, r.id) })) }));
+const segno = (n: number, altro: boolean) => (n ? 'pieno' : altro ? 'niente' : 'vuoto');
+---
+<section class="proto-mappa">
+  <h2>Chi parla di cosa</h2>
+
+  <div data-v="A">
+    {righe.map((r) => (
+      <div class="a-blocco">
+        <details>
+          <summary><span>{r.q}</span><i>+</i></summary>
+          {r.celle.map((c) => <div class="frase"><b>{c.s.partito.sigla}</b><div>{c.n.length ? c.n.map((x) => <p>«{x.testo}» <small>p. {x.pagina}</small></p>) : <p class="no">Nessuna proposta</p>}</div></div>)}
+        </details>
+        <ul class="a-punti">{r.celle.map((c) => <li><button data-chi={c.s.partito.sigla} data-q={r.q}><i class={segno(c.n.length, !r.id)} />{c.s.partito.sigla}</button></li>)}</ul>
+      </div>
+    ))}
+  </div>
+
+  <div data-v="B">
+    <div class="b-testa">{schede.map((s) => <span><img src={s.partito.logo.src} alt="" width="26" height="26" />{s.partito.sigla}</span>)}</div>
+    {righe.map((r) => (
+      <div class="b-riga">
+        <p>{r.q}</p>
+        <div class="b-punti">{r.celle.map((c) => <button data-chi={c.s.partito.sigla} data-q={r.q} aria-label={c.s.partito.sigla}><i class={segno(c.n.length, !r.id)} /></button>)}</div>
+      </div>
+    ))}
+  </div>
+
+  <div data-v="C">
+    {righe.map((r) => {
+      const si = r.celle.filter((c) => c.n.length);
+      const no = r.celle.filter((c) => !c.n.length);
+      return (
+        <div class="c-riga">
+          <h3>{r.q}</h3>
+          <p>{si.map((c) => <button data-chi={c.s.partito.sigla} data-q={r.q}>{c.s.partito.sigla}</button>)}</p>
+          {no.length > 0 && r.id && <p class="no">Nessuna proposta: {no.map((c) => c.s.partito.sigla).join(', ')}</p>}
+        </div>
+      );
+    })}
+  </div>
+  <p class="legenda"><i class="pieno" /> ne parla <i class="vuoto" /> nessuna proposta</p>
+</section>
+
+<div class="proto-barra"><button data-d="-1">‹</button><span></span><button data-d="1">›</button></div>
+
+<script>
+  const nomi: Record<string, string> = { A: 'Blocchi, due file da 5', B: 'Griglia, testa ferma', C: 'Elenco a parole' };
+  const chiavi = Object.keys(nomi);
+  let v = new URLSearchParams(location.search).get('variant') ?? 'A';
+  if (!nomi[v]) v = 'A';
+  const mostra = () => {
+    document.querySelectorAll<HTMLElement>('[data-v]').forEach((e) => (e.hidden = e.dataset['v'] !== v));
+    const m = document.querySelector<HTMLElement>('.proto-mappa')!;
+    document.querySelector('.proto-barra span')!.textContent = `${v} · ${nomi[v]} · ${Math.round(m.offsetHeight)}px, ${(m.offsetHeight / innerHeight).toFixed(1)} schermi`;
+    history.replaceState(null, '', `?variant=${v}`);
+  };
+  const vai = (d: number) => { v = chiavi[(chiavi.indexOf(v) + d + chiavi.length) % chiavi.length]!; mostra(); };
+  document.querySelectorAll<HTMLElement>('.proto-barra button').forEach((b) => b.addEventListener('click', () => vai(Number(b.dataset['d']))));
+  addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') vai(-1); if (e.key === 'ArrowRight') vai(1); });
+  document.fonts.ready.then(mostra);
+</script>
+
+<style>
+  .proto-mappa { margin: 34px var(--gutter) 0; }
+  .proto-mappa h2 { font-size: 21px; font-stretch: 112%; margin-bottom: 12px; }
+  [hidden] { display: none !important; }
+  button { all: unset; cursor: pointer; box-sizing: border-box; }
+  i.pieno, i.vuoto { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1.3px solid var(--inchiostro); vertical-align: middle; }
+  i.pieno { background: var(--inchiostro); }
+  i.niente::before { content: '–'; font-style: normal; }
+  .no, small { color: var(--inchiostro-2); }
+  .legenda { font-size: 13px; color: var(--inchiostro-2); margin-top: 12px; }
+  .a-blocco { border-top: 1px solid var(--linea); padding: 0 0 8px; }
+  .a-blocco:first-child, .b-testa { border-top: 1px solid var(--inchiostro); }
+  .a-blocco summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-weight: 500; font-size: 15px; list-style: none; line-height: 1.3; }
+  .a-punti { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .a-blocco:has([open]) .a-punti { display: none; }
+  .a-punti button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 44px; width: 100%; font-size: 11.5px; font-weight: 600; font-stretch: 118%; line-height: 1.2; }
+  .frase { display: grid; grid-template-columns: 60px 1fr; gap: 10px; padding: 10px 0; border-top: 1px dashed var(--linea); font-size: 14.5px; }
+  .b-testa { position: sticky; top: 0; background: var(--carta); z-index: 1; }
+  .b-testa, .b-punti { display: grid; grid-template-columns: repeat(9, 1fr); text-align: center; }
+  .b-testa { font-size: 10px; font-weight: 700; padding: 8px 0 6px; border-bottom: 1px solid var(--linea); }
+  .b-testa img { margin: 0 auto 2px; border-radius: 50%; }
+  .b-riga { border-bottom: 1px solid var(--linea); padding-top: 10px; }
+  .b-riga p { font-size: 15px; font-weight: 500; line-height: 1.3; }
+  .b-punti button { min-height: 44px; display: grid; place-items: center; }
+  .c-riga { border-top: 1px solid var(--linea); padding: 12px 0; }
+  .c-riga h3 { font-size: 15px; }
+  .c-riga p { font-size: 14px; }
+  .c-riga button { text-decoration: underline; padding: 11px 12px 11px 0; font-weight: 600; }
+  .proto-barra { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: #000; color: #fff; display: flex; gap: 10px; align-items: center; padding: 4px 12px; border-radius: 99px; font: 12px system-ui; z-index: 9; white-space: nowrap; }
+  .proto-barra button { padding: 10px; font-size: 18px; }
+</style>
