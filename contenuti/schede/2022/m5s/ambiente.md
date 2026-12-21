@@ -13,7 +13,8 @@ citazioni:
   pagina: 6
   sotto_questione: Gas, bollette e autosufficienza energetica
   testo: CONTRASTO AL CAROBOLLETTE Revisione del sistema di formazione del prezzo del gas favorendone lo sganciamento dal mercato olandese TTF, caratterizzato da fenomeni speculativi
-- fonte: 2022-m5s-programma
+- id: stop-nuove-trivellazioni
+  fonte: 2022-m5s-programma
   pagina: 6
   sotto_questione: Gas, bollette e autosufficienza energetica
   testo: STOP A NUOVE TRIVELLAZIONI E A NUOVI INCENERITORI

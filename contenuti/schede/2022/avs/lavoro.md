@@ -17,7 +17,8 @@ citazioni:
   pagina: 12
   sotto_questione: Precariato e contratti
   testo: Noi crediamo che tutto questo debba essere cancellato, per tornare alla normalità del contratto a tempo indeterminato, con un tempo di prova iniziale.
-- fonte: 2022-avs-programma
+- id: contratto-a-termine-causali
+  fonte: 2022-avs-programma
   pagina: 12
   sotto_questione: Precariato e contratti
   testo: In alternativa, il contratto a termine, ma solo per causali che ne giustifichino l’impiego.

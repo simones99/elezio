@@ -21,7 +21,8 @@ citazioni:
   pagina: 17
   sotto_questione: Salario minimo
   testo: l'integrazione pubblica alla retribuzione (in-work benefit) in favore dei lavoratori e delle lavoratrici a basso reddito
-- fonte: 2022-pd-programma
+- id: causale-contratti-a-termine
+  fonte: 2022-pd-programma
   pagina: 16
   sotto_questione: Precariato e contratti
   testo: la lotta al precariato, con un intervento sui contratti a tempo determinato, sul modello di quanto fatto in Spagna, riproponendo la necessità di introdurre la causale fin dall'inizio del rapporto di lavoro

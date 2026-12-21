@@ -5,7 +5,8 @@ elezione: 2022
 posizione: dichiarata
 titolo: Riforma fiscale progressiva, imposta patrimoniale sui grandi patrimoni e lotta all'evasione
 citazioni:
-- fonte: 2022-avs-programma
+- id: imposta-unica-progressiva
+  fonte: 2022-avs-programma
   pagina: 13
   sotto_questione: IRPEF e flat tax
   testo: tutte le fonti di reddito debbano essere cumulate e tassate alla stessa maniera, con un'imposta unica e progressiva
@@ -25,7 +26,8 @@ citazioni:
   pagina: 14
   sotto_questione: Evasione e riscossione
   testo: utilizzare le banche dati per incrociare i dati dei contribuenti
-- fonte: 2022-avs-programma
+- id: niente-condoni
+  fonte: 2022-avs-programma
   pagina: 14
   sotto_questione: Evasione e riscossione
   testo: negare qualsiasi spazio a condoni, incrementare le risorse a disposizione dei controlli, garantire la certezza della pena per i reati di natura fiscale

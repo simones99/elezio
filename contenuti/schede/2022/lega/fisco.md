@@ -5,7 +5,8 @@ elezione: 2022
 posizione: dichiarata
 titolo: Riduzione delle tasse, flat tax estesa e revisione delle regole UE
 citazioni:
-- fonte: 2022-cdx-accordo
+- id: estensione-flat-tax
+  fonte: 2022-cdx-accordo
   pagina: 6
   sotto_questione: IRPEF e flat tax
   testo: Estensione della flat tax per le partite IVA fino a 100.000 euro di fatturato, flat tax su incremento di reddito rispetto alle annualità precedenti, con la prospettiva di ulteriore ampliamento per famiglie e imprese
@@ -24,7 +25,8 @@ citazioni:
   pagina: 10
   sotto_questione: Cuneo fiscale
   testo: Defiscalizzazione e incentivazione del welfare aziendale, anche attraverso detassazione e decontribuzione premi di produzione e buoni energia
-- fonte: 2022-cdx-accordo
+- id: pace-fiscale-saldo-stralcio
+  fonte: 2022-cdx-accordo
   pagina: 6
   sotto_questione: Evasione e riscossione
   testo: 'Pace fiscale e "saldo e stralcio": accordo tra cittadini ed Erario per la risoluzione del pregresso'

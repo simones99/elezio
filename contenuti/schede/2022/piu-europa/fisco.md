@@ -13,7 +13,8 @@ citazioni:
   pagina: 10
   sotto_questione: Evasione e riscossione
   testo: di contrastare l'evasione fiscale attraverso il pieno incrocio delle banche dati.
-- fonte: 2022-piu-europa-programma
+- id: niente-condoni-fiscali
+  fonte: 2022-piu-europa-programma
   pagina: 10
   sotto_questione: Evasione e riscossione
   testo: di non introdurre condoni fiscali di alcun genere.
