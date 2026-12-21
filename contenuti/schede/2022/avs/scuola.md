@@ -62,14 +62,17 @@ citazioni:
   pagina: 24
   sotto_questione: Formazione professionale e ITS
   testo: occorre, invece, considerare ogni indirizzo della scuola secondaria superiore come occasione di formazione e crescita umana e civile
+- fonte: 2022-avs-programma
+  pagina: 23
+  testo: proponiamo, tra l'altro, di estendere, tra l'altro, l'obbligo scolastico a 18 anni.
 stato: verificata
-verificata_il: 2026-12-18
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Revisione (#47): tolte le citazioni sulle norme che avevano aumentato il rapporto alunni/docente e sull''obiettivo del Trattato di Lisbona del «3% di investimenti in formazione e ricerca». Tolti dalla sintesi l''abrogazione di quelle norme e gli investimenti in ricerca «fino al 3% del PIL», che nessuna citazione sosteneva (#46). Citazioni sovrapposte (#132): tolta la citazione di pagina 31 sul numero chiuso a Medicina, che resta in Sanità perché temi.yaml la mette lì, e con lei il numero chiuso dalla sintesi.'
+note: 'Revisione (#47): tolte le citazioni sulle norme che avevano aumentato il rapporto alunni/docente e sull''obiettivo del Trattato di Lisbona del «3% di investimenti in formazione e ricerca». Tolti dalla sintesi l''abrogazione di quelle norme e gli investimenti in ricerca «fino al 3% del PIL», che nessuna citazione sosteneva (#46). Citazioni sovrapposte (#132): tolta la citazione di pagina 31 sul numero chiuso a Medicina, che resta in Sanità perché temi.yaml la mette lì, e con lei il numero chiuso dalla sintesi. Dopo la revisione (#47): aggiunta la citazione di pagina 23 sull''obbligo scolastico, che mancava. Sta in «Altro nel tema», perché nessuna sotto-questione la comprende. Sintesi adeguata a mano (#47): finisce con questa proposta.'
 ---
 
-Il documento propone di assumere un numero molto più ampio di docenti a tempo indeterminato e stabilizzare i precari, riducendo il numero di alunni per classe a un massimo di 15. Chiede di estendere il tempo pieno in tutte le scuole e di recuperare spazi pubblici per nuove aule. Sul diritto allo studio, propone la gratuità dell'istruzione dal nido all'università. Per la ricerca, chiede di chiudere la precarizzazione dei ricercatori e garantire un governo democratico della ricerca pubblica. Infine, sulla formazione professionale, propone di cancellare la legislazione sui PCTO e di ripensare gli istituti tecnici e professionali al di là delle esigenze del mercato.
+Il documento propone di assumere un numero molto più ampio di docenti a tempo indeterminato e stabilizzare i precari, riducendo il numero di alunni per classe a un massimo di 15. Chiede di estendere il tempo pieno in tutte le scuole e di recuperare spazi pubblici per nuove aule. Sul diritto allo studio, propone la gratuità dell'istruzione dal nido all'università. Per la ricerca, chiede di chiudere la precarizzazione dei ricercatori e garantire un governo democratico della ricerca pubblica. Sulla formazione professionale, propone di cancellare la legislazione sui PCTO e di ripensare gli istituti tecnici e professionali al di là delle esigenze del mercato. Infine, vuole estendere l'obbligo scolastico a 18 anni.

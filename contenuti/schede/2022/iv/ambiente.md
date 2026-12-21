@@ -74,14 +74,17 @@ citazioni:
   pagina: 9
   sotto_questione: Suolo, acqua e dissesto idrogeologico
   testo: Incentivare gli investimenti in sistemi di irrigazione che riducano gli sprechi d’acqua
+- fonte: 2022-azione-iv-programma
+  pagina: 10
+  testo: non si può pensare di volere un sistema a “rifiuti zero” senza avere un termovalorizzatore dove serve
 stato: verificata
-verificata_il: 2026-12-18
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
-note: 'Citazione delle pagine 39-40 sul fotovoltaico nei fabbricati rurali rimessa a mano dal testo estratto (#46): il modello l''aveva copiata alla lettera, ma aveva indicato solo pagina 39 e la citazione continua a pagina 40 (#90). Citazione di pagina 9 rimessa a mano dal testo estratto (#46): il modello aveva scritto «riducono» al posto di «riducano». Revisione (#47): la citazione di pagina 36 sull''eolico offshore, allargata agli impianti di estrazione gas, passa sotto Gas, bollette e autosufficienza energetica.'
+note: 'Citazione delle pagine 39-40 sul fotovoltaico nei fabbricati rurali rimessa a mano dal testo estratto (#46): il modello l''aveva copiata alla lettera, ma aveva indicato solo pagina 39 e la citazione continua a pagina 40 (#90). Citazione di pagina 9 rimessa a mano dal testo estratto (#46): il modello aveva scritto «riducono» al posto di «riducano». Revisione (#47): la citazione di pagina 36 sull''eolico offshore, allargata agli impianti di estrazione gas, passa sotto Gas, bollette e autosufficienza energetica. Dopo la revisione (#47): aggiunta la citazione di pagina 10 sui termovalorizzatori, che mancava. Sta in «Altro nel tema», perché nessuna sotto-questione riguarda i rifiuti. Sintesi adeguata a mano (#47): parla anche dei rifiuti.'
 ---
 
-Il documento propone di rafforzare le energie rinnovabili con nuove aste, impianti idroelettrici, idrogeno, comunità energetiche, eolico offshore e fotovoltaico su tetti rurali e agri-voltaico. Include il nucleare nel mix energetico per raggiungere le emissioni zero nel 2050. Sul gas, prevede la costruzione di rigassificatori, l'aumento della produzione nazionale, un price cap europeo e incentivi per l'autoconsumo per ridurre le bollette. Sul clima, fissa l'obiettivo di ridurre le emissioni di CO2 del 55% entro il 2030 e di aumentare l'assorbimento di carbonio delle foreste. Per acqua e dissesto idrogeologico, propone un piano di prevenzione, nuovi invasi, la ristrutturazione della rete idrica, il riuso delle acque depurate e sistemi di irrigazione efficienti.
+Il documento propone di rafforzare le energie rinnovabili con nuove aste, impianti idroelettrici, idrogeno, comunità energetiche, eolico offshore e fotovoltaico su tetti rurali e agri-voltaico. Include il nucleare nel mix energetico per raggiungere le emissioni zero nel 2050. Sul gas, prevede la costruzione di rigassificatori, l'aumento della produzione nazionale, un price cap europeo e incentivi per l'autoconsumo per ridurre le bollette. Sul clima, fissa l'obiettivo di ridurre le emissioni di CO2 del 55% entro il 2030 e di aumentare l'assorbimento di carbonio delle foreste. Per acqua e dissesto idrogeologico, propone un piano di prevenzione, nuovi invasi, la ristrutturazione della rete idrica, il riuso delle acque depurate e sistemi di irrigazione efficienti. Sui rifiuti, sostiene che un sistema a «rifiuti zero» ha bisogno di un termovalorizzatore dove serve.

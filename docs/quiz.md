@@ -191,7 +191,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | IRPEF e flat tax | 2 | 4 | 2 | – | 3 | 1 | no |
 | Cuneo fiscale | – | 2 | 2 | 1 | 1 | – | no |
 | Evasione e riscossione | 6 | 3 | 4 | 2 | 1 | 4 | sì |
-| Patrimoniale e successioni | 3 | 2 | 1 | – | – | – | no |
+| Patrimoniale e successioni | 3 | 3 | 1 | – | – | – | no |
 | Debito e regole UE di bilancio | 2 | 2 | 1 | 1 | 1 | 4 | sì |
 
 ### Lavoro e pensioni
@@ -199,8 +199,8 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Salario minimo | 2 | 1 | – | 1 | 4 | 1 | no |
-| Precariato e contratti | 3 | 4 | 4 | 9 | 7 | 5 | sì |
-| Sicurezza sul lavoro | 2 | – | 1 | 1 | – | – | no |
+| Precariato e contratti | 3 | 5 | 4 | 9 | 7 | 5 | sì |
+| Sicurezza sul lavoro | 2 | 1 | 1 | 1 | – | – | no |
 | Età pensionabile e uscite anticipate | 1 | – | 1 | 3 | 3 | 1 | no |
 | Pensioni minime e pensioni dei giovani | 1 | 1 | 1 | 1 | 3 | 1 | sì |
 
@@ -209,8 +209,8 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | PMI, burocrazia e partite IVA | 1 | 1 | 5 | 3 | 3 | 3 | sì |
-| Politica industriale e Made in Italy | 4 | 2 | 5 | 6 | 3 | 2 | sì |
-| Concorrenza e banche | 1 | 1 | 2 | 1 | 3 | 5 | sì |
+| Politica industriale e Made in Italy | 4 | 3 | 5 | 6 | 3 | 2 | sì |
+| Concorrenza e banche | 1 | 4 | 2 | 1 | 3 | 5 | sì |
 | Agricoltura e pesca | 4 | 1 | 5 | 5 | 1 | – | no |
 | Innovazione digitale | 1 | 2 | 2 | 1 | 3 | 3 | sì |
 
@@ -273,13 +273,13 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | Prima casa e mutui | – | – | 1 | 3 | – | – | no |
 | Grandi opere | 1 | 3 | 2 | 1 | 2 | – | no |
 | Trasporto pubblico e ferrovie | 7 | 7 | 2 | 2 | 2 | 6 | sì |
-| Mezzogiorno e aree interne | – | 1 | 1 | 1 | 3 | 1 | no |
+| Mezzogiorno e aree interne | – | 2 | 1 | 1 | 3 | 1 | no |
 
 ### Giustizia e diritti civili
 
 | Sotto-questione | avs | azione, iv | fdi, fi, lega | m5s | pd | piu-europa | Tutte |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Processo penale e carriere dei magistrati | 1 | 3 | 3 | 1 | 4 | 3 | sì |
+| Processo penale e carriere dei magistrati | 1 | 5 | 3 | 1 | 4 | 3 | sì |
 | Carceri | 2 | 4 | 1 | – | 2 | 2 | no |
 | Antimafia | 3 | 2 | 1 | 4 | 6 | 2 | sì |
 | Fine vita e autodeterminazione | 1 | – | – | – | 2 | 1 | no |
@@ -292,7 +292,7 @@ Ricalcolata il 21 dicembre 2026 per il ticket [#51](https://github.com/simones99
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Russia e guerra in Ucraina | 1 | 2 | 1 | – | 2 | 2 | no |
 | Israele, Palestina e Medio Oriente | 2 | – | – | – | – | – | no |
-| Riforma dell'UE e bilancio comune | 3 | 2 | 1 | 2 | 2 | 3 | sì |
+| Riforma dell'UE e bilancio comune | 3 | 3 | 1 | 2 | 2 | 3 | sì |
 | NATO e spesa militare | 2 | 1 | 1 | 1 | 1 | 1 | sì |
 | Difesa europea | 4 | 4 | – | 1 | 2 | 1 | no |
 
@@ -426,7 +426,7 @@ Se tutte e dieci reggono:
 
 ### Proposte di riserva
 
-**Patrimoniale** (Fisco): potrebbe solo sostituire una delle due di Fisco. AVS è a favore e il centrodestra contro. Azione-IV scrive a p. 2 del programma «Non serve inventare nuove tasse, sognare la patrimoniale», ma la frase non è nella scheda.
+**Patrimoniale** (Fisco): potrebbe solo sostituire una delle due di Fisco. AVS è a favore e il centrodestra contro. Azione-IV scrive a p. 2 del programma «Non serve inventare nuove tasse, sognare la patrimoniale», e la frase è nella scheda dal 21 dicembre: le righe nette sono 3.
 
 Si fermano invece a 2 righe nette Ponte sullo Stretto, Torino-Lione e autonomia differenziata.
 

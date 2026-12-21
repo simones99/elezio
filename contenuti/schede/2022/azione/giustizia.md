@@ -18,6 +18,14 @@ citazioni:
   sotto_questione: Processo penale e carriere dei magistrati
   testo: 'Riforma della normativa sulla custodia cautelare, per eliminare ogni possibile abuso: ad oggi, circa un terzo dei detenuti non ha subito una condanna definitiva;'
 - fonte: 2022-azione-iv-programma
+  pagina: 17
+  sotto_questione: Processo penale e carriere dei magistrati
+  testo: Ripristino della prescrizione sostanziale
+- fonte: 2022-azione-iv-programma
+  pagina: 17
+  sotto_questione: Processo penale e carriere dei magistrati
+  testo: Fondamentale quindi proseguire sulla scia delle riforme “Cartabia”, per processi più celeri, abbattimento degli arretrati
+- fonte: 2022-azione-iv-programma
   pagina: 18
   sotto_questione: Carceri
   testo: Rafforzamento del sistema dell’esecuzione penale alternativa alla detenzione in carcere;
@@ -61,12 +69,13 @@ citazioni:
   pagina: 25
   testo: istituire l’Autorità Nazionale Indipendente per la Tutela dei Diritti Umani,
 stato: verificata
-verificata_il: 2026-12-18
+verificata_il: 2026-12-21
 revisore: simones99
-aggiornata_il: 2026-12-18
+aggiornata_il: 2026-12-21
 bozza_da:
   modello: mistralai/mistral-large-4-0
   prompt: bozza-v2.md
+note: 'Dopo la revisione (#47): aggiunte due citazioni di pagina 17: quella sulla prescrizione, che mancava, e quella su processi più celeri e arretrati, che la sintesi nominava senza una citazione. Sintesi adeguata a mano (#47): parla anche della prescrizione.'
 ---
 
-Il documento propone di proseguire le riforme per processi più celeri e riduzione degli arretrati, con la separazione delle carriere tra giudici e pubblici ministeri e il potenziamento degli organici. Sul sistema penitenziario, prevede il rafforzamento delle misure alternative alla detenzione, la riduzione del sovraffollamento e il reinserimento lavorativo dei detenuti. In materia di antimafia, chiede una maggiore integrazione internazionale tra forze di polizia e magistratura e la modifica della legge sullo scioglimento dei comuni infiltrati. Per i diritti LGBT+, propone l'approvazione di una legge contro l'omotransfobia. Infine, per la parità e la violenza di genere, prevede un bilancio di genere per contrastare il divario salariale e il potenziamento dei centri antiviolenza e del Reddito di Libertà.
+Il documento propone di proseguire le riforme per processi più celeri e riduzione degli arretrati, con la separazione delle carriere tra giudici e pubblici ministeri, il potenziamento degli organici e il ripristino della prescrizione sostanziale. Sul sistema penitenziario, prevede il rafforzamento delle misure alternative alla detenzione, la riduzione del sovraffollamento e il reinserimento lavorativo dei detenuti. In materia di antimafia, chiede una maggiore integrazione internazionale tra forze di polizia e magistratura e la modifica della legge sullo scioglimento dei comuni infiltrati. Per i diritti LGBT+, propone l'approvazione di una legge contro l'omotransfobia. Infine, per la parità e la violenza di genere, prevede un bilancio di genere per contrastare il divario salariale e il potenziamento dei centri antiviolenza e del Reddito di Libertà.
