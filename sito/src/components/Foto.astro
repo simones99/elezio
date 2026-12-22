@@ -1,0 +1,36 @@
+---
+// La foto di una copertina (DESIGN.md, «Peso e caricamento»): AVIF con WebP di
+// riserva, un ritaglio per il telefono e uno largo. Nessuna priorità alta:
+// testo e font arrivano prima.
+import { indirizzo, srcset, type Tagli } from '../lib/immagini-copertine';
+
+interface Props {
+  tagli: Tagli;
+  alt: string;
+  /** Larghezza della foto sullo schermo, per scegliere dallo `srcset`. */
+  sizes: { telefono: string; largo: string };
+  /** Quando serve il ritaglio largo. */
+  quandoLargo?: string;
+  class?: string;
+  style?: string;
+}
+
+const { tagli, alt, sizes, quandoLargo = '(min-width: 900px)', ...resto } = Astro.props;
+const riserva = tagli.telefono.at(-1)!;
+---
+
+<picture>
+  <source media={quandoLargo} type="image/avif" srcset={srcset(tagli.largo, 'avif')} sizes={sizes.largo} />
+  <source media={quandoLargo} type="image/webp" srcset={srcset(tagli.largo, 'webp')} sizes={sizes.largo} />
+  <source type="image/avif" srcset={srcset(tagli.telefono, 'avif')} sizes={sizes.telefono} />
+  <img
+    src={indirizzo(riserva.nome, 'webp')}
+    srcset={srcset(tagli.telefono, 'webp')}
+    sizes={sizes.telefono}
+    width={riserva.larghezza}
+    height={riserva.altezza}
+    alt={alt}
+    decoding="async"
+    {...resto}
+  />
+</picture>

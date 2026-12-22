@@ -1,6 +1,6 @@
 # Stack tecnico di v1: vista operativa
 
-Ultimo aggiornamento: 22 dicembre 2026 (favicon, sitemap e anteprime social; pagine dei partiti, #49; confronto tra partiti, #48). Prima: 11 dicembre 2026, script dopo il bundle del quiz e nessuno script inline (#108); 7 dicembre 2026, pagine di metodo (#54) e quiz con Open Election Compass (#50). Decisioni di fondo in [ADR 0006](adr/0006-stack-tecnico-v1.md); deciso nel ticket [Stack tecnico di v1](https://github.com/simones99/elezio/issues/7). Questo file cambia quando cambiano versioni, comandi o configurazione.
+Ultimo aggiornamento: 22 dicembre 2026 (copertine, #53; favicon, sitemap e anteprime social; pagine dei partiti, #49; confronto tra partiti, #48). Prima: 11 dicembre 2026, script dopo il bundle del quiz e nessuno script inline (#108); 7 dicembre 2026, pagine di metodo (#54) e quiz con Open Election Compass (#50). Decisioni di fondo in [ADR 0006](adr/0006-stack-tecnico-v1.md); deciso nel ticket [Stack tecnico di v1](https://github.com/simones99/elezio/issues/7). Questo file cambia quando cambiano versioni, comandi o configurazione.
 
 ## Layout del repo
 
@@ -26,6 +26,7 @@ elezio/
     │   │   ├── crediti.astro                # generata da CREDITS.md
     │   │   ├── privacy.astro
     │   │   ├── correzioni.astro             # registro delle correzioni, da contenuti/correzioni.yaml
+    │   │   ├── copertine/[file].ts          # copertine posterizzate in build, AVIF e WebP
     │   │   ├── anteprime/[nome].png.ts      # anteprime social, una per tema e una generica
     │   │   ├── sitemap.xml.ts               # tutte le pagine pubbliche
     │   │   ├── robots.txt.ts                # indica la sitemap
@@ -40,7 +41,9 @@ elezio/
     ├── src/revisione/                               # strumento di revisione, solo con astro dev e ELEZIO_BOZZE=1
     └── tests/
         ├── smoke.spec.ts
-        ├── home.spec.ts                             # il link al quiz solo quando è attivo
+        ├── home.spec.ts                             # copertina animata e ferma, link al quiz solo quando è attivo
+        ├── copertine.spec.ts                        # registro, posterizzazione e contrasto del titolo, senza browser
+        ├── pagina-tema.spec.ts                      # copertina, titolo a parole intere, build ferma se il titolo non si legge
         ├── anteprime.spec.ts                        # metadati Open Graph e immagini, anche con un nome di tema fuori misura
         ├── sitemap.spec.ts                          # sitemap e robots.txt, con il quiz sospeso e attivo
         ├── favicon.spec.ts                          # icone dichiarate e servite, anche dalla pagina del quiz attivo
@@ -97,6 +100,7 @@ Lo schema zod rifiuta la build su campi mancanti, enum sbagliati, slug non coere
 - Confronto: `/confronto/<tema>/<a>-<b>/` con gli slug in ordine alfabetico, una pagina per ogni coppia di partiti con una scheda pubblicata sul tema: 45 con 10 partiti, 36 nella beta 2022 che ne ha 9 (#42). `/confronto/<tema>/` è la pagina di scelta, fatta di soli link. Terzo partito: `?terzo=<slug>`, letto da un'isola (`src/lib/terzo-partito.ts`) che prende scheda e colonna della mappa dall'HTML di `/temi/<tema>/`. L'endpoint `/dati/<tema>.json` previsto prima non c'è: avrebbe chiesto una seconda copia in JavaScript del markup di scheda, citazioni e mappa. L'isola dipende quindi dagli attributi `data-*` di `Scheda.astro` e `Mappa.astro`; lo prova `tests/confronto.spec.ts` (#48).
 - Quiz: `/quiz/` senza layout del sito; `<div id="open-election-compass">`, tag `<open-election-compass load-tag="#config">`, JSON inline generato in build da `src/lib/quiz/genera.ts` e stringhe italiane inline in `#lingua-it`. Il bundle è caricato solo qui, seguito dallo script che calcola l'affinità sul massimo della riga (`src/lib/quiz/installa-massimo.ts`, [quiz.md](quiz.md#affinità-sul-massimo-della-riga)). Con meno di 10 affermazioni pubblicabili (`src/lib/quiz/regole.ts`) `/quiz/` è una pagina del sito con l'avviso di sospensione, senza bundle, e la home non ha il link al quiz: legge lo stesso stato da `quiz()`, quindi il link torna da solo quando le affermazioni bastano.
 - Anteprime social: `/anteprime/<tema>.png` per la pagina tema e i suoi confronti, `/anteprime/elezio.png` per tutte le altre. Le disegna in build `src/lib/anteprima.ts` dallo stesso `cinzel-var-latin.woff2` che serve il sito, senza browser e senza font di sistema, quindi vengono uguali in locale e su Cloudflare Pages. I metadati Open Graph stanno in `src/components/Testa.astro`, con URL assoluti presi da `site` di `astro.config.mjs`: anche nelle anteprime delle PR puntano al sito di produzione.
+- Copertine (#53): `contenuti/copertine.yaml` registra le foto dei 12 temi e gli 8 fotogrammi della home, con gli originali in `contenuti/copertine/`. `astro.config.mjs` lo legge con `src/lib/copertine.mjs`, che ferma la build se manca la provenienza, se la licenza non è ammessa, se un file non è quello registrato (SHA-256) o se le copertine dei temi non ci sono tutte. `src/lib/immagini-copertine.ts` decide ritagli e larghezze, `src/lib/posterizza.mjs` li riduce a quattro toni con `sharp`. Che il titolo si legga lo prova `tests/produzione.spec.ts` sulle pagine costruite, a più misure di schermo. Senza fotogrammi nel registro la home ha il titolo su carta. Regole in `DESIGN.md`, «Copertine».
 - Sitemap: `/sitemap.xml` ha l'URL canonico di ogni pagina, tranne la 404 e `/quiz/` quando è sospeso. È un endpoint di Astro e non `@astrojs/sitemap`, che lavora sugli indirizzi e non sa se il quiz è attivo: `src/pages/sitemap.xml.ts` legge temi, partiti e coppie dalle stesse funzioni delle pagine. Una pagina fissa nuova va aggiunta all'elenco `FISSE`; se manca, `tests/produzione.spec.ts` fallisce. `/robots.txt` non vieta niente e indica la sitemap.
 - Schede in stato `bozza` non vengono renderizzate; `contestata` sì, con avviso.
 

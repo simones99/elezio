@@ -61,6 +61,9 @@ function componi(cinzel: Face, testo: string, { peso, spaziatura }: Stile): Riga
   return { tracciato: lettere.join(''), larghezza: x - spaziatura };
 }
 
+/** Quanti em è larga una riga di un nome in display. */
+export const larghezzaDelNome = (cinzel: Face, testo: string) => componi(cinzel, testo, NOME).larghezza;
+
 /** Tutti i modi di andare a capo tra le parole, dal numero di righe più basso. */
 function capoversi(parole: string[]): string[][] {
   const [prima, ...altre] = parole;

@@ -2,7 +2,16 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { anteprimaComposta, costruisci } from './aiuti';
+import {
+  anteprimaComposta,
+  conPiuSpaziatura,
+  costruisci,
+  lettereFuoriDa,
+  lettereIlleggibili,
+  ORIGINE_DELLA_BUILD,
+  senzaScorrimentoOrizzontale,
+  serviLaBuild,
+} from './aiuti';
 
 // Controlli sulla build dei contenuti veri (../contenuti), una sola per tutto il file.
 
@@ -93,7 +102,7 @@ test("ogni pagina indica un'anteprima social costruita, e i nomi dei 12 temi sta
 
 // DESIGN.md, "Peso e caricamento": 250 KB per l'intera pagina tema, font
 // compresi. HTML, CSS e JavaScript contano compressi, come li manda il server.
-test('ogni pagina tema sta nel budget di 250 KB', () => {
+test('ogni pagina tema sta nel budget di 250 KB, con la copertina più pesante per un telefono sotto gli 80', () => {
   const file = (percorso: string) => readFileSync(join(dist, percorso));
   const pesi = readdirSync(join(dist, 'temi')).map((tema) => {
     const html = file(`temi/${tema}/index.html`);
@@ -101,6 +110,12 @@ test('ogni pagina tema sta nel budget di 250 KB', () => {
     // I font stanno nel CSS, che Astro mette in parte in un file e in parte nella pagina.
     const css = [html, ...[...collegati].filter((f) => f.endsWith('.css')).map(file)];
     for (const testo of css) for (const m of testo.toString().matchAll(/url\(["']?(\/[^)"']+)/g)) collegati.add(m[1]!);
+    // Della copertina il telefono scarica un file solo: conta il più pesante, il WebP di riserva.
+    const copertina = [...html.toString().matchAll(/\/copertine\/[a-z-]+-telefono-\d+\.webp/g)].map((m) => m[0]);
+    expect(copertina, `${tema} ha la copertina`).not.toHaveLength(0);
+    const pesante = copertina.reduce((a, b) => (file(a).length > file(b).length ? a : b));
+    expect(file(pesante).length, pesante).toBeLessThanOrEqual(80_000);
+    collegati.add(pesante);
     expect([...collegati].filter((f) => f.endsWith('.woff2')), 'i due font contano nel peso').toHaveLength(2);
     const byte = [...collegati].reduce(
       (somma, f) => somma + (/\.(css|js|svg)$/.test(f) ? gzipSync(file(f)) : file(f)).length,
@@ -111,3 +126,117 @@ test('ogni pagina tema sta nel budget di 250 KB', () => {
   expect(pesi).toHaveLength(12);
   expect(pesi.filter((p) => p.kb > 250)).toEqual([]);
 });
+
+// DESIGN.md, «Home», "Peso": gli 8 fotogrammi insieme stanno negli 80 KB della copertina.
+test('gli 8 fotogrammi della home stanno insieme negli 80 KB su telefono, e la pagina nei 250', () => {
+  const html = readFileSync(join(dist, 'index.html'));
+  const fotogrammi = new Set([...html.toString().matchAll(/\/copertine\/home-telefono-780-\d\.webp/g)].map((m) => m[0]));
+  expect(fotogrammi.size).toBe(8);
+  const immagini = [...fotogrammi].reduce((somma, f) => somma + readFileSync(join(dist, f)).length, 0);
+  expect(immagini).toBeLessThanOrEqual(80_000);
+  const css = [...html.toString().matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map((m) => gzipSync(readFileSync(join(dist, m[1]!))).length);
+  const font = ['archivo', 'cinzel'].map((f) => readFileSync(join(dist, 'fonts', `${f}-var-latin.woff2`)).length);
+  const pagina = [gzipSync(html).length, immagini, ...css, ...font].reduce((a, b) => a + b, 0);
+  expect(pagina).toBeLessThanOrEqual(250_000);
+});
+
+// DESIGN.md, «Il titolo si legge sempre»: si misura quello che il browser mostra,
+// non il file della foto, che lo schermo ritaglia ogni volta in modo diverso.
+const SCHERMI = [
+  { width: 320, height: 568 },
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+  { width: 844, height: 390 }, // telefono in orizzontale
+  { width: 640, height: 360 }, // 1280x720 con lo zoom al 200%
+  { width: 320, height: 256 }, // 1280x1024 con lo zoom al 400%
+  { width: 1280, height: 800 },
+  { width: 1920, height: 1080 },
+  { width: 2560, height: 1440 },
+  { width: 3440, height: 1440 },
+];
+for (const schermo of SCHERMI) {
+  const nome = `${schermo.width}x${schermo.height}`;
+
+  test(`a ${nome} ogni lettera del titolo dei 12 temi si legge`, async ({ page }) => {
+    await page.setViewportSize(schermo);
+    await serviLaBuild(page, dist);
+    const perse: Record<string, string[]> = {};
+    for (const tema of readdirSync(join(dist, 'temi'))) {
+      await page.goto(`${ORIGINE_DELLA_BUILD}/temi/${tema}/`);
+      await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].slice(0, 1).map((i) => i.decode())]));
+      await page.locator('h1').evaluate((e) => e.getBoundingClientRect().bottom > innerHeight && e.scrollIntoView({ block: 'end' }));
+      const lettere = await lettereIlleggibili(page);
+      if (lettere.length) perse[tema] = lettere;
+    }
+    expect(perse).toEqual({});
+  });
+
+  test(`a ${nome} ogni lettera del titolo della home si legge, in ogni fotogramma e da ferma`, async ({ page }) => {
+    await page.setViewportSize(schermo);
+    await serviLaBuild(page, dist);
+    const perse: Record<string, string[]> = {};
+    const misura = async (momento: string) => {
+      const lettere = await lettereIlleggibili(page);
+      if (lettere.length) perse[momento] = lettere;
+    };
+    await page.goto(ORIGINE_DELLA_BUILD);
+    const { inizio, corsa } = await page.evaluate(async () => {
+      await Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]);
+      const scena = document.querySelector('.scena')!.getBoundingClientRect();
+      return { inizio: scena.top, corsa: scena.height - innerHeight };
+    });
+    await misura('prima di scorrere');
+    for (let n = 0; n < 8; n++) {
+      await page.evaluate((y) => scrollTo(0, y), inizio + (corsa * (11 * n + 5.5)) / 100);
+      const visibile = () => page.locator('.quadro img').evaluateAll((img) => img.findIndex((i) => getComputedStyle(i).opacity === '1'));
+      await expect.poll(visibile).toBe(n);
+      await misura(`fotogramma ${n + 1}`);
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.evaluate(() => scrollTo(0, 0));
+    await misura('ferma');
+    expect(perse).toEqual({});
+  });
+}
+
+// WCAG 2.2, 1.4.12: chi allarga lettere, parole e righe non perde un pezzo del titolo.
+for (const schermo of SCHERMI.filter((s) => [320, 390, 844, 1280, 2560].includes(s.width))) {
+  test(`a ${schermo.width}x${schermo.height}, con più spaziatura, i titoli stanno nella pagina`, async ({ page }) => {
+    await page.setViewportSize(schermo);
+    await serviLaBuild(page, dist);
+    const fuori: Record<string, string[]> = {};
+    const pagine = [['/', '.palco'], ...readdirSync(join(dist, 'temi')).map((t) => [`/temi/${t}/`, '.fascia'])] as [string, string][];
+    for (const [percorso, riquadro] of pagine) {
+      await page.goto(`${ORIGINE_DELLA_BUILD}${percorso}`);
+      await page.evaluate(() => document.fonts.ready);
+      await conPiuSpaziatura(page);
+      const lettere = await lettereFuoriDa(page, riquadro);
+      if (lettere.length) fuori[percorso] = lettere;
+      else await senzaScorrimentoOrizzontale(page);
+    }
+    expect(fuori).toEqual({});
+  });
+}
+
+// Accanto al contenuto la copertina resta ferma: un titolo più alto della
+// finestra non si leggerebbe nemmeno scorrendo.
+for (const [width, height] of [[1366, 768], [1280, 720], [1366, 600], [1024, 576], [900, 400]] as const) {
+  test(`a ${width}x${height}, con più spaziatura, il titolo si vede tutto senza scorrere e la foto resta`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await serviLaBuild(page, dist);
+    const difetti: Record<string, string> = {};
+    for (const tema of readdirSync(join(dist, 'temi'))) {
+      await page.goto(`${ORIGINE_DELLA_BUILD}/temi/${tema}/`);
+      await page.evaluate(() => document.fonts.ready);
+      await conPiuSpaziatura(page);
+      const { sotto, foto } = await page.evaluate(() => {
+        const zona = document.createRange();
+        zona.selectNodeContents(document.querySelector('h1')!);
+        const fascia = document.querySelector('.fascia')!.getBoundingClientRect();
+        return { sotto: Math.round(zona.getBoundingClientRect().bottom - innerHeight), foto: Math.round(fascia.top - document.querySelector('.foto')!.getBoundingClientRect().top) };
+      });
+      if (sotto > 0 || foto < height / 10) difetti[tema] = `titolo ${sotto}px oltre il bordo, foto visibile ${foto}px`;
+    }
+    expect(difetti).toEqual({});
+  });
+}

@@ -21,6 +21,7 @@
   --inchiostro-2: #5c4636;
   --carta: #faf8f1; /* valore fissato dall'utente: non va schiarito */
   --pietra-2: #ece7df;
+  --tono-chiaro: #b4aba1; /* il terzo dei quattro toni delle copertine (src/lib/posterizza.mjs) */
   --linea: rgba(39, 16, 2, 0.18);
   --velo: rgba(39, 16, 2, 0.42);
 

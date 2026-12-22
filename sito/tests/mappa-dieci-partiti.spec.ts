@@ -69,20 +69,21 @@ test.describe('disposizione', () => {
       expect(visti.map((v) => v.sigla)).toEqual(SIGLE);
       expect(visti.filter((v) => v.width < 44 || v.height < 44 || v.taglia)).toEqual([]);
       const file = new Set(visti.map((v) => Math.round(v.top))).size;
-      expect(file, 'file di punti: due a blocchi, una a griglia').toBe(larghezza < 900 ? 2 : 1);
+      expect(file, 'file di punti: due a blocchi, una a griglia').toBe(larghezza < 1280 ? 2 : 1);
     });
   }
 
-  test('dove la griglia non ci sta restano i blocchi, anche su uno schermo largo', async ({ page }) => {
-    await apri(page, 1000);
+  // DESIGN.md, "Layout": accanto alla copertina la colonna è di 7 parti su 12, e
+  // fino a circa 1260px di schermo la griglia di dieci partiti non ci sta (#53).
+  test('accanto alla copertina la mappa è a blocchi finché la griglia non ci sta', async ({ page }) => {
     const testa = page.getByText('Questione', { exact: true });
-    await expect(testa).toBeVisible();
-    // la colonna destra della pagina con copertina (DESIGN.md, "Copertine")
-    await page.getByRole('main').evaluate((e) => (e.style.width = '600px'));
+    await apri(page, 1200);
+    await expect(page.locator('.foto')).toBeVisible();
     await expect(testa).toBeHidden();
+    await page.setViewportSize({ width: 1300, height: 844 });
+    await expect(testa).toBeVisible();
   });
 });
-
 test.describe('pop-up più alto dello schermo', () => {
   test.use({ javaScriptEnabled: true });
 

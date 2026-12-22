@@ -1,0 +1,189 @@
+# Registro delle copertine (#53). Regole in DESIGN.md, «Copertine»; formato e
+# controlli in sito/src/lib/copertine.mjs. Le foto originali sono in copertine/:
+# qui sono come le dà la fonte, la build le ritaglia e le posterizza.
+#
+# Le copertine dei temi si pubblicano tutte o nessuna. `curva` e `levigatura` si
+# scrivono solo se diverse da quelle standard (6%; 1,5 e 9 px a 780 px).
+# Soggetti scelti dal maintainer il 22 dicembre 2026 con il test dell'opuscolo.
+
+home:
+  titolo: "European elections 2024 - Ambiance shots of polling station near the Colosseum in the historical city center of Rome (Italy)"
+  autore: Parlamento europeo
+  fonte: https://multimedia.europarl.europa.eu/en/video/european-elections-2024-ambiance-shots-of-polling-station-near-the-colosseum-in-the-historical-city-center-of-rome-italy_I257607
+  licenza: © Unione europea, 2024
+  licenza_url: https://www.europarl.europa.eu/legal-notice/
+  presa_il: '2026-12-22'
+  estrazione: >-
+    Video I257607, file «Original HD» 1920x1080 (SHA-256
+    bbaecfc522d605be680e15280d580b6d8da6333441be55dd1532ed18f3df3399), da
+    2:47,6: ffmpeg con bwdif=mode=send_frame,fps=6.25, fotogrammi 5, 10, 13, 14,
+    15, 16, 17 e 20. Ritaglio da (80, 340) a (1430, 1080), sotto la fila dei
+    simboli dei partiti sul manifesto delle liste.
+  alt: "Una mano infila una scheda elettorale piegata nella fessura di un'urna, in un seggio."
+  fuoco: { telefono: [0.55, 0.5], largo: [0.55, 0.5] }
+  fotogrammi:
+    - { file: home-1.jpg, sha256: 6c1be364165376906515d4787bb82d209f525e54d0dc57efc07430fd66bd3ea1 }
+    - { file: home-2.jpg, sha256: 9ded72fd124227e180aae9d168980389fed0293f79a27b445e87d19f36d944b2 }
+    - { file: home-3.jpg, sha256: fb87fde3fa1aced722ee146de68335f813896885b27bce95134b22086ce3cb60 }
+    - { file: home-4.jpg, sha256: 18f64857353a4633544a3c0faf7ec773797b53b7654fc987af17c6c5092c1bc2 }
+    - { file: home-5.jpg, sha256: 7d833832c30e0cb6b116a2ee6e9758987ab82c04dda7d099d39191459b73a157 }
+    - { file: home-6.jpg, sha256: 332c60ffb55abe93da7156ed2b0b8c3d10ee8e4b48cedd0bb1ae7f77052c0f2c }
+    - { file: home-7.jpg, sha256: fef7e0d00e3753cb9bb99dc5968b49438ec901777bb3b70bfdef69460bfadd9f }
+    - { file: home-8.jpg, sha256: b64998adc9814dcf481141d816852e5ddf49d1e9c8ca367484f77f39db5075cf }
+
+temi:
+  - tema: fisco
+    file: fisco.jpg
+    sha256: 886c5937a5d503ccffd2c05d125efdd7126c1ed05adc4ae22300e83a31c1f7e6
+    titolo: "Dataprint mechanical adding machine - Southern Moreton Bay Islands Museum, Russell Island, Moreton Bay, Queensland, 2012"
+    autore: "David Jackmanson"
+    fonte: "https://commons.wikimedia.org/wiki/File:Dataprint_mechanical_adding_machine_-_Southern_Moreton_Bay_Islands_Museum,_Russell_Island,_Moreton_Bay,_Queensland,_2012.jpg"
+    archivio: Wikimedia Commons
+    licenza: CC BY 2.0
+    licenza_url: https://creativecommons.org/licenses/by/2.0/
+    presa_il: '2026-12-22'
+    alt: "Una vecchia addizionatrice meccanica nella sua valigetta aperta, con un foglio appoggiato sopra i tasti."
+    fuoco: { telefono: [0.5, 0.5], largo: [0.5, 0.5] }
+
+  - tema: lavoro
+    file: lavoro.jpg
+    sha256: 5d667632cc080d8ad16558f51a1e8a9925d3d55948905d7b2b33ddcc92b61a92
+    titolo: "Holbrook Model B centre lathe Crossness Pumping Station London England"
+    autore: "Acabashi"
+    fonte: "https://commons.wikimedia.org/wiki/File:Holbrook_Model_B_centre_lathe_Crossness_Pumping_Station_London_England.jpg"
+    archivio: Wikimedia Commons
+    licenza: CC BY-SA 4.0
+    licenza_url: https://creativecommons.org/licenses/by-sa/4.0/
+    presa_il: '2026-12-22'
+    alt: "Un tornio da officina, con i volantini e le leve in primo piano."
+    fuoco: { telefono: [0.5, 0.5], largo: [0.5, 0.5] }
+
+  - tema: imprese
+    file: imprese.jpg
+    sha256: abe66a77cd10374809434314d0ba33f2326334ce90f00da0c706ae699799a217
+    titolo: "1896 Mechanical loom (8811196649)"
+    autore: "rumpleteaser"
+    fonte: "https://commons.wikimedia.org/wiki/File:1896_Mechanical_loom_(8811196649).jpg"
+    archivio: Wikimedia Commons
+    licenza: CC BY 2.0
+    licenza_url: https://creativecommons.org/licenses/by/2.0/
+    presa_il: '2026-12-22'
+    alt: "Un filatoio meccanico con una lunga fila di bobine."
+    fuoco: { telefono: [0.35, 0.5], largo: [0.33, 0.5] }
+
+  - tema: sanita
+    file: sanita.jpg
+    sha256: 1013d234c4a6b46d701b66123452a6404a6d9798446e0f1127d588601ce5b50f
+    titolo: "Ospedale Santa Maria della Misericordia, interno, corridoio ambulatori quinto piano (Rovigo) 01"
+    autore: "Threecharlie"
+    fonte: "https://commons.wikimedia.org/wiki/File:Ospedale_Santa_Maria_della_Misericordia,_interno,_corridoio_ambulatori_quinto_piano_(Rovigo)_01.jpg"
+    archivio: Wikimedia Commons
+    licenza: CC BY-SA 4.0
+    licenza_url: https://creativecommons.org/licenses/by-sa/4.0/
+    presa_il: '2026-12-22'
+    alt: "Il corridoio degli ambulatori di un ospedale pubblico, vuoto, con le porte ai due lati."
+    fuoco: { telefono: [0.4, 0.5], largo: [0.42, 0.5] }
+
+  - tema: scuola
+    file: scuola.jpg
+    sha256: 41913f5c9a0b615cf562a2a9a54ba0da8dc527f94fe6dfa22193f6d10827fccf
+    titolo: "A classroom at the Dept of History in University of Calcutta"
+    autore: "Billjones94"
+    fonte: "https://commons.wikimedia.org/wiki/File:A_classroom_at_the_Dept_of_History_in_University_of_Calcutta.jpg"
+    archivio: Wikimedia Commons
+    licenza: CC BY-SA 4.0
+    licenza_url: https://creativecommons.org/licenses/by-sa/4.0/
+    presa_il: '2026-12-22'
+    alt: "Un'aula vuota con le file di banchi e una parete di finestre."
+    fuoco: { telefono: [0.42, 0.5], largo: [0.42, 0.5] }
+
+  - tema: famiglia
+    file: famiglia.jpg
+    sha256: 18df04127acebced386919bf961b209d675ee823037c905d0f64af2fb6b8322d
+    titolo: "A Bit Lost (94234357)"
+    autore: "Colin Huang"
+    fonte: "https://commons.wikimedia.org/wiki/File:A_Bit_Lost_(94234357).jpeg"
+    archivio: Wikimedia Commons
+    licenza: CC BY-SA 3.0
+    licenza_url: https://creativecommons.org/licenses/by-sa/3.0/
+    presa_il: '2026-12-22'
+    alt: "Uno scivolo in un parco giochi, senza nessuno."
+    fuoco: { telefono: [0.42, 0.5], largo: [0.36, 0.5] }
+
+  - tema: immigrazione
+    file: immigrazione.jpg
+    sha256: 39b6d76afd35ae0c654c6d48a9dfbe6cdcc9297e86bd66a8b6260d05fab21732
+    titolo: "Aeropuerto Punta Arenas, 2019 (02)"
+    autore: "Draceane"
+    fonte: "https://commons.wikimedia.org/wiki/File:Aeropuerto_Punta_Arenas,_2019_(02).jpg"
+    archivio: Wikimedia Commons
+    licenza: CC BY-SA 4.0
+    licenza_url: https://creativecommons.org/licenses/by-sa/4.0/
+    presa_il: '2026-12-22'
+    alt: "La sala d'attesa di un aeroporto in controluce, con le sedie e la vetrata sulla pista."
+    fuoco: { telefono: [0.5, 0.5], largo: [0.5, 0.5] }
+
+  - tema: ambiente
+    file: ambiente.jpg
+    sha256: 841ecf3e7ff58fe8ea4cbf8ce064724b8d30794d77b6c3e5b80f365bc8904328
+    titolo: "110 kV sunset"
+    autore: "Uni Taz"
+    fonte: "https://commons.wikimedia.org/wiki/File:110_kV_sunset.jpg"
+    archivio: Wikimedia Commons
+    licenza: Pubblico dominio
+    licenza_url: https://creativecommons.org/publicdomain/mark/1.0/
+    presa_il: '2026-12-22'
+    alt: "Un traliccio dell'alta tensione al tramonto."
+    fuoco: { telefono: [0.5, 0.5], largo: [0.5, 0.5] }
+
+  - tema: casa
+    file: casa.jpg
+    sha256: 2d5cab41c10a7525862039e321eee65824e36fd5a5de960a2d7fc3b7714e6861
+    titolo: "Binario del treno in Via Santa Maria - Vigevano"
+    autore: "Capricornis crispus"
+    fonte: "https://commons.wikimedia.org/wiki/File:Binario_del_treno_in_Via_Santa_Maria_-_Vigevano.jpg"
+    archivio: Wikimedia Commons
+    licenza: CC BY-SA 4.0
+    licenza_url: https://creativecommons.org/licenses/by-sa/4.0/
+    presa_il: '2026-12-22'
+    alt: "Un binario visto dal centro, tra i pali della linea elettrica."
+    fuoco: { telefono: [0.5, 0.5], largo: [0.5, 0.5] }
+
+  - tema: giustizia
+    file: giustizia.jpg
+    sha256: 49e5725967efa2b2aebafaf719a9f2b23bd70922122b315afb9c650f70891895
+    titolo: "Courtroon in Suekawa Memorial Hall (RItsumeikan University, Kyoto, Japan)"
+    autore: "RoyHalzenski"
+    fonte: "https://commons.wikimedia.org/wiki/File:Courtroon_in_Suekawa_Memorial_Hall_(RItsumeikan_University,_Kyoto,_Japan).JPG"
+    archivio: Wikimedia Commons
+    licenza: Pubblico dominio
+    licenza_url: https://creativecommons.org/publicdomain/mark/1.0/
+    presa_il: '2026-12-22'
+    alt: "Un'aula di tribunale storica, vuota, con il banco dei giudici in fondo."
+    fuoco: { telefono: [0.5, 0.5], largo: [0.5, 0.5] }
+
+  - tema: europa
+    file: europa.jpg
+    sha256: cad2a03afea832b8cb8799675f01299154cc7c6d5b19417523328f64e6c7e1bb
+    titolo: "Castiglione Olona - Palazzo Branda 0100"
+    autore: "Phyrexian"
+    fonte: "https://commons.wikimedia.org/wiki/File:Castiglione_Olona_-_Palazzo_Branda_0100.JPG"
+    archivio: Wikimedia Commons
+    licenza: CC BY-SA 4.0
+    licenza_url: https://creativecommons.org/licenses/by-sa/4.0/
+    presa_il: '2026-12-22'
+    alt: "Un globo antico nel suo supporto di legno."
+    fuoco: { telefono: [0.5, 0.5], largo: [0.5, 0.5] }
+
+  - tema: istituzioni
+    file: istituzioni.jpg
+    sha256: 350f03856804b1c83b130f078e19af01bfbf5dbd93a34881df1f0714ef3cddc5
+    titolo: "Académie stanislas 01444"
+    autore: "G.Garitan"
+    fonte: "https://commons.wikimedia.org/wiki/File:Acad%C3%A9mie_stanislas_01444.JPG"
+    archivio: Wikimedia Commons
+    licenza: CC BY-SA 4.0
+    licenza_url: https://creativecommons.org/licenses/by-sa/4.0/
+    presa_il: '2026-12-22'
+    alt: "Una sala riunioni vuota con i banchi disposti a semicerchio."
+    fuoco: { telefono: [0.5, 0.5], largo: [0.5, 0.5] }

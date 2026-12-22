@@ -1,15 +1,22 @@
 ---
 // Testa di una pagina di tema o di confronto (DESIGN.md, "Layout"): il nome del
-// tema in display, una frase rientrata e la nota.
+// tema in display, una frase rientrata e la nota. Il titolo non spezza mai una
+// parola: si rimpicciolisce (src/lib/titolo.ts). Con una copertina il titolo
+// sta nella fascia sotto la foto e qui restano la frase e la nota.
+import { nomeInDisplay, parolaPiuLunga } from '../lib/titolo';
+
 interface Props {
-  nome: string;
+  /** Il nome del tema; senza, il titolo è già nella copertina. */
+  nome?: string;
 }
 
 const { nome } = Astro.props;
+const display = nome && nomeInDisplay(nome);
+const parola = display && (await parolaPiuLunga(display));
 ---
 
-<div class="capo">
-  <h1>{nome}</h1>
+<div class:list={['capo', { sotto: !nome }]}>
+  {display && <h1 style={`--parola: ${parola}`}>{display}</h1>}
   <p class="definizione"><slot /></p>
   <p class="nota"><slot name="nota" /></p>
 </div>
@@ -22,12 +29,12 @@ const { nome } = Astro.props;
   h1 {
     font-family: var(--capitali);
     font-weight: 500;
-    font-size: clamp(50px, 13vw, 104px);
+    font-size: min(clamp(50px, 13vw, 104px), calc((100vw - 2 * var(--gutter)) / var(--parola)));
     line-height: 0.95;
     letter-spacing: 0.01em;
     text-transform: uppercase;
+    /* scatta solo se chi legge allarga la spaziatura del testo (WCAG 1.4.12) */
     overflow-wrap: break-word;
-    hyphens: auto;
   }
 
   .definizione {
@@ -46,5 +53,16 @@ const { nome } = Astro.props;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+  }
+
+  .sotto {
+    --rientro: 0px;
+    padding-top: 6px;
+  }
+
+  @media (min-width: 900px) {
+    .sotto {
+      padding-top: 44px;
+    }
   }
 </style>

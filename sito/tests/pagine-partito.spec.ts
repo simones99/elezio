@@ -79,7 +79,7 @@ const criterio = (page: Page) => page.getByRole('region', { name: 'Perché è in
 test.describe('elenco dei partiti', () => {
   test("ci si arriva dalla home, e l'ordine è alfabetico per sigla e dichiarato", async ({ page }) => {
     await apri(page, '/');
-    await page.getByRole('link', { name: 'I partiti' }).click();
+    await page.getByRole('link', { name: 'Leggi per partito' }).click();
     await expect(page).toHaveURL(url('/partiti/'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('I partiti');
     await expect(page.getByText('4 partiti, in ordine alfabetico per sigla')).toBeVisible();
