@@ -107,6 +107,11 @@ test.describe('pagine per coppia, senza JavaScript', () => {
     await expect(page).toHaveURL(url('/confronto/sanita/avs-pd/'));
   });
 
+  test('senza JavaScript non promette un terzo partito', async ({ page }) => {
+    await apri(page, '/confronto/sanita/avs-m5s/');
+    await expect(page.getByRole('link', { name: 'Aggiungi un terzo partito' })).toHaveCount(0);
+  });
+
   for (const larghezza of [320, 390, 900, 1280]) {
     test(`a ${larghezza}px le due colonne sono uguali e niente esce dallo schermo`, async ({ page }) => {
       await apri(page, '/confronto/sanita/avs-m5s/', larghezza);
@@ -148,6 +153,34 @@ test.describe('terzo partito, con JavaScript', () => {
     await expect(popUp.getByRole('figure')).toContainText('Apriremo una casa della salute in ogni quartiere');
     await popUp.getByRole('link', { name: 'Vai alla scheda completa' }).click();
     await expect(page.getByRole('heading', { name: 'La proposta di PD sulla sanità nei quartieri' })).toBeInViewport();
+  });
+
+  test('dopo un altro pop-up, "Vai alla scheda completa" resta nella pagina con il terzo partito', async ({ page }) => {
+    await apri(page, '/confronto/sanita/avs-m5s/');
+    await mappa(page).getByRole('link', { name: 'AVS, Medicina territoriale: ne parla. Apri' }).click();
+    await page.getByRole('button', { name: 'Chiudi' }).click();
+    await partito(page, 'PD').click();
+    await mappa(page).getByRole('link', { name: 'PD, Medicina territoriale: ne parla. Apri' }).click();
+    await page.getByRole('link', { name: 'Vai alla scheda completa' }).click();
+    await expect(page).toHaveURL(url('/confronto/sanita/avs-m5s/?terzo=pd#scheda-2022-pd-sanita'));
+    await expect(sigleDelleSchede(page)).toHaveText(['AVS', 'M5S', 'PD']);
+  });
+
+  test("con due tocchi rapidi e la rete lenta vale l'ultimo", async ({ page }) => {
+    await apri(page, '/confronto/sanita/avs-m5s/');
+    let rispondi = () => {};
+    const attesa = new Promise<void>((r) => (rispondi = r));
+    await page.route('**/temi/sanita/', async (r) => {
+      await attesa;
+      await r.fallback();
+    });
+    await partito(page, 'PD').click();
+    await partito(page, 'Lega').click();
+    rispondi();
+    await expect(sigleDelleSchede(page)).toHaveText(['AVS', 'Lega', 'M5S']);
+    await expect(page).toHaveURL(url('/confronto/sanita/avs-m5s/?terzo=lega'));
+    await page.goBack();
+    await expect(page).toHaveURL(url('/confronto/sanita/avs-m5s/'));
   });
 
   test('una riga aperta della mappa e le citazioni aperte restano aperte', async ({ page }) => {
@@ -213,6 +246,18 @@ test.describe('terzo partito, con JavaScript', () => {
     await partito(page, 'PD').click();
     await expect(sigleDelleSchede(page)).toHaveCount(3);
     await expect(page.getByRole('alert')).toBeHidden();
+  });
+
+  test("se un indirizzo condiviso non si carica, riprovare non aggiunge un passo alla cronologia", async ({ page }) => {
+    await apri(page, '/confronto/sanita/avs-m5s/');
+    await page.route('**/temi/sanita/', (r) => r.abort());
+    await page.goto(url('/confronto/sanita/avs-m5s/?terzo=pd'));
+    await expect(page.getByRole('alert')).toBeVisible();
+    const passi = await page.evaluate(() => history.length);
+    await page.unroute('**/temi/sanita/');
+    await partito(page, 'PD').click();
+    await expect(sigleDelleSchede(page)).toHaveCount(3);
+    expect(await page.evaluate(() => history.length)).toBe(passi);
   });
 
   for (const larghezza of [320, 390, 900, 1280]) {

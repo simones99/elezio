@@ -75,7 +75,7 @@ const scelte = partiti.map((p) => {
     <p class="errore" role="alert" hidden></p>
   </section>
 
-  <Mappa sottoQuestioni={tema.data.sotto_questioni} schede={coppia} stretta />
+  <Mappa sottoQuestioni={tema.data.sotto_questioni} schede={coppia} sempreGriglia />
 
   <ol class="schede" data-schede>
     {
@@ -87,9 +87,10 @@ const scelte = partiti.map((p) => {
     }
   </ol>
 
+  {/* lo mostra l'isola: senza JavaScript il terzo partito non c'è */}
   {
     partiti.length > 2 && (
-      <div class="aggiungi" data-aggiungi>
+      <div class="aggiungi" data-aggiungi hidden>
         <Azione href="#scelta">Aggiungi un terzo partito</Azione>
       </div>
     )
@@ -131,15 +132,8 @@ const scelte = partiti.map((p) => {
 
   /* Affiancate anche su telefono, con un filetto verticale tra le colonne. */
   .schede {
-    --spazio: 24px;
-    --scheda-titolo: 17.5px;
-    --scheda-corpo: 15px;
     --scheda-filetto: 0;
-    --scheda-sopra: 18px;
-    --cit-corpo: 14.5px;
-    --cit-margini: 12px;
-    --azione-verso: column;
-    --azione-allinea: flex-start;
+    --spazio: 56px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--spazio);
@@ -159,19 +153,29 @@ const scelte = partiti.map((p) => {
     border-left: 1px solid var(--linea);
   }
 
+  .schede:has(> :nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .aggiungi {
     padding: 0 var(--gutter) 64px;
   }
 
-  /* Con il terzo partito, su telefono, si impilano. */
   @media (max-width: 899px) {
+    /* colonne da circa 160px: corpi e margini più piccoli */
+    .schede:not(:has(> :nth-child(3))) {
+      --spazio: 24px;
+      --scheda-sopra: 18px;
+      --scheda-titolo: 17.5px;
+      --scheda-corpo: 15px;
+      --cit-corpo: 14.5px;
+      --cit-margini: 12px;
+      --azione-verso: column;
+      --azione-allinea: flex-start;
+    }
+
+    /* con il terzo partito si impilano */
     .schede:has(> :nth-child(3)) {
-      --scheda-titolo: 21px;
-      --scheda-corpo: inherit;
-      --cit-corpo: 16px;
-      --cit-margini: 16px 18px;
-      --azione-verso: row;
-      --azione-allinea: center;
       grid-template-columns: minmax(0, 1fr);
     }
 
@@ -179,22 +183,6 @@ const scelte = partiti.map((p) => {
       inset: 0 0 auto;
       border-left: 0;
       border-top: 1px solid var(--linea);
-    }
-  }
-
-  @media (min-width: 900px) {
-    .schede {
-      --spazio: 56px;
-      --scheda-titolo: 21px;
-      --scheda-corpo: inherit;
-      --cit-corpo: 16px;
-      --cit-margini: 16px 18px;
-      --azione-verso: row;
-      --azione-allinea: center;
-    }
-
-    .schede:has(> :nth-child(3)) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

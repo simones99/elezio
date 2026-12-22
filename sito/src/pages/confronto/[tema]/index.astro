@@ -7,24 +7,25 @@ import type { CollectionEntry } from 'astro:content';
 import CapoTema from '../../../components/CapoTema.astro';
 import Base from '../../../layouts/Base.astro';
 import { indirizzoDelConfronto } from '../../../lib/confronto';
-import { schedeDelTema } from '../../../lib/dati';
+import { schedeDelTema, type SchedaMostrata } from '../../../lib/dati';
 import { temiInOrdine } from '../../../lib/temi';
 
 export const getStaticPaths = (async () => {
   const temi = await Promise.all(
-    (await temiInOrdine()).map(async (tema) => ({ tema, partiti: (await schedeDelTema(tema.id)).map((s) => s.partito) })),
+    (await temiInOrdine()).map(async (tema) => ({ tema, schede: await schedeDelTema(tema.id) })),
   );
   return temi
-    .filter(({ partiti }) => partiti.length > 1)
-    .map(({ tema, partiti }) => ({ params: { tema: tema.id }, props: { tema, partiti } }));
+    .filter(({ schede }) => schede.length > 1)
+    .map(({ tema, schede }) => ({ params: { tema: tema.id }, props: { tema, schede } }));
 }) satisfies GetStaticPaths;
 
 interface Props {
   tema: CollectionEntry<'temi'>;
-  partiti: Awaited<ReturnType<typeof schedeDelTema>>[number]['partito'][];
+  schede: SchedaMostrata[];
 }
 
-const { tema, partiti } = Astro.props;
+const { tema, schede } = Astro.props;
+const partiti = schede.map((s) => s.partito);
 ---
 
 <Base
@@ -39,10 +40,11 @@ const { tema, partiti } = Astro.props;
 
   <ul class="partiti">
     {
-      partiti.map((primo) => (
+      schede.map(({ partito: primo, contrassegno }) => (
         <li>
           <details name="primo-partito">
             <summary>
+              <img src={contrassegno} alt="" width="30" height="30" loading="lazy" decoding="async" />
               <span>{primo.sigla}</span>
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.6" fill="none" />
@@ -81,8 +83,8 @@ const { tema, partiti } = Astro.props;
     list-style: none;
     cursor: pointer;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: 12px;
     min-height: 54px;
     font-weight: 700;
     font-stretch: 118%;
@@ -94,7 +96,13 @@ const { tema, partiti } = Astro.props;
     display: none;
   }
 
+  summary img {
+    border-radius: 50%;
+    flex: none;
+  }
+
   summary svg {
+    margin-left: auto;
     width: 14px;
     height: 14px;
     transition: transform 0.3s var(--curva);

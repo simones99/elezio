@@ -13,15 +13,15 @@ interface Props {
   sottoQuestioni: string[];
   schede: SchedaMostrata[];
   /** Nel confronto, con 2 o 3 partiti: a griglia anche su telefono. */
-  stretta?: boolean;
+  sempreGriglia?: boolean;
 }
 
-const { sottoQuestioni, schede, stretta = false } = Astro.props;
+const { sottoQuestioni, schede, sempreGriglia = false } = Astro.props;
 const righe = righeDellaMappa(sottoQuestioni, schede);
 const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: 'niente da segnare' };
 ---
 
-<section class:list={['blocco', { stretta }]} aria-labelledby="mappa" data-mappa>
+<section class:list={['blocco', { 'sempre-griglia': sempreGriglia }]} aria-labelledby="mappa" data-mappa>
   <h2 id="mappa">Chi parla di cosa</h2>
 
   <div class="mappa" data-righe style={`--partiti: ${schede.length}`}>
@@ -509,65 +509,67 @@ const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: 'nie
   }
 
   /* Nel confronto la griglia vale a ogni larghezza (DESIGN.md, "Nel confronto"):
-     50px per partito, che da 900px si dividono lo spazio. */
-  .stretta .testa,
-  .stretta .riga {
+     50px per partito, che da 900px si dividono lo spazio. Sono le stesse regole
+     della griglia qui sopra: il CSS non sa dire "larghezza o questa classe" in
+     una condizione sola, quindi una modifica va fatta in tutti e due i posti. */
+  .sempre-griglia .testa,
+  .sempre-griglia .riga {
     display: grid;
     grid-template-columns: minmax(0, 1fr) repeat(var(--partiti), 50px);
     align-items: center;
   }
 
-  .stretta .testa {
+  .sempre-griglia .testa {
     align-items: end;
     padding: 12px 0 10px;
     border-bottom: 1px solid var(--linea);
   }
 
-  .stretta .testa .sigla {
+  .sempre-griglia .testa .sigla {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
   }
 
-  .stretta .riga {
+  .sempre-griglia .riga {
     min-height: 54px;
   }
 
-  .stretta summary {
+  .sempre-griglia summary {
     flex-direction: row-reverse;
     justify-content: flex-end;
     padding: 8px 8px 8px 0;
     font-size: 14.5px;
   }
 
-  .stretta .riga:has(> details[open]) > details {
+  .sempre-griglia .riga:has(> details[open]) > details {
     grid-column: 1 / -1;
   }
 
-  .stretta .punti {
+  .sempre-griglia .punti {
     grid-column: 2 / -1;
     grid-template-columns: repeat(var(--partiti), 1fr);
     padding: 0;
   }
 
-  .stretta .punto {
+  .sempre-griglia .punto {
     width: 44px;
     margin-inline: auto;
     border-radius: 50%;
   }
 
-  .stretta a.punto:hover {
+  .sempre-griglia a.punto:hover {
     background: var(--pietra-2);
   }
 
-  .stretta .punto .sigla {
+  .sempre-griglia .punto .sigla {
     display: none;
   }
 
   @media (min-width: 900px) {
-    .stretta .testa,
-    .stretta .riga {
+    .sempre-griglia .testa,
+    .sempre-griglia .riga {
       grid-template-columns: minmax(200px, 2.4fr) repeat(var(--partiti), minmax(0, 1fr));
     }
   }

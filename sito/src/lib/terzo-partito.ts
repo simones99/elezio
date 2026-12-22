@@ -5,12 +5,7 @@
 // ogni partito della scelta è un link alla pagina di scelta.
 import { aConfronto, indirizzoDelConfronto } from './confronto';
 import { annunciaPopUp } from './pop-up-mappa';
-
-function trova<E extends Element>(radice: ParentNode, selettore: string): E {
-  const elemento = radice.querySelector<E>(selettore);
-  if (!elemento) throw new Error(`confronto: manca ${selettore}`);
-  return elemento;
-}
+import { trova } from './trova';
 
 const PARAMETRO = 'terzo';
 const scelta = trova<HTMLElement>(document, '[data-scelta]');
@@ -67,6 +62,7 @@ function mettiLaMappa(nuova: HTMLElement) {
 
 function aggiornaLaScelta() {
   const scelti = terzo ? [...coppia, terzo] : coppia;
+  if (aggiungi) aggiungi.hidden = Boolean(terzo);
   for (const [id, a] of link) {
     const scelto = scelti.includes(id);
     a.classList.toggle('scelto', scelto);
@@ -87,22 +83,23 @@ function aggiornaLaScelta() {
   }
 }
 
-function disegna(nuovo: string | undefined, pagina?: Document) {
+/** Senza argomento torna alla coppia. */
+function disegna(aggiunto?: { id: string; pagina: Document }) {
   for (const li of schede.querySelectorAll('[data-terzo]')) li.remove();
-  terzo = nuovo;
+  terzo = aggiunto?.id;
   const ids = inOrdine(terzo ? [...coppia, terzo] : coppia);
-  if (terzo && pagina) {
+  if (aggiunto) {
+    const { id, pagina } = aggiunto;
     const li = schede.firstElementChild!.cloneNode(false) as HTMLElement;
     li.dataset['terzo'] = '';
-    li.append(document.importNode(trova(pagina, `article[data-partito="${terzo}"]`), true));
-    schede.insertBefore(li, schede.children[ids.indexOf(terzo)] ?? null);
+    li.append(document.importNode(trova(pagina, `article[data-partito="${id}"]`), true));
+    schede.insertBefore(li, schede.children[ids.indexOf(id)] ?? null);
     mettiLaMappa(mappaDi(pagina, ids));
   } else {
     mettiLaMappa(mappaDellaCoppia);
   }
   frase.textContent = aConfronto(ids.map(sigla));
   document.title = titolo.replace(fraseDellaCoppia, frase.textContent);
-  if (aggiungi) aggiungi.hidden = Boolean(terzo);
   aggiornaLaScelta();
 }
 
@@ -115,13 +112,13 @@ async function mostra(nuovo: string | undefined): Promise<boolean> {
   errore.hidden = true;
   if (nuovo === terzo) return true;
   if (!nuovo) {
-    disegna(undefined);
+    disegna();
     return true;
   }
   try {
     const pagina = await caricaTema();
     if (questa !== ultima) return false;
-    disegna(nuovo, pagina);
+    disegna({ id: nuovo, pagina });
     return true;
   } catch {
     if (questa !== ultima) return false;
@@ -147,7 +144,10 @@ scelta.addEventListener('click', async (evento) => {
   if (coppia.includes(id)) return; // un'altra pagina
   evento.preventDefault();
   const nuovo = id === terzo ? undefined : id;
-  if (await mostra(nuovo)) history.pushState(null, '', nuovo ? `?${PARAMETRO}=${nuovo}` : location.pathname);
+  if (!(await mostra(nuovo))) return;
+  // l'indirizzo può già dirlo: un link condiviso che non si era caricato
+  if (nuovo && new URLSearchParams(location.search).get(PARAMETRO) === nuovo) return;
+  history.pushState(null, '', nuovo ? `?${PARAMETRO}=${nuovo}` : location.pathname);
 });
 
 window.addEventListener('popstate', dallIndirizzo);

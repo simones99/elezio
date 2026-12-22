@@ -2,11 +2,7 @@
 // Un arricchimento: senza questo script il punto è un link alla riga aperta.
 // Il contenuto è una copia di quello della riga, che resta l'unica fonte.
 
-function trova<E extends Element>(radice: ParentNode, selettore: string): E {
-  const elemento = radice.querySelector<E>(selettore);
-  if (!elemento) throw new Error(`mappa: manca ${selettore}`);
-  return elemento;
-}
+import { trova } from './trova';
 
 /** Dice allo screen reader che i punti aprono il pop-up; da rifare se le righe cambiano (#48). */
 export function annunciaPopUp(mappa: ParentNode) {
@@ -35,7 +31,8 @@ for (const mappa of document.querySelectorAll<HTMLElement>('[data-mappa]')) {
     sigla.textContent = trova(parole, '[data-sigla]').textContent;
     titolo.textContent = punto.dataset['questione'] ?? '';
     corpo.replaceChildren(...trova(parole, '[data-detto]').cloneNode(true).childNodes);
-    vaiAllaScheda.hash = punto.dataset['scheda'] ?? '';
+    // non `.hash`: fisserebbe l'indirizzo di ora, e ?terzo= del confronto cambia
+    vaiAllaScheda.setAttribute('href', `#${punto.dataset['scheda'] ?? ''}`);
     popUp.showModal();
     scorre.scrollTop = 0;
   });
