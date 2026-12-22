@@ -275,3 +275,32 @@ test('nel confronto a due colonne nessun titolo di scheda spezza una parola, da 
   }
   expect(spezzate).toEqual({});
 });
+
+// Su telefono il titolo del pop-up divide la riga con contrassegno e "Chiudi".
+test.describe('pop-up della mappa', () => {
+  test.use({ javaScriptEnabled: true });
+
+  test('il titolo non spezza le parole di nessuna questione, da 320 a 390px', async ({ page }) => {
+    await serviLaBuild(page, dist);
+    const spezzate: Record<string, string[]> = {};
+    let questioni = 0;
+    for (const tema of readdirSync(join(dist, 'temi'))) {
+      await page.goto(`${ORIGINE_DELLA_BUILD}/temi/${tema}/`);
+      for (const riga of await page.locator('[data-riga]').all()) {
+        await riga.locator('a[data-questione]').first().click();
+        const titolo = page.getByRole('dialog').locator('[data-titolo]');
+        await expect(titolo).toHaveText((await riga.getAttribute('data-riga'))!);
+        await page.evaluate(() => document.fonts.ready);
+        questioni++;
+        for (const width of [320, 344, 360, 375, 390]) {
+          await page.setViewportSize({ width, height: 844 });
+          const parole = await paroleSpezzate(titolo);
+          if (parole.length) (spezzate[width] ??= []).push(...parole);
+        }
+        await page.keyboard.press('Escape');
+      }
+    }
+    expect(questioni).toBeGreaterThan(12);
+    expect(spezzate).toEqual({});
+  });
+});
