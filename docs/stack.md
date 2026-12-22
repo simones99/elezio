@@ -26,6 +26,8 @@ elezio/
     │   │   ├── crediti.astro                # generata da CREDITS.md
     │   │   ├── privacy.astro
     │   │   ├── correzioni.astro             # registro delle correzioni, da contenuti/correzioni.yaml
+    │   │   ├── sitemap.xml.ts               # tutte le pagine pubbliche
+    │   │   ├── robots.txt.ts                # indica la sitemap
     │   │   └── 404.astro                    # indirizzi che non esistono
     │   ├── lib/quiz/            # regole.ts (soglie), genera.ts (JSON di OEC), italiano.ts (correzioni al file italiano), dati.ts (collezioni), massimo.ts (affinità sul massimo della riga), installa-massimo.ts (la mette nello store di OEC, #108)
     │   └── styles/tokens.css
@@ -38,6 +40,7 @@ elezio/
     └── tests/
         ├── smoke.spec.ts
         ├── home.spec.ts                             # il link al quiz solo quando è attivo
+        ├── sitemap.spec.ts                          # sitemap e robots.txt, con il quiz sospeso e attivo
         ├── favicon.spec.ts                          # icone dichiarate e servite, anche dalla pagina del quiz attivo
         ├── revisione.spec.ts                        # la build non ha le bozze
         ├── pagine-partito.spec.ts                   # elenco e pagina partito, con documento comune e partito senza documento
@@ -90,6 +93,7 @@ Lo schema zod rifiuta la build su campi mancanti, enum sbagliati, slug non coere
 - Partiti: `/partiti/` elenca tutti i partiti di `contenuti/partiti/` in ordine alfabetico per sigla, e lo scrive in pagina. `/partiti/<partito>/` mostra il documento fonte (link alla copia ufficiale, hash, copia depositata dal partito se è in `copie_equivalenti`), la via di inclusione con data e fonte, e le schede pubblicate nell'ordine di `temi.yaml`. Un partito senza una fonte per l'elezione mostrata ha la pagina senza schede, con una frase che lo dice; se ha un documento per un'elezione successiva, la pagina mostra quello e dice per quale elezione è scritto. Oggi è il caso di Futuro Nazionale (#42). Lo calcola la build dalle fonti: nel codice non c'è nessun partito per nome (#49).
 - Confronto: `/confronto/<tema>/<a>-<b>/` con gli slug in ordine alfabetico, una pagina per ogni coppia di partiti con una scheda pubblicata sul tema: 45 con 10 partiti, 36 nella beta 2022 che ne ha 9 (#42). `/confronto/<tema>/` è la pagina di scelta, fatta di soli link. Terzo partito: `?terzo=<slug>`, letto da un'isola (`src/lib/terzo-partito.ts`) che prende scheda e colonna della mappa dall'HTML di `/temi/<tema>/`. L'endpoint `/dati/<tema>.json` previsto prima non c'è: avrebbe chiesto una seconda copia in JavaScript del markup di scheda, citazioni e mappa. L'isola dipende quindi dagli attributi `data-*` di `Scheda.astro` e `Mappa.astro`; lo prova `tests/confronto.spec.ts` (#48).
 - Quiz: `/quiz/` senza layout del sito; `<div id="open-election-compass">`, tag `<open-election-compass load-tag="#config">`, JSON inline generato in build da `src/lib/quiz/genera.ts` e stringhe italiane inline in `#lingua-it`. Il bundle è caricato solo qui, seguito dallo script che calcola l'affinità sul massimo della riga (`src/lib/quiz/installa-massimo.ts`, [quiz.md](quiz.md#affinità-sul-massimo-della-riga)). Con meno di 10 affermazioni pubblicabili (`src/lib/quiz/regole.ts`) `/quiz/` è una pagina del sito con l'avviso di sospensione, senza bundle, e la home non ha il link al quiz: legge lo stesso stato da `quiz()`, quindi il link torna da solo quando le affermazioni bastano.
+- Sitemap: `/sitemap.xml` ha l'URL canonico di ogni pagina, tranne la 404 e `/quiz/` quando è sospeso. È un endpoint di Astro e non `@astrojs/sitemap`, che lavora sugli indirizzi e non sa se il quiz è attivo: `src/pages/sitemap.xml.ts` legge temi, partiti e coppie dalle stesse funzioni delle pagine. Una pagina fissa nuova va aggiunta all'elenco `FISSE`; se manca, `tests/produzione.spec.ts` fallisce. `/robots.txt` non vieta niente e indica la sitemap.
 - Schede in stato `bozza` non vengono renderizzate; `contestata` sì, con avviso.
 
 ## CI (GitHub Actions)

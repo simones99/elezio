@@ -54,6 +54,21 @@ test('ogni partito ha la sua pagina, con le 12 schede se ha un documento per il 
   }
 });
 
+// La sitemap elenca le pagine a mano (src/pages/sitemap.xml.ts): questo test
+// ferma chi ne aggiunge una e la dimentica.
+test('la sitemap ha tutte le pagine costruite, con il loro URL canonico, tranne la 404 e il quiz sospeso', () => {
+  const canonici = readdirSync(dist, { recursive: true, encoding: 'utf8' })
+    .filter((f) => f.endsWith('.html') && f !== '404.html' && f !== join('quiz', 'index.html'))
+    .map((f) => readFileSync(join(dist, f), 'utf8').match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? f);
+  const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+  const elencati = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!);
+
+  expect([...elencati].sort()).toEqual(canonici.sort());
+  expect(elencati.filter((url) => !/^https:\/\/elezio\.pages\.dev\/([a-z0-9-]+\/)*$/.test(url))).toEqual([]);
+  expect(elencati).toContain('https://elezio.pages.dev/');
+  expect(elencati).toContain('https://elezio.pages.dev/confronto/sanita/avs-m5s/');
+});
+
 // DESIGN.md, "Peso e caricamento": 250 KB per l'intera pagina tema, font
 // compresi. HTML, CSS e JavaScript contano compressi, come li manda il server.
 test('ogni pagina tema sta nel budget di 250 KB', () => {
