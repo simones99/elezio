@@ -1,5 +1,6 @@
 ---
 import '../styles/tokens.css';
+import Testa from '../components/Testa.astro';
 import { ELEZIONE } from '../lib/dati';
 import { REPOSITORY, SEGNALAZIONE } from '../lib/progetto';
 
@@ -9,20 +10,17 @@ interface Props {
   descrizione: string;
   /** Ultimo livello del percorso nella testata (es. "Temi"). */
   percorso?: string;
+  /** Il tema di cui parla la pagina, per l'anteprima social. */
+  tema?: { id: string; nome: string };
 }
 
-const { titolo, descrizione, percorso } = Astro.props;
-const titoloCompleto = titolo ? `${titolo} · elezio` : 'elezio';
+const { titolo, descrizione, percorso, tema } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="it">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{titoloCompleto}</title>
-    <meta name="description" content={descrizione} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <Testa titolo={titolo} descrizione={descrizione} tema={tema} />
   </head>
   <body>
     <header class="testata">

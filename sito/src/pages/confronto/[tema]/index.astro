@@ -32,6 +32,7 @@ const partiti = schede.map((s) => s.partito);
   titolo={`${tema.data.nome}: scegli i partiti da confrontare`}
   descrizione={`Scegli due partiti e leggi le loro schede affiancate: ${tema.data.nome}.`}
   percorso="Confronto"
+  tema={tema.data}
 >
   <CapoTema nome={tema.data.nome}>
     Scegli un partito, poi con chi confrontarlo. Un terzo si aggiunge dopo.

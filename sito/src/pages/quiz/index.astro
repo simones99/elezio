@@ -5,6 +5,7 @@
 // il calcolo resta nel browser e nulla viene salvato. Altrimenti è una pagina
 // del sito con l'avviso di sospensione, senza il bundle.
 import Azione from '../../components/Azione.astro';
+import Testa from '../../components/Testa.astro';
 import Base from '../../layouts/Base.astro';
 import { LINGUA_ITALIANA, quiz, VERSIONE_OEC } from '../../lib/quiz/dati';
 import { ID_LINGUA_ITALIANA, jsonPerScriptInline } from '../../lib/quiz/genera';
@@ -19,11 +20,7 @@ const descrizione = 'Confronta le tue risposte con i programmi depositati dai pa
   q.stato === 'attivo' ? (
     <html lang="it">
       <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{`${titolo} · elezio`}</title>
-        <meta name="description" content={descrizione} />
-        <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+        <Testa titolo={titolo} descrizione={descrizione} />
         <link rel="stylesheet" href={`/vendor/open-election-compass-${VERSIONE_OEC}.css`} />
       </head>
       <body>

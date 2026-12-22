@@ -49,7 +49,7 @@ const scelte = partiti.map((p) => {
 });
 ---
 
-<Base titolo={`${tema.data.nome}: ${frase}`} descrizione={`${frase} su questo tema: ${tema.data.nome}. Con le parole esatte dei programmi.`} percorso="Confronto">
+<Base titolo={`${tema.data.nome}: ${frase}`} descrizione={`${frase} su questo tema: ${tema.data.nome}. Con le parole esatte dei programmi.`} percorso="Confronto" tema={tema.data}>
   <CapoTema nome={tema.data.nome}>
     <span data-frase aria-live="polite">{frase}</span>. Prima cosa propongono, poi le parole esatte del programma.
     <a slot="nota" href={`/temi/${tema.id}/`}>Le schede di tutti i partiti su questo tema</a>

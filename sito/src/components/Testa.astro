@@ -1,0 +1,37 @@
+---
+// Il contenuto comune di <head>, uguale nel layout del sito e nella pagina del
+// quiz attivo, che il layout non ce l'ha (ADR 0007).
+import { ALTEZZA, LARGHEZZA } from '../lib/anteprima';
+
+interface Props {
+  /** Titolo della pagina, senza il nome del sito. Vuoto per la home. */
+  titolo?: string | undefined;
+  descrizione: string;
+  /** Il tema di cui parla la pagina: dà l'anteprima social. Senza, è quella generica. */
+  tema?: { id: string; nome: string } | undefined;
+}
+
+const { titolo, descrizione, tema } = Astro.props;
+const canonico = new URL(Astro.url.pathname, Astro.site);
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{titolo ? `${titolo} · elezio` : 'elezio'}</title>
+<meta name="description" content={descrizione} />
+<link rel="canonical" href={canonico} />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:site_name" content="elezio" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="it_IT" />
+<meta property="og:title" content={titolo ?? 'elezio'} />
+<meta property="og:description" content={descrizione} />
+<meta property="og:url" content={canonico} />
+<meta property="og:image" content={new URL(`/anteprime/${tema?.id ?? 'elezio'}.png`, Astro.site)} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content={String(LARGHEZZA)} />
+<meta property="og:image:height" content={String(ALTEZZA)} />
+<meta property="og:image:alt" content={tema ? `${tema.nome}, elezio` : 'elezio'} />
+<meta name="twitter:card" content="summary_large_image" />

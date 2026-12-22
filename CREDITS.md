@@ -21,7 +21,7 @@ Regole per aggiungere una voce:
 
 | Componente | Link | Licenza | Cosa è stato preso | Stato |
 | --- | --- | --- | --- | --- |
-| Cinzel, di Natanael Gama | https://github.com/NDISCOVER/Cinzel | SIL Open Font License 1.1 | File variabile, sottoinsieme latino in WOFF2, per le capitali dei titoli; `sito/public/fonts/cinzel-var-latin.woff2`, preso il 28 ottobre 2026 per il prototipo (#10), licenza in `OFL-cinzel.txt` accanto | incluso |
+| Cinzel, di Natanael Gama | https://github.com/NDISCOVER/Cinzel | SIL Open Font License 1.1 | File variabile, sottoinsieme latino in WOFF2, per le capitali dei titoli; `sito/public/fonts/cinzel-var-latin.woff2`, preso il 28 ottobre 2026 per il prototipo (#10), licenza in `OFL-cinzel.txt` accanto. La lettera E al peso 800, convertita in tracciato, è l'icona del sito (`sito/public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`) | incluso |
 | Archivo, di Omnibus-Type | https://github.com/Omnibus-Type/Archivo | SIL Open Font License 1.1 | File variabile, sottoinsieme latino in WOFF2, per il testo; `sito/public/fonts/archivo-var-latin.woff2`, preso il 28 ottobre 2026 per il prototipo (#10), licenza in `OFL-archivo.txt` accanto | incluso |
 
 ## Fotografie
