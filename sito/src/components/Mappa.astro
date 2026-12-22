@@ -413,6 +413,24 @@ const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: 'nie
     height: 20px;
   }
 
+  /* Accanto a contrassegno e "Chiudi" al titolo restano 172px su uno schermo da
+     320: sotto i 420 sta su una riga sua, e "autodeterminazione" resta intera
+     anche in una finestra con la barra di scorrimento. */
+  @media (max-width: 419px) {
+    .pop-up-testa {
+      flex-wrap: wrap;
+    }
+
+    .pop-up-testa > div {
+      display: contents;
+    }
+
+    .pop-up-titolo {
+      order: 1;
+      flex-basis: 100%;
+    }
+  }
+
   .pop-up-scorre {
     min-height: 0;
     overflow-y: auto;
