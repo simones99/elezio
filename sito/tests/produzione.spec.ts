@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { costruisci } from './aiuti';
+import { anteprimaComposta, costruisci } from './aiuti';
 
 // Controlli sulla build dei contenuti veri (../contenuti), una sola per tutto il file.
 
@@ -67,6 +67,28 @@ test('la sitemap ha tutte le pagine costruite, con il loro URL canonico, tranne 
   expect(elencati.filter((url) => !/^https:\/\/elezio\.pages\.dev\/([a-z0-9-]+\/)*$/.test(url))).toEqual([]);
   expect(elencati).toContain('https://elezio.pages.dev/');
   expect(elencati).toContain('https://elezio.pages.dev/confronto/sanita/avs-m5s/');
+});
+
+// DESIGN.md, "Anteprime social": una per tema e una generica, e ogni pagina ne indica una che c'è.
+test("ogni pagina indica un'anteprima social costruita, e i nomi dei 12 temi stanno nei margini", async () => {
+  const anteprime = readdirSync(join(dist, 'anteprime')).sort();
+  expect(anteprime).toEqual(
+    ['ambiente', 'casa', 'elezio', 'europa', 'famiglia', 'fisco', 'giustizia', 'immigrazione', 'imprese', 'istituzioni', 'lavoro', 'sanita', 'scuola'].map(
+      (nome) => `${nome}.png`,
+    ),
+  );
+  const immagini = anteprime.map((f) => readFileSync(join(dist, 'anteprime', f)));
+  expect(new Set(immagini.map((png) => png.toString('base64'))).size, 'due anteprime uguali').toBe(13);
+  for (const [i, png] of immagini.entries()) await anteprimaComposta(png, anteprime[i]!.replace('.png', ''));
+
+  const pagine = readdirSync(dist, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html'));
+  const senza = pagine.filter((f) => {
+    const immagine = readFileSync(join(dist, f), 'utf8').match(/property="og:image" content="https:\/\/elezio\.pages\.dev\/anteprime\/([^"]+)"/)?.[1];
+    const tema = f.split(/[\\/]/).slice(0, 2);
+    const attesa = tema[0] === 'temi' || tema[0] === 'confronto' ? `${tema[1]}.png` : 'elezio.png';
+    return immagine !== attesa;
+  });
+  expect(senza).toEqual([]);
 });
 
 // DESIGN.md, "Peso e caricamento": 250 KB per l'intera pagina tema, font

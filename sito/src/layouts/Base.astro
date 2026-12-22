@@ -10,15 +10,17 @@ interface Props {
   descrizione: string;
   /** Ultimo livello del percorso nella testata (es. "Temi"). */
   percorso?: string;
+  /** Il tema di cui parla la pagina, per l'anteprima social. */
+  tema?: { id: string; nome: string };
 }
 
-const { titolo, descrizione, percorso } = Astro.props;
+const { titolo, descrizione, percorso, tema } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="it">
   <head>
-    <Testa titolo={titolo} descrizione={descrizione} />
+    <Testa titolo={titolo} descrizione={descrizione} tema={tema} />
   </head>
   <body>
     <header class="testata">

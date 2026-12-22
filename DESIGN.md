@@ -273,6 +273,8 @@ La copertina della home è una sequenza: lo scorrimento infila la scheda nell'ur
 
 ### Anteprime social
 Copertine tipografiche generate in build, senza foto e senza contrassegni: il nome del tema in Cinzel su carta crema con il marchio elezio. Una per tema e una per la home; il confronto usa quella del suo tema, la pagina partito quella generica.
+- **Tema:** 1200x630, margini di 72px. In alto il marchio (Cinzel 600, 46px) con un filetto inchiostro sotto, in basso a sinistra il nome in Cinzel 500 maiuscolo a 114px, uguale per i 12 temi. Un nome che non ci sta rimpicciolisce. "E" ed "ed" vanno a capo con la parola che segue.
+- **Generica:** solo il marchio, maiuscolo, a tutta larghezza in basso. La usano home, pagine dei partiti, pagine di testo e quiz.
 
 ### Icona del sito
 La E del marchio in Cinzel, inchiostro su un quadrato di carta ad angoli vivi, in tracciato perché un SVG usato come icona non vede i font della pagina. Il peso è 800, contro il 600 del marchio: a 16px le aste sottili sparirebbero.

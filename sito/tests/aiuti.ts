@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
+import sharp from 'sharp';
 
 // Controlli comuni alle pagine, come in smoke.spec.ts.
 
@@ -143,4 +144,25 @@ export async function spaziPrimaDegliElementiNelTesto(page: Page) {
       .map((e) => `${e.prima.slice(-12)}|${e.testo}`),
   );
   expect(attaccati, 'elementi attaccati alla parola prima').toEqual([]);
+}
+
+/**
+ * Un'anteprima social è un PNG da 1200x630 in cui niente esce dai margini: una
+ * cornice di 60px e la fascia tra il filetto e il nome sono carta pulita.
+ */
+export async function anteprimaComposta(png: Buffer, nome: string) {
+  const { data, info } = await sharp(png).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  expect([info.format, info.width, info.height, info.channels], nome).toEqual(['raw', 1200, 630, 3]);
+  let inchiostro = 0;
+  let fuori = 0;
+  for (let y = 0; y < info.height; y++) {
+    for (let x = 0; x < info.width; x++) {
+      const i = (y * info.width + x) * 3;
+      if (data[i] === 0xfa && data[i + 1] === 0xf8 && data[i + 2] === 0xf1) continue;
+      inchiostro++;
+      if (x < 60 || x >= 1140 || y < 60 || y >= 595 || (y > 140 && y < 170 && nome !== 'elezio')) fuori++;
+    }
+  }
+  expect(inchiostro, `${nome} è vuota`).toBeGreaterThan(5000);
+  expect(fuori, `${nome}: pixel fuori dai margini`).toBe(0);
 }

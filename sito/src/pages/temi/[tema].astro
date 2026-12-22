@@ -31,7 +31,7 @@ const { tema, numero, totale } = Astro.props;
 const schede = await schedeDelTema(tema.id);
 ---
 
-<Base titolo={tema.data.nome} descrizione={`${tema.data.nome}: ${tema.data.definizione}`} percorso="Temi">
+<Base titolo={tema.data.nome} descrizione={`${tema.data.nome}: ${tema.data.definizione}`} percorso="Temi" tema={tema.data}>
   <CapoTema nome={tema.data.nome}>
     {tema.data.definizione}
     <Fragment slot="nota">Tema {numero} di {totale} · partiti in ordine alfabetico</Fragment>
