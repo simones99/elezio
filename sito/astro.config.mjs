@@ -24,6 +24,10 @@ export default defineConfig({
   outDir: prova ? `./dist-${nome}` : './dist',
   cacheDir: prova ? `./node_modules/.astro-${nome}` : './node_modules/.astro',
   devToolbar: { enabled: false },
+  // Astro converte gli SVG solo con questo permesso, perché un SVG altrui può
+  // attaccare chi lo elabora. Qui sono solo i contrassegni in contenuti/, letti
+  // in build e controllati a mano (contenuti/partiti/loghi/README.md).
+  image: { dangerouslyProcessSVG: true },
   // Le bozze solo con `astro dev` e ELEZIO_BOZZE=1 (#66, docs/pipeline.md).
   // I segnaposti "da compilare" elencati a ogni build, rifiutati con ELEZIO_PRODUZIONE=1 (#54).
   integrations: [strumentoRevisione(), controlloSegnaposti()],

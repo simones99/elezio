@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import sharp from 'sharp';
 import {
   anteprimaComposta,
   conPiuSpaziatura,
@@ -61,6 +62,20 @@ test('ogni partito ha la sua pagina, con le 12 schede se ha un documento per il 
     const pagina = readFileSync(join(dist, 'partiti', id, 'index.html'), 'utf8');
     expect(pagina.match(/<article/g)?.length ?? 0, id).toBe(id === 'futuro-nazionale' ? 0 : 12);
     expect(pagina.includes('non ha un documento per le politiche 2022'), id).toBe(id === 'futuro-nazionale');
+  }
+});
+
+// Parità anche nel peso: il contrassegno di Futuro Nazionale è un SVG da 234 KB,
+// gli altri sono PNG da 100px del Ministero (contenuti/partiti/loghi/README.md).
+test('ogni contrassegno arriva al lettore a 100px e sotto i 10 KB', async () => {
+  const elenco = readFileSync(join(dist, 'partiti', 'index.html'), 'utf8');
+  const contrassegni = [...elenco.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]!);
+  expect(contrassegni).toHaveLength(10);
+  for (const percorso of contrassegni) {
+    const immagine = readFileSync(join(dist, percorso));
+    const { width, height } = await sharp(immagine).metadata();
+    expect.soft([width, height], percorso).toEqual([100, 100]);
+    expect.soft(immagine.length, percorso).toBeLessThanOrEqual(10_000);
   }
 });
 
