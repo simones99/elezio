@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { senzaScorrimentoOrizzontale } from './aiuti';
+import { CSP_DEL_SITO, senzaScorrimentoOrizzontale } from './aiuti';
 
 // Informativa privacy breve (#54), con i punti decisi in #4: titolare e
-// contatto, hosting, analytics senza cookie, quiz che non lascia il
+// contatto, hosting, statistiche di visita, quiz che non lascia il
 // dispositivo, diritti e reclamo al Garante.
 
 test('l’informativa ha i punti decisi in #4', async ({ page }) => {
@@ -19,15 +19,11 @@ test('l’informativa ha i punti decisi in #4', async ({ page }) => {
   ]);
 });
 
-test('dice a chi scrivere e rimanda alle informative di GoatCounter, Cloudflare e del Garante', async ({ page }) => {
+test('dice a chi scrivere e rimanda alle informative di Cloudflare e del Garante', async ({ page }) => {
   await page.goto('/privacy/');
   await expect(page.getByRole('link', { name: 'elezio.contatti@proton.me' }).first()).toHaveAttribute(
     'href',
     'mailto:elezio.contatti@proton.me',
-  );
-  await expect(page.getByRole('link', { name: 'Informativa di GoatCounter' })).toHaveAttribute(
-    'href',
-    'https://www.goatcounter.com/help/privacy',
   );
   await expect(page.getByRole('link', { name: 'Informativa di Cloudflare' })).toHaveAttribute(
     'href',
@@ -39,11 +35,21 @@ test('dice a chi scrivere e rimanda alle informative di GoatCounter, Cloudflare 
   );
 });
 
-test('dice che le risposte del quiz non arrivano agli analytics', async ({ page }) => {
+test('dice che le risposte del quiz non lasciano il dispositivo', async ({ page }) => {
   await page.goto('/privacy/');
   const quiz = page.locator('section', { has: page.getByRole('heading', { name: 'Quiz' }) });
   await expect(quiz).toContainText('non lasciano il tuo dispositivo');
-  await expect(quiz).toContainText('GoatCounter');
+});
+
+// La CSP decide che cosa il sito può caricare: finché non ammette GoatCounter
+// le visite non si contano, e l'informativa non può dire il contrario. Quando
+// #52 lo collega, questo test chiede di descriverlo qui.
+test('parla di GoatCounter solo se il sito lo può caricare', async ({ page }) => {
+  const collegato = /goatcounter|zgo\.at/.test(CSP_DEL_SITO);
+  await page.goto('/privacy/');
+  const testo = await page.locator('main').innerText();
+  expect(/goatcounter|zgo\.at/i.test(testo), 'l’informativa nomina GoatCounter').toBe(collegato);
+  if (!collegato) expect(testo).toContain('non raccoglie statistiche di visita');
 });
 
 test('l’informativa si legge da telefono senza scorrimento orizzontale', async ({ page }) => {
