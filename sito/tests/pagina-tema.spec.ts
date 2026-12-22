@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { senzaScorrimentoOrizzontale } from './aiuti';
+import { conPiuSpaziatura, lettereFuoriDa, senzaScorrimentoOrizzontale } from './aiuti';
 
 // La copertina nelle pagine tema (#53, DESIGN.md «Posizione nella pagina tema»),
 // sui contenuti di prova.
@@ -17,8 +17,8 @@ const righeDelTitolo = (page: Page) =>
     return { spezzate: parole.filter((p) => p.pezzi > 1).map((p) => p.parola), sborda: h1.scrollWidth > h1.clientWidth, parole };
   });
 
-// Gli ultimi due sono un telefono in orizzontale e 1280x720 con lo zoom al 200%.
-for (const [width, height] of [[320, 800], [390, 800], [900, 800], [1280, 800], [844, 390], [640, 360]] as const) {
+// Dal quinto: telefono in orizzontale, 1280x720 con lo zoom al 200% e due finestre basse.
+for (const [width, height] of [[320, 800], [390, 800], [900, 800], [1280, 800], [844, 390], [640, 360], [800, 501], [559, 500]] as const) {
   test(`a ${width}x${height} il titolo sta nella fascia accanto alla foto, intero e a parole intere`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     for (const tema of ['ambiente', 'fisco', 'sanita']) {
@@ -63,6 +63,23 @@ test('definizione, credito e mappa si vedono nello stesso ordine in cui si leggo
     expect(sopra.length).toBeGreaterThan(3);
     expect(sopra, `a ${width}px`).toEqual([...sopra].sort((a, b) => a - b));
     await expect(page.locator('.contenuto > .credito')).toHaveCount(1);
+  }
+});
+
+// Se la foto non arriva, il testo alternativo si vede: carta su inchiostro.
+test('senza la foto il testo alternativo si legge sul fondo della copertina', async ({ page }) => {
+  await page.route('**/copertine/**', (r) => r.abort());
+  await page.goto('/temi/sanita/');
+  await expect(page.locator('.foto img')).toHaveCSS('color', 'rgb(250, 248, 241)');
+  await expect(page.locator('.copertina')).toHaveCSS('background-color', 'rgb(39, 16, 2)');
+});
+
+test('il titolo su carta del confronto regge più spaziatura', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const tema of ['ambiente', 'fisco', 'sanita']) {
+    await page.goto(`/confronto/${tema}/`);
+    await conPiuSpaziatura(page);
+    expect(await lettereFuoriDa(page, 'body'), tema).toEqual([]);
   }
 });
 

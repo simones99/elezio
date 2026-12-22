@@ -70,6 +70,21 @@ test.describe('copertina', () => {
     await expect(page.getByRole('img')).toHaveCount(1);
   });
 
+  // WCAG 2.2, 1.4.11: fuori dal riquadro ci sono i toni scuri della foto.
+  test('il contorno del fuoco di "Vai ai temi" sta dentro il riquadro di carta', async ({ page }) => {
+    await page.goto('/');
+    const vai = page.getByRole('link', { name: 'Vai ai temi' });
+    for (let i = 0; i < 5 && !(await vai.evaluate((e) => e === document.activeElement)); i++) await page.keyboard.press('Tab');
+    await expect(vai).toBeFocused();
+    await expect(vai).toHaveCSS('background-color', 'rgb(250, 248, 241)');
+    const { spessore, stacco } = await vai.evaluate((e) => {
+      const s = getComputedStyle(e);
+      return { spessore: parseFloat(s.outlineWidth), stacco: parseFloat(s.outlineOffset) };
+    });
+    expect(spessore).toBeGreaterThanOrEqual(2);
+    expect(stacco + spessore).toBeLessThanOrEqual(0);
+  });
+
   test('il credito porta al video e alla nota legale', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('link', { name: 'Parlamento di prova' })).toHaveAttribute('href', 'https://example.org/video');

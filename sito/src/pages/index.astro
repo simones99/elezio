@@ -179,6 +179,8 @@ const regole = [
     line-height: 0.95;
     letter-spacing: 0.01em;
     text-transform: uppercase;
+    /* scatta solo se chi legge allarga la spaziatura del testo (WCAG 1.4.12) */
+    overflow-wrap: break-word;
   }
 
   /* la scena è chiara: qui il titolo è in inchiostro */
@@ -203,6 +205,11 @@ const regole = [
     padding: 0 14px;
     background: var(--carta);
     text-decoration: none;
+  }
+
+  /* dentro il riquadro: fuori, sui toni scuri della foto, il contorno non si vedrebbe */
+  .vai:focus-visible {
+    outline-offset: -6px;
   }
 
   .vai svg {
@@ -382,11 +389,11 @@ const regole = [
 
   @media (min-width: 900px) {
     .palco {
-      height: min(72svh, 760px);
+      height: 72svh;
     }
 
     .quadro :global(img) {
-      object-position: 50% 50%;
+      object-position: 50% 0;
     }
 
     h1 {

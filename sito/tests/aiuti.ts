@@ -182,7 +182,7 @@ const luminanza = (rgb: readonly number[]) => {
  */
 export async function lettereIlleggibili(page: Page): Promise<string[]> {
   const h1 = page.locator('h1');
-  const { lettere, colore } = await h1.evaluate((e) => {
+  const { clip, lettere, colore } = await h1.evaluate((e) => {
     const testo = e.firstChild as Text;
     const zona = document.createRange();
     const lettere = [...testo.data].flatMap((lettera, i) => {
@@ -192,11 +192,22 @@ export async function lettereIlleggibili(page: Page): Promise<string[]> {
       const { left, top, right, bottom } = zona.getBoundingClientRect();
       return [{ lettera, left, top, right, bottom }];
     });
-    return { lettere, colore: getComputedStyle(e).color.match(/\d+/g)!.slice(0, 3).map(Number) };
+    const { left, top, right, bottom } = e.getBoundingClientRect();
+    // solo la zona del titolo, dentro lo schermo: su quelli grandi l'immagine intera pesa
+    const x = Math.max(0, Math.floor(left) - 4);
+    const y = Math.max(0, Math.floor(top) - 4);
+    const clip = { x, y, width: Math.min(innerWidth, Math.ceil(right) + 4) - x, height: Math.min(innerHeight, Math.ceil(bottom) + 4) - y };
+    for (const l of lettere) {
+      l.left -= x;
+      l.right -= x;
+      l.top -= y;
+      l.bottom -= y;
+    }
+    return { clip, lettere, colore: getComputedStyle(e).color.match(/\d+/g)!.slice(0, 3).map(Number) };
   });
   const con = async (tinta: string) => {
     await h1.evaluate((e, c) => (e.style.color = c), tinta);
-    return sharp(await page.screenshot({ scale: 'css' })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    return sharp(await page.screenshot({ scale: 'css', clip })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   };
   const { data: fondo, info } = await con('transparent');
   // il segno è dove due tinte lontane da ogni tono del sito cambiano il fondo
@@ -224,3 +235,28 @@ export async function lettereIlleggibili(page: Page): Promise<string[]> {
     return sotto / tocca >= 1 / 3 ? [`${lettera} ${Math.round((100 * sotto) / tocca)}%`] : [];
   });
 }
+
+/**
+ * La spaziatura del testo che WCAG 2.2 (1.4.12) chiede di reggere. Passa da
+ * `adoptedStyleSheets` perché la CSP del sito non ammette stili inline.
+ */
+export const conPiuSpaziatura = (page: Page) =>
+  page.evaluate(() => {
+    const stile = new CSSStyleSheet();
+    stile.replaceSync('* { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.5 !important }');
+    document.adoptedStyleSheets = [stile];
+  });
+
+/** Le lettere del titolo che escono dal riquadro dato, per esempio la fascia della copertina. */
+export const lettereFuoriDa = (page: Page, riquadro: string) =>
+  page.locator('h1').evaluate((e, riquadro) => {
+    const zona = e.closest(riquadro)!.getBoundingClientRect();
+    const testo = e.firstChild as Text;
+    const una = document.createRange();
+    return [...testo.data].filter((_, i) => {
+      una.setStart(testo, i);
+      una.setEnd(testo, i + 1);
+      const r = una.getBoundingClientRect();
+      return r.width > 0 && (r.left < zona.left || r.right > zona.right + 0.5 || r.top < zona.top || r.bottom > zona.bottom + 0.5);
+    });
+  }, riquadro);

@@ -33,6 +33,8 @@ const parola = display && (await parolaPiuLunga(display));
     line-height: 0.95;
     letter-spacing: 0.01em;
     text-transform: uppercase;
+    /* scatta solo se chi legge allarga la spaziatura del testo (WCAG 1.4.12) */
+    overflow-wrap: break-word;
   }
 
   .definizione {

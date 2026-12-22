@@ -2,7 +2,16 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { anteprimaComposta, costruisci, lettereIlleggibili, ORIGINE_DELLA_BUILD, serviLaBuild } from './aiuti';
+import {
+  anteprimaComposta,
+  conPiuSpaziatura,
+  costruisci,
+  lettereFuoriDa,
+  lettereIlleggibili,
+  ORIGINE_DELLA_BUILD,
+  senzaScorrimentoOrizzontale,
+  serviLaBuild,
+} from './aiuti';
 
 // Controlli sulla build dei contenuti veri (../contenuti), una sola per tutto il file.
 
@@ -141,6 +150,8 @@ const SCHERMI = [
   { width: 640, height: 360 }, // 1280x720 con lo zoom al 200%
   { width: 1280, height: 800 },
   { width: 1920, height: 1080 },
+  { width: 2560, height: 1440 },
+  { width: 3440, height: 1440 },
 ];
 for (const schermo of SCHERMI) {
   const nome = `${schermo.width}x${schermo.height}`;
@@ -184,5 +195,24 @@ for (const schermo of SCHERMI) {
     await page.evaluate(() => scrollTo(0, 0));
     await misura('ferma');
     expect(perse).toEqual({});
+  });
+}
+
+// WCAG 2.2, 1.4.12: chi allarga lettere, parole e righe non perde un pezzo del titolo.
+for (const schermo of SCHERMI.filter((s) => [320, 390, 844, 1280, 2560].includes(s.width))) {
+  test(`a ${schermo.width}x${schermo.height}, con più spaziatura, i titoli stanno nella pagina`, async ({ page }) => {
+    await page.setViewportSize(schermo);
+    await serviLaBuild(page, dist);
+    const fuori: Record<string, string[]> = {};
+    const pagine = [['/', '.palco'], ...readdirSync(join(dist, 'temi')).map((t) => [`/temi/${t}/`, '.fascia'])] as [string, string][];
+    for (const [percorso, riquadro] of pagine) {
+      await page.goto(`${ORIGINE_DELLA_BUILD}${percorso}`);
+      await page.evaluate(() => document.fonts.ready);
+      await conPiuSpaziatura(page);
+      const lettere = await lettereFuoriDa(page, riquadro);
+      if (lettere.length) fuori[percorso] = lettere;
+      else await senzaScorrimentoOrizzontale(page);
+    }
+    expect(fuori).toEqual({});
   });
 }
