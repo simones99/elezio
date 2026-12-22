@@ -189,4 +189,21 @@ const scelte = partiti.map((p) => {
       border-top: 1px solid var(--linea);
     }
   }
+
+  /* Colonne da 128 a 163px: il titolo si stringe, uguale per tutti i partiti, e
+     le parole lunghe ("presidenzialismo") restano intere. */
+  @media (max-width: 399px) {
+    .schede:not(:has(> :nth-child(3))) {
+      --scheda-titolo-larghezza: 100%;
+    }
+  }
+
+  /* non 359: a 360px la parola più lunga occuperebbe tutta la colonna, e ogni
+     sistema misura il testo un po' a modo suo */
+  @media (max-width: 374px) {
+    .schede:not(:has(> :nth-child(3))) {
+      --scheda-titolo: 16px;
+      --scheda-titolo-larghezza: 90%;
+    }
+  }
 </style>

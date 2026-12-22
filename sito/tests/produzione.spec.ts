@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import sharp from 'sharp';
 import {
   anteprimaComposta,
   conPiuSpaziatura,
@@ -9,6 +10,7 @@ import {
   lettereFuoriDa,
   lettereIlleggibili,
   ORIGINE_DELLA_BUILD,
+  paroleSpezzate,
   senzaScorrimentoOrizzontale,
   serviLaBuild,
 } from './aiuti';
@@ -60,6 +62,20 @@ test('ogni partito ha la sua pagina, con le 12 schede se ha un documento per il 
     const pagina = readFileSync(join(dist, 'partiti', id, 'index.html'), 'utf8');
     expect(pagina.match(/<article/g)?.length ?? 0, id).toBe(id === 'futuro-nazionale' ? 0 : 12);
     expect(pagina.includes('non ha un documento per le politiche 2022'), id).toBe(id === 'futuro-nazionale');
+  }
+});
+
+// Parità anche nel peso: il contrassegno di Futuro Nazionale è un SVG da 234 KB,
+// gli altri sono PNG da 100px del Ministero (contenuti/partiti/loghi/README.md).
+test('ogni contrassegno arriva al lettore a 100px e sotto i 10 KB', async () => {
+  const elenco = readFileSync(join(dist, 'partiti', 'index.html'), 'utf8');
+  const contrassegni = [...elenco.matchAll(/<img src="([^"]+)"/g)].map((m) => m[1]!);
+  expect(contrassegni).toHaveLength(10);
+  for (const percorso of contrassegni) {
+    const immagine = readFileSync(join(dist, percorso));
+    const { width, height } = await sharp(immagine).metadata();
+    expect.soft([width, height], percorso).toEqual([100, 100]);
+    expect.soft(immagine.length, percorso).toBeLessThanOrEqual(10_000);
   }
 });
 
@@ -240,3 +256,22 @@ for (const [width, height] of [[1366, 768], [1280, 720], [1366, 600], [1024, 576
     expect(difetti).toEqual({});
   });
 }
+
+// DESIGN.md, "Layout": su telefono le due colonne sono larghe da 128px. Le coppie
+// scelte mostrano una volta almeno le schede di tutti i 9 partiti.
+test('nel confronto a due colonne nessun titolo di scheda spezza una parola, da 320 a 390px', async ({ page }) => {
+  await serviLaBuild(page, dist);
+  const spezzate: Record<string, string[]> = {};
+  for (const tema of readdirSync(join(dist, 'confronto'))) {
+    for (const coppia of ['avs-piu-europa', 'azione-fdi', 'fi-iv', 'lega-m5s', 'avs-pd']) {
+      await page.goto(`${ORIGINE_DELLA_BUILD}/confronto/${tema}/${coppia}/`);
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [320, 344, 360, 375, 390]) {
+        await page.setViewportSize({ width, height: 844 });
+        const parole = await paroleSpezzate(page.locator('article .titolo'));
+        if (parole.length) (spezzate[width] ??= []).push(...parole);
+      }
+    }
+  }
+  expect(spezzate).toEqual({});
+});

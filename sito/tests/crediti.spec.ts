@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { leggiCrediti, pezzi } from '../src/lib/crediti.mjs';
-import { senzaScorrimentoOrizzontale } from './aiuti';
+import { linkDa44px, senzaScorrimentoOrizzontale } from './aiuti';
 
 // Pagina /crediti/ (#54): si genera in build da CREDITS.md, così una voce
 // nuova del file entra nel sito da sola. Prima le prove del lettore del file,
@@ -133,6 +133,14 @@ test.describe('pagina /crediti/', () => {
       'href',
       'mailto:elezio.contatti@proton.me',
     );
+  });
+
+  test('i link delle voci sono alti almeno 44px', async ({ page }) => {
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('/crediti/');
+      await linkDa44px(page.locator('main .voci'));
+    }
   });
 
   test('si legge da telefono senza scorrimento orizzontale', async ({ page }) => {

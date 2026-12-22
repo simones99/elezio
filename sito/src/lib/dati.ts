@@ -84,14 +84,13 @@ export function citazioneMostrata(c: Citazione, fonte: Fonte, sigle: string): Ci
 }
 
 /**
- * URL del contrassegno servito al lettore. I PNG del Ministero passano in WebP
- * alla stessa dimensione: gli 8 della beta pesano 138 KB, più di metà del
- * budget della pagina tema (DESIGN.md, "Peso e caricamento").
+ * URL del contrassegno servito al lettore: per tutti una copia in WebP a 100px,
+ * la dimensione dei PNG del Ministero. Gli 8 della beta pesano 138 KB, più di
+ * metà del budget della pagina tema (DESIGN.md, "Peso e caricamento"), e l'SVG
+ * di Futuro Nazionale da solo 234.
  */
-async function contrassegnoServito({ logo }: Partito): Promise<string> {
-  if (logo.format === 'svg') return logo.src;
-  return (await getImage({ src: logo, format: 'webp', quality: 90 })).src;
-}
+const contrassegnoServito = async ({ logo }: Partito): Promise<string> =>
+  (await getImage({ src: logo, format: 'webp', quality: 90, width: 100 })).src;
 
 const senzaRipetizioni = <T,>(valori: T[]) => [...new Set(valori)];
 
