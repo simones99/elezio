@@ -13,7 +13,7 @@
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "Solo il nome del tema in testa alla pagina, maiuscolo." },
-      "headline": { "displayName": "Headline", "purpose": "Sotto-questione nella testa del pop-up, maiuscolo." },
+      "headline": { "displayName": "Headline", "purpose": "Sotto-questione nella testa del pop-up e tema in testa alle schede della pagina partito, maiuscolo." },
       "marchio": { "displayName": "Marchio", "purpose": "Il nome Elezio nella testata." },
       "title": { "displayName": "Title", "purpose": "Titolo della scheda; 500 per la posizione assente, 17.5px nel confronto a colonne." },
       "body": { "displayName": "Body", "purpose": "Sintesi, massimo 62ch, cifre tabellari." },

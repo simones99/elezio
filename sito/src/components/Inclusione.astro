@@ -1,0 +1,44 @@
+---
+// Perché un partito è in perimetro: via, data della verifica e fonte (ADR 0004).
+// Lo stesso nella metodologia e nella pagina partito.
+import type { Partito } from '../lib/dati';
+import { giorno } from '../lib/date';
+
+interface Props {
+  inclusione: Partito['inclusione'];
+}
+
+const { inclusione } = Astro.props;
+const VIA = {
+  percentuale: 'Più del 2% alle ultime elezioni politiche',
+  parlamentari: 'Almeno 5 parlamentari in carica',
+} as const;
+---
+
+<dl class="inclusione">
+  <dt class="meta">Via</dt>
+  <dd>{VIA[inclusione.via]}</dd>
+  <dt class="meta">Verificata il</dt>
+  <dd>{giorno(inclusione.verificata_il)}</dd>
+</dl>
+<p class="fonte link-caps"><a href={inclusione.fonte}>Fonte del dato</a></p>
+
+<style>
+  .inclusione {
+    margin-top: 14px;
+  }
+
+  dd + dt {
+    margin-top: 8px;
+  }
+
+  .fonte {
+    margin-top: 8px;
+  }
+
+  .fonte a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

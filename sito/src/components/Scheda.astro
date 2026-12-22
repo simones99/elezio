@@ -2,6 +2,8 @@
 // Scheda di un partito su un tema (DESIGN.md, "Scheda del partito"): stessa
 // sequenza e stesso spazio per una posizione dichiarata e per un'assenza. Il
 // confronto cambia corpo, filetto e spazio sopra con le proprietà --scheda-*.
+// Nella pagina partito in testa c'è il tema, perché il partito è già il titolo
+// della pagina (#49).
 import { render } from 'astro:content';
 import { AVVISO_CONTESTATA, type SchedaMostrata } from '../lib/dati';
 import Azione from './Azione.astro';
@@ -9,34 +11,46 @@ import Citazione from './Citazione.astro';
 
 interface Props {
   scheda: SchedaMostrata;
+  /** Con il tema, la testa della scheda dice il tema al posto del partito. */
+  tema?: { id: string; nome: string };
 }
 
-const { scheda } = Astro.props;
+const { scheda, tema } = Astro.props;
 const { partito, ancora: idTitolo } = scheda;
 const { Content } = await render(scheda.entry);
 const numeroCitazioni = scheda.citazioni.length;
+const idTema = `${idTitolo}-tema`;
+const Titolo = tema ? 'h3' : 'h2';
 ---
 
-<article class="scheda" aria-labelledby={idTitolo} data-partito={partito.id} data-documenti={scheda.documenti}>
-  <div class="chi">
-    <img src={scheda.contrassegno} alt="" width="40" height="40" decoding="async" />
-    <div>
-      <p class="sigla">{partito.sigla}</p>
-      <p class="nome">{partito.nome}</p>
-    </div>
-  </div>
+<article class="scheda" aria-labelledby={tema ? `${idTema} ${idTitolo}` : idTitolo} data-partito={partito.id} data-documenti={scheda.documenti}>
+  {
+    tema ? (
+      <h2 class="tema" id={idTema}>
+        <a href={`/temi/${tema.id}/`}>{tema.nome}</a>
+      </h2>
+    ) : (
+      <div class="chi">
+        <img src={scheda.contrassegno} alt="" width="40" height="40" decoding="async" />
+        <div>
+          <p class="sigla">{partito.sigla}</p>
+          <p class="nome">{partito.nome}</p>
+        </div>
+      </div>
+    )
+  }
 
   {
     scheda.posizione === 'dichiarata' ? (
       <>
-        <h2 class="titolo" id={idTitolo}>{scheda.titolo}</h2>
+        <Titolo class="titolo" id={idTitolo}>{scheda.titolo}</Titolo>
         <div class="sintesi">
           <Content />
         </div>
       </>
     ) : (
       <>
-        <h2 class="titolo assente" id={idTitolo}>Il programma non tratta il tema</h2>
+        <Titolo class="titolo assente" id={idTitolo}>Il programma non tratta il tema</Titolo>
         <p class="sintesi">
           Nel documento del partito non c'è nessuna proposta su questo tema. Non è un giudizio: è quello che il
           documento dice, o non dice.
@@ -107,6 +121,25 @@ const numeroCitazioni = scheda.citazioni.length;
     font-size: 13px;
     color: var(--inchiostro-2);
     line-height: 1.3;
+  }
+
+  .tema {
+    font-family: var(--capitali);
+    font-weight: 500;
+    font-size: 19px;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .tema a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .tema + .titolo {
+    margin-top: 6px;
   }
 
   .titolo {

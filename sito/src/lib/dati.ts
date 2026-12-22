@@ -8,6 +8,7 @@ import { getImage } from 'astro:assets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { livello } from './livello';
 import { estremi, etichetta } from './pagina';
+import { temiInOrdine } from './temi';
 
 /** Elezione mostrata dal sito. Cambia quando arrivano le schede 2027. */
 export const ELEZIONE = 2022;
@@ -35,6 +36,7 @@ const ETICHETTA_TIPO_BREVE: Record<Fonte['tipo'], string> = {
 
 /** Per una posizione assente si apre il documento più vicino al deposito. */
 const PRIORITA_TIPO: Fonte['tipo'][] = ['programma', 'accordo_coalizione', 'documento_programmatico', 'programma_esteso'];
+const perTipo = (a: Fonte, b: Fonte) => PRIORITA_TIPO.indexOf(a.tipo) - PRIORITA_TIPO.indexOf(b.tipo);
 
 export interface CitazioneMostrata {
   /** Assente se la citazione sta in "Altro nel tema". */
@@ -47,7 +49,7 @@ export interface CitazioneMostrata {
 
 export interface SchedaMostrata {
   id: string;
-  /** `id` HTML della scheda nella pagina tema, senza #. */
+  /** `id` HTML del titolo della scheda, senza #. */
   ancora: string;
   partito: Partito;
   /** URL dell'immagine del contrassegno. */
@@ -93,13 +95,55 @@ async function contrassegnoServito({ logo }: Partito): Promise<string> {
 
 const senzaRipetizioni = <T,>(valori: T[]) => [...new Set(valori)];
 
+/** L'ordine dei partiti ovunque nel sito: alfabetico per sigla (DESIGN.md, "The Parità Rule"). */
+const perSigla = (a: Partito, b: Partito) => a.sigla.localeCompare(b.sigla, 'it', { sensitivity: 'base' });
+
+/** Le schede pubblicate di un tema, in ordine alfabetico per sigla. */
+export async function schedeDelTema(tema: string): Promise<SchedaMostrata[]> {
+  const schede = await schedePubblicate((s) => s.tema === tema);
+  return schede.sort((a, b) => perSigla(a.partito, b.partito));
+}
+
+/** I temi nell'ordine di `temi.yaml`, ognuno con la scheda pubblicata del partito, se c'è. */
+export async function schedeDelPartito(partito: string) {
+  const [temi, schede] = await Promise.all([temiInOrdine(), schedePubblicate((s) => s.partito === partito)]);
+  return temi.map((tema) => ({ tema: tema.data, scheda: schede.find((s) => s.entry.data.tema === tema.id) }));
+}
+
+export interface PartitoMostrato {
+  partito: Partito;
+  /** URL dell'immagine del contrassegno. */
+  contrassegno: string;
+  /** Documenti per l'elezione mostrata, dal più vicino al deposito. Vuoto: il partito è "non disponibile" (GLOSSARY.md, Copertura). */
+  documenti: Fonte[];
+  /** Documenti scritti per un'elezione successiva: qui non danno schede (#42). */
+  documentiSuccessivi: Fonte[];
+}
+
+/** Tutti i partiti in perimetro, in ordine alfabetico per sigla. */
+export async function partitiInOrdine(): Promise<PartitoMostrato[]> {
+  const [partiti, fonti] = await Promise.all([getCollection('partiti'), getCollection('fonti')]);
+  const mostrati = await Promise.all(
+    partiti.map(async ({ id, data: partito }) => {
+      const sue = fonti.map((f) => f.data).filter((f) => f.partiti.includes(id)).sort(perTipo);
+      return {
+        partito,
+        contrassegno: await contrassegnoServito(partito),
+        documenti: sue.filter((f) => f.elezione === ELEZIONE),
+        documentiSuccessivi: sue.filter((f) => f.elezione > ELEZIONE),
+      };
+    }),
+  );
+  return mostrati.sort((a, b) => perSigla(a.partito, b.partito));
+}
+
 /**
- * Le schede pubblicate di un tema, in ordine alfabetico per sigla.
+ * Le schede pubblicate dell'elezione mostrata che passano `filtro`.
  * Le bozze non escono mai da qui. Un riferimento rotto ferma la build.
  */
-export async function schedeDelTema(tema: string): Promise<SchedaMostrata[]> {
+async function schedePubblicate(filtro: (s: CollectionEntry<'schede'>['data']) => boolean): Promise<SchedaMostrata[]> {
   const [schede, partiti, fonti] = await Promise.all([
-    getCollection('schede', (s) => s.data.tema === tema && s.data.elezione === ELEZIONE && s.data.stato !== 'bozza'),
+    getCollection('schede', (s) => filtro(s.data) && s.data.elezione === ELEZIONE && s.data.stato !== 'bozza'),
     getCollection('partiti'),
     getCollection('fonti'),
   ]);
@@ -107,7 +151,7 @@ export async function schedeDelTema(tema: string): Promise<SchedaMostrata[]> {
   const contrassegnoDa = new Map(await Promise.all(partiti.map(async (p) => [p.id, await contrassegnoServito(p.data)] as const)));
   const fonteDa = new Map(fonti.map((f) => [f.id, f.data]));
 
-  const mostrate = schede.map((entry): SchedaMostrata => {
+  return schede.map((entry): SchedaMostrata => {
     const scheda = entry.data;
     if (scheda.stato === 'bozza') throw new Error(`${entry.id}: una bozza non si pubblica`);
 
@@ -127,7 +171,7 @@ export async function schedeDelTema(tema: string): Promise<SchedaMostrata[]> {
     const documentoDaAprire = fonti
       .map((f) => f.data)
       .filter((f) => f.elezione === scheda.elezione && f.partiti.includes(scheda.partito))
-      .sort((a, b) => PRIORITA_TIPO.indexOf(a.tipo) - PRIORITA_TIPO.indexOf(b.tipo))[0];
+      .sort(perTipo)[0];
     if (!documentoDaAprire) {
       throw new Error(`${entry.id}: nessuna fonte ${scheda.elezione} elenca il partito "${scheda.partito}"`);
     }
@@ -162,6 +206,4 @@ export async function schedeDelTema(tema: string): Promise<SchedaMostrata[]> {
       entry,
     };
   });
-
-  return mostrate.sort((a, b) => a.partito.sigla.localeCompare(b.partito.sigla, 'it', { sensitivity: 'base' }));
 }

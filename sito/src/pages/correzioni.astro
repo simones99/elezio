@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 import Testo from '../layouts/Testo.astro';
 import type { Correzione } from '../lib/correzioni.mjs';
 import { ELEZIONE } from '../lib/dati';
+import { giorno } from '../lib/date';
 import { CONTATTO, SEGNALAZIONE } from '../lib/progetto';
 
 /** Il registro, letto e controllato da astro.config.mjs. */
@@ -22,8 +23,6 @@ const schedaDa = new Map(schede.map((s) => [s.id, s]));
 const siglaDi = new Map(partiti.map((p) => [p.id, p.data.sigla]));
 const temaDi = new Map(temi.map((t) => [t.id, t.data.nome]));
 
-const giorno = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-
 const registro = voci
   .map((voce) => {
     const scheda = schedaDa.get(voce.scheda);
@@ -33,7 +32,7 @@ const registro = voci
     const pubblicata = stato !== 'bozza' && elezione === ELEZIONE;
     return {
       ...voce,
-      giorno: giorno.format(new Date(`${voce.data}T00:00:00Z`)),
+      giorno: giorno(new Date(`${voce.data}T00:00:00Z`)),
       dove: `${siglaDi.get(partito) ?? partito} · ${temaDi.get(tema) ?? tema} · Politiche ${elezione}`,
       href: pubblicata ? `/temi/${tema}/#scheda-${voce.scheda.replaceAll('/', '-')}` : undefined,
     };
