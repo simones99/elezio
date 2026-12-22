@@ -117,3 +117,16 @@ test('ogni pagina tema sta nel budget di 250 KB, con la copertina più pesante p
   expect(pesi).toHaveLength(12);
   expect(pesi.filter((p) => p.kb > 250)).toEqual([]);
 });
+
+// DESIGN.md, «Home», "Peso": gli 8 fotogrammi insieme stanno negli 80 KB della copertina.
+test('gli 8 fotogrammi della home stanno insieme negli 80 KB su telefono, e la pagina nei 250', () => {
+  const html = readFileSync(join(dist, 'index.html'));
+  const fotogrammi = new Set([...html.toString().matchAll(/\/copertine\/home-telefono-780-\d\.webp/g)].map((m) => m[0]));
+  expect(fotogrammi.size).toBe(8);
+  const immagini = [...fotogrammi].reduce((somma, f) => somma + readFileSync(join(dist, f)).length, 0);
+  expect(immagini).toBeLessThanOrEqual(80_000);
+  const css = [...html.toString().matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map((m) => gzipSync(readFileSync(join(dist, m[1]!))).length);
+  const font = ['archivo', 'cinzel'].map((f) => readFileSync(join(dist, 'fonts', `${f}-var-latin.woff2`)).length);
+  const pagina = [gzipSync(html).length, immagini, ...css, ...font].reduce((a, b) => a + b, 0);
+  expect(pagina).toBeLessThanOrEqual(250_000);
+});

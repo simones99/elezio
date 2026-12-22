@@ -6,6 +6,31 @@
 # scrivono solo se diverse da quelle standard (6%; 1,5 e 9 px a 780 px).
 # Soggetti scelti dal maintainer il 22 dicembre 2026 con il test dell'opuscolo.
 
+home:
+  titolo: "European elections 2024 - Ambiance shots of polling station near the Colosseum in the historical city center of Rome (Italy)"
+  autore: Parlamento europeo
+  fonte: https://multimedia.europarl.europa.eu/en/video/european-elections-2024-ambiance-shots-of-polling-station-near-the-colosseum-in-the-historical-city-center-of-rome-italy_I257607
+  licenza: © Unione europea, 2024
+  licenza_url: https://www.europarl.europa.eu/legal-notice/
+  presa_il: '2026-12-22'
+  estrazione: >-
+    Video I257607, file «Original HD» 1920x1080 (SHA-256
+    bbaecfc522d605be680e15280d580b6d8da6333441be55dd1532ed18f3df3399), da
+    2:47,6: ffmpeg con bwdif=mode=send_frame,fps=6.25, fotogrammi 5, 10, 13, 14,
+    15, 16, 17 e 20. Ritaglio da (80, 340) a (1430, 1080), sotto la fila dei
+    simboli dei partiti sul manifesto delle liste.
+  alt: "Una mano infila una scheda elettorale piegata nella fessura di un'urna, in un seggio."
+  fuoco: { telefono: [0.575, 0.5], largo: [0.55, 0.5] }
+  fotogrammi:
+    - { file: home-1.jpg, sha256: 6c1be364165376906515d4787bb82d209f525e54d0dc57efc07430fd66bd3ea1 }
+    - { file: home-2.jpg, sha256: 9ded72fd124227e180aae9d168980389fed0293f79a27b445e87d19f36d944b2 }
+    - { file: home-3.jpg, sha256: fb87fde3fa1aced722ee146de68335f813896885b27bce95134b22086ce3cb60 }
+    - { file: home-4.jpg, sha256: 18f64857353a4633544a3c0faf7ec773797b53b7654fc987af17c6c5092c1bc2 }
+    - { file: home-5.jpg, sha256: 7d833832c30e0cb6b116a2ee6e9758987ab82c04dda7d099d39191459b73a157 }
+    - { file: home-6.jpg, sha256: 332c60ffb55abe93da7156ed2b0b8c3d10ee8e4b48cedd0bb1ae7f77052c0f2c }
+    - { file: home-7.jpg, sha256: fef7e0d00e3753cb9bb99dc5968b49438ec901777bb3b70bfdef69460bfadd9f }
+    - { file: home-8.jpg, sha256: b64998adc9814dcf481141d816852e5ddf49d1e9c8ca367484f77f39db5075cf }
+
 temi:
   - tema: fisco
     file: fisco.jpg

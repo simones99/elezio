@@ -122,6 +122,9 @@ test.describe('posterizzazione', () => {
     expect(TONI[0]).toEqual([0x27, 0x10, 0x02]);
     expect((await sharp(await codifica(poster, 'webp')).metadata()).width).toBe(390);
     expect((await codifica(poster, 'avif')).length).toBeLessThan(80_000);
+    const { data } = await sharp(await codifica(poster, 'webp')).raw().toBuffer({ resolveWithObject: true });
+    const colori = new Set(Array.from({ length: data.length / 3 }, (_, i) => data.subarray(i * 3, i * 3 + 3).toString('hex')));
+    expect([...colori].sort(), 'il WebP è senza perdita').toEqual(['271002', '6d5d52', 'b4aba1', 'faf8f1']);
   });
 
   test('il titolo in carta passa il 3:1 sul fondo scuro e non su quello chiaro', async () => {

@@ -68,10 +68,14 @@ function immagine({ toni, larghezza, altezza }) {
   return sharp(rgb, { raw: { width: larghezza, height: altezza, channels: 3 } });
 }
 
-/** @param {Poster} poster @param {'avif' | 'webp'} formato */
+/**
+ * I byte del file. Con quattro toni piatti il WebP senza perdita pesa meno
+ * della metà di quello a qualità 60, e tiene i toni esatti (#53).
+ * @param {Poster} poster @param {'avif' | 'webp'} formato
+ */
 export function codifica(poster, formato) {
   const img = immagine(poster);
-  return (formato === 'avif' ? img.avif({ quality: 42 }) : img.webp({ quality: 60 })).toBuffer();
+  return (formato === 'avif' ? img.avif({ quality: 42 }) : img.webp({ lossless: true })).toBuffer();
 }
 
 /** @param {readonly number[]} rgb */
