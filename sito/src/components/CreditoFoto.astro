@@ -1,0 +1,34 @@
+---
+// Riga di credito sotto una copertina (DESIGN.md, «Credito visibile»), con i
+// link alla pagina dell'originale e alla licenza.
+interface Props {
+  /** «Foto» o «Video». */
+  cosa: string;
+  autore: string;
+  fonte: string;
+  licenza: string;
+  licenza_url: string;
+  /** Archivio, se non è l'autore stesso. */
+  archivio?: string;
+  modifiche: string;
+}
+
+const { cosa, autore, fonte, licenza, licenza_url, archivio, modifiche } = Astro.props;
+---
+
+<p class="credito meta">
+  {cosa} <a href={fonte}>{autore}</a> · <a href={licenza_url}>{licenza}</a>{archivio && ` · ${archivio}`} · {modifiche}
+</p>
+
+<style>
+  .credito {
+    padding-top: 12px;
+    font-size: 12px;
+    overflow-wrap: break-word;
+  }
+
+  /* area di tocco di 44px senza allargare le righe */
+  a {
+    padding-block: 15px;
+  }
+</style>

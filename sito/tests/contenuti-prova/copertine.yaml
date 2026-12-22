@@ -1,0 +1,60 @@
+# Copertine inventate (#53): forme geometriche generate per i test, non fotografie.
+# Stesso formato di contenuti/copertine.yaml, controllato da src/lib/copertine.mjs.
+
+home:
+  titolo: Fotogrammi di prova
+  autore: Parlamento di prova
+  fonte: https://example.org/video
+  licenza: © Unione europea, 2024
+  licenza_url: https://example.org/nota-legale
+  presa_il: '2026-12-22'
+  estrazione: Otto disegni con una barra che scende.
+  alt: Una scheda di prova che entra in un'urna di prova.
+  fuoco: { telefono: [0.5, 0.5], largo: [0.5, 0.5] }
+  fotogrammi:
+    - { file: home-1.jpg, sha256: c811aa083a1b00547c0ace5bb9da284cb1d9e33b70bff49df3a14861ffb1e945 }
+    - { file: home-2.jpg, sha256: d3589ebaae71ca5c53cbfef30765b02234966d29ce966ad520acdd30807eb1b3 }
+    - { file: home-3.jpg, sha256: d74b688e1cf267372e0747e5c8c6f94692646f3f1fa17d2cb54cfe9ca172f40e }
+    - { file: home-4.jpg, sha256: 5f434a7f1b62888f853cb47a7ae12bf7482571d4c25e43c4bec6a183cfe44f41 }
+    - { file: home-5.jpg, sha256: 9588107f19987ca771ee58f87c9fcfa4e7021255ba7e72d08db36ce0b900d652 }
+    - { file: home-6.jpg, sha256: f579f3b5e65e59c1819eb241b368bef841eb7e1bbeb5d398b955d64c64f53be2 }
+    - { file: home-7.jpg, sha256: 5c4d11efd17b2c97d1a1bbf824a2fc52f8cf19a44c5eb86182d73c4b5b755cb9 }
+    - { file: home-8.jpg, sha256: 2267b744dabe68ddef46367693ba826df032dcce42e6fe5db312d3f2b226281e }
+
+temi:
+  - tema: fisco
+    file: fisco.jpg
+    sha256: 2cb1ad816d8b36c75be5c45d22751a0700db7cc5bcb996729d63d5bf44497b0c
+    titolo: Disegno di prova (fisco)
+    autore: Autrice di prova
+    fonte: https://example.org/foto/fisco
+    archivio: Archivio di prova
+    licenza: CC BY-SA 4.0
+    licenza_url: https://creativecommons.org/licenses/by-sa/4.0/
+    presa_il: '2026-12-22'
+    alt: Un disegno geometrico di prova.
+    fuoco: { telefono: [0.5, 0.5], largo: [0.5, 0.5] }
+  - tema: sanita
+    file: sanita.jpg
+    sha256: 5419645c44546b6ddb00b4d2f697846da5b77dc29e8c7b465fe94ed64a63f886
+    titolo: Disegno di prova (sanita)
+    autore: Autrice di prova
+    fonte: https://example.org/foto/sanita
+    archivio: Archivio di prova
+    licenza: CC BY-SA 4.0
+    licenza_url: https://creativecommons.org/licenses/by-sa/4.0/
+    presa_il: '2026-12-22'
+    alt: Un disegno geometrico di prova.
+    fuoco: { telefono: [0.5, 0.5], largo: [0.5, 0.5] }
+  - tema: ambiente
+    file: ambiente.jpg
+    sha256: 7bc2fb160a8410c41da46560419cc0f8bedd41c20519ee7fde20cd29b6dbb2d6
+    titolo: Disegno di prova (ambiente)
+    autore: Autrice di prova
+    fonte: https://example.org/foto/ambiente
+    archivio: Archivio di prova
+    licenza: CC BY-SA 4.0
+    licenza_url: https://creativecommons.org/licenses/by-sa/4.0/
+    presa_il: '2026-12-22'
+    alt: Un disegno geometrico di prova.
+    fuoco: { telefono: [0.5, 0.5], largo: [0.5, 0.5] }

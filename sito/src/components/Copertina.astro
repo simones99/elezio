@@ -1,0 +1,126 @@
+---
+// Pagina con copertina (DESIGN.md, «Posizione nella pagina tema»). Su telefono
+// la foto è una fascia sotto la testata, con il titolo dentro; da 900px la
+// pagina è divisa: foto ferma a sinistra, contenuto che scorre a destra. Solo CSS.
+// Senza copertina nel registro resta il solo contenuto, e il titolo sta su carta.
+import type { copertinaDelTema } from '../lib/immagini-copertine';
+import { nomeInDisplay, parolaPiuLunga } from '../lib/titolo';
+import CreditoFoto from './CreditoFoto.astro';
+import Foto from './Foto.astro';
+
+interface Props {
+  titolo: string;
+  copertina: Awaited<ReturnType<typeof copertinaDelTema>>;
+}
+
+const { titolo, copertina } = Astro.props;
+const display = nomeInDisplay(titolo);
+const parola = await parolaPiuLunga(display);
+---
+
+{
+  copertina ? (
+    <div class="divisa">
+      <div class="foto">
+        <Foto
+          tagli={copertina.tagli}
+          alt={copertina.alt}
+          sizes={{ telefono: 'max(100vw, min(51vh, 496px))', largo: 'max(42vw, 67vh)' }}
+        />
+        <h1 style={`--parola: ${parola}`}>{display}</h1>
+      </div>
+      <div class="colonna">
+        <div class="credito">
+          <CreditoFoto
+            cosa="Foto"
+            autore={copertina.autore}
+            fonte={copertina.fonte}
+            licenza={copertina.licenza}
+            licenza_url={copertina.licenza_url}
+            archivio={copertina.archivio}
+            modifiche="posterizzata"
+          />
+        </div>
+        <slot />
+      </div>
+    </div>
+  ) : (
+    <slot />
+  )
+}
+
+<style>
+  .foto {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: min(64svh, 620px);
+    padding: 0 var(--gutter) 24px;
+    overflow: clip;
+    background: var(--inchiostro);
+    container-type: inline-size;
+  }
+
+  .foto :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  h1 {
+    position: relative;
+    color: var(--carta);
+    font-family: var(--capitali);
+    font-weight: 500;
+    font-size: min(clamp(50px, 13vw, 104px), calc(100cqw / var(--parola)));
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .credito {
+    padding: 0 var(--gutter);
+  }
+
+  @media (min-width: 900px) {
+    .divisa {
+      --gutter: 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .foto {
+      --gutter: 40px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      padding-bottom: 40px;
+    }
+
+    /* prima di scorrere la testata spinge la foto sotto il bordo: il titolo resta in vista */
+    h1 {
+      position: sticky;
+      bottom: 40px;
+      font-size: min(clamp(50px, 7vw, 96px), calc(100cqw / var(--parola)));
+    }
+
+    .colonna {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 24px;
+    }
+
+    /* a destra si comincia dalla definizione: il credito viene dopo la nota */
+    .colonna > :global(.capo) {
+      order: -2;
+    }
+
+    .credito {
+      order: -1;
+    }
+  }
+</style>

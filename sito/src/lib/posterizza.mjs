@@ -34,13 +34,14 @@ export function ritaglio(L, A, rapporto, [px, py]) {
 
 /**
  * @param {string | Buffer} foto
- * @param {{ rapporto: number, larghezza: number, fuoco: readonly [number, number], curva: number, levigatura: { sfocatura: number, mediana: number } }} opzioni
+ * @param {{ rapporto: number, larghezza: number, fuoco: readonly [number, number], curva: number, levigatura: { sfocatura: number, mediana: number }, ingrandisci?: boolean }} opzioni
+ *   `ingrandisci` ammette un ritaglio più piccolo della larghezza: solo per i fotogrammi di un video
  * @returns {Promise<Poster>}
  */
-export async function posterizza(foto, { rapporto, larghezza, fuoco, curva, levigatura }) {
+export async function posterizza(foto, { rapporto, larghezza, fuoco, curva, levigatura, ingrandisci = false }) {
   const { width, height } = await sharp(foto).metadata();
   const zona = ritaglio(width, height, rapporto, fuoco);
-  if (zona.width < larghezza) throw new Error(`foto troppo piccola: il ritaglio è largo ${zona.width}px, ne servono ${larghezza}`);
+  if (zona.width < larghezza && !ingrandisci) throw new Error(`foto troppo piccola: il ritaglio è largo ${zona.width}px, ne servono ${larghezza}`);
   const altezza = Math.round(larghezza / rapporto);
   const rgb = await sharp(foto).extract(zona).resize(larghezza, altezza, { fit: 'fill' }).removeAlpha().toColourspace('srgb').raw().toBuffer();
 
@@ -80,16 +81,21 @@ function luminanza(rgb) {
 }
 
 /**
- * Contrasto del titolo in carta sul 10% più chiaro dei pixel della sua zona,
- * il terzo inferiore sinistro (DESIGN.md, «Zona scura per il titolo»).
+ * Contrasto del titolo sulla sua zona (DESIGN.md, «Zona scura per il titolo» e
+ * «Home»). Nei temi il titolo è chiaro, in carta: conta il 10% più chiaro del
+ * terzo inferiore sinistro. Nella home è scuro, in inchiostro: conta il 10% più
+ * scuro della fascia alta a sinistra.
  * @param {Poster} poster
+ * @param {'chiaro' | 'scuro'} titolo
  */
-export function contrastoDelTitolo({ toni, larghezza, altezza }) {
+export function contrastoDelTitolo({ toni, larghezza, altezza }, titolo) {
+  const [sopra, sotto, destra] = titolo === 'chiaro' ? [2 / 3, 1, 0.75] : [0, 0.22, 0.7];
   const zona = [];
-  for (let y = Math.floor((altezza * 2) / 3); y < altezza; y++) {
-    for (let x = 0; x < Math.floor(larghezza * 0.75); x++) zona.push(toni[y * larghezza + x] ?? 0);
+  for (let y = Math.floor(altezza * sopra); y < Math.floor(altezza * sotto); y++) {
+    for (let x = 0; x < Math.floor(larghezza * destra); x++) zona.push(toni[y * larghezza + x] ?? 0);
   }
   zona.sort((a, b) => a - b);
-  const chiaro = /** @type {0 | 1 | 2 | 3} */ (zona[Math.floor(zona.length * 0.9)]);
-  return (luminanza(TONI[3]) + 0.05) / (luminanza(TONI[chiaro]) + 0.05);
+  const peggiore = /** @type {0 | 1 | 2 | 3} */ (zona[Math.floor(zona.length * (titolo === 'chiaro' ? 0.9 : 0.1))]);
+  const [a, b] = [luminanza(TONI[titolo === 'chiaro' ? 3 : 0]), luminanza(TONI[peggiore])];
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }

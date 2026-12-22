@@ -93,7 +93,7 @@ test("ogni pagina indica un'anteprima social costruita, e i nomi dei 12 temi sta
 
 // DESIGN.md, "Peso e caricamento": 250 KB per l'intera pagina tema, font
 // compresi. HTML, CSS e JavaScript contano compressi, come li manda il server.
-test('ogni pagina tema sta nel budget di 250 KB', () => {
+test('ogni pagina tema sta nel budget di 250 KB, con la copertina più pesante per un telefono sotto gli 80', () => {
   const file = (percorso: string) => readFileSync(join(dist, percorso));
   const pesi = readdirSync(join(dist, 'temi')).map((tema) => {
     const html = file(`temi/${tema}/index.html`);
@@ -101,6 +101,12 @@ test('ogni pagina tema sta nel budget di 250 KB', () => {
     // I font stanno nel CSS, che Astro mette in parte in un file e in parte nella pagina.
     const css = [html, ...[...collegati].filter((f) => f.endsWith('.css')).map(file)];
     for (const testo of css) for (const m of testo.toString().matchAll(/url\(["']?(\/[^)"']+)/g)) collegati.add(m[1]!);
+    // Della copertina il telefono scarica un file solo: conta il più pesante, il WebP di riserva.
+    const copertina = [...html.toString().matchAll(/\/copertine\/[a-z-]+-telefono-\d+\.webp/g)].map((m) => m[0]);
+    expect(copertina, `${tema} ha la copertina`).not.toHaveLength(0);
+    const pesante = copertina.reduce((a, b) => (file(a).length > file(b).length ? a : b));
+    expect(file(pesante).length, pesante).toBeLessThanOrEqual(80_000);
+    collegati.add(pesante);
     expect([...collegati].filter((f) => f.endsWith('.woff2')), 'i due font contano nel peso').toHaveLength(2);
     const byte = [...collegati].reduce(
       (somma, f) => somma + (/\.(css|js|svg)$/.test(f) ? gzipSync(file(f)) : file(f)).length,

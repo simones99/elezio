@@ -1,23 +1,101 @@
 ---
-// Home provvisoria: solo l'indice dei temi. La home con copertina, promessa e
-// quiz è il ticket #53.
+// Home (DESIGN.md, «Home»; #20, #53): la copertina animata dallo scorrimento,
+// la promessa, l'indice dei temi, il quiz e come lavora elezio. Solo CSS,
+// niente JavaScript. Senza fotogrammi nel registro il titolo sta su carta.
+import Azione from '../components/Azione.astro';
+import CreditoFoto from '../components/CreditoFoto.astro';
+import Foto from '../components/Foto.astro';
 import Base from '../layouts/Base.astro';
+import { ELEZIONE } from '../lib/dati';
+import { copertinaDellaHome, FERMO } from '../lib/immagini-copertine';
 import { quiz } from '../lib/quiz/dati';
 import { temiInOrdine } from '../lib/temi';
+import { nomeInDisplay } from '../lib/titolo';
 
-const temi = await temiInOrdine();
-// Il link torna da solo quando le affermazioni pubblicabili bastano (lib/quiz/regole.ts).
-const quizAttivo = (await quiz()).stato === 'attivo';
+const [temi, copertina, q] = await Promise.all([temiInOrdine(), copertinaDellaHome(), quiz()]);
+// Il quiz compare da solo quando le affermazioni pubblicabili bastano (lib/quiz/regole.ts).
+const quizAttivo = q.stato === 'attivo';
+
+// Ogni fotogramma ha la sua fetta dell'88% iniziale della sezione; l'ultimo
+// resta fino alla fine, poi la pagina riprende a scorrere.
+const SCORRIMENTO = 88;
+const quando = (n: number) => `${((SCORRIMENTO * n) / copertina!.fotogrammi.length).toFixed(1)}%`;
+
+const regole = [
+  {
+    titolo: 'Solo documenti ufficiali',
+    testo: "La fonte è il programma depositato al Ministero dell'Interno, registrato con link e impronta del file.",
+  },
+  {
+    titolo: 'Nessuna posizione senza citazione',
+    testo: 'Ogni riga su un partito ha le parole esatte del programma e la pagina. Se il programma non ne parla, lo diciamo.',
+  },
+  {
+    titolo: 'Verificato a mano',
+    testo: 'Un modello linguistico prepara le bozze, una persona le controlla una per una prima della pubblicazione.',
+  },
+];
 ---
 
 <Base descrizione="I programmi elettorali per tema, con la citazione alla lettera e la pagina del documento ufficiale.">
-  <div class="capo">
-    <h1>Elezio</h1>
-    <p class="promessa">I programmi elettorali per tema, con le parole esatte dei partiti.</p>
+  {
+    copertina ? (
+      <>
+        <div class="scena">
+          <div class="palco">
+            <div class="quadro">
+              {copertina.fotogrammi.map((tagli, n) => (
+                <Foto
+                  tagli={tagli}
+                  alt={n === FERMO ? copertina.alt : ''}
+                  sizes={{ telefono: '100vw', largo: '100vw' }}
+                  {...n === FERMO && { class: 'fermo' }}
+                  style={`--da: ${quando(n)}; --a: ${quando(n + 1)}`}
+                />
+              ))}
+            </div>
+            <h1>Elezio</h1>
+            <a class="vai link-caps" href="#temi">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 4v12M5 11l5 5 5-5" stroke="currentColor" stroke-width="1.6" fill="none" />
+              </svg>
+              Vai ai temi
+            </a>
+          </div>
+        </div>
+        <div class="credito">
+          <CreditoFoto
+            cosa="Video"
+            autore={copertina.autore}
+            fonte={copertina.fonte}
+            licenza={copertina.licenza}
+            licenza_url={copertina.licenza_url}
+            modifiche="fotogrammi posterizzati"
+          />
+        </div>
+      </>
+    ) : (
+      <h1 class="su-carta">Elezio</h1>
+    )
+  }
+
+  <div class="apertura">
+    <div>
+      <p class="promessa">I programmi elettorali per tema, con le parole esatte dei partiti.</p>
+      <p class="spiega">
+        Cosa propone ciascun partito in una riga, la citazione alla lettera e la pagina del programma depositato.
+      </p>
+      <p class="meta">Politiche {ELEZIONE} · beta</p>
+    </div>
+    <div class="azioni">
+      <Azione href="#temi">Leggi per tema</Azione>
+      {quizAttivo && <Azione href="/quiz/">Fai il quiz</Azione>}
+      <Azione href="/partiti/">Leggi per partito</Azione>
+    </div>
   </div>
 
-  <nav aria-labelledby="temi">
-    <h2 id="temi" class="meta">I temi</h2>
+  <nav class="indice" aria-labelledby="temi">
+    <h2 id="temi" class="link-caps">I {temi.length} temi</h2>
     <ol class="temi">
       {
         temi.map((tema, i) => (
@@ -25,7 +103,7 @@ const quizAttivo = (await quiz()).stato === 'attivo';
             <span class="numero meta">{String(i + 1).padStart(2, '0')}</span>
             <div>
               <a class="nome" href={`/temi/${tema.id}/`}>
-                {tema.data.nome}
+                {nomeInDisplay(tema.data.nome)}
               </a>
               <p class="definizione">{tema.data.definizione}</p>
             </div>
@@ -35,15 +113,61 @@ const quizAttivo = (await quiz()).stato === 'attivo';
     </ol>
   </nav>
 
-  <ul class="altro link-caps">
-    <li><a href="/partiti/">I partiti</a></li>
-    {quizAttivo && <li><a href="/quiz/">Quiz sui programmi</a></li>}
-  </ul>
+  {
+    quizAttivo && (
+      <section class="quiz" aria-labelledby="quiz">
+        <h2 id="quiz">Quale programma è più vicino a quello che pensi?</h2>
+        <div>
+          <p>Il risultato si calcola sul tuo dispositivo e non viene salvato da nessuna parte.</p>
+          <Azione href="/quiz/">Inizia il quiz</Azione>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="come" aria-labelledby="come">
+    <h2 id="come" class="link-caps">Come lavora elezio</h2>
+    <ol>
+      {
+        regole.map((r, i) => (
+          <li>
+            <span class="romano" aria-hidden="true">{['I', 'II', 'III'][i]}</span>
+            <div>
+              <h3>{r.titolo}</h3>
+              <p>{r.testo}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
 </Base>
 
 <style>
-  .capo {
-    padding: 44px var(--gutter) 8px;
+  /* Copertina: ferma sul terzo fotogramma, animata dove il browser sa farlo. */
+  .palco {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: min(64svh, 620px);
+    padding: 0 var(--gutter) 24px;
+    overflow: clip;
+    /* il tono chiaro della scena: il titolo si legge anche prima che arrivi la foto */
+    background: #b4aba1;
+  }
+
+  .quadro :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 40% 50%;
+    opacity: 0;
+  }
+
+  .quadro :global(img.fermo) {
+    opacity: 1;
   }
 
   h1 {
@@ -55,30 +179,126 @@ const quizAttivo = (await quiz()).stato === 'attivo';
     text-transform: uppercase;
   }
 
+  /* la scena è chiara: qui il titolo è in inchiostro */
+  .palco h1 {
+    position: absolute;
+    left: var(--gutter);
+    top: 22px;
+  }
+
+  .su-carta {
+    padding: 44px var(--gutter) 8px;
+  }
+
+  /* prima di scorrere la testata spinge il palco sotto il bordo: il link resta in vista */
+  .vai {
+    position: sticky;
+    bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 14px;
+    background: var(--carta);
+    text-decoration: none;
+  }
+
+  .vai svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  @keyframes mostra {
+    from,
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .scena {
+        height: 230svh;
+        view-timeline: --urna block;
+      }
+
+      .palco {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+      }
+
+      .quadro :global(img) {
+        animation: mostra linear;
+      }
+
+      .quadro :global(img.fermo) {
+        opacity: 0;
+      }
+
+      /* In una regola a parte: il minificatore unirebbe la linea temporale alla
+         forma breve qui sopra, che i browser poi scartano per intero. */
+      .quadro :global(picture img) {
+        animation-timeline: --urna;
+        animation-range: contain var(--da) contain var(--a);
+      }
+
+      /* il primo vale anche prima, l'ultimo resta dopo */
+      .quadro :global(picture:first-child img) {
+        animation-fill-mode: backwards;
+      }
+
+      .quadro :global(picture:last-child img) {
+        animation-fill-mode: forwards;
+      }
+    }
+  }
+
+  .credito {
+    padding: 0 var(--gutter);
+  }
+
+  .apertura {
+    padding: 22px var(--gutter) 0;
+  }
+
   .promessa {
-    margin-top: 18px;
-    max-width: 24ch;
+    max-width: 22ch;
     font-weight: 700;
     font-stretch: 112%;
-    font-size: 21px;
-    line-height: 1.22;
+    font-size: clamp(25px, 6.6vw, 46px);
+    line-height: 1.12;
     text-wrap: balance;
   }
 
-  nav {
-    padding: 44px var(--gutter) 32px;
+  .spiega {
+    margin: 14px 0;
+    max-width: 52ch;
+    font-size: 17px;
   }
 
-  .temi {
-    margin-top: 12px;
+  .azioni {
+    --azione-stacco: 14px;
+    padding-top: 14px;
+  }
+
+  .indice,
+  .come {
+    padding: 52px var(--gutter) 0;
+  }
+
+  h2.link-caps {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--inchiostro);
+    scroll-margin-top: 16px;
   }
 
   .temi li {
     display: grid;
-    grid-template-columns: 34px 1fr;
+    grid-template-columns: 34px minmax(0, 1fr);
     gap: 10px;
     padding: 8px 0 18px;
-    border-top: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
   }
 
   .numero {
@@ -88,13 +308,13 @@ const quizAttivo = (await quiz()).stato === 'attivo';
   .nome {
     font-family: var(--capitali);
     font-weight: 500;
-    font-size: 19px;
+    font-size: 21px;
     line-height: 1.15;
     letter-spacing: 0.02em;
-    text-transform: uppercase;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    padding: 6px 0;
   }
 
   .definizione {
@@ -104,25 +324,108 @@ const quizAttivo = (await quiz()).stato === 'attivo';
     max-width: 52ch;
   }
 
-  /* collegamenti provvisori: la home completa è il ticket #53 */
-  .altro {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 20px;
-    padding: 0 var(--gutter) 64px;
+  .quiz {
+    margin: 52px var(--gutter) 0;
+    padding: 30px 0;
+    border-block: 1px solid var(--inchiostro);
   }
 
-  .altro a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+  .quiz h2 {
+    max-width: 24ch;
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: clamp(22px, 5vw, 32px);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .quiz p {
+    margin-top: 10px;
+    max-width: 48ch;
+    color: var(--inchiostro-2);
+  }
+
+  .quiz div {
+    --azione-stacco: 20px;
+  }
+
+  .come {
+    padding-bottom: 64px;
+  }
+
+  .come li {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .romano {
+    font-family: var(--capitali);
+    font-weight: 600;
+  }
+
+  h3 {
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: 16.5px;
+  }
+
+  .come p {
+    max-width: 62ch;
+    font-size: 15px;
+    color: var(--inchiostro-2);
   }
 
   @media (min-width: 900px) {
+    .palco {
+      height: min(72svh, 760px);
+    }
+
+    .quadro :global(img) {
+      object-position: 50% 50%;
+    }
+
+    h1 {
+      font-size: clamp(96px, 11vw, 176px);
+    }
+
+    .palco h1 {
+      top: 32px;
+    }
+
+    .apertura {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      column-gap: 56px;
+      align-items: end;
+      padding-top: 36px;
+    }
+
     .temi {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: 56px;
+    }
+
+    .quiz {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 56px;
+    }
+
+    .quiz p {
+      margin-top: 0;
+    }
+  }
+
+  /* dopo la regola da 900px, che altrimenti riporterebbe il palco ad altezza ridotta */
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .palco {
+        height: 100svh;
+      }
     }
   }
 </style>
