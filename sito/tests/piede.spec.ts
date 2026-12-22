@@ -14,7 +14,7 @@ const LINK = [
   ['Codice sorgente', 'https://github.com/simones99/elezio'],
 ] as const;
 
-for (const percorso of ['/', '/temi/sanita/', '/metodologia/', '/crediti/', '/privacy/', '/correzioni/']) {
+for (const percorso of ['/', '/temi/sanita/', '/partiti/', '/partiti/alfa/', '/metodologia/', '/crediti/', '/privacy/', '/correzioni/']) {
   test(`il piede di ${percorso} porta alle pagine di metodo`, async ({ page }) => {
     await page.goto(percorso);
     const piede = page.getByRole('contentinfo');

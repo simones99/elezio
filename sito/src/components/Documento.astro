@@ -1,0 +1,149 @@
+---
+// Un documento fonte nella pagina partito (#49): di chi è, la copia ufficiale e
+// l'hash del PDF letto. Se il partito ha depositato una copia sua dello stesso
+// documento (`copie_equivalenti`), c'è anche quella: le pagine delle citazioni
+// valgono solo per la copia canonica (GLOSSARY.md).
+import { stessoDocumento } from '../lib/confronto';
+import { ELEZIONE, ETICHETTA_TIPO, type Fonte, type Partito } from '../lib/dati';
+import { giorno } from '../lib/date';
+import { livello } from '../lib/livello';
+
+interface Props {
+  fonte: Fonte;
+  partito: Partito;
+  /** I partiti della fonte, `partito` compreso, in ordine alfabetico per sigla. */
+  firmatari: Partito[];
+}
+
+const { fonte, partito, firmatari } = Astro.props;
+const altri = firmatari.filter((p) => p.id !== partito.id).map((p) => p.nome);
+const comune = stessoDocumento(firmatari.map((p) => ({ sigla: p.sigla, documenti: fonte.id })));
+const copiaSua = fonte.copie_equivalenti?.find((c) => c.partito === partito.id);
+---
+
+<div class="documento">
+  <p class="titolo">{fonte.titolo}</p>
+  <p class="meta etichetta">
+    <span>{ETICHETTA_TIPO[fonte.tipo]}</span>
+    <span>{livello(fonte.tipo, altri)}</span>
+    <span>{fonte.pagine} pagine</span>
+  </p>
+  {
+    fonte.elezione > ELEZIONE && (
+      <p>È scritto per il {fonte.elezione}, e un documento si usa solo per l'elezione per cui è scritto.</p>
+    )
+  }
+  {comune && <p>{comune}</p>}
+
+  <p class="link-caps"><a href={fonte.url}>Apri la copia ufficiale</a></p>
+
+  <details>
+    <summary>
+      <span class="link-caps">Impronta del PDF e altre copie</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.6" fill="none"></path>
+      </svg>
+    </summary>
+    <dl>
+      <dt class="meta">Impronta della copia ufficiale (SHA-256)</dt>
+      <dd class="hash">{fonte.hash}</dd>
+      <dt class="meta">Scaricata il</dt>
+      <dd>{giorno(fonte.acquisito_il)}</dd>
+    </dl>
+    <p class="nota">L'impronta cambia se cambia il file: serve a controllare che il PDF sia lo stesso letto da elezio.</p>
+    {fonte.archivio && <p class="link-caps"><a href={fonte.archivio}>Copia d'archivio</a></p>}
+    {
+      copiaSua && (
+        <>
+          <p>
+            {partito.sigla} ne ha depositato una copia con un'altra impaginazione. Le pagine citate nelle schede sono quelle
+            della copia ufficiale qui sopra.
+          </p>
+          <dl>
+            <dt class="meta">Impronta della copia di {partito.sigla} (SHA-256)</dt>
+            <dd class="hash">{copiaSua.hash}</dd>
+          </dl>
+          <p class="link-caps">
+            <a href={copiaSua.url}>Apri la copia depositata da {partito.sigla}</a>
+          </p>
+        </>
+      )
+    }
+  </details>
+</div>
+
+<style>
+  .documento + .documento {
+    margin-top: 28px;
+  }
+
+  .documento > *,
+  details > * + * {
+    margin-top: 12px;
+    max-width: 62ch;
+  }
+
+  .documento > details {
+    margin-top: 0;
+  }
+
+  .titolo {
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: 17px;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+  }
+
+  .etichetta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+
+  a,
+  summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  summary {
+    gap: 10px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary .link-caps {
+    border-bottom: 1px solid currentColor;
+  }
+
+  summary svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    transition: transform 0.25s var(--curva);
+  }
+
+  details[open] summary svg {
+    transform: rotate(45deg);
+  }
+
+  dd + dt {
+    margin-top: 8px;
+  }
+
+  .hash {
+    font-size: 14.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .nota {
+    font-size: 13px;
+    color: var(--inchiostro-2);
+  }
+</style>

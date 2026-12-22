@@ -1,0 +1,140 @@
+---
+// Elenco dei partiti in perimetro (#49): una riga uguale per tutti, in ordine
+// alfabetico per sigla, che è scritto in pagina (DESIGN.md, "The Parità Rule").
+import Base from '../../layouts/Base.astro';
+import { ELEZIONE, partitiInOrdine, schedeDelPartito } from '../../lib/dati';
+
+const partiti = await Promise.all(
+  (await partitiInOrdine()).map(async (p) => {
+    const schede = (await schedeDelPartito(p.partito.id)).filter((s) => s.scheda).length;
+    const contenuto =
+      p.documenti.length === 0
+        ? `Nessun documento per il ${ELEZIONE}`
+        : schede === 0
+          ? 'Schede in revisione'
+          : schede === 1
+            ? '1 scheda'
+            : `${schede} schede`;
+    return { ...p, contenuto };
+  }),
+);
+---
+
+<Base titolo="I partiti" descrizione="I partiti di elezio, in ordine alfabetico: per ognuno le schede sui temi e il documento da cui vengono." percorso="Partiti">
+  <div class="capo">
+    <h1>I partiti</h1>
+    <p class="definizione">Per ogni partito, le schede sui temi e il documento da cui vengono.</p>
+    <p class="nota">
+      {partiti.length} partiti, in ordine alfabetico per sigla.{' '}
+      <a href="/metodologia/#partiti">Come entra un partito in elezio</a>
+    </p>
+  </div>
+
+  <ul class="partiti">
+    {
+      partiti.map(({ partito, contrassegno, contenuto }) => (
+        <li>
+          <a href={`/partiti/${partito.id}/`}>
+            <img src={contrassegno} alt="" width="40" height="40" decoding="async" />
+            <span>
+              <span class="sigla">{partito.sigla}</span>
+              <span class="nome">{partito.nome}</span>
+              <span class="contenuto meta">{contenuto}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .capo {
+    padding: 44px var(--gutter) 0;
+  }
+
+  /* Archivo: Cinzel nomina solo temi, sotto-questioni e marchio (The Lapide Rule) */
+  h1 {
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: clamp(30px, 8vw, 44px);
+    line-height: 1.1;
+  }
+
+  .definizione {
+    margin-top: 18px;
+    max-width: 52ch;
+    font-size: 17px;
+  }
+
+  .nota {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--inchiostro-2);
+  }
+
+  .nota a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .partiti {
+    display: grid;
+    grid-auto-rows: 1fr; /* righe alte uguali anche se un testo va a capo */
+    margin: 24px var(--gutter) 64px;
+    border-top: 1px solid var(--inchiostro);
+  }
+
+  .partiti li {
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .partiti a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+    padding: 14px 0;
+    text-decoration: none;
+  }
+
+  .partiti a:hover .sigla {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  .partiti img {
+    border-radius: 50%;
+    flex: none;
+  }
+
+  .partiti a span {
+    display: block;
+  }
+
+  .sigla {
+    font-weight: 700;
+    font-stretch: 118%;
+    font-size: 15px;
+    letter-spacing: 0.03em;
+  }
+
+  .nome {
+    font-size: 13px;
+    color: var(--inchiostro-2);
+    line-height: 1.3;
+  }
+
+  .contenuto {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+
+  @media (min-width: 900px) {
+    .partiti {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 56px;
+    }
+  }
+</style>

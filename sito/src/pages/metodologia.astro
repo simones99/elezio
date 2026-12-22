@@ -6,16 +6,13 @@
 // Un dato che i documenti non hanno resta un segnaposto `DaCompilare`.
 import { getCollection } from 'astro:content';
 import Testo from '../layouts/Testo.astro';
-import { ELEZIONE } from '../lib/dati';
+import Inclusione from '../components/Inclusione.astro';
+import { ELEZIONE, partitiInOrdine } from '../lib/dati';
 import { FORMULA } from '../lib/quiz/genera';
 import { REGOLE_QUIZ } from '../lib/quiz/regole';
 import { CONTATTO, REPOSITORY, SEGNALAZIONE, fileNelRepository } from '../lib/progetto';
 
-const [schede, partiti, fonti] = await Promise.all([
-  getCollection('schede', (s) => s.data.stato !== 'bozza'),
-  getCollection('partiti'),
-  getCollection('fonti'),
-]);
+const [schede, partiti] = await Promise.all([getCollection('schede', (s) => s.data.stato !== 'bozza'), partitiInOrdine()]);
 
 // Modello e prompt delle schede pubblicate, da `bozza_da`; senza, la scheda è scritta a mano.
 const generazioni = new Map<string, { modello: string; prompt: string; schede: number }>();
@@ -32,18 +29,6 @@ for (const { data } of schede) {
 }
 const elencoGenerazioni = [...generazioni.values()].sort((a, b) => b.schede - a.schede || a.modello.localeCompare(b.modello));
 const schedeContate = (n: number) => (n === 1 ? '1 scheda' : `${n} schede`);
-
-const giorno = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const VIA = {
-  percentuale: 'Più del 2% alle ultime elezioni politiche',
-  parlamentari: 'Almeno 5 parlamentari in carica',
-} as const;
-const elencoPartiti = partiti
-  .map((p) => ({
-    ...p.data,
-    senzaDocumento: !fonti.some((f) => f.data.elezione === ELEZIONE && f.data.partiti.includes(p.id)),
-  }))
-  .sort((a, b) => a.sigla.localeCompare(b.sigla, 'it', { sensitivity: 'base' }));
 
 const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
 ---
@@ -224,7 +209,7 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
     </p>
   </section>
 
-  <section>
+  <section id="partiti">
     <h2>Quali partiti</h2>
     <p>
       Un partito entra in elezio se alle ultime elezioni politiche ha preso più del 2 per cento, oppure se ha almeno 5
@@ -234,21 +219,13 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
     </p>
     <ul class="partiti">
       {
-        elencoPartiti.map((p) => (
+        partiti.map(({ partito, documenti }) => (
           <li>
             <h3>
-              {p.sigla} · {p.nome}
+              {partito.sigla} · {partito.nome}
             </h3>
-            <dl>
-              <dt>Via</dt>
-              <dd>{VIA[p.inclusione.via]}</dd>
-              <dt>Verificata il</dt>
-              <dd>{giorno.format(p.inclusione.verificata_il)}</dd>
-            </dl>
-            <p class="link-caps">
-              <a href={p.inclusione.fonte}>Fonte del dato</a>
-            </p>
-            {p.senzaDocumento && <p class="nota">Nessun documento per le politiche {ELEZIONE}.</p>}
+            <Inclusione inclusione={partito.inclusione} />
+            {documenti.length === 0 && <p class="nota">Nessun documento per le politiche {ELEZIONE}.</p>}
           </li>
         ))
       }
@@ -354,11 +331,5 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
   .partiti > li {
     padding: 18px 0;
     border-top: 1px solid var(--linea);
-  }
-
-  .partiti a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
   }
 </style>

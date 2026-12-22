@@ -41,6 +41,19 @@ test('la build sui contenuti veri ha il quiz sospeso e nessuna affermazione di p
   }
 });
 
+// #49: l'elenco porta alle pagine di tutti i partiti in perimetro, ognuna con le
+// schede pubblicate. Futuro Nazionale non ha un documento per il 2022 (#42).
+test('ogni partito ha la sua pagina, con le 12 schede se ha un documento per il 2022', () => {
+  const elenco = readFileSync(join(dist, 'partiti', 'index.html'), 'utf8');
+  const partiti = [...elenco.matchAll(/href="\/partiti\/([^/"]+)\/"/g)].map((m) => m[1]!);
+  expect(partiti).toEqual(['piu-europa', 'avs', 'azione', 'fdi', 'fi', 'futuro-nazionale', 'iv', 'lega', 'm5s', 'pd']);
+  for (const id of partiti) {
+    const pagina = readFileSync(join(dist, 'partiti', id, 'index.html'), 'utf8');
+    expect(pagina.match(/<article/g)?.length ?? 0, id).toBe(id === 'futuro-nazionale' ? 0 : 12);
+    expect(pagina.includes('non ha un documento per le politiche 2022'), id).toBe(id === 'futuro-nazionale');
+  }
+});
+
 // DESIGN.md, "Peso e caricamento": 250 KB per l'intera pagina tema, font
 // compresi. HTML, CSS e JavaScript contano compressi, come li manda il server.
 test('ogni pagina tema sta nel budget di 250 KB', () => {

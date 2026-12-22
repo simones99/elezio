@@ -1,6 +1,6 @@
 # Stack tecnico di v1: vista operativa
 
-Ultimo aggiornamento: 22 dicembre 2026 (confronto tra partiti, #48). Prima: 11 dicembre 2026, script dopo il bundle del quiz e nessuno script inline (#108); 7 dicembre 2026, pagine di metodo (#54) e quiz con Open Election Compass (#50). Decisioni di fondo in [ADR 0006](adr/0006-stack-tecnico-v1.md); deciso nel ticket [Stack tecnico di v1](https://github.com/simones99/elezio/issues/7). Questo file cambia quando cambiano versioni, comandi o configurazione.
+Ultimo aggiornamento: 22 dicembre 2026 (pagine dei partiti, #49; confronto tra partiti, #48). Prima: 11 dicembre 2026, script dopo il bundle del quiz e nessuno script inline (#108); 7 dicembre 2026, pagine di metodo (#54) e quiz con Open Election Compass (#50). Decisioni di fondo in [ADR 0006](adr/0006-stack-tecnico-v1.md); deciso nel ticket [Stack tecnico di v1](https://github.com/simones99/elezio/issues/7). Questo file cambia quando cambiano versioni, comandi o configurazione.
 
 ## Layout del repo
 
@@ -16,7 +16,8 @@ elezio/
     │   ├── pages/
     │   │   ├── index.astro
     │   │   ├── temi/[tema].astro
-    │   │   ├── partiti/[partito].astro
+    │   │   ├── partiti/index.astro              # elenco dei partiti in perimetro
+    │   │   ├── partiti/[partito].astro          # documento fonte, inclusione e schede del partito
     │   │   ├── confronto/[tema]/index.astro     # scelta dei due partiti
     │   │   ├── confronto/[tema]/[coppia].astro  # una pagina per coppia; il terzo partito da src/lib/terzo-partito.ts
     │   │   ├── quiz/index.astro         # pagina dedicata, senza layout del sito; JSON inline da src/lib/quiz/
@@ -35,6 +36,7 @@ elezio/
     └── tests/
         ├── smoke.spec.ts
         ├── revisione.spec.ts                        # la build non ha le bozze
+        ├── pagine-partito.spec.ts                   # elenco e pagina partito, con documento comune e partito senza documento
         ├── confronto.spec.ts                        # coppie, selettore e terzo partito, con 10 partiti
         ├── quiz*.spec.ts
         ├── righe-che-tacciono.mjs                   # genera contenuti-quiz-righe-che-tacciono/, non versionata (#108)
@@ -81,6 +83,7 @@ Lo schema zod rifiuta la build su campi mancanti, enum sbagliati, slug non coere
 ## Pagine
 
 - Home, elenco temi, pagina tema con le schede di tutti i partiti, pagina partito con le sue 12 schede, confronto, quiz, risultato del quiz (dentro Open Election Compass), metodologia, crediti, privacy, registro delle correzioni. Il piede di ogni pagina con il layout del sito porta a metodologia, registro delle correzioni, segnalazione, crediti, privacy e codice sorgente.
+- Partiti: `/partiti/` elenca tutti i partiti di `contenuti/partiti/` in ordine alfabetico per sigla, e lo scrive in pagina. `/partiti/<partito>/` mostra il documento fonte (link alla copia ufficiale, hash, copia depositata dal partito se è in `copie_equivalenti`), la via di inclusione con data e fonte, e le schede pubblicate nell'ordine di `temi.yaml`. Un partito senza una fonte per l'elezione mostrata ha la pagina senza schede, con una frase che lo dice; se ha un documento per un'elezione successiva, la pagina mostra quello e dice per quale elezione è scritto. Oggi è il caso di Futuro Nazionale (#42). Lo calcola la build dalle fonti: nel codice non c'è nessun partito per nome (#49).
 - Confronto: `/confronto/<tema>/<a>-<b>/` con gli slug in ordine alfabetico, una pagina per ogni coppia di partiti con una scheda pubblicata sul tema: 45 con 10 partiti, 36 nella beta 2022 che ne ha 9 (#42). `/confronto/<tema>/` è la pagina di scelta, fatta di soli link. Terzo partito: `?terzo=<slug>`, letto da un'isola (`src/lib/terzo-partito.ts`) che prende scheda e colonna della mappa dall'HTML di `/temi/<tema>/`. L'endpoint `/dati/<tema>.json` previsto prima non c'è: avrebbe chiesto una seconda copia in JavaScript del markup di scheda, citazioni e mappa. L'isola dipende quindi dagli attributi `data-*` di `Scheda.astro` e `Mappa.astro`; lo prova `tests/confronto.spec.ts` (#48).
 - Quiz: `/quiz/` senza layout del sito; `<div id="open-election-compass">`, tag `<open-election-compass load-tag="#config">`, JSON inline generato in build da `src/lib/quiz/genera.ts` e stringhe italiane inline in `#lingua-it`. Il bundle è caricato solo qui, seguito dallo script che calcola l'affinità sul massimo della riga (`src/lib/quiz/installa-massimo.ts`, [quiz.md](quiz.md#affinità-sul-massimo-della-riga)). Con meno di 10 affermazioni pubblicabili (`src/lib/quiz/regole.ts`) `/quiz/` è una pagina del sito con l'avviso di sospensione, senza bundle.
 - Schede in stato `bozza` non vengono renderizzate; `contestata` sì, con avviso.

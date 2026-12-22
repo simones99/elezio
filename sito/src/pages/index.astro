@@ -32,9 +32,10 @@ const temi = await temiInOrdine();
     </ol>
   </nav>
 
-  <p class="quiz">
-    <a class="link-caps" href="/quiz/">Quiz sui programmi</a>
-  </p>
+  <ul class="altro link-caps">
+    <li><a href="/partiti/">I partiti</a></li>
+    <li><a href="/quiz/">Quiz sui programmi</a></li>
+  </ul>
 </Base>
 
 <style>
@@ -100,12 +101,15 @@ const temi = await temiInOrdine();
     max-width: 52ch;
   }
 
-  /* collegamento provvisorio: la banda del quiz in home è il ticket #53 */
-  .quiz {
+  /* collegamenti provvisori: la home completa è il ticket #53 */
+  .altro {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
     padding: 0 var(--gutter) 64px;
   }
 
-  .quiz a {
+  .altro a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

@@ -1,0 +1,196 @@
+---
+// Pagina partito (#49): chi è, il documento fonte, perché è in perimetro e le
+// sue schede nell'ordine dei temi. Senza copertina (DESIGN.md, "Copertine"). Un
+// partito senza documento per l'elezione mostrata ha la pagina, ma non le
+// schede (#42).
+import type { GetStaticPaths } from 'astro';
+import Documento from '../../components/Documento.astro';
+import Inclusione from '../../components/Inclusione.astro';
+import Scheda from '../../components/Scheda.astro';
+import Base from '../../layouts/Base.astro';
+import { ELEZIONE, partitiInOrdine, schedeDelPartito, type Partito, type PartitoMostrato } from '../../lib/dati';
+
+export const getStaticPaths = (async () => {
+  const mostrati = await partitiInOrdine();
+  const partiti = mostrati.map((m) => m.partito);
+  return mostrati.map((mostrato) => ({ params: { partito: mostrato.partito.id }, props: { mostrato, partiti } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  mostrato: PartitoMostrato;
+  /** Tutti i partiti, in ordine alfabetico per sigla. */
+  partiti: Partito[];
+}
+
+const { mostrato, partiti } = Astro.props;
+const { partito, contrassegno } = mostrato;
+const disponibile = mostrato.documenti.length > 0;
+const documenti = disponibile ? mostrato.documenti : mostrato.documentiSuccessivi;
+
+const temi = await schedeDelPartito(partito.id);
+const pubblicate = temi.flatMap(({ tema, scheda }) => (scheda ? [{ tema, scheda }] : []));
+const inRevisione = temi.filter((t) => !t.scheda).map((t) => t.tema.nome);
+const elenco = new Intl.ListFormat('it', { type: 'conjunction' });
+---
+
+<Base
+  titolo={partito.nome}
+  descrizione={disponibile
+    ? `${partito.nome}, politiche ${ELEZIONE}: le proposte tema per tema, con le parole esatte del documento da cui vengono.`
+    : `${partito.nome}: nessun documento per le politiche ${ELEZIONE}.`}
+  percorso="Partiti"
+>
+  <div class="capo">
+    <div class="chi">
+      <img src={contrassegno} alt="" width="40" height="40" decoding="async" />
+      <p class="sigla">{partito.sigla}</p>
+    </div>
+    <h1>{partito.nome}</h1>
+    {
+      disponibile ? (
+        <p class="definizione">Le proposte tema per tema, con le parole esatte del documento da cui vengono.</p>
+      ) : (
+        <p class="definizione">
+          {partito.nome} non ha un documento per le politiche {ELEZIONE}, quindi qui non ci sono schede. Non vuol dire che
+          non abbia proposte: manca il documento da citare.
+        </p>
+      )
+    }
+    <p class="nota"><a href="/partiti/">Tutti i partiti</a></p>
+  </div>
+
+  <div class="origine">
+    {
+      documenti.length > 0 && (
+        <section aria-labelledby="documento">
+          <h2 id="documento">Documento fonte</h2>
+          {documenti.map((fonte) => (
+            <Documento fonte={fonte} partito={partito} firmatari={partiti.filter((p) => fonte.partiti.includes(p.id))} />
+          ))}
+        </section>
+      )
+    }
+    <section aria-labelledby="criterio">
+      <h2 id="criterio">Perché è in elezio</h2>
+      <Inclusione inclusione={partito.inclusione} />
+      <p class="link-caps"><a href="/metodologia/#partiti">Il criterio per tutti i partiti</a></p>
+    </section>
+  </div>
+
+  {
+    pubblicate.length > 0 && (
+      <ol class="elenco">
+        {pubblicate.map(({ tema, scheda }) => (
+          <li>
+            <Scheda scheda={scheda} tema={tema} />
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  {
+    disponibile && inRevisione.length > 0 && (
+      <p class="revisione">
+        {pubblicate.length > 0
+          ? `Ancora in revisione: ${elenco.format(inRevisione)}.`
+          : 'Le schede di questo partito sono ancora in revisione.'}
+      </p>
+    )
+  }
+</Base>
+
+<style>
+  .capo {
+    padding: 44px var(--gutter) 0;
+  }
+
+  .chi {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .chi img {
+    border-radius: 50%;
+    flex: none;
+  }
+
+  .sigla {
+    font-weight: 700;
+    font-stretch: 118%;
+    font-size: 15px;
+    letter-spacing: 0.03em;
+  }
+
+  /* Archivo: Cinzel nomina solo temi, sotto-questioni e marchio (The Lapide Rule) */
+  h1 {
+    margin-top: 14px;
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: clamp(30px, 8vw, 44px);
+    line-height: 1.1;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .definizione {
+    margin-top: 18px;
+    max-width: 52ch;
+    font-size: 17px;
+  }
+
+  .nota {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--inchiostro-2);
+  }
+
+  .nota a,
+  .origine section > .link-caps a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .origine {
+    display: grid;
+    gap: 28px 56px;
+    margin: 24px var(--gutter) 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--inchiostro);
+  }
+
+  .origine section {
+    min-width: 0;
+  }
+
+  h2 {
+    font-weight: 700;
+    font-stretch: 112%;
+    font-size: 21px;
+    line-height: 1.22;
+  }
+
+  .elenco {
+    padding: 0 var(--gutter) 30px;
+  }
+
+  .revisione {
+    margin: 0 var(--gutter) 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--linea);
+    color: var(--inchiostro-2);
+  }
+
+  @media (min-width: 900px) {
+    .origine {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .elenco {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 56px;
+    }
+  }
+</style>
