@@ -4,8 +4,8 @@ import { join } from 'node:path';
 import { buildDaUnaCopia, ORIGINE_DELLA_BUILD, senzaScorrimentoOrizzontale, serviLaBuild } from './aiuti';
 
 // Confronto tra 2 e 3 partiti (#48) con i 10 partiti di v1: id e sigle veri,
-// contenuti inventati. M5S ha una posizione assente e solo il PD ha una
-// citazione in "Altro nel tema".
+// contenuti inventati. M5S ha una posizione assente, solo il PD ha una citazione
+// in "Altro nel tema", e FdI, FI e Lega hanno depositato lo stesso accordo.
 
 const PARTITI: [id: string, sigla: string][] = [
   ['piu-europa', '+Europa'],
@@ -19,6 +19,8 @@ const PARTITI: [id: string, sigla: string][] = [
   ['m5s', 'M5S'],
   ['pd', 'PD'],
 ];
+
+const ACCORDO = ['fdi', 'fi', 'lega'];
 
 let copia: ReturnType<typeof buildDaUnaCopia>;
 
@@ -37,10 +39,12 @@ test.beforeAll(() => {
     }
     writeFileSync(join(contenuti, 'correzioni.yaml'), '[]\n');
     for (const [id, sigla] of PARTITI) {
-      const con = (testo: string) =>
-        testo.replaceAll('2022-alfa-programma', `2022-${id}-programma`).replace(/\b(alfa|beta)$/gm, id);
+      const documento = ACCORDO.includes(id) ? '2022-accordo' : `2022-${id}-programma`;
+      const con = (testo: string) => testo.replaceAll('2022-alfa-programma', documento).replace(/\b(alfa|beta)$/gm, id);
       writeFileSync(join(contenuti, 'partiti', `${id}.yaml`), con(partito).replace(/^sigla: .*$/m, `sigla: "${sigla}"`).replace(/loghi\/\S+/, 'loghi/alfa.svg'));
-      writeFileSync(join(contenuti, 'fonti', `2022-${id}-programma.yaml`), con(fonte));
+      const sua = con(fonte);
+      const comune = sua.replace(/^tipo: .*$/m, 'tipo: accordo_coalizione').replace(/^( *- )fdi$/m, ACCORDO.map((p) => `$1${p}`).join('\n'));
+      if (id === 'fdi' || !ACCORDO.includes(id)) writeFileSync(join(contenuti, 'fonti', `${documento}.yaml`), id === 'fdi' ? comune : sua);
       mkdirSync(join(contenuti, 'schede', '2022', id), { recursive: true });
       const scheda = con(id === 'm5s' ? assente : dichiarata)
         .replace(/^titolo: .*$/m, `titolo: La proposta di ${sigla} sulla sanità nei quartieri`)
@@ -105,6 +109,15 @@ test.describe('pagine per coppia, senza JavaScript', () => {
     await expect(page).toHaveURL(url('/confronto/sanita/#con-avs'));
     await page.getByRole('link', { name: 'AVS con PD' }).click();
     await expect(page).toHaveURL(url('/confronto/sanita/avs-pd/'));
+  });
+
+  test('due partiti con lo stesso documento: la pagina lo dice, sopra le schede', async ({ page }) => {
+    await apri(page, '/confronto/sanita/fdi-lega/');
+    const frase = page.getByText('FdI e Lega hanno depositato lo stesso documento: le loro schede vengono da lì.');
+    await expect(frase).toBeVisible();
+    expect((await frase.boundingBox())!.y).toBeLessThan((await mappa(page).boundingBox())!.y);
+    await page.goto(url('/confronto/sanita/avs-fdi/'));
+    await expect(page.getByText('lo stesso documento')).toBeHidden();
   });
 
   test('senza JavaScript non promette un terzo partito', async ({ page }) => {
@@ -181,6 +194,17 @@ test.describe('terzo partito, con JavaScript', () => {
     await expect(page).toHaveURL(url('/confronto/sanita/avs-m5s/?terzo=lega'));
     await page.goBack();
     await expect(page).toHaveURL(url('/confronto/sanita/avs-m5s/'));
+  });
+
+  test('dice quali partiti hanno lo stesso documento, anche se uno è il terzo', async ({ page }) => {
+    await apri(page, '/confronto/sanita/avs-fdi/');
+    const frase = page.getByText('lo stesso documento');
+    await partito(page, 'Lega').click();
+    await expect(frase).toHaveText('FdI e Lega hanno depositato lo stesso documento: le loro schede vengono da lì.');
+    await partito(page, 'Lega').click();
+    await expect(frase).toBeHidden();
+    await page.goto(url('/confronto/sanita/fdi-fi/?terzo=lega'));
+    await expect(frase).toHaveText('FdI, FI e Lega hanno depositato lo stesso documento: le loro schede vengono da lì.');
   });
 
   test('una riga aperta della mappa e le citazioni aperte restano aperte', async ({ page }) => {

@@ -9,7 +9,7 @@ import CapoTema from '../../../components/CapoTema.astro';
 import Mappa from '../../../components/Mappa.astro';
 import Scheda from '../../../components/Scheda.astro';
 import Base from '../../../layouts/Base.astro';
-import { aConfronto, coppie, indirizzoDellaScelta, slugDellaCoppia } from '../../../lib/confronto';
+import { aConfronto, coppie, indirizzoDellaScelta, slugDellaCoppia, stessoDocumento } from '../../../lib/confronto';
 import { schedeDelTema, type Partito, type SchedaMostrata } from '../../../lib/dati';
 import { temiInOrdine } from '../../../lib/temi';
 
@@ -38,6 +38,7 @@ interface Props {
 const { tema, coppia, partiti } = Astro.props;
 const [a, b] = coppia.map((s) => s.partito) as [Partito, Partito];
 const frase = aConfronto([a.sigla, b.sigla]);
+const documentoComune = stessoDocumento(coppia.map((s) => ({ sigla: s.partito.sigla, documenti: s.documenti })));
 
 // Senza JavaScript ogni partito porta alla pagina di scelta: chi è nel confronto
 // si toglie tenendo l'altro, chi non c'è si confronta da capo.
@@ -73,6 +74,7 @@ const scelte = partiti.map((p) => {
       }
     </ul>
     <p class="errore" role="alert" hidden></p>
+    <p class="documento-comune" data-documento-comune hidden={!documentoComune}>{documentoComune}</p>
   </section>
 
   <Mappa sottoQuestioni={tema.data.sotto_questioni} schede={coppia} sempreGriglia />
@@ -125,8 +127,10 @@ const scelte = partiti.map((p) => {
     border-color: transparent;
   }
 
-  .errore {
-    margin-top: 10px;
+  .errore,
+  .documento-comune {
+    margin-top: 14px;
+    max-width: 62ch;
     font-size: 15px;
   }
 

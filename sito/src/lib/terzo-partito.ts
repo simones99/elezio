@@ -3,7 +3,7 @@
 // che ha già tutti i partiti: così una scheda si disegna in un posto solo
 // (Scheda.astro) ed è la stessa ovunque. Senza questo script resta la coppia, e
 // ogni partito della scelta è un link alla pagina di scelta.
-import { aConfronto, indirizzoDelConfronto } from './confronto';
+import { aConfronto, indirizzoDelConfronto, stessoDocumento } from './confronto';
 import { annunciaPopUp } from './pop-up-mappa';
 import { trova } from './trova';
 
@@ -14,6 +14,7 @@ const schede = trova<HTMLElement>(document, '[data-schede]');
 const sezioneMappa = trova<HTMLElement>(document, '[data-mappa]');
 const mappaDellaCoppia = trova<HTMLElement>(sezioneMappa, '[data-righe]');
 const frase = trova<HTMLElement>(document, '[data-frase]');
+const documentoComune = trova<HTMLElement>(scelta, '[data-documento-comune]');
 const errore = trova<HTMLElement>(scelta, '[role=alert]');
 const aggiungi = document.querySelector<HTMLElement>('[data-aggiungi]');
 
@@ -99,6 +100,9 @@ function disegna(aggiunto?: { id: string; pagina: Document }) {
     mettiLaMappa(mappaDellaCoppia);
   }
   frase.textContent = aConfronto(ids.map(sigla));
+  const documenti = [...schede.querySelectorAll<HTMLElement>('article')].map((e) => ({ sigla: sigla(idDi(e)), documenti: e.dataset['documenti']! }));
+  documentoComune.textContent = stessoDocumento(documenti);
+  documentoComune.hidden = documentoComune.textContent === '';
   document.title = titolo.replace(fraseDellaCoppia, frase.textContent);
   aggiornaLaScelta();
 }

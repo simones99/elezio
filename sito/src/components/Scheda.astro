@@ -17,7 +17,7 @@ const { Content } = await render(scheda.entry);
 const numeroCitazioni = scheda.citazioni.length;
 ---
 
-<article class="scheda" aria-labelledby={idTitolo} data-partito={partito.id}>
+<article class="scheda" aria-labelledby={idTitolo} data-partito={partito.id} data-documenti={scheda.documenti}>
   <div class="chi">
     <img src={scheda.contrassegno} alt="" width="40" height="40" decoding="async" />
     <div>
