@@ -108,6 +108,39 @@ ul {
   color: var(--inchiostro-2);
 }
 
+/* Scelta dei partiti (DESIGN.md, "Scelta dei partiti"): riquadro ad angoli
+   vivi, invertito quando il partito è nel confronto. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  justify-content: center;
+  border: 1px solid var(--linea);
+  color: var(--inchiostro-2);
+  font-size: 13px;
+  font-weight: 600;
+  font-stretch: 118%;
+  text-decoration: none;
+}
+
+.chip.scelto {
+  background: var(--inchiostro);
+  border-color: var(--inchiostro);
+  color: var(--carta);
+}
+
+/* Solo per lo screen reader */
+.nascosto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

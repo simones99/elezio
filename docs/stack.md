@@ -1,6 +1,6 @@
 # Stack tecnico di v1: vista operativa
 
-Ultimo aggiornamento: 11 dicembre 2026 (script dopo il bundle del quiz e nessuno script inline, #108). Prima: 7 dicembre 2026, pagine di metodo (#54) e quiz con Open Election Compass (#50). Decisioni di fondo in [ADR 0006](adr/0006-stack-tecnico-v1.md); deciso nel ticket [Stack tecnico di v1](https://github.com/simones99/elezio/issues/7). Questo file cambia quando cambiano versioni, comandi o configurazione.
+Ultimo aggiornamento: 22 dicembre 2026 (confronto tra partiti, #48). Prima: 11 dicembre 2026, script dopo il bundle del quiz e nessuno script inline (#108); 7 dicembre 2026, pagine di metodo (#54) e quiz con Open Election Compass (#50). Decisioni di fondo in [ADR 0006](adr/0006-stack-tecnico-v1.md); deciso nel ticket [Stack tecnico di v1](https://github.com/simones99/elezio/issues/7). Questo file cambia quando cambiano versioni, comandi o configurazione.
 
 ## Layout del repo
 
@@ -17,7 +17,8 @@ elezio/
     │   │   ├── index.astro
     │   │   ├── temi/[tema].astro
     │   │   ├── partiti/[partito].astro
-    │   │   ├── confronto/[tema]/[coppia].astro
+    │   │   ├── confronto/[tema]/index.astro     # scelta dei due partiti
+    │   │   ├── confronto/[tema]/[coppia].astro  # una pagina per coppia; il terzo partito da src/lib/terzo-partito.ts
     │   │   ├── quiz/index.astro         # pagina dedicata, senza layout del sito; JSON inline da src/lib/quiz/
     │   │   ├── metodologia.astro
     │   │   ├── crediti.astro                # generata da CREDITS.md
@@ -34,6 +35,7 @@ elezio/
     └── tests/
         ├── smoke.spec.ts
         ├── revisione.spec.ts                        # la build non ha le bozze
+        ├── confronto.spec.ts                        # coppie, selettore e terzo partito, con 10 partiti
         ├── quiz*.spec.ts
         ├── righe-che-tacciono.mjs                   # genera contenuti-quiz-righe-che-tacciono/, non versionata (#108)
         ├── sviluppo/revisione.spec.ts               # strumento di revisione con astro dev, playwright.sviluppo.config.ts
@@ -79,7 +81,7 @@ Lo schema zod rifiuta la build su campi mancanti, enum sbagliati, slug non coere
 ## Pagine
 
 - Home, elenco temi, pagina tema con le schede di tutti i partiti, pagina partito con le sue 12 schede, confronto, quiz, risultato del quiz (dentro Open Election Compass), metodologia, crediti, privacy, registro delle correzioni. Il piede di ogni pagina con il layout del sito porta a metodologia, registro delle correzioni, segnalazione, crediti, privacy e codice sorgente.
-- Confronto: `/confronto/<tema>/<a>-<b>/` con gli slug in ordine alfabetico, 45 coppie per tema. Il selettore dei partiti è un'isola che cambia URL. Terzo partito: `?terzo=<slug>`, letto da un'isola che carica la scheda da `/dati/<tema>.json` (endpoint statico).
+- Confronto: `/confronto/<tema>/<a>-<b>/` con gli slug in ordine alfabetico, una pagina per ogni coppia di partiti con una scheda pubblicata sul tema: 45 con 10 partiti, 36 nella beta 2022 che ne ha 9 (#42). `/confronto/<tema>/` è la pagina di scelta, fatta di soli link. Terzo partito: `?terzo=<slug>`, letto da un'isola (`src/lib/terzo-partito.ts`) che prende scheda e colonna della mappa dall'HTML di `/temi/<tema>/`. L'endpoint `/dati/<tema>.json` previsto prima non c'è: avrebbe chiesto una seconda copia in JavaScript del markup di scheda, citazioni e mappa. L'isola dipende quindi dagli attributi `data-*` di `Scheda.astro` e `Mappa.astro`; lo prova `tests/confronto.spec.ts` (#48).
 - Quiz: `/quiz/` senza layout del sito; `<div id="open-election-compass">`, tag `<open-election-compass load-tag="#config">`, JSON inline generato in build da `src/lib/quiz/genera.ts` e stringhe italiane inline in `#lingua-it`. Il bundle è caricato solo qui, seguito dallo script che calcola l'affinità sul massimo della riga (`src/lib/quiz/installa-massimo.ts`, [quiz.md](quiz.md#affinità-sul-massimo-della-riga)). Con meno di 10 affermazioni pubblicabili (`src/lib/quiz/regole.ts`) `/quiz/` è una pagina del sito con l'avviso di sospensione, senza bundle.
 - Schede in stato `bozza` non vengono renderizzate; `contestata` sì, con avviso.
 
@@ -88,7 +90,7 @@ Lo schema zod rifiuta la build su campi mancanti, enum sbagliati, slug non coere
 Su ogni PR, due workflow filtrati per percorso:
 
 1. `pipeline.yml` (su `contenuti/**`, `pipeline/**`): esegue i test della pipeline, poi clona `elezio-fonti` con un token di sola lettura ed esegue `pipeline verifica`.
-2. `sito.yml` (su `sito/**`, `contenuti/**`): `pnpm install --frozen-lockfile`, `astro check`, `astro build` sui contenuti veri, la stessa build con `ELEZIO_PRODUZIONE=1` (si ferma su un segnaposto), `lychee` offline sui link interni del build, Playwright sui contenuti di prova. Oggi il test di fumo apre la home e la pagina tema e controlla schede, citazioni, assenza, bozza nascosta e niente scorrimento orizzontale; `tests/quiz.spec.ts` completa il quiz su `tests/contenuti-quiz` con Open Election Compass montato (#50); il confronto si aggiunge con il suo ticket. I server di `playwright.config.ts` sono tre: contenuti di prova, contenuti del quiz e righe che tacciono (#108); i due di quiz partono con `astro preview --ignore-lock`, perché Astro tiene un solo `astro preview` per progetto. Il server di sviluppo della revisione sta in `playwright.sviluppo.config.ts` e gira dopo, da solo (vedi sopra).
+2. `sito.yml` (su `sito/**`, `contenuti/**`): `pnpm install --frozen-lockfile`, `astro check`, `astro build` sui contenuti veri, la stessa build con `ELEZIO_PRODUZIONE=1` (si ferma su un segnaposto), `lychee` offline sui link interni del build, Playwright sui contenuti di prova. Oggi il test di fumo apre la home, la pagina tema e un confronto e controlla schede, citazioni, assenza, bozza nascosta e niente scorrimento orizzontale; `tests/quiz.spec.ts` completa il quiz su `tests/contenuti-quiz` con Open Election Compass montato (#50). I server di `playwright.config.ts` sono tre: contenuti di prova, contenuti del quiz e righe che tacciono (#108); i due di quiz partono con `astro preview --ignore-lock`, perché Astro tiene un solo `astro preview` per progetto. Il server di sviluppo della revisione sta in `playwright.sviluppo.config.ts` e gira dopo, da solo (vedi sopra).
 
 Il filtro per percorso sta dentro ogni workflow (job `percorsi toccati` in `pipeline.yml`, `percorsi toccati dal sito` in `sito.yml`), non in `on.pull_request.paths`: un controllo richiesto dalla protezione di `main` che non parte resterebbe in attesa e bloccherebbe la PR, mentre un job saltato vale come superato.
 

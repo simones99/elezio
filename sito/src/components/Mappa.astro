@@ -12,22 +12,24 @@ import Citazione from './Citazione.astro';
 interface Props {
   sottoQuestioni: string[];
   schede: SchedaMostrata[];
+  /** Nel confronto, con 2 o 3 partiti: a griglia anche su telefono. */
+  stretta?: boolean;
 }
 
-const { sottoQuestioni, schede } = Astro.props;
+const { sottoQuestioni, schede, stretta = false } = Astro.props;
 const righe = righeDellaMappa(sottoQuestioni, schede);
 const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: 'niente da segnare' };
 ---
 
-<section class="blocco" aria-labelledby="mappa" data-mappa>
+<section class:list={['blocco', { stretta }]} aria-labelledby="mappa" data-mappa>
   <h2 id="mappa">Chi parla di cosa</h2>
 
-  <div class="mappa" style={`--partiti: ${schede.length}`}>
+  <div class="mappa" data-righe style={`--partiti: ${schede.length}`}>
     <div class="testa" aria-hidden="true">
       <span class="meta">Questione</span>
       {
         schede.map(({ partito, contrassegno }) => (
-          <span class="sigla">
+          <span class="sigla" data-partito={partito.id}>
             <img src={contrassegno} alt="" width="30" height="30" loading="lazy" decoding="async" />
             {partito.sigla}
           </span>
@@ -37,7 +39,7 @@ const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: 'nie
 
     {
       righe.map((riga, r) => (
-        <div class="riga">
+        <div class="riga" data-riga={riga.nome}>
           <details>
             <summary>
               <span>{riga.nome}</span>
@@ -47,7 +49,7 @@ const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: 'nie
             </summary>
             <ul class="parole">
               {riga.celle.map(({ scheda, segno, citazioni }) => (
-                <li id={`mappa-${r + 1}-${scheda.partito.id}`}>
+                <li id={`mappa-${r + 1}-${scheda.partito.id}`} data-partito={scheda.partito.id}>
                   <div class="chi">
                     <img src={scheda.contrassegno} alt="" width="32" height="32" loading="lazy" decoding="async" />
                     <span class="sigla" data-sigla>{scheda.partito.sigla}</span>
@@ -78,7 +80,7 @@ const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: 'nie
               const { id, sigla } = scheda.partito;
               const etichetta = `${sigla}, ${riga.nome}: ${DESCRIZIONE[segno]}`;
               return (
-                <li>
+                <li data-partito={id}>
                   {segno === 'niente' ? (
                     <span class="punto" role="img" aria-label={etichetta}>
                       <span class="segno">–</span>
@@ -503,6 +505,70 @@ const DESCRIZIONE = { pieno: 'ne parla', vuoto: 'nessuna proposta', niente: 'nie
       .punto .sigla {
         display: none;
       }
+    }
+  }
+
+  /* Nel confronto la griglia vale a ogni larghezza (DESIGN.md, "Nel confronto"):
+     50px per partito, che da 900px si dividono lo spazio. */
+  .stretta .testa,
+  .stretta .riga {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(var(--partiti), 50px);
+    align-items: center;
+  }
+
+  .stretta .testa {
+    align-items: end;
+    padding: 12px 0 10px;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .stretta .testa .sigla {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .stretta .riga {
+    min-height: 54px;
+  }
+
+  .stretta summary {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    padding: 8px 8px 8px 0;
+    font-size: 14.5px;
+  }
+
+  .stretta .riga:has(> details[open]) > details {
+    grid-column: 1 / -1;
+  }
+
+  .stretta .punti {
+    grid-column: 2 / -1;
+    grid-template-columns: repeat(var(--partiti), 1fr);
+    padding: 0;
+  }
+
+  .stretta .punto {
+    width: 44px;
+    margin-inline: auto;
+    border-radius: 50%;
+  }
+
+  .stretta a.punto:hover {
+    background: var(--pietra-2);
+  }
+
+  .stretta .punto .sigla {
+    display: none;
+  }
+
+  @media (min-width: 900px) {
+    .stretta .testa,
+    .stretta .riga {
+      grid-template-columns: minmax(200px, 2.4fr) repeat(var(--partiti), minmax(0, 1fr));
     }
   }
 </style>

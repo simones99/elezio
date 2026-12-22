@@ -1,12 +1,15 @@
 ---
 // Pagina tema (DESIGN.md, "Layout"): titolo, definizione, nota, mappa "chi
-// parla di cosa", poi le schede dei partiti in ordine alfabetico. Copertina e
-// azione verso il confronto arrivano con #53 e #48.
+// parla di cosa", le schede dei partiti in ordine alfabetico, poi l'azione verso
+// il confronto (#48). La copertina arriva con #53.
 import type { GetStaticPaths } from 'astro';
 import type { CollectionEntry } from 'astro:content';
+import Azione from '../../components/Azione.astro';
+import CapoTema from '../../components/CapoTema.astro';
 import Mappa from '../../components/Mappa.astro';
 import Scheda from '../../components/Scheda.astro';
 import Base from '../../layouts/Base.astro';
+import { indirizzoDellaScelta } from '../../lib/confronto';
 import { schedeDelTema } from '../../lib/dati';
 import { temiInOrdine } from '../../lib/temi';
 
@@ -29,11 +32,10 @@ const schede = await schedeDelTema(tema.id);
 ---
 
 <Base titolo={tema.data.nome} descrizione={`${tema.data.nome}: ${tema.data.definizione}`} percorso="Temi">
-  <div class="capo">
-    <h1>{tema.data.nome}</h1>
-    <p class="definizione">{tema.data.definizione}</p>
-    <p class="nota">Tema {numero} di {totale} · partiti in ordine alfabetico</p>
-  </div>
+  <CapoTema nome={tema.data.nome}>
+    {tema.data.definizione}
+    <Fragment slot="nota">Tema {numero} di {totale} · partiti in ordine alfabetico</Fragment>
+  </CapoTema>
 
   {
     schede.length > 0 ? (
@@ -46,6 +48,11 @@ const schede = await schedeDelTema(tema.id);
             </li>
           ))}
         </ol>
+        {schede.length > 1 && (
+          <div class="confronta">
+            <Azione href={indirizzoDellaScelta(tema.id)}>Confronta due partiti su questo tema</Azione>
+          </div>
+        )}
       </>
     ) : (
       <p class="vuoto">Le schede di questo tema sono ancora in revisione.</p>
@@ -54,35 +61,12 @@ const schede = await schedeDelTema(tema.id);
 </Base>
 
 <style>
-  .capo {
-    padding: 44px var(--gutter) 8px;
-  }
-
-  h1 {
-    font-family: var(--capitali);
-    font-weight: 500;
-    font-size: clamp(50px, 13vw, 104px);
-    line-height: 0.95;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
-    overflow-wrap: break-word;
-    hyphens: auto;
-  }
-
-  .definizione {
-    margin: 18px 0 0 var(--rientro);
-    max-width: 52ch;
-    font-size: 17px;
-  }
-
-  .nota {
-    margin: 10px 0 0 var(--rientro);
-    font-size: 13px;
-    color: var(--inchiostro-2);
-  }
-
   .elenco {
-    padding: 24px var(--gutter) 64px;
+    padding: 24px var(--gutter) 0;
+  }
+
+  .confronta {
+    padding: 0 var(--gutter) 64px;
   }
 
   .vuoto {

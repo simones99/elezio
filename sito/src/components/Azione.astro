@@ -1,6 +1,7 @@
 ---
 // Bottone tondo con l'etichetta accanto (DESIGN.md, "Bottone tondo"): tutto il
-// gruppo è il link. Con --azione-tondo: none resta la sola etichetta.
+// gruppo è il link. Con --azione-tondo: none resta la sola etichetta; con
+// --azione-verso: column l'etichetta va sotto, dove la colonna è stretta.
 interface Props {
   href: string;
 }
@@ -20,7 +21,8 @@ const { href } = Astro.props;
 <style>
   .azione {
     display: flex;
-    align-items: center;
+    flex-flow: var(--azione-verso, row);
+    align-items: var(--azione-allinea, center);
     gap: 14px;
     min-height: 44px;
     text-decoration: none;

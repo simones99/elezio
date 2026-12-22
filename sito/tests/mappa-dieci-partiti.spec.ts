@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { extname, join } from 'node:path';
-import { buildDaUnaCopia, senzaScorrimentoOrizzontale } from './aiuti';
+import { join } from 'node:path';
+import { buildDaUnaCopia, ORIGINE_DELLA_BUILD, senzaScorrimentoOrizzontale, serviLaBuild } from './aiuti';
 
 // La mappa con i 10 partiti di v1 (#42): le sigle vere, che sono quelle che
 // devono stare nelle colonne, su contenuti inventati. Il primo partito ha
@@ -42,17 +42,11 @@ test.afterAll(() => copia.pulisci());
 
 const bozza = (scheda: string) => scheda.replace('stato: verificata', 'stato: bozza').replace(/^(verificata_il|revisore): .*\n/gm, '');
 
-const TIPI: Record<string, string> = { '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
-
 /** Apre la pagina Sanità dalla cartella della build, senza un server. */
 async function apri(page: Page, larghezza: number) {
-  await page.route('http://dieci.test/**', (r) => {
-    const percorso = new URL(r.request().url()).pathname;
-    const file = percorso.endsWith('/') ? `${percorso}index.html` : percorso;
-    return r.fulfill({ body: readFileSync(join(copia.dist, file)), contentType: TIPI[extname(file)] ?? 'text/html' });
-  });
+  await serviLaBuild(page, copia.dist);
   await page.setViewportSize({ width: larghezza, height: 844 });
-  await page.goto('http://dieci.test/temi/sanita/');
+  await page.goto(`${ORIGINE_DELLA_BUILD}/temi/sanita/`);
 }
 
 test.describe('disposizione', () => {

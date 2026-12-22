@@ -204,7 +204,7 @@ Una monocromia bruna su carta calda: un inchiostro, la sua versione attenuata, d
 
 Colonna singola su telefono (riferimento 390px), con margine laterale di 20px (gutter). Da 900px il margine diventa `max(48px, (100vw - 1120px) / 2)`, cioè un contenuto di circa 1120px centrato, e l'elenco delle schede passa a due colonne con 56px di spazio tra le colonne.
 
-Sequenza della pagina tema: testata sottile (marchio a sinistra, percorso in maiuscoletto a destra, filetto sotto); copertina con il titolo del tema in display dentro la foto (vedi Copertine; senza copertina il titolo sta su carta); definizione rientrata di `clamp(0px, 8vw, 180px)` sotto il titolo, poi la nota; la mappa "chi parla di cosa" con legenda e istruzioni; le schede dei partiti in ordine alfabetico; in fondo l'azione verso il confronto. La pagina confronto ripete testata e titolo, poi la scelta dei partiti, la mappa ristretta ai partiti scelti e le schede affiancate (due colonne con filetto verticale tra le colonne; con un terzo partito diventano una colonna sola impilata).
+Sequenza della pagina tema: testata sottile (marchio a sinistra, percorso in maiuscoletto a destra, filetto sotto); copertina con il titolo del tema in display dentro la foto (vedi Copertine; senza copertina il titolo sta su carta); definizione rientrata di `clamp(0px, 8vw, 180px)` sotto il titolo, poi la nota; la mappa "chi parla di cosa" con legenda e istruzioni; le schede dei partiti in ordine alfabetico; in fondo l'azione verso il confronto. La pagina confronto ripete testata e titolo, poi la scelta dei partiti, la mappa ristretta ai partiti scelti e le schede affiancate, in ordine alfabetico: due colonne uguali con filetto verticale, anche su telefono; con un terzo partito tre colonne da 900px e una colonna sola impilata sotto (#48). Alla coppia si arriva dalla pagina di scelta del tema (`/confronto/<tema>/`): un partito per riga, che si apre sui confronti possibili. Nessuna coppia è proposta per prima.
 
 Ritmo: le schede sono separate da un filetto e da 32-34px di aria sopra e sotto; dentro la scheda gli elementi stanno a 10-16px l'uno dall'altro; le azioni si staccano di 28px. La mappa della pagina tema ha due forme (#42). Su telefono è una pila di blocchi, uno per questione: il nome a tutta larghezza e sotto i partiti su due file da 5 colonne uguali (70px l'una a 390px di schermo, 56px a 320px). Da 900px è una griglia: la colonna delle questioni prende almeno 200px, i partiti si dividono lo spazio restante in parti uguali e ogni riga è alta almeno 54px. La griglia vuole almeno 44px per partito, cioè 640px di contenuto con 10 partiti: dove non ci sono, come nella colonna destra della pagina con copertina tra 900 e circa 1260px di schermo, restano i blocchi. Nel confronto, con 2 o 3 partiti, la mappa è una griglia anche su telefono, con una colonna di 50px per partito.
 
@@ -305,7 +305,8 @@ Un disco scuro con una freccia, accompagnato da un'etichetta sottolineata: l'azi
 
 ### Scelta dei partiti (chip)
 - **Stile:** riquadro ad angoli vivi, filetto, testo in inchiostro attenuato; selezionato: fondo inchiostro, testo carta.
-- **Stato:** massimo tre partiti selezionati.
+- **Stato:** massimo tre partiti selezionati. Con tre, gli altri perdono il bordo e non si toccano finché non se ne toglie uno.
+- **Tocco:** ogni chip è un link alto 44px. Un partito fuori dal confronto entra come terzo; il terzo si toglie; con tre partiti, togliere uno degli altri due porta alla coppia che resta; con due, porta alla pagina di scelta aperta sull'altro. Senza JavaScript ogni chip porta alla pagina di scelta.
 
 ### Scheda del partito
 Lo stesso schema per ogni partito, senza riquadro: separata dalla successiva con un filetto.

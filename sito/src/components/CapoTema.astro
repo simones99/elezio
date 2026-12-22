@@ -1,0 +1,50 @@
+---
+// Testa di una pagina di tema o di confronto (DESIGN.md, "Layout"): il nome del
+// tema in display, una frase rientrata e la nota.
+interface Props {
+  nome: string;
+}
+
+const { nome } = Astro.props;
+---
+
+<div class="capo">
+  <h1>{nome}</h1>
+  <p class="definizione"><slot /></p>
+  <p class="nota"><slot name="nota" /></p>
+</div>
+
+<style>
+  .capo {
+    padding: 44px var(--gutter) 8px;
+  }
+
+  h1 {
+    font-family: var(--capitali);
+    font-weight: 500;
+    font-size: clamp(50px, 13vw, 104px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .definizione {
+    margin: 18px 0 0 var(--rientro);
+    max-width: 52ch;
+    font-size: 17px;
+  }
+
+  .nota {
+    margin: 10px 0 0 var(--rientro);
+    font-size: 13px;
+    color: var(--inchiostro-2);
+  }
+
+  .nota :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>
