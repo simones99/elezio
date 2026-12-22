@@ -1,6 +1,6 @@
 # elezio: roadmap fino alle politiche 2027
 
-Ultimo aggiornamento: 2 novembre 2026. Le decisioni aperte vivono come ticket figli della [Mappa: elezio v1](https://github.com/simones99/elezio/issues/1); questo file è la vista temporale, non l'elenco delle decisioni.
+Ultimo aggiornamento: 22 dicembre 2026. Le decisioni aperte vivono come ticket figli della [Mappa: elezio v1](https://github.com/simones99/elezio/issues/1); questo file è la vista temporale, non l'elenco delle decisioni.
 
 ## Vincoli
 
@@ -23,11 +23,13 @@ Risultato: tutte le decisioni della mappa chiuse, dati 2022 strutturati, repo pu
 
 Uscita della fase: ADR scritti, glossario aggiornato, mappa senza ticket aperti sul nucleo v1. Condizioni verificate il 2 novembre 2026, prima di aprire i ticket della Fase 1.
 
-Riserva sui dati 2022: fonti, testi estratti e passaggi sono pronti, ma i passaggi non sono ancora classificati e mancano i file dei partiti e le schede. Sono lavoro della Fase 1 ([#43](https://github.com/simones99/elezio/issues/43), [#44](https://github.com/simones99/elezio/issues/44), [#46](https://github.com/simones99/elezio/issues/46)).
+Riserva sui dati 2022 alla chiusura della fase: fonti, testi estratti e passaggi erano pronti, ma i passaggi non erano ancora classificati e mancavano i file dei partiti e le schede. È stato lavoro della Fase 1, ora chiuso ([#43](https://github.com/simones99/elezio/issues/43), [#44](https://github.com/simones99/elezio/issues/44), [#46](https://github.com/simones99/elezio/issues/46)).
 
 ## Fase 1: costruire la beta sui dati 2022 (gennaio e febbraio 2027, circa 50 ore)
 
 Risultato: sito online in beta pubblica entro il 28 febbraio 2027.
+
+Stato al 22 dicembre 2026: il sito è online su `elezio.pages.dev` con le 108 schede verificate ([#47](https://github.com/simones99/elezio/issues/47)), la mappa dei temi, il confronto ([#48](https://github.com/simones99/elezio/issues/48)), le pagine partito ([#49](https://github.com/simones99/elezio/issues/49)) e le pagine di metodo ([#54](https://github.com/simones99/elezio/issues/54)). Restano aperti le affermazioni del quiz ([#51](https://github.com/simones99/elezio/issues/51)), GoatCounter ([#52](https://github.com/simones99/elezio/issues/52)), la home con le copertine ([#53](https://github.com/simones99/elezio/issues/53)) e la condivisione con le prime persone ([#55](https://github.com/simones99/elezio/issues/55)).
 
 Il lavoro è diviso nei ticket da [#37](https://github.com/simones99/elezio/issues/37) a [#55](https://github.com/simones99/elezio/issues/55), figli della mappa, con le dipendenze su GitHub. Dal 12 novembre 2026 si aggiungono [#65](https://github.com/simones99/elezio/issues/65), [#66](https://github.com/simones99/elezio/issues/66), [#67](https://github.com/simones99/elezio/issues/67) e [#68](https://github.com/simones99/elezio/issues/68), nati dall'analisi in [piano-fase-1.md](piano-fase-1.md), che dà anche l'ordine di lavoro.
 
