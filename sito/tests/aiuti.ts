@@ -1,8 +1,8 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { extname, join, resolve } from 'node:path';
 
 // Controlli comuni alle pagine, come in smoke.spec.ts.
 
@@ -107,6 +107,30 @@ export function buildDaUnaCopia(
   } finally {
     rmSync(cartella, { recursive: true, force: true });
   }
+}
+
+const TIPI: Record<string, string> = {
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+};
+
+/** Origine finta a cui `serviLaBuild` risponde. */
+export const ORIGINE_DELLA_BUILD = 'http://build.test';
+
+/** Risponde a ORIGINE_DELLA_BUILD con i file di una build e la CSP che va online, senza un server. */
+export async function serviLaBuild(page: Page, dist: string) {
+  await page.route(`${ORIGINE_DELLA_BUILD}/**`, (r) => {
+    const percorso = new URL(r.request().url()).pathname;
+    const file = join(dist, percorso.endsWith('/') ? `${percorso}index.html` : percorso);
+    if (!existsSync(file)) return r.fulfill({ status: 404, body: 'non trovata' });
+    return r.fulfill({
+      body: readFileSync(file),
+      contentType: TIPI[extname(file)] ?? 'text/html',
+      headers: { 'content-security-policy': CSP_DEL_SITO },
+    });
+  });
 }
 
 // Un link o un nome di file dentro una frase ha uno spazio prima: il

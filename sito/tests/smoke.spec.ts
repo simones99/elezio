@@ -100,3 +100,39 @@ test('una posizione assente ha lo stesso posto e il link al programma', async ({
     'https://example.org/beta/programma.pdf',
   );
 });
+
+// #48: il confronto si legge senza JavaScript, come le schede.
+test('il confronto affianca le schede dei due partiti, con citazioni, livello e documento', async ({ page }) => {
+  await page.goto('/temi/sanita/');
+  await page.getByRole('link', { name: 'Confronta due partiti su questo tema' }).click();
+  await expect(page).toHaveURL('/confronto/sanita/');
+  await elementiToccabiliDa44px(page);
+  await page.getByText('Beta', { exact: true }).first().click();
+  await page.getByRole('link', { name: 'Beta con Alfa' }).click();
+  await expect(page).toHaveURL('/confronto/sanita/alfa-beta/');
+
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sanità');
+  await expect(page.getByText('Alfa e Beta a confronto')).toBeVisible();
+  const schede = page.getByRole('article');
+  await expect(schede).toHaveCount(2);
+  const [alfa, beta] = [schede.nth(0), schede.nth(1)];
+
+  await expect(alfa).toContainText('Programma depositato');
+  await expect(alfa.getByText('Partito', { exact: true })).toBeVisible();
+  await alfa.getByText('Leggi nel programma · 2 citazioni').click();
+  await expect(alfa.getByText('Nessuna visita programmata dovrà attendere più di sessanta giorni.')).toBeVisible();
+  await expect(alfa.getByRole('link', { name: 'p. 7' })).toHaveAttribute('href', 'https://example.org/alfa/programma.pdf#page=7');
+
+  // la posizione assente: stesso posto, stessa larghezza, stessi metadati
+  await expect(beta.getByRole('heading', { level: 2 })).toHaveText('Il programma non tratta il tema');
+  await expect(beta).toContainText('Programma depositato');
+  await expect(beta.getByText('Partito', { exact: true })).toBeVisible();
+  await expect(beta.getByRole('link', { name: 'Controlla tu: apri il programma' })).toBeVisible();
+  const [a, b] = [(await alfa.boundingBox())!, (await beta.boundingBox())!];
+  expect(b.y).toBeCloseTo(a.y, 0);
+  expect(b.x).toBeGreaterThanOrEqual(a.x + a.width);
+  expect(b.width).toBeCloseTo(a.width, 0);
+
+  await senzaScorrimentoOrizzontale(page);
+  await elementiToccabiliDa44px(page);
+});

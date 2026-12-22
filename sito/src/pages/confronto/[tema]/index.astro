@@ -1,0 +1,122 @@
+---
+// Scelta dei due partiti da confrontare su un tema (#48): prima un partito, poi
+// con chi. Sono link dentro `details`, quindi funziona senza JavaScript. Nessuna
+// coppia è proposta per prima: ogni confronto si raggiunge da entrambi i partiti.
+import type { GetStaticPaths } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import CapoTema from '../../../components/CapoTema.astro';
+import Base from '../../../layouts/Base.astro';
+import { indirizzoDelConfronto } from '../../../lib/confronto';
+import { schedeDelTema, type SchedaMostrata } from '../../../lib/dati';
+import { temiInOrdine } from '../../../lib/temi';
+
+export const getStaticPaths = (async () => {
+  const temi = await Promise.all(
+    (await temiInOrdine()).map(async (tema) => ({ tema, schede: await schedeDelTema(tema.id) })),
+  );
+  return temi
+    .filter(({ schede }) => schede.length > 1)
+    .map(({ tema, schede }) => ({ params: { tema: tema.id }, props: { tema, schede } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  tema: CollectionEntry<'temi'>;
+  schede: SchedaMostrata[];
+}
+
+const { tema, schede } = Astro.props;
+const partiti = schede.map((s) => s.partito);
+---
+
+<Base
+  titolo={`${tema.data.nome}: scegli i partiti da confrontare`}
+  descrizione={`Scegli due partiti e leggi le loro schede affiancate: ${tema.data.nome}.`}
+  percorso="Confronto"
+>
+  <CapoTema nome={tema.data.nome}>
+    Scegli un partito, poi con chi confrontarlo. Un terzo si aggiunge dopo.
+    <a slot="nota" href={`/temi/${tema.id}/`}>Le schede di tutti i partiti su questo tema</a>
+  </CapoTema>
+
+  <ul class="partiti">
+    {
+      schede.map(({ partito: primo, contrassegno }) => (
+        <li>
+          <details name="primo-partito">
+            <summary>
+              <img src={contrassegno} alt="" width="30" height="30" loading="lazy" decoding="async" />
+              <span>{primo.sigla}</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.6" fill="none" />
+              </svg>
+            </summary>
+            {/* l'id sta dentro `details`: così il link #con-… lo apre */}
+            <ul class="secondi" id={`con-${primo.id}`}>
+              {partiti
+                .filter((p) => p.id !== primo.id)
+                .map((secondo) => (
+                  <li>
+                    <a class="chip" href={indirizzoDelConfronto(tema.id, primo.id, secondo.id)}>
+                      <span class="nascosto">{primo.sigla}</span> con {secondo.sigla}
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </details>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .partiti {
+    margin: 34px var(--gutter) 64px;
+    border-top: 1px solid var(--inchiostro);
+  }
+
+  .partiti > li {
+    border-bottom: 1px solid var(--linea);
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 54px;
+    font-weight: 700;
+    font-stretch: 118%;
+    font-size: 15px;
+    letter-spacing: 0.03em;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary img {
+    border-radius: 50%;
+    flex: none;
+  }
+
+  summary svg {
+    margin-left: auto;
+    width: 14px;
+    height: 14px;
+    transition: transform 0.3s var(--curva);
+  }
+
+  details[open] > summary svg {
+    transform: rotate(45deg);
+  }
+
+  .secondi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 4px 0 18px;
+    scroll-margin-top: 72px; /* chi arriva dal link vede anche il primo partito */
+  }
+</style>

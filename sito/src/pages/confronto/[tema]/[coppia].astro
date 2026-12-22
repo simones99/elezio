@@ -1,0 +1,192 @@
+---
+// Confronto tra due partiti su un tema (DESIGN.md, "Layout"; ADR 0006): una
+// pagina per coppia, leggibile senza JavaScript. Il terzo partito (?terzo=<slug>)
+// lo aggiunge src/lib/terzo-partito.ts, prendendo la sua scheda dalla pagina tema.
+import type { GetStaticPaths } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import Azione from '../../../components/Azione.astro';
+import CapoTema from '../../../components/CapoTema.astro';
+import Mappa from '../../../components/Mappa.astro';
+import Scheda from '../../../components/Scheda.astro';
+import Base from '../../../layouts/Base.astro';
+import { aConfronto, coppie, indirizzoDellaScelta, slugDellaCoppia, stessoDocumento } from '../../../lib/confronto';
+import { schedeDelTema, type Partito, type SchedaMostrata } from '../../../lib/dati';
+import { temiInOrdine } from '../../../lib/temi';
+
+export const getStaticPaths = (async () => {
+  const perTema = await Promise.all(
+    (await temiInOrdine()).map(async (tema) => {
+      const schede = await schedeDelTema(tema.id);
+      const partiti = schede.map((s) => s.partito);
+      return coppie(schede).map((coppia) => ({
+        params: { tema: tema.id, coppia: slugDellaCoppia(coppia[0].partito.id, coppia[1].partito.id) },
+        props: { tema, coppia, partiti },
+      }));
+    }),
+  );
+  return perTema.flat();
+}) satisfies GetStaticPaths;
+
+interface Props {
+  tema: CollectionEntry<'temi'>;
+  /** Le due schede, in ordine alfabetico per sigla. */
+  coppia: [SchedaMostrata, SchedaMostrata];
+  /** Tutti i partiti con una scheda pubblicata sul tema, nello stesso ordine. */
+  partiti: Partito[];
+}
+
+const { tema, coppia, partiti } = Astro.props;
+const [a, b] = coppia.map((s) => s.partito) as [Partito, Partito];
+const frase = aConfronto([a.sigla, b.sigla]);
+const documentoComune = stessoDocumento(coppia.map((s) => ({ sigla: s.partito.sigla, documenti: s.documenti })));
+
+// Senza JavaScript ogni partito porta alla pagina di scelta: chi è nel confronto
+// si toglie tenendo l'altro, chi non c'è si confronta da capo.
+const scelte = partiti.map((p) => {
+  const scelto = p.id === a.id || p.id === b.id;
+  const daTenere = p.id === a.id ? b.id : p.id === b.id ? a.id : p.id;
+  return { ...p, scelto, href: indirizzoDellaScelta(tema.id, daTenere) };
+});
+---
+
+<Base titolo={`${tema.data.nome}: ${frase}`} descrizione={`${frase} su questo tema: ${tema.data.nome}. Con le parole esatte dei programmi.`} percorso="Confronto">
+  <CapoTema nome={tema.data.nome}>
+    <span data-frase aria-live="polite">{frase}</span>. Prima cosa propongono, poi le parole esatte del programma.
+    <a slot="nota" href={`/temi/${tema.id}/`}>Le schede di tutti i partiti su questo tema</a>
+  </CapoTema>
+
+  <section class="scelta" id="scelta" aria-labelledby="scelta-titolo" data-scelta data-tema={tema.id}>
+    <h2 class="istruzioni" id="scelta-titolo">Partiti a confronto, fino a tre</h2>
+    <ul>
+      {
+        scelte.map((p) => (
+          <li>
+            <a
+              class:list={['chip', { scelto: p.scelto }]}
+              href={p.href}
+              data-partito={p.id}
+              aria-label={p.scelto ? `${p.sigla}, nel confronto. Cambia` : `${p.sigla}. Confronta`}
+            >
+              {p.sigla}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="errore" role="alert" hidden></p>
+    <p class="documento-comune" data-documento-comune hidden={!documentoComune}>{documentoComune}</p>
+  </section>
+
+  <Mappa sottoQuestioni={tema.data.sotto_questioni} schede={coppia} sempreGriglia />
+
+  <ol class="schede" data-schede>
+    {
+      coppia.map((scheda) => (
+        <li>
+          <Scheda scheda={scheda} />
+        </li>
+      ))
+    }
+  </ol>
+
+  {/* lo mostra l'isola: senza JavaScript il terzo partito non c'è */}
+  {
+    partiti.length > 2 && (
+      <div class="aggiungi" data-aggiungi hidden>
+        <Azione href="#scelta">Aggiungi un terzo partito</Azione>
+      </div>
+    )
+  }
+</Base>
+
+<script>
+  import '../../../lib/terzo-partito';
+</script>
+
+<style>
+  .scelta {
+    margin: 22px var(--gutter) 0;
+    scroll-margin-top: 16px;
+  }
+
+  .istruzioni {
+    margin-bottom: 10px;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--inchiostro-2);
+  }
+
+  .scelta ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* già tre: il riquadro perde il bordo, il testo resta leggibile */
+  .chip[aria-disabled] {
+    border-color: transparent;
+  }
+
+  .errore,
+  .documento-comune {
+    margin-top: 14px;
+    max-width: 62ch;
+    font-size: 15px;
+  }
+
+  /* Affiancate anche su telefono, con un filetto verticale tra le colonne. */
+  .schede {
+    --scheda-filetto: 0;
+    --spazio: 56px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--spazio);
+    margin: 28px var(--gutter) 0;
+    border-top: 1px solid var(--inchiostro);
+  }
+
+  .schede > li {
+    position: relative;
+  }
+
+  /* fuori dal flusso: un bordo toglierebbe 1px alla colonna (Parità) */
+  .schede > li + li::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 calc(var(--spazio) / -2);
+    border-left: 1px solid var(--linea);
+  }
+
+  .schede:has(> :nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .aggiungi {
+    padding: 0 var(--gutter) 64px;
+  }
+
+  @media (max-width: 899px) {
+    /* colonne da circa 160px: corpi e margini più piccoli */
+    .schede:not(:has(> :nth-child(3))) {
+      --spazio: 24px;
+      --scheda-sopra: 18px;
+      --scheda-titolo: 17.5px;
+      --scheda-corpo: 15px;
+      --cit-corpo: 14.5px;
+      --cit-margini: 12px;
+      --azione-verso: column;
+      --azione-allinea: flex-start;
+    }
+
+    /* con il terzo partito si impilano */
+    .schede:has(> :nth-child(3)) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .schede:has(> :nth-child(3)) > li + li::before {
+      inset: 0 0 auto;
+      border-left: 0;
+      border-top: 1px solid var(--linea);
+    }
+  }
+</style>

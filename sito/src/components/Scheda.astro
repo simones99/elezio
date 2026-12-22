@@ -1,6 +1,7 @@
 ---
 // Scheda di un partito su un tema (DESIGN.md, "Scheda del partito"): stessa
-// sequenza e stesso spazio per una posizione dichiarata e per un'assenza.
+// sequenza e stesso spazio per una posizione dichiarata e per un'assenza. Il
+// confronto cambia corpo, filetto e spazio sopra con le proprietà --scheda-*.
 import { render } from 'astro:content';
 import { AVVISO_CONTESTATA, type SchedaMostrata } from '../lib/dati';
 import Azione from './Azione.astro';
@@ -16,7 +17,7 @@ const { Content } = await render(scheda.entry);
 const numeroCitazioni = scheda.citazioni.length;
 ---
 
-<article class="scheda" aria-labelledby={idTitolo}>
+<article class="scheda" aria-labelledby={idTitolo} data-partito={partito.id} data-documenti={scheda.documenti}>
   <div class="chi">
     <img src={scheda.contrassegno} alt="" width="40" height="40" decoding="async" />
     <div>
@@ -78,8 +79,8 @@ const numeroCitazioni = scheda.citazioni.length;
 
 <style>
   .scheda {
-    padding: 32px 0 34px;
-    border-top: 1px solid var(--linea);
+    padding: var(--scheda-sopra, 32px) 0 34px;
+    border-top: var(--scheda-filetto, 1px) solid var(--linea);
   }
 
   .chi {
@@ -111,7 +112,7 @@ const numeroCitazioni = scheda.citazioni.length;
   .titolo {
     font-weight: 700;
     font-stretch: 112%;
-    font-size: 21px;
+    font-size: var(--scheda-titolo, 21px);
     line-height: 1.22;
     margin-top: 16px;
     text-wrap: balance;
@@ -126,6 +127,8 @@ const numeroCitazioni = scheda.citazioni.length;
   .sintesi {
     margin-top: 10px;
     max-width: 62ch;
+    font-size: var(--scheda-corpo, inherit);
+    overflow-wrap: break-word;
   }
 
   .sintesi :global(p + p) {
@@ -177,6 +180,7 @@ const numeroCitazioni = scheda.citazioni.length;
   summary svg {
     width: 14px;
     height: 14px;
+    flex: none;
     transition: transform 0.25s var(--curva);
   }
 

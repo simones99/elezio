@@ -59,6 +59,8 @@ export interface SchedaMostrata {
   tipi: string[];
   /** "Partito", "Coalizione" oppure "Lista comune con …", senza ripetizioni. */
   livelli: string[];
+  /** Id dei documenti da cui viene la posizione: uguali per due partiti con lo stesso documento. */
+  documenti: string;
   citazioni: CitazioneMostrata[];
   /** Documento fonte da aprire per controllare un'assenza, del tema o di una sotto-questione. */
   documentoDaAprire: { url: string };
@@ -150,6 +152,7 @@ export async function schedeDelTema(tema: string): Promise<SchedaMostrata[]> {
           ),
         ),
       ),
+      documenti: senzaRipetizioni(fontiDellaPosizione.map((f) => f.id)).sort().join(' '),
       citazioni: scheda.citazioni.map((c, i) => {
         const fonte = fontiCitate[i]!;
         const sigle = fonte.partiti.map((id) => partitoInPerimetro(id).sigla).join(' - ');
