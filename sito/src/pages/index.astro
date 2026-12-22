@@ -2,9 +2,12 @@
 // Home provvisoria: solo l'indice dei temi. La home con copertina, promessa e
 // quiz è il ticket #53.
 import Base from '../layouts/Base.astro';
+import { quiz } from '../lib/quiz/dati';
 import { temiInOrdine } from '../lib/temi';
 
 const temi = await temiInOrdine();
+// Il link torna da solo quando le affermazioni pubblicabili bastano (lib/quiz/regole.ts).
+const quizAttivo = (await quiz()).stato === 'attivo';
 ---
 
 <Base descrizione="I programmi elettorali per tema, con la citazione alla lettera e la pagina del documento ufficiale.">
@@ -34,7 +37,7 @@ const temi = await temiInOrdine();
 
   <ul class="altro link-caps">
     <li><a href="/partiti/">I partiti</a></li>
-    <li><a href="/quiz/">Quiz sui programmi</a></li>
+    {quizAttivo && <li><a href="/quiz/">Quiz sui programmi</a></li>}
   </ul>
 </Base>
 
