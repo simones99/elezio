@@ -35,7 +35,7 @@ const [schede, copertina] = await Promise.all([schedeDelTema(tema.id), copertina
 
 <Base titolo={tema.data.nome} descrizione={`${tema.data.nome}: ${tema.data.definizione}`} percorso="Temi" tema={tema.data}>
   <Copertina titolo={tema.data.nome} copertina={copertina}>
-    <CapoTema {...copertina ? {} : { nome: tema.data.nome }}>
+    <CapoTema slot="capo" {...copertina ? {} : { nome: tema.data.nome }}>
       {tema.data.definizione}
       <Fragment slot="nota">Tema {numero} di {totale} · partiti in ordine alfabetico</Fragment>
     </CapoTema>

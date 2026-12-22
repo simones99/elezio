@@ -115,6 +115,8 @@ const TIPI: Record<string, string> = {
   '.js': 'text/javascript',
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
+  '.avif': 'image/avif',
+  '.webp': 'image/webp',
 };
 
 /** Origine finta a cui `serviLaBuild` risponde. */
@@ -165,4 +167,60 @@ export async function anteprimaComposta(png: Buffer, nome: string) {
   }
   expect(inchiostro, `${nome} è vuota`).toBeGreaterThan(5000);
   expect(fuori, `${nome}: pixel fuori dai margini`).toBe(0);
+}
+
+const luminanza = (rgb: readonly number[]) => {
+  const [r = 0, g = 0, b = 0] = rgb.map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+/**
+ * Le lettere del titolo che non si leggono, misurate su quello che il browser
+ * mostra: ritaglio, testata e ogni altra cosa davanti o dietro comprese. Una
+ * lettera si perde se almeno un terzo del fondo che tocca il suo segno sta
+ * sotto 3:1 con il colore del titolo, o se è coperta o tagliata.
+ */
+export async function lettereIlleggibili(page: Page): Promise<string[]> {
+  const h1 = page.locator('h1');
+  const { lettere, colore } = await h1.evaluate((e) => {
+    const testo = e.firstChild as Text;
+    const zona = document.createRange();
+    const lettere = [...testo.data].flatMap((lettera, i) => {
+      if (/\s/.test(lettera)) return [];
+      zona.setStart(testo, i);
+      zona.setEnd(testo, i + 1);
+      const { left, top, right, bottom } = zona.getBoundingClientRect();
+      return [{ lettera, left, top, right, bottom }];
+    });
+    return { lettere, colore: getComputedStyle(e).color.match(/\d+/g)!.slice(0, 3).map(Number) };
+  });
+  const con = async (tinta: string) => {
+    await h1.evaluate((e, c) => (e.style.color = c), tinta);
+    return sharp(await page.screenshot({ scale: 'css' })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  };
+  const { data: fondo, info } = await con('transparent');
+  // il segno è dove due tinte lontane da ogni tono del sito cambiano il fondo
+  const { data: segno } = await con('rgb(255 0 255)');
+  await h1.evaluate((e) => (e.style.color = ''));
+
+  const px = (d: Buffer, x: number, y: number) => [0, 1, 2].map((c) => d[(y * info.width + x) * 3 + c]!);
+  const nelSegno = (x: number, y: number) => {
+    if (x < 0 || y < 0 || x >= info.width || y >= info.height) return false;
+    const [a, b] = [px(fondo, x, y), px(segno, x, y)];
+    return a.some((v, c) => Math.abs(v - b[c]!) > 40);
+  };
+  const L = luminanza(colore);
+  return lettere.flatMap(({ lettera, left, top, right, bottom }) => {
+    let [tocca, sotto] = [0, 0];
+    for (let y = Math.max(0, Math.floor(top)); y < Math.min(info.height, bottom); y++) {
+      for (let x = Math.max(0, Math.floor(left)); x < Math.min(info.width, right); x++) {
+        if (![[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([dx, dy]) => nelSegno(x + dx!, y + dy!))) continue;
+        tocca++;
+        const l = luminanza(px(fondo, x, y));
+        if ((Math.max(l, L) + 0.05) / (Math.min(l, L) + 0.05) < 3) sotto++;
+      }
+    }
+    if (!tocca) return [`${lettera} non si vede`];
+    return sotto / tocca >= 1 / 3 ? [`${lettera} ${Math.round((100 * sotto) / tocca)}%`] : [];
+  });
 }

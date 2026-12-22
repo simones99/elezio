@@ -77,29 +77,3 @@ export function codifica(poster, formato) {
   const img = immagine(poster);
   return (formato === 'avif' ? img.avif({ quality: 42 }) : img.webp({ lossless: true })).toBuffer();
 }
-
-/** @param {readonly number[]} rgb */
-function luminanza(rgb) {
-  const [r = 0, g = 0, b = 0] = rgb.map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-/**
- * Contrasto del titolo sulla sua zona (DESIGN.md, «Zona scura per il titolo» e
- * «Home»). Nei temi il titolo è chiaro, in carta: conta il 10% più chiaro del
- * terzo inferiore sinistro. Nella home è scuro, in inchiostro: conta il 10% più
- * scuro della fascia alta a sinistra.
- * @param {Poster} poster
- * @param {'chiaro' | 'scuro'} titolo
- */
-export function contrastoDelTitolo({ toni, larghezza, altezza }, titolo) {
-  const [sopra, sotto, destra] = titolo === 'chiaro' ? [2 / 3, 1, 0.75] : [0, 0.22, 0.7];
-  const zona = [];
-  for (let y = Math.floor(altezza * sopra); y < Math.floor(altezza * sotto); y++) {
-    for (let x = 0; x < Math.floor(larghezza * destra); x++) zona.push(toni[y * larghezza + x] ?? 0);
-  }
-  zona.sort((a, b) => a - b);
-  const peggiore = /** @type {0 | 1 | 2 | 3} */ (zona[Math.floor(zona.length * (titolo === 'chiaro' ? 0.9 : 0.1))]);
-  const [a, b] = [luminanza(TONI[titolo === 'chiaro' ? 3 : 0]), luminanza(TONI[peggiore])];
-  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-}

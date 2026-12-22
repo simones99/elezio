@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { anteprimaComposta, costruisci } from './aiuti';
+import { anteprimaComposta, costruisci, lettereIlleggibili, ORIGINE_DELLA_BUILD, serviLaBuild } from './aiuti';
 
 // Controlli sulla build dei contenuti veri (../contenuti), una sola per tutto il file.
 
@@ -130,3 +130,59 @@ test('gli 8 fotogrammi della home stanno insieme negli 80 KB su telefono, e la p
   const pagina = [gzipSync(html).length, immagini, ...css, ...font].reduce((a, b) => a + b, 0);
   expect(pagina).toBeLessThanOrEqual(250_000);
 });
+
+// DESIGN.md, «Il titolo si legge sempre»: si misura quello che il browser mostra,
+// non il file della foto, che lo schermo ritaglia ogni volta in modo diverso.
+const SCHERMI = [
+  { width: 320, height: 568 },
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+  { width: 844, height: 390 }, // telefono in orizzontale
+  { width: 640, height: 360 }, // 1280x720 con lo zoom al 200%
+  { width: 1280, height: 800 },
+  { width: 1920, height: 1080 },
+];
+for (const schermo of SCHERMI) {
+  const nome = `${schermo.width}x${schermo.height}`;
+
+  test(`a ${nome} ogni lettera del titolo dei 12 temi si legge`, async ({ page }) => {
+    await page.setViewportSize(schermo);
+    await serviLaBuild(page, dist);
+    const perse: Record<string, string[]> = {};
+    for (const tema of readdirSync(join(dist, 'temi'))) {
+      await page.goto(`${ORIGINE_DELLA_BUILD}/temi/${tema}/`);
+      await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].slice(0, 1).map((i) => i.decode())]));
+      await page.locator('h1').evaluate((e) => e.getBoundingClientRect().bottom > innerHeight && e.scrollIntoView({ block: 'end' }));
+      const lettere = await lettereIlleggibili(page);
+      if (lettere.length) perse[tema] = lettere;
+    }
+    expect(perse).toEqual({});
+  });
+
+  test(`a ${nome} ogni lettera del titolo della home si legge, in ogni fotogramma e da ferma`, async ({ page }) => {
+    await page.setViewportSize(schermo);
+    await serviLaBuild(page, dist);
+    const perse: Record<string, string[]> = {};
+    const misura = async (momento: string) => {
+      const lettere = await lettereIlleggibili(page);
+      if (lettere.length) perse[momento] = lettere;
+    };
+    await page.goto(ORIGINE_DELLA_BUILD);
+    const { inizio, corsa } = await page.evaluate(async () => {
+      await Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]);
+      const scena = document.querySelector('.scena')!.getBoundingClientRect();
+      return { inizio: scena.top, corsa: scena.height - innerHeight };
+    });
+    await misura('prima di scorrere');
+    for (let n = 0; n < 8; n++) {
+      await page.evaluate((y) => scrollTo(0, y), inizio + (corsa * (11 * n + 5.5)) / 100);
+      const visibile = () => page.locator('.quadro img').evaluateAll((img) => img.findIndex((i) => getComputedStyle(i).opacity === '1'));
+      await expect.poll(visibile).toBe(n);
+      await misura(`fotogramma ${n + 1}`);
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.evaluate(() => scrollTo(0, 0));
+    await misura('ferma');
+    expect(perse).toEqual({});
+  });
+}

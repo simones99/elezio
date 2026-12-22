@@ -1,7 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { buildDaUnaCopia, senzaScorrimentoOrizzontale } from './aiuti';
+import { senzaScorrimentoOrizzontale } from './aiuti';
 
 // La copertina nelle pagine tema (#53, DESIGN.md «Posizione nella pagina tema»),
 // sui contenuti di prova.
@@ -19,9 +17,10 @@ const righeDelTitolo = (page: Page) =>
     return { spezzate: parole.filter((p) => p.pezzi > 1).map((p) => p.parola), sborda: h1.scrollWidth > h1.clientWidth, parole };
   });
 
-for (const width of [320, 390, 900, 1280]) {
-  test(`a ${width}px il titolo sta dentro la foto, a parole intere`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 });
+// Gli ultimi due sono un telefono in orizzontale e 1280x720 con lo zoom al 200%.
+for (const [width, height] of [[320, 800], [390, 800], [900, 800], [1280, 800], [844, 390], [640, 360]] as const) {
+  test(`a ${width}x${height} il titolo sta nella fascia accanto alla foto, intero e a parole intere`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
     for (const tema of ['ambiente', 'fisco', 'sanita']) {
       await page.goto(`/temi/${tema}/`);
       const titolo = await righeDelTitolo(page);
@@ -32,9 +31,12 @@ for (const width of [320, 390, 900, 1280]) {
         if (/^ed?$/i.test(p.parola)) expect(titolo.parole[i + 1]!.sopra, tema).toBe(p.sopra);
       });
       await expect(page.locator('h1')).toBeInViewport({ ratio: 1 });
-      const [foto, h1] = [(await page.locator('.foto').boundingBox())!, (await page.locator('h1').boundingBox())!];
-      expect(h1.y).toBeGreaterThanOrEqual(foto.y);
-      expect(h1.y + h1.height).toBeLessThanOrEqual(foto.y + foto.height);
+      const [fascia, h1] = [(await page.locator('.fascia').boundingBox())!, (await page.locator('h1').boundingBox())!];
+      expect(h1.y, tema).toBeGreaterThanOrEqual(fascia.y);
+      expect(h1.y + h1.height, tema).toBeLessThanOrEqual(fascia.y + fascia.height);
+      expect((await page.locator('.foto').boundingBox())!.height, `${tema}: la foto si vede`).toBeGreaterThan(140);
+      await expect(page.locator('.fascia')).toHaveCSS('background-color', 'rgb(39, 16, 2)');
+      await expect(page.locator('h1')).toHaveCSS('color', 'rgb(250, 248, 241)');
       await senzaScorrimentoOrizzontale(page);
     }
   });
@@ -52,6 +54,18 @@ test('la pagina ha un solo titolo, la foto con alt e il credito con i due link',
   await expect(page.getByText('posterizzata')).toBeVisible();
 });
 
+// WCAG 2.2, 1.3.2 e 2.4.3: chi legge con la tastiera o con la voce segue lo stesso ordine.
+test('definizione, credito e mappa si vedono nello stesso ordine in cui si leggono', async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/temi/sanita/');
+    const sopra = await page.locator('.contenuto > *:not(script)').evaluateAll((e) => e.map((x) => x.getBoundingClientRect().top));
+    expect(sopra.length).toBeGreaterThan(3);
+    expect(sopra, `a ${width}px`).toEqual([...sopra].sort((a, b) => a - b));
+    await expect(page.locator('.contenuto > .credito')).toHaveCount(1);
+  }
+});
+
 test('da 900px la foto resta ferma mentre le schede scorrono', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/temi/sanita/');
@@ -67,21 +81,4 @@ test('il confronto non ha copertina: il titolo sta su carta, a parole intere', a
   await expect(page.locator('picture')).toHaveCount(0);
   expect((await righeDelTitolo(page)).spezzate).toEqual([]);
   await senzaScorrimentoOrizzontale(page);
-});
-
-// Una sola build: la foto di Sanità diventa tutta chiara, anche dove sta il titolo.
-test('una foto chiara sotto il titolo ferma la build e dice quale', async () => {
-  test.setTimeout(120_000);
-  const { default: sharp } = await import('sharp');
-  const { createHash } = await import('node:crypto');
-  const chiara = await sharp({ create: { width: 800, height: 1200, channels: 3, background: '#eeeeee' } }).jpeg().toBuffer();
-  const sito = buildDaUnaCopia((contenuti) => {
-    writeFileSync(join(contenuti, 'copertine', 'sanita.jpg'), chiara);
-    const registro = join(contenuti, 'copertine.yaml');
-    const impronta = createHash('sha256').update(chiara).digest('hex');
-    writeFileSync(registro, readFileSync(registro, 'utf8').replace(/(file: sanita\.jpg\n\s+sha256: )[0-9a-f]{64}/, `$1${impronta}`));
-  });
-  expect(sito.riuscita).toBe(false);
-  expect(sito.uscita).toMatch(/copertina sanita, ritaglio telefono: il titolo ha un contrasto di 1\.0:1, serve almeno 3:1/);
-  sito.pulisci();
 });

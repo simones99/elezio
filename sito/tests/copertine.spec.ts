@@ -6,7 +6,7 @@ import sharp from 'sharp';
 import { leggiCrediti } from '../src/lib/crediti.mjs';
 import { ordineDeiTemi } from '../src/lib/ordine-temi.mjs';
 import { copertineDeiContenuti, leggiCopertine } from '../src/lib/copertine.mjs';
-import { codifica, contrastoDelTitolo, posterizza, ritaglio, TONI } from '../src/lib/posterizza.mjs';
+import { codifica, posterizza, ritaglio, TONI } from '../src/lib/posterizza.mjs';
 
 // Registro e trattamento delle copertine (#53, DESIGN.md «Copertine»), senza browser.
 
@@ -125,17 +125,6 @@ test.describe('posterizzazione', () => {
     const { data } = await sharp(await codifica(poster, 'webp')).raw().toBuffer({ resolveWithObject: true });
     const colori = new Set(Array.from({ length: data.length / 3 }, (_, i) => data.subarray(i * 3, i * 3 + 3).toString('hex')));
     expect([...colori].sort(), 'il WebP è senza perdita').toEqual(['271002', '6d5d52', 'b4aba1', 'faf8f1']);
-  });
-
-  test('il titolo in carta passa il 3:1 sul fondo scuro e non su quello chiaro', async () => {
-    expect(contrastoDelTitolo(await posterizza(await foto(0), opzioni), 'chiaro')).toBeGreaterThan(3);
-    expect(contrastoDelTitolo(await posterizza(await foto(255), opzioni), 'chiaro')).toBeCloseTo(1, 5);
-  });
-
-  test('il titolo in inchiostro della home si misura al contrario, sulla fascia alta', async () => {
-    const tinta = (grigio: number) => sharp({ create: { width: 400, height: 500, channels: 3, background: { r: grigio, g: grigio, b: grigio } } }).png().toBuffer();
-    expect(contrastoDelTitolo(await posterizza(await tinta(240), opzioni), 'scuro')).toBeGreaterThan(3);
-    expect(contrastoDelTitolo(await posterizza(await tinta(10), opzioni), 'scuro')).toBeCloseTo(1, 5);
   });
 
   test('una foto più piccola del ritaglio non viene ingrandita', async () => {

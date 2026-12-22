@@ -20,7 +20,7 @@ home:
     15, 16, 17 e 20. Ritaglio da (80, 340) a (1430, 1080), sotto la fila dei
     simboli dei partiti sul manifesto delle liste.
   alt: "Una mano infila una scheda elettorale piegata nella fessura di un'urna, in un seggio."
-  fuoco: { telefono: [0.575, 0.5], largo: [0.55, 0.5] }
+  fuoco: { telefono: [0.55, 0.5], largo: [0.55, 0.5] }
   fotogrammi:
     - { file: home-1.jpg, sha256: 6c1be364165376906515d4787bb82d209f525e54d0dc57efc07430fd66bd3ea1 }
     - { file: home-2.jpg, sha256: 9ded72fd124227e180aae9d168980389fed0293f79a27b445e87d19f36d944b2 }

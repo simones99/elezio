@@ -49,6 +49,7 @@ const regole = [
                   tagli={tagli}
                   alt={n === FERMO ? copertina.alt : ''}
                   sizes={{ telefono: '100vw', largo: '100vw' }}
+                  quandoLargo="(min-width: 900px), (orientation: landscape)"
                   {...n === FERMO && { class: 'fermo' }}
                   style={`--da: ${quando(n)}; --a: ${quando(n + 1)}`}
                 />
@@ -153,7 +154,7 @@ const regole = [
     padding: 0 var(--gutter) 24px;
     overflow: clip;
     /* il tono chiaro della scena: il titolo si legge anche prima che arrivi la foto */
-    background: #b4aba1;
+    background: var(--tono-chiaro);
   }
 
   .quadro :global(img) {
@@ -162,7 +163,8 @@ const regole = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 40% 50%;
+    /* dall'alto: la zona sgombra dietro il titolo non si taglia mai */
+    object-position: 40% 0;
     opacity: 0;
   }
 
@@ -173,7 +175,7 @@ const regole = [
   h1 {
     font-family: var(--capitali);
     font-weight: 500;
-    font-size: clamp(56px, 17vw, 120px);
+    font-size: clamp(56px, min(17vw, 22svh), 120px);
     line-height: 0.95;
     letter-spacing: 0.01em;
     text-transform: uppercase;
@@ -388,7 +390,7 @@ const regole = [
     }
 
     h1 {
-      font-size: clamp(96px, 11vw, 176px);
+      font-size: clamp(56px, min(11vw, 22svh), 176px);
     }
 
     .palco h1 {

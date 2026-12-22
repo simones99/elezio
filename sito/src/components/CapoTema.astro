@@ -2,7 +2,7 @@
 // Testa di una pagina di tema o di confronto (DESIGN.md, "Layout"): il nome del
 // tema in display, una frase rientrata e la nota. Il titolo non spezza mai una
 // parola: si rimpicciolisce (src/lib/titolo.ts). Con una copertina il titolo
-// sta dentro la foto e qui restano la frase e la nota.
+// sta nella fascia sotto la foto e qui restano la frase e la nota.
 import { nomeInDisplay, parolaPiuLunga } from '../lib/titolo';
 
 interface Props {
@@ -55,7 +55,7 @@ const parola = display && (await parolaPiuLunga(display));
 
   .sotto {
     --rientro: 0px;
-    padding-top: 10px;
+    padding-top: 6px;
   }
 
   @media (min-width: 900px) {
