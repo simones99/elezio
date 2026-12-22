@@ -150,7 +150,7 @@ const regole = [
     position: relative;
     display: flex;
     align-items: flex-end;
-    height: min(64svh, 620px);
+    height: clamp(240px, 64svh, 620px);
     padding: 0 var(--gutter) 24px;
     overflow: clip;
     /* il tono chiaro della scena: il titolo si legge anche prima che arrivi la foto */
@@ -188,6 +188,13 @@ const regole = [
     position: absolute;
     left: var(--gutter);
     top: 22px;
+  }
+
+  /* telefono piccolo girato, o zoom al 400%: il titolo non arriva alla scheda */
+  @media (max-width: 559.98px) and (orientation: landscape) {
+    .palco h1 {
+      font-size: min(17vw, 18svh);
+    }
   }
 
   .su-carta {

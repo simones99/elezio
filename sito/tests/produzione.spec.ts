@@ -148,6 +148,7 @@ const SCHERMI = [
   { width: 768, height: 1024 },
   { width: 844, height: 390 }, // telefono in orizzontale
   { width: 640, height: 360 }, // 1280x720 con lo zoom al 200%
+  { width: 320, height: 256 }, // 1280x1024 con lo zoom al 400%
   { width: 1280, height: 800 },
   { width: 1920, height: 1080 },
   { width: 2560, height: 1440 },
@@ -214,5 +215,28 @@ for (const schermo of SCHERMI.filter((s) => [320, 390, 844, 1280, 2560].includes
       else await senzaScorrimentoOrizzontale(page);
     }
     expect(fuori).toEqual({});
+  });
+}
+
+// Accanto al contenuto la copertina resta ferma: un titolo più alto della
+// finestra non si leggerebbe nemmeno scorrendo.
+for (const [width, height] of [[1366, 768], [1280, 720], [1366, 600], [1024, 576], [900, 400]] as const) {
+  test(`a ${width}x${height}, con più spaziatura, il titolo si vede tutto senza scorrere e la foto resta`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await serviLaBuild(page, dist);
+    const difetti: Record<string, string> = {};
+    for (const tema of readdirSync(join(dist, 'temi'))) {
+      await page.goto(`${ORIGINE_DELLA_BUILD}/temi/${tema}/`);
+      await page.evaluate(() => document.fonts.ready);
+      await conPiuSpaziatura(page);
+      const { sotto, foto } = await page.evaluate(() => {
+        const zona = document.createRange();
+        zona.selectNodeContents(document.querySelector('h1')!);
+        const fascia = document.querySelector('.fascia')!.getBoundingClientRect();
+        return { sotto: Math.round(zona.getBoundingClientRect().bottom - innerHeight), foto: Math.round(fascia.top - document.querySelector('.foto')!.getBoundingClientRect().top) };
+      });
+      if (sotto > 0 || foto < height / 10) difetti[tema] = `titolo ${sotto}px oltre il bordo, foto visibile ${foto}px`;
+    }
+    expect(difetti).toEqual({});
   });
 }

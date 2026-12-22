@@ -165,4 +165,16 @@ const parola = await parolaPiuLunga(display);
       padding-bottom: 24px;
     }
   }
+
+  /* finestre basse: la copertina è ferma, quindi il titolo deve starci intero
+     anche con la spaziatura del testo allargata (WCAG 1.4.12) */
+  @media (min-width: 900px) and (max-height: 799.98px) {
+    .fascia {
+      padding-block: min(32px, 4svh) min(40px, 5svh);
+    }
+
+    h1 {
+      font-size: min(clamp(36px, 7vw, 96px), 9svh, calc(100cqw / var(--parola)));
+    }
+  }
 </style>
