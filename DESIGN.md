@@ -274,6 +274,9 @@ La copertina della home è una sequenza: lo scorrimento infila la scheda nell'ur
 ### Anteprime social
 Copertine tipografiche generate in build, senza foto e senza contrassegni: il nome del tema in Cinzel su carta crema con il marchio elezio. Una per tema e una per la home; il confronto usa quella del suo tema, la pagina partito quella generica.
 
+### Icona del sito
+La E del marchio in Cinzel, inchiostro su un quadrato di carta ad angoli vivi, in tracciato perché un SVG usato come icona non vede i font della pagina. Il peso è 800, contro il 600 del marchio: a 16px le aste sottili sparirebbero.
+
 ### Named Rules
 **The Atmosfera Rule.** La copertina non porta contenuto: niente didascalie che argomentano, niente foto come prova, niente immagini accanto a un partito.
 

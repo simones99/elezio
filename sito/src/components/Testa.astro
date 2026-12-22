@@ -1,0 +1,20 @@
+---
+// Il contenuto comune di <head>, uguale nel layout del sito e nella pagina del
+// quiz attivo, che il layout non ce l'ha (ADR 0007).
+interface Props {
+  /** Titolo della pagina, senza il nome del sito. Vuoto per la home. */
+  titolo?: string | undefined;
+  descrizione: string;
+}
+
+const { titolo, descrizione } = Astro.props;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{titolo ? `${titolo} · elezio` : 'elezio'}</title>
+<meta name="description" content={descrizione} />
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />

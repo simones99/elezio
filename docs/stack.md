@@ -12,6 +12,7 @@ elezio/
 └── sito/                 # Astro
     ├── src/
     │   ├── content.config.ts   # collezioni con loader glob su ../contenuti, schemi zod
+    │   ├── components/Testa.astro   # contenuto di <head>, comune al layout e alla pagina del quiz attivo
     │   ├── layouts/
     │   ├── pages/
     │   │   ├── index.astro
@@ -31,10 +32,13 @@ elezio/
     ├── public/
     │   ├── vendor/open-election-compass-2.0.0-alpha.5.*   # bundle, CSS e it.json self-hostati, licenza accanto
     │   ├── _headers                                 # CSP e header per Cloudflare Pages
+    │   ├── favicon.svg, favicon.ico, apple-touch-icon.png   # la E di Cinzel in tracciato; ico e PNG derivano dall'SVG
     │   └── fonts/                                   # Cinzel e Archivo, con le licenze OFL
     ├── src/revisione/                               # strumento di revisione, solo con astro dev e ELEZIO_BOZZE=1
     └── tests/
         ├── smoke.spec.ts
+        ├── home.spec.ts                             # il link al quiz solo quando è attivo
+        ├── favicon.spec.ts                          # icone dichiarate e servite, anche dalla pagina del quiz attivo
         ├── revisione.spec.ts                        # la build non ha le bozze
         ├── pagine-partito.spec.ts                   # elenco e pagina partito, con documento comune e partito senza documento
         ├── confronto.spec.ts                        # coppie, selettore e terzo partito, con 10 partiti
