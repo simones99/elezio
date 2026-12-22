@@ -198,7 +198,9 @@ const scelte = partiti.map((p) => {
     }
   }
 
-  @media (max-width: 359px) {
+  /* non 359: a 360px la parola più lunga occuperebbe tutta la colonna, e ogni
+     sistema misura il testo un po' a modo suo */
+  @media (max-width: 374px) {
     .schede:not(:has(> :nth-child(3))) {
       --scheda-titolo: 16px;
       --scheda-titolo-larghezza: 90%;
