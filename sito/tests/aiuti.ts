@@ -45,6 +45,26 @@ export async function senzaScorrimentoOrizzontale(page: Page) {
   expect(larghezza, 'la pagina scorre in orizzontale').toBeLessThanOrEqual(visibile);
 }
 
+/** Le parole che vanno a capo a metà. Un trattino o una barra dentro la parola è un punto giusto per andare a capo. */
+export const paroleSpezzate = (testi: Locator) =>
+  testi.evaluateAll((elementi) =>
+    elementi.flatMap((e) => {
+      const spezzate: string[] = [];
+      const nodi = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      while (nodi.nextNode()) {
+        const testo = nodi.currentNode as Text;
+        for (const { 0: parola, index } of testo.data.matchAll(/[^\s/-]+/g)) {
+          const zona = document.createRange();
+          zona.setStart(testo, index);
+          zona.setEnd(testo, index + parola.length);
+          const righe = new Set([...zona.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
+          if (righe.size > 1) spezzate.push(parola);
+        }
+      }
+      return spezzate;
+    }),
+  );
+
 // DESIGN.md: ogni elemento toccabile almeno 44px. I link dentro una frase
 // sono esclusi, come nel criterio 2.5.8 delle WCAG 2.2: qui si controllano
 // solo i link di navigazione.
