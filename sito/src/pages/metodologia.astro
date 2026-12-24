@@ -135,7 +135,7 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
         </ul>
       )
     }
-    <p>Configurazione predefinita della pipeline, da cui nascono le bozze:</p>
+    <p>Configurazione predefinita della pipeline:</p>
     <dl>
       <dt>Sintesi</dt>
       <dd>
@@ -149,6 +149,11 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
       <dt>OCR delle scansioni</dt>
       <dd>Mistral OCR</dd>
     </dl>
+    <p>
+      Le schede 2022 fanno eccezione: i paragrafi sono stati scelti con soglia 0,2, più severa. Quelli con un punteggio
+      più basso non sono arrivati al modello che scrive la bozza. In revisione sono state
+      aggiunte alcune delle proposte rimaste fuori così.
+    </p>
     <p>
       I testi modificati da Claude dopo la bozza vengono dai modelli <code>claude-opus-5-5</code> e{' '}
       <code>claude-fable-5-2</code>, senza un prompt pubblicato.
