@@ -221,11 +221,11 @@ Casi limite. Se il classificatore non assegna al tema nessun passaggio, la sched
 
 `bozza-v4.md` ([#102](https://github.com/simones99/elezio/issues/102)) parte da `bozza-v3.md` e aggiunge tre regole, per i difetti che la revisione delle schede 2022 ha corretto a mano e che nessun controllo vede:
 
-1. **Una citazione si capisce da sola.** Niente frammenti («alla politica migratoria») né titoli che introducono altre proposte. Se la proposta è in fondo a un elenco, la citazione comincia da dove comincia la frase.
+1. **Una citazione si capisce da sola.** Niente pezzi di frase («alla politica migratoria») né titoli che introducono altre proposte. Se la proposta è in fondo a un elenco, la citazione comincia da dove comincia la frase.
 2. **La sintesi conserva i limiti della proposta:** destinatari, cifre massime, date, condizioni, sperimentazioni.
 3. **Ogni proposta citata compare nella sintesi.**
 
-Due regole di v3 cambiano, perché spingevano ai frammenti. «Scegli pezzi brevi» diventa «non citare premesse, motivazioni e ripetizioni». Un pezzo che tocca due sotto-questioni si divide in due citazioni solo se ognuna si capisce da sola: altrimenti resta intero, con la sotto-questione della proposta raccontata nella sintesi. Schema della risposta e controlli non cambiano.
+Due regole di v3 cambiano, perché spingevano a citare pezzi di frase. «Scegli pezzi brevi» diventa «non citare premesse, motivazioni e ripetizioni». Un pezzo che tocca due sotto-questioni si divide in due citazioni solo se ognuna si capisce da sola: altrimenti resta intero, con la sotto-questione della proposta raccontata nella sintesi. In quel caso l'altra sotto-questione può risultare «nessuna proposta» sulla mappa: lo controlla il revisore, come per le altre sotto-questioni vuote. Schema della risposta e controlli non cambiano.
 
 Il legame tra ogni frase della sintesi e le sue citazioni, proposto all'inizio in #102, non si fa: applicato alle bozze di +Europa Immigrazione, PD Scuola e PD Famiglia, il controllo frase per frase non trova i difetti per cui era nato.
 
@@ -417,7 +417,7 @@ Misura del 1° dicembre 2026. Le stesse sei coppie del [campione di #92](#contro
 - **Un caso solo.** Le citazioni con parole straniere al primo tentativo dipendono dal modello: questa volta AVS Imprese non ne ha avute e ha chiuso in una chiamata, quindi il messaggio è servito una volta sola. Il risultato va nella direzione voluta, ma una correzione su una non basta a dire quanto spesso il messaggio funzioni. Lo dirà il prossimo lancio di bozze, contando le parole ripetute al secondo tentativo.
 - **Il controllo della sintesi ha funzionato da solo in Azione-IV Europa.** La prima risposta aveva «PIL» e «Commissione» senza citazione e nessuna citazione scartata: al secondo tentativo il modello ha aggiunto le citazioni.
 - **Le parafrasi.** In PD Famiglia la sintesi ora lega il congedo di maternità al rientro al lavoro, come la citazione. È la variabilità del modello: il messaggio riguarda le citazioni, non la sintesi. In +Europa Immigrazione la sintesi parla ancora di «voto a maggioranza qualificata» per la politica migratoria. Il testo invece estende alla politica migratoria «il voto a maggioranza», e le citazioni che la scheda porta per il punto sono due frammenti della frase, «alla politica migratoria» e «e dell'asilo». Il controllo della sintesi non lo vede. PD Scuola, il caso della condizione ISEE, non era nel campione.
-- **Esito per #102.** Nel campione non resta nessuna sintesi senza citazione: niente note «nella sintesi o nel titolo ci sono…». Secondo la regola di #101, quindi, la misura non chiede il prompt v3. Resta però il problema che #101 non tocca, le parafrasi che cambiano il senso: +Europa Immigrazione lo mostra ancora. Se fare [#102](https://github.com/simones99/elezio/issues/102) per quel problema lo decide il maintainer.
+- **Esito per #102.** Nel campione non resta nessuna sintesi senza citazione: niente note «nella sintesi o nel titolo ci sono…». Secondo la regola di #101, quindi, la misura non chiede il prompt v3. Resta però il problema che #101 non tocca, le parafrasi che cambiano il senso: +Europa Immigrazione lo mostra ancora. Se fare [#102](https://github.com/simones99/elezio/issues/102) per quel problema lo decide il maintainer. La decisione è in [Il prompt v4](#il-prompt-v4).
 
 ## Verifica delle citazioni
 
