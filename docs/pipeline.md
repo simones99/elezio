@@ -221,15 +221,15 @@ Casi limite. Se il classificatore non assegna al tema nessun passaggio, la sched
 
 `bozza-v4.md` ([#102](https://github.com/simones99/elezio/issues/102)) parte da `bozza-v3.md` e aggiunge tre regole, per i difetti che la revisione delle schede 2022 ha corretto a mano e che nessun controllo vede:
 
-1. **Una citazione si capisce da sola.** Niente pezzi di frase («alla politica migratoria») né titoli che introducono altre proposte. Se la proposta è in fondo a un elenco, la citazione comincia da dove comincia la frase.
+1. **Una citazione si capisce da sola.** Niente pezzi di frase («alla politica migratoria») né titoli che introducono altre proposte. Se la proposta è in fondo a un elenco, la citazione comincia da dove comincia la frase. Un titolo si può citare solo se è nel testo del passaggio: quello di sezione arriva al modello accanto alla pagina e non fa parte del testo da copiare.
 2. **La sintesi conserva i limiti della proposta:** destinatari, cifre massime, date, condizioni, sperimentazioni.
-3. **Ogni proposta citata compare nella sintesi.**
+3. **Ogni proposta del tema citata compare nella sintesi,** e non si toglie una citazione per far tornare i conti. Le proposte di altri temi, dentro una frase citata per intero, non si raccontano.
 
-Due regole di v3 cambiano, perché spingevano a citare pezzi di frase. «Scegli pezzi brevi» diventa «non citare premesse, motivazioni e ripetizioni». Un pezzo che tocca due sotto-questioni si divide in due citazioni solo se ognuna si capisce da sola: altrimenti resta intero, con la sotto-questione della proposta raccontata nella sintesi. In quel caso l'altra sotto-questione può risultare «nessuna proposta» sulla mappa: lo controlla il revisore, come per le altre sotto-questioni vuote. Schema della risposta e controlli non cambiano.
+Due regole di v3 cambiano, perché spingevano a citare pezzi di frase. «Scegli pezzi brevi» diventa «non citare premesse, motivazioni e ripetizioni». Un pezzo che tocca due sotto-questioni si divide in due citazioni solo se ognuna si capisce da sola: altrimenti resta intero, con la prima delle due nell'ordine del tema. In quel caso l'altra sotto-questione può risultare «nessuna proposta» sulla mappa: lo controlla il revisore, come per le altre sotto-questioni vuote. Schema della risposta e controlli non cambiano.
 
 Il legame tra ogni frase della sintesi e le sue citazioni, proposto all'inizio in #102, non si fa: applicato alle bozze di +Europa Immigrazione, PD Scuola e PD Famiglia, il controllo frase per frase non trova i difetti per cui era nato.
 
-**La misura è ancora da fare.** Lo script è in `elezio-fonti`, in `lavoro/misure/102/misura.py`: genera le stesse 7 coppie 2022 con v3 e con v4, in una copia a parte, con un tetto di 0,50 dollari per prompt.
+**La misura è ancora da fare.** Lo script è in `elezio-fonti`, in `lavoro/misure/102/misura.py`: genera le stesse 7 coppie 2022 con v3 e con v4, in una copia a parte, con un tetto di 0,50 dollari per prompt. Se si interrompe, rilanciandolo riprende dalle coppie che mancano.
 
 ### Sintesi senza citazione
 

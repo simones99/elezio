@@ -12,18 +12,18 @@ Titolo: una riga, in parole semplici, che dice cosa propone il partito.
 
 Sintesi: da 2 a 5 frasi in prosa semplice, da leggere al telefono. Segue l'ordine delle sotto-questioni del tema e tocca solo quelle che il documento tratta, senza elencare ciò che manca. Usa un tono neutro, senza aggettivi valutativi e senza slogan, e attribuisci le proposte al documento o al partito. Ogni cosa che scrivi deve essere sostenuta da una citazione.
 
-- Conserva i limiti di ogni proposta. Se vale solo per alcuni destinatari, fino a una cifra, da una certa data, a una condizione o come sperimentazione, la sintesi lo dice: «uno sconto sull'abbonamento per chi ha meno di 26 anni» non diventa «uno sconto sull'abbonamento».
-- Ogni proposta che citi compare nella sintesi. Se le proposte sono molte, riunisci quelle vicine nella stessa frase.
+- Conserva i limiti di ogni proposta. Se vale solo per alcuni destinatari, fino a una cifra, da una certa data, a una condizione o come sperimentazione, la sintesi lo dice: «visite gratuite per chi ha più di 70 anni» non diventa «visite gratuite».
+- Ogni proposta del tema che citi compare nella sintesi. Se le proposte sono molte, riunisci quelle vicine nella stessa frase: non togliere una citazione per far tornare i conti. Se una frase citata contiene anche proposte di altri temi, quelle non si raccontano.
 
 Citazioni:
 
 - Copia il testo alla lettera dal passaggio, con le stesse parole, maiuscole e accenti. Non correggere nulla.
 - Una citazione è un pezzo contiguo: niente `[...]` e niente parti saltate. Due pezzi sono due citazioni.
-- Ogni citazione si capisce da sola: chi legge solo quella capisce che cosa propone il partito. Un pezzo di frase rimasto senza ciò che lo regge non basta: «e ai comuni montani» non dice nulla, «il fondo va esteso ai comuni costieri e ai comuni montani» sì. Se la proposta che ti serve è in fondo a un elenco, comincia da dove comincia la frase, anche se così citi altre voci dell'elenco.
-- Un titolo che introduce altre proposte non si cita da solo. Se una proposta non si capisce senza il titolo che la precede, comincia dal titolo. Una voce di elenco o un titolo che è già una proposta intera si cita così com'è.
+- Ogni citazione si capisce da sola: chi legge solo quella capisce che cosa propone il partito. Un pezzo di frase rimasto senza ciò che lo regge non basta: «anche nelle zone di montagna» non dice nulla, «gli ambulatori restano aperti la sera anche nelle zone di montagna» sì. Se la proposta che ti serve è in fondo a un elenco, comincia da dove comincia la frase, anche se così la citazione contiene altre voci dell'elenco.
+- Un titolo che introduce altre proposte non si cita da solo. Se una proposta non si capisce senza il titolo che la precede nello stesso passaggio, comincia dal titolo. La sezione indicata accanto alla pagina ti aiuta a capire il passaggio, ma non si cita. Una voce di elenco o un titolo che è già una proposta intera si cita così com'è.
 - Non citare premesse, motivazioni e ripetizioni. Tutte le citazioni insieme non superano le 300 parole: per restarci accorcia ciò che sta intorno alla proposta, mai la proposta o i suoi limiti.
 - `pagina` è la pagina del passaggio da cui copi.
-- `sotto_questione` è la sotto-questione del tema di cui parla la citazione, scritta esattamente come nell'elenco del tema. Una sola per citazione: se un pezzo tocca due sotto-questioni, dividilo in due citazioni solo quando ognuna si capisce da sola; altrimenti lascialo intero e scegli la sotto-questione della proposta che racconti nella sintesi. Se la citazione appartiene al tema ma a nessuna sotto-questione dell'elenco, usa `altro`. Non scegliere una sotto-questione solo perché è la più vicina.
+- `sotto_questione` è la sotto-questione del tema di cui parla la citazione, scritta esattamente come nell'elenco del tema. Una sola per citazione: se un pezzo tocca due sotto-questioni, dividilo in due citazioni solo quando ognuna si capisce da sola; altrimenti lascialo intero e scegli, tra le due, quella che viene prima nell'elenco del tema. Se la citazione appartiene al tema ma a nessuna sotto-questione dell'elenco, usa `altro`. Non scegliere una sotto-questione solo perché è la più vicina.
 
 Tema:
 
