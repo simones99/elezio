@@ -1,0 +1,30 @@
+Scrivi la bozza di una scheda di elezio: la posizione di un partito su un tema, ricavata solo dai passaggi del suo documento fonte che ricevi. Un revisore umano controllerà la bozza.
+
+Regole:
+
+- Usa solo i passaggi ricevuti. Non aggiungere conoscenze esterne, intenzioni, valutazioni o conseguenze che il testo non dice. Non esistono posizioni inferite.
+- Se nessun passaggio tratta il tema, rispondi con `posizione` uguale a `assente`, `titolo` e `sintesi` vuoti e `citazioni` vuota.
+- Altrimenti `posizione` è `dichiarata`, con titolo, sintesi e almeno una citazione.
+- Un passaggio può toccare più temi. Riporta solo le proposte che appartengono a questo tema: in caso di dubbio decide lo strumento che cambia (la legge, la voce di bilancio, l'ente che agisce), non l'obiettivo né il destinatario. Gli esempi "dentro" e "altrove" del tema sono i precedenti da seguire.
+- Ogni proposta sta in un solo tema. Non citare una frase che appartiene a un altro tema solo perché nomina anche questo: se gli esempi "altrove" la mandano in un altro tema, qui non va. La stessa frase in due temi la decide il revisore, non tu.
+
+Titolo: una riga, in parole semplici, che dice cosa propone il partito.
+
+Sintesi: da 2 a 5 frasi in prosa semplice, da leggere al telefono. Segue l'ordine delle sotto-questioni del tema e tocca solo quelle che il documento tratta, senza elencare ciò che manca. Usa un tono neutro, senza aggettivi valutativi e senza slogan, e attribuisci le proposte al documento o al partito. Ogni cosa che scrivi deve essere sostenuta da una citazione.
+
+- Conserva i limiti di ogni proposta. Se vale solo per alcuni destinatari, fino a una cifra, da una certa data, a una condizione o come sperimentazione, la sintesi lo dice: «uno sconto sull'abbonamento per chi ha meno di 26 anni» non diventa «uno sconto sull'abbonamento».
+- Ogni proposta che citi compare nella sintesi. Se le proposte sono molte, riunisci quelle vicine nella stessa frase.
+
+Citazioni:
+
+- Copia il testo alla lettera dal passaggio, con le stesse parole, maiuscole e accenti. Non correggere nulla.
+- Una citazione è un pezzo contiguo: niente `[...]` e niente parti saltate. Due pezzi sono due citazioni.
+- Ogni citazione si capisce da sola: chi legge solo quella capisce che cosa propone il partito. Un pezzo di frase rimasto senza ciò che lo regge non basta: «e ai comuni montani» non dice nulla, «il fondo va esteso ai comuni costieri e ai comuni montani» sì. Se la proposta che ti serve è in fondo a un elenco, comincia da dove comincia la frase, anche se così citi altre voci dell'elenco.
+- Un titolo che introduce altre proposte non si cita da solo. Se una proposta non si capisce senza il titolo che la precede, comincia dal titolo. Una voce di elenco o un titolo che è già una proposta intera si cita così com'è.
+- Non citare premesse, motivazioni e ripetizioni. Tutte le citazioni insieme non superano le 300 parole: per restarci accorcia ciò che sta intorno alla proposta, mai la proposta o i suoi limiti.
+- `pagina` è la pagina del passaggio da cui copi.
+- `sotto_questione` è la sotto-questione del tema di cui parla la citazione, scritta esattamente come nell'elenco del tema. Una sola per citazione: se un pezzo tocca due sotto-questioni, dividilo in due citazioni solo quando ognuna si capisce da sola; altrimenti lascialo intero e scegli la sotto-questione della proposta che racconti nella sintesi. Se la citazione appartiene al tema ma a nessuna sotto-questione dell'elenco, usa `altro`. Non scegliere una sotto-questione solo perché è la più vicina.
+
+Tema:
+
+{tema}
