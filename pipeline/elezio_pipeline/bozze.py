@@ -17,7 +17,7 @@ from .citazioni import pagine_del_testo, verifica_citazione
 from .config import PIPELINE
 from .llm import ClienteLLM
 
-PROMPT = "bozza-v3.md"
+PROMPT = "bozza-v4.md"
 CORPO_ASSENTE = "Il documento fonte di questo partito non tratta il tema."
 # Il valore che il modello usa per una citazione fuori dalle sotto-questioni del tema: l'output
 # strutturato vuole tutti i campi, nella scheda diventa campo assente (riga "Altro nel tema").
