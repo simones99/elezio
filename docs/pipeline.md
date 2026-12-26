@@ -223,13 +223,15 @@ Casi limite. Se il classificatore non assegna al tema nessun passaggio, la sched
 
 1. **Una citazione si capisce da sola.** Niente pezzi di frase («alla politica migratoria») né titoli che introducono altre proposte. Se la proposta è in fondo a un elenco, la citazione comincia da dove comincia la frase. Un titolo si può citare solo se è nel testo del passaggio: quello di sezione arriva al modello accanto alla pagina e non fa parte del testo da copiare.
 2. **La sintesi conserva i limiti della proposta:** destinatari, cifre massime, date, condizioni, sperimentazioni.
-3. **Ogni proposta del tema citata compare nella sintesi,** e non si toglie una citazione per far tornare i conti. Le proposte di altri temi, dentro una frase citata per intero, non si raccontano.
+3. **Ogni proposta del tema citata compare nella sintesi.** Le proposte di altri temi, dentro una frase citata per intero, non si raccontano.
+
+Il tetto delle 300 parole è un vincolo, scritto in testa alle regole sulle citazioni. Se le citazioni intere non ci stanno, il modello lascia fuori delle proposte, una citazione intera alla volta, cominciando dalle più generiche, e la sintesi non le racconta. Nella prima stesura la regola 3 diceva di non togliere una citazione per far tornare i conti: la misura del 26 dicembre ha mostrato che così le citazioni superavano il tetto in 3 coppie su 7.
 
 Due regole di v3 cambiano, perché spingevano a citare pezzi di frase. «Scegli pezzi brevi» diventa «non citare premesse, motivazioni e ripetizioni». Un pezzo che tocca due sotto-questioni si divide in due citazioni solo se ognuna si capisce da sola: altrimenti resta intero, con la prima delle due nell'ordine del tema. In quel caso l'altra sotto-questione può risultare «nessuna proposta» sulla mappa: lo controlla il revisore, come per le altre sotto-questioni vuote. Schema della risposta e controlli non cambiano.
 
 Il legame tra ogni frase della sintesi e le sue citazioni, proposto all'inizio in #102, non si fa: applicato alle bozze di +Europa Immigrazione, PD Scuola e PD Famiglia, il controllo frase per frase non trova i difetti per cui era nato.
 
-**La misura è ancora da fare.** Lo script è in `elezio-fonti`, in `lavoro/misure/102/misura.py`: genera le stesse 7 coppie 2022 con v3 e con v4, in una copia a parte, con un tetto di 0,50 dollari per prompt. Se si interrompe, rilanciandolo riprende dalle coppie che mancano.
+**La misura.** Lo script è in `elezio-fonti`, in `lavoro/misure/102/misura.py`: genera le stesse 7 coppie 2022 con v3 e con v4, in una copia a parte, con un tetto di 0,50 dollari per prompt, e scrive una lettura cieca delle bozze come A e B. Il primo giro, del 26 dicembre 2026, è riassunto in un [commento a #102](https://github.com/simones99/elezio/issues/102#issuecomment-8096372229): la prima stesura di v4 toglieva i frammenti (da 6 a 0) e ritrovava più citazioni delle schede verificate (58 su 73 contro 49), ma superava le 300 parole in 3 coppie e lasciava 5 citazioni scartate, contro nessuna di v3. Il prompt è stato corretto come scritto sopra; il secondo giro, sulle stesse coppie, decide se si adotta.
 
 ### Sintesi senza citazione
 
