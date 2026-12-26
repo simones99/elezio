@@ -10,3 +10,10 @@ export const SEGNALAZIONE = `${REPOSITORY}/issues/new?template=segnalazione.yml`
 
 /** Un file del repository su GitHub, ramo main. */
 export const fileNelRepository = (percorso: string) => `${REPOSITORY}/blob/main/${percorso}`;
+
+/**
+ * Codice del sito su GoatCounter, cioè il sottodominio di `goatcounter.com`
+ * (#52): le statistiche sono su `elezio.goatcounter.com`. Vuoto: il sito non conta le visite. Lo stesso codice sta nelle CSP di
+ * `public/_headers` (tests/statistiche.spec.ts).
+ */
+export const GOATCOUNTER: string = 'elezio';

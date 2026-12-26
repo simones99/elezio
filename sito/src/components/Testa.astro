@@ -2,6 +2,8 @@
 // Il contenuto comune di <head>, uguale nel layout del sito e nella pagina del
 // quiz attivo, che il layout non ce l'ha (ADR 0007).
 import { ALTEZZA, LARGHEZZA } from '../lib/anteprima';
+import { GOATCOUNTER } from '../lib/progetto';
+import { goatCounter } from '../lib/statistiche';
 
 interface Props {
   /** Titolo della pagina, senza il nome del sito. Vuoto per la home. */
@@ -13,6 +15,8 @@ interface Props {
 
 const { titolo, descrizione, tema } = Astro.props;
 const canonico = new URL(Astro.url.pathname, Astro.site);
+// #52: solo nella build di produzione, e solo se il sito ha un codice.
+const statistiche = goatCounter(GOATCOUNTER, process.env);
 ---
 
 <meta charset="utf-8" />
@@ -35,3 +39,4 @@ const canonico = new URL(Astro.url.pathname, Astro.site);
 <meta property="og:image:height" content={String(ALTEZZA)} />
 <meta property="og:image:alt" content={tema ? `${tema.nome}, elezio` : 'elezio'} />
 <meta name="twitter:card" content="summary_large_image" />
+{statistiche && <script is:inline data-goatcounter={statistiche.conteggio} async src={statistiche.script} />}

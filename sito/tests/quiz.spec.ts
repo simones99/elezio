@@ -135,6 +135,41 @@ test.describe('con JavaScript', () => {
     expect(richieste.filter((r) => !r.startsWith(`GET ${QUIZ}/`))).toEqual([]);
     expect(errori).toEqual([]);
   });
+
+  // #52: l'aggancio allo store di Open Election Compass è un interno non
+  // documentato (docs/quiz.md, «Evento "quiz completato"»). Se un aggiornamento
+  // del bundle lo rompe, questo test lo dice. Qui GoatCounter è finto: quello
+  // vero si carica solo in produzione.
+  test('alla fine del quiz parte un solo evento «quiz-completato», senza risposte né risultato', async ({ page }) => {
+    const { errori } = osserva(page);
+    await page.addInitScript(() => {
+      const conteggi: unknown[] = [];
+      Object.assign(window, { conteggi, goatcounter: { count: (dati: unknown) => conteggi.push(dati) } });
+    });
+    const conteggi = () => page.evaluate(() => (window as unknown as { conteggi: unknown[] }).conteggi);
+    await page.goto('/quiz/');
+
+    for (let i = 0; i < 24; i++) {
+      await page.locator(`[data-section="thesis-${i}"]`).getByRole('checkbox', { name: /^D'accordo/ }).click();
+    }
+    const partiti = page.locator('[data-section="party"]');
+    for (const nome of ['Partito Alfa di prova', 'Partito Beta di prova']) {
+      await partiti.getByRole('checkbox', { name: new RegExp(nome) }).click();
+    }
+    // risposte date e partiti scelti, ma il risultato non c'è ancora
+    expect(await conteggi()).toEqual([]);
+
+    await partiti.getByRole('button', { name: 'Fatto' }).click();
+    const risultato = page.locator('[data-section="match"]');
+    await expect(risultato.getByRole('img', { name: /Partito Alfa di prova/ })).toBeVisible();
+    expect(await conteggi()).toEqual([{ path: 'quiz-completato', event: true }]);
+
+    // guardare il confronto e cambiare un partito non conta un secondo quiz
+    await expect(page.locator('[data-section="compare"]')).toBeAttached();
+    await partiti.getByRole('checkbox', { name: /Delta, Gamma/ }).click();
+    expect(await conteggi()).toEqual([{ path: 'quiz-completato', event: true }]);
+    expect(errori).toEqual([]);
+  });
 });
 
 // Le CSP di public/_headers (aiuti.ts), quelle che vanno online. Open Election
