@@ -12,7 +12,7 @@ import { CONTATTO } from '../lib/progetto';
     elezio non ha account, non usa cookie e non raccoglie le risposte del quiz. Qui trovi i pochi dati che passano
     comunque quando visiti il sito, chi li tratta e come.
   </p>
-  <p class="nota">Ultimo aggiornamento: 22 dicembre 2026.</p>
+  <p class="nota">Ultimo aggiornamento: 26 dicembre 2026.</p>
 
   <section>
     <h2>Chi è il titolare</h2>
@@ -30,8 +30,19 @@ import { CONTATTO } from '../lib/progetto';
   <section>
     <h2>Statistiche di visita</h2>
     <p>
-      Per ora elezio non raccoglie statistiche di visita: nelle pagine non c'è nessuno strumento che conti chi le apre.
-      Se in futuro ne useremo uno, prima lo descriveremo qui.
+      Per contare le visite elezio usa GoatCounter, nella versione ospitata da goatcounter.com, che funziona senza
+      cookie. GoatCounter combina il sito, l'indirizzo IP e il browser in un codice casuale, lo tiene in memoria al
+      massimo 8 ore e non salva né l'indirizzo né il browser. Le statistiche sono conteggi per giorno, non le visite di
+      singole persone.
+    </p>
+    <p>
+      Contiamo anche quanti quiz vengono completati: quando compare il risultato parte un solo segnale, senza le
+      risposte e senza il risultato.
+    </p>
+    <p>
+      I server di GoatCounter sono di Hetzner, in Finlandia e in Germania; il gestore ha sede in Irlanda. Lo script si
+      carica dal dominio di GoatCounter, <code>gc.zgo.at</code>.{' '}
+      <a href="https://www.goatcounter.com/help/privacy">Informativa di GoatCounter</a>.
     </p>
   </section>
 
@@ -44,7 +55,7 @@ import { CONTATTO } from '../lib/progetto';
     </p>
     <p>
       I caratteri, le immagini e gli script del sito stanno tutti su <code>elezio.pages.dev</code>: le pagine non fanno
-      richieste ad altri siti.
+      richieste ad altri siti, tranne a GoatCounter.
     </p>
   </section>
 
@@ -73,7 +84,7 @@ import { CONTATTO } from '../lib/progetto';
     <p>
       Puoi chiedere di vedere i dati che ti riguardano, di correggerli o di cancellarli, e puoi opporti al loro uso,
       scrivendo a <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a>. elezio però non conserva dati con cui riconoscerti:
-      l'indirizzo IP lo riceve Cloudflare, per consegnare le pagine.
+      l'indirizzo IP lo ricevono Cloudflare, per consegnare le pagine, e GoatCounter, che non lo salva.
     </p>
     <p>
       Se pensi che i tuoi dati siano trattati in modo scorretto, puoi fare reclamo al{' '}

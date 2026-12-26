@@ -13,7 +13,7 @@ export const fileNelRepository = (percorso: string) => `${REPOSITORY}/blob/main/
 
 /**
  * Codice del sito su GoatCounter, cioè il sottodominio di `goatcounter.com`
- * (#52). Vuoto: il sito non conta le visite. Lo stesso codice sta nelle CSP di
+ * (#52): le statistiche sono su `elezio.goatcounter.com`. Vuoto: il sito non conta le visite. Lo stesso codice sta nelle CSP di
  * `public/_headers` (tests/statistiche.spec.ts).
  */
-export const GOATCOUNTER: string = '';
+export const GOATCOUNTER: string = 'elezio';
