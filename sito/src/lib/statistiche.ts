@@ -3,8 +3,12 @@
 // ELEZIO_PRODUZIONE=1 (Cloudflare Pages, ambiente di produzione): anteprime
 // delle PR, sviluppo e test non contano visite.
 
-/** Lo script di GoatCounter, sul suo dominio: sta in `script-src` delle CSP di `public/_headers`. */
-const SCRIPT = 'https://gc.zgo.at/count.js';
+/**
+ * Lo script di GoatCounter, in copia nel sito come Open Election Compass (ADR
+ * 0006): `count.v5.js` di https://gc.zgo.at senza modifiche, con lo SHA-256
+ * controllato in tests/statistiche.spec.ts. Nessuno script viene da fuori.
+ */
+const SCRIPT = '/vendor/goatcounter-count.v5.js';
 
 /** Un sottodominio di goatcounter.com: il codice finisce in un indirizzo. */
 const CODICE = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;

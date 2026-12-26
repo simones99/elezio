@@ -54,14 +54,16 @@ test('parla di GoatCounter solo se il sito lo può caricare', async ({ page }) =
 
 // #52: con GoatCounter collegato il sito fa richieste a un altro dominio e conta
 // i quiz completati. L'informativa dice tutte e due le cose.
-test('dice che GoatCounter è l’unico altro sito chiamato e che del quiz si conta solo il completamento', async ({ page }) => {
+test('dice che cosa riceve GoatCounter, l’unico altro sito chiamato, e che del quiz si conta solo il completamento', async ({ page }) => {
   test.skip(!/goatcounter|zgo\.at/.test(CSP_DEL_SITO), 'GoatCounter non è collegato');
   await page.goto('/privacy/');
   const sezione = (titolo: string) => page.locator('section', { has: page.getByRole('heading', { name: titolo }) });
-  await expect(sezione('Statistiche di visita')).toContainText('gc.zgo.at');
+  await expect(sezione('Statistiche di visita')).toContainText('Lo script che conta sta su elezio.pages.dev');
+  await expect(sezione('Statistiche di visita')).toContainText("l'indirizzo della pagina, la pagina da cui arrivi, il titolo e le dimensioni dello schermo");
+  await expect(page.locator('main')).not.toContainText('gc.zgo.at');
   await expect(sezione('Statistiche di visita')).toContainText('quanti quiz vengono completati');
   await expect(sezione('Statistiche di visita')).toContainText('senza le risposte e senza il risultato');
-  await expect(sezione('Hosting')).toContainText('tranne a GoatCounter');
+  await expect(sezione('Hosting')).toContainText('tranne il conteggio mandato a GoatCounter');
   await expect(page.locator('main')).not.toContainText('non fanno richieste ad altri siti.');
 });
 

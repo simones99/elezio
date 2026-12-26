@@ -60,12 +60,41 @@ test('ogni pagina della build di produzione carica GoatCounter una volta sola, c
   const pagine = readdirSync(dist, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html'));
   expect(pagine.length).toBeGreaterThan(100);
   const atteso = GOATCOUNTER
-    ? [`<script data-goatcounter="https://${GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`]
+    ? [`<script data-goatcounter="https://${GOATCOUNTER}.goatcounter.com/count" async src="/vendor/goatcounter-count.v5.js"></script>`]
     : [];
   for (const f of pagine) {
-    const script = readFileSync(join(dist, f), 'utf8').match(/<script[^>]*(?:goatcounter|zgo\.at)[^>]*><\/script>/g) ?? [];
+    const script = readFileSync(join(dist, f), 'utf8').match(/<script[^>]*goatcounter[^>]*><\/script>/g) ?? [];
     expect(script, f).toEqual(atteso);
   }
+});
+
+// Lo script vero, con la CSP che va online: `serviLaBuild` risponde anche al
+// posto di GoatCounter, così il test non esce in rete.
+test.describe('GoatCounter nel browser', () => {
+  test.use({ javaScriptEnabled: true });
+  test.skip(!GOATCOUNTER, 'GoatCounter non è collegato');
+
+  test('aprire una pagina manda un solo conteggio al codice del sito, senza cookie e senza violare la CSP', async ({ page, context }) => {
+    const console_: string[] = [];
+    page.on('console', (m) => console_.push(m.text()));
+    page.on('pageerror', (e) => console_.push(e.message));
+    const fuori: string[] = [];
+    page.on('request', (r) => {
+      if (!r.url().startsWith(ORIGINE_DELLA_BUILD)) fuori.push(r.url());
+    });
+    await serviLaBuild(page, dist);
+    await page.goto(`${ORIGINE_DELLA_BUILD}/temi/sanita/`);
+
+    await expect.poll(() => fuori.length).toBe(1);
+    const conteggio = new URL(fuori[0]!);
+    expect(conteggio.origin + conteggio.pathname).toBe(`https://${GOATCOUNTER}.goatcounter.com/count`);
+    expect(conteggio.searchParams.get('p')).toBe('/temi/sanita/');
+    // quello che parte: pagina, provenienza, titolo, schermo, segno di browser automatico
+    expect([...conteggio.searchParams.keys()].sort()).toEqual(['b', 'p', 'rnd', 's', 't']);
+    expect(console_.filter((m) => /Content Security Policy|goatcounter/i.test(m))).toEqual([]);
+    expect(await context.cookies()).toEqual([]);
+    expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
+  });
 });
 
 // #49: l'elenco porta alle pagine di tutti i partiti in perimetro, ognuna con le

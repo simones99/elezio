@@ -32,16 +32,17 @@ import { CONTATTO } from '../lib/progetto';
     <p>
       Per contare le visite elezio usa GoatCounter, nella versione ospitata da goatcounter.com, che funziona senza
       cookie. GoatCounter combina il sito, l'indirizzo IP e il browser in un codice casuale, lo tiene in memoria al
-      massimo 8 ore e non salva né l'indirizzo né il browser. Le statistiche sono conteggi per giorno, non le visite di
-      singole persone.
+      massimo 8 ore e non salva né l'indirizzo né il browser. Riceve l'indirizzo della pagina, la pagina da cui arrivi,
+      il titolo e le dimensioni dello schermo. Le statistiche sono conteggi per giorno, non le visite di singole
+      persone.
     </p>
     <p>
       Contiamo anche quanti quiz vengono completati: quando compare il risultato parte un solo segnale, senza le
       risposte e senza il risultato.
     </p>
     <p>
-      I server di GoatCounter sono di Hetzner, in Finlandia e in Germania; il gestore ha sede in Irlanda. Lo script si
-      carica dal dominio di GoatCounter, <code>gc.zgo.at</code>.{' '}
+      I server di GoatCounter sono di Hetzner, in Finlandia e in Germania; il gestore ha sede in Irlanda. Lo script che
+      conta sta su <code>elezio.pages.dev</code>, come gli altri: a GoatCounter arriva solo il conteggio.{' '}
       <a href="https://www.goatcounter.com/help/privacy">Informativa di GoatCounter</a>.
     </p>
   </section>
@@ -55,7 +56,7 @@ import { CONTATTO } from '../lib/progetto';
     </p>
     <p>
       I caratteri, le immagini e gli script del sito stanno tutti su <code>elezio.pages.dev</code>: le pagine non fanno
-      richieste ad altri siti, tranne a GoatCounter.
+      richieste ad altri siti, tranne il conteggio mandato a GoatCounter.
     </p>
   </section>
 

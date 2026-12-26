@@ -56,7 +56,7 @@ Servizi esterni su cui il sito gira, gratuiti. Non sono componenti copiati: si e
 | Servizio | Link | Condizioni | Uso | Stato |
 | --- | --- | --- | --- | --- |
 | Cloudflare Pages | https://pages.cloudflare.com | Piano gratuito | Hosting del sito statico e indirizzo ufficiale `elezio.pages.dev`, anteprime delle PR (ADR 0006) | incluso |
-| GoatCounter | https://www.goatcounter.com | Piano hosted gratuito; codice EUPL-1.2 | Analytics senza cookie, server in UE (ticket #4): visite e quiz completati, solo sul sito di produzione, con il codice `elezio` (#52) | incluso |
+| GoatCounter | https://www.goatcounter.com | Piano hosted gratuito; codice EUPL-1.2 | Analytics senza cookie, server in UE (ticket #4): visite e quiz completati, solo sul sito di produzione, con il codice `elezio` (#52). Lo script `count.js`, licenza ISC, è self-hostato senza modifiche: `count.v5.js` preso da https://gc.zgo.at/count.v5.js il 26 dicembre 2026, in `sito/public/vendor/goatcounter-count.v5.js` (SHA-256 `9e4391f5c18cb24de433b6ef31d8b1f1c85ee41c6f0ad274b28664168063725a`), licenza in `LICENSE-goatcounter-count.txt` accanto | incluso |
 | Proton Mail | https://proton.me | Piano gratuito | Casella di contatto del progetto per segnalazioni e stampa, `elezio.contatti@proton.me` | incluso |
 
 ## Ispirazione

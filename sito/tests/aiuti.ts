@@ -144,6 +144,8 @@ export const ORIGINE_DELLA_BUILD = 'http://build.test';
 
 /** Risponde a ORIGINE_DELLA_BUILD con i file di una build e la CSP che va online, senza un server. */
 export async function serviLaBuild(page: Page, dist: string) {
+  // I conteggi di GoatCounter (#52) non escono in rete: risponde il test.
+  await page.route('https://*.goatcounter.com/**', (r) => r.fulfill({ status: 204, body: '' }));
   await page.route(`${ORIGINE_DELLA_BUILD}/**`, (r) => {
     const percorso = new URL(r.request().url()).pathname;
     const file = join(dist, percorso.endsWith('/') ? `${percorso}index.html` : percorso);
