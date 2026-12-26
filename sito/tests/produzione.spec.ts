@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import sharp from 'sharp';
+import { GOATCOUNTER } from '../src/lib/progetto';
 import {
   anteprimaComposta,
   conPiuSpaziatura,
@@ -15,14 +16,15 @@ import {
   serviLaBuild,
 } from './aiuti';
 
-// Controlli sulla build dei contenuti veri (../contenuti), una sola per tutto il file.
+// Controlli sulla build di produzione dei contenuti veri (../contenuti), con
+// ELEZIO_PRODUZIONE=1 come su Cloudflare Pages: una sola per tutto il file.
 
 let sito: ReturnType<typeof costruisci>;
 let dist: string;
 
 test.beforeAll(() => {
   test.setTimeout(180_000);
-  sito = costruisci();
+  sito = costruisci(undefined, { ELEZIO_PRODUZIONE: '1' });
   dist = sito.dist;
   expect(sito.riuscita, sito.uscita).toBe(true);
 });
@@ -49,6 +51,20 @@ test('la build sui contenuti veri ha il quiz sospeso e nessuna affermazione di p
     const testo = readFileSync(join(dist, f), 'utf8');
     for (const t of diProva) expect(testo, `${f} contiene un'affermazione di prova`).not.toContain(t);
     expect(testo, `${f} contiene un partito di prova`).not.toMatch(/Partito (Alfa|Beta|Gamma|Delta|Epsilon) di prova/);
+  }
+});
+
+// #52: GoatCounter conta le visite di ogni pagina, anche di /quiz/, dove serve
+// all'evento «quiz-completato». Finché il sito non ha un codice non si carica.
+test('ogni pagina della build di produzione carica GoatCounter una volta sola, con il codice del sito', () => {
+  const pagine = readdirSync(dist, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html'));
+  expect(pagine.length).toBeGreaterThan(100);
+  const atteso = GOATCOUNTER
+    ? [`<script data-goatcounter="https://${GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`]
+    : [];
+  for (const f of pagine) {
+    const script = readFileSync(join(dist, f), 'utf8').match(/<script[^>]*(?:goatcounter|zgo\.at)[^>]*><\/script>/g) ?? [];
+    expect(script, f).toEqual(atteso);
   }
 });
 
