@@ -66,7 +66,7 @@ def test_bozza_scrive_la_scheda_con_citazioni_verificate(progetto, modello):
     assert fronte["stato"] == "bozza"
     assert fronte["citazioni"] == [{"fonte": FONTE, "pagina": 2, "testo": CITAZIONE_VERA}]
     assert fronte["aggiornata_il"] == datetime.date.today()
-    assert fronte["bozza_da"] == {"modello": "finto/sintesi", "prompt": "bozza-v3.md"}
+    assert fronte["bozza_da"] == {"modello": "finto/sintesi", "prompt": "bozza-v4.md"}
     assert "note" not in fronte
     assert corpo == "Il partito propone più psicologi nei distretti."
 
