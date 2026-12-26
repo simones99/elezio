@@ -40,9 +40,13 @@ const descrizione = 'Confronta le tue risposte con i programmi depositati dai pa
         <script is:inline src={`/vendor/open-election-compass-${VERSIONE_OEC}.umd.min.js`} />
         <script>
           // Modulo: parte dopo il bundle, che monta il quiz appena caricato (#108).
+          import { segnalaQuizCompletato } from '../../lib/quiz/evento-completato';
           import { installaMassimoPerRiga, storeDelQuiz } from '../../lib/quiz/installa-massimo';
 
-          installaMassimoPerRiga(storeDelQuiz(document.getElementById('open-election-compass')));
+          const store = storeDelQuiz(document.getElementById('open-election-compass'));
+          installaMassimoPerRiga(store);
+          // #52: un quiz completato si conta, senza risposte né risultato.
+          segnalaQuizCompletato(store);
         </script>
       </body>
     </html>

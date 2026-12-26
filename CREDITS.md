@@ -56,7 +56,7 @@ Servizi esterni su cui il sito gira, gratuiti. Non sono componenti copiati: si e
 | Servizio | Link | Condizioni | Uso | Stato |
 | --- | --- | --- | --- | --- |
 | Cloudflare Pages | https://pages.cloudflare.com | Piano gratuito | Hosting del sito statico e indirizzo ufficiale `elezio.pages.dev`, anteprime delle PR (ADR 0006) | incluso |
-| GoatCounter | https://www.goatcounter.com | Piano hosted gratuito; codice EUPL-1.2 | Analytics senza cookie, server in UE (ticket #4) | previsto |
+| GoatCounter | https://www.goatcounter.com | Piano hosted gratuito; codice EUPL-1.2 | Analytics senza cookie, server in UE (ticket #4): visite e quiz completati, solo sul sito di produzione, con il codice `elezio` (#52) | incluso |
 | Proton Mail | https://proton.me | Piano gratuito | Casella di contatto del progetto per segnalazioni e stampa, `elezio.contatti@proton.me` | incluso |
 
 ## Ispirazione

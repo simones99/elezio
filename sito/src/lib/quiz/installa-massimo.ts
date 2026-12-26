@@ -26,6 +26,7 @@ interface StatoPartiti {
 
 interface Store {
   hotUpdate(modulo: unknown): void;
+  watch<T>(valore: (stato: { parties: StatoPartiti }) => T, quando: (nuovo: T) => void): void;
 }
 
 /** Lo store di Open Election Compass, oppure un errore se il quiz non è montato. */

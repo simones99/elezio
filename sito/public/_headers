@@ -1,9 +1,10 @@
 # Header per Cloudflare Pages (docs/stack.md, «Header e analytics»; #40).
-# GoatCounter non è ancora collegato: i suoi domini entrano nella CSP con il
-# ticket che lo collega, non prima.
+# GoatCounter (#52): lo script viene da gc.zgo.at e manda i conteggi a
+# elezio.goatcounter.com, il codice di GOATCOUNTER in src/lib/progetto.ts.
+# tests/statistiche.spec.ts controlla che le due CSP nominino solo questi.
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; img-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://gc.zgo.at; img-src 'self' https://elezio.goatcounter.com; connect-src 'self' https://elezio.goatcounter.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
@@ -13,4 +14,4 @@
 # sommano, e due CSP varrebbero entrambe: prima si toglie quella generale.
 /quiz/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval'; img-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' https://gc.zgo.at; img-src 'self' https://elezio.goatcounter.com; connect-src 'self' https://elezio.goatcounter.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'
