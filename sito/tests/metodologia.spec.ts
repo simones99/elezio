@@ -44,6 +44,13 @@ test('elenca modello e prompt delle schede pubblicate, senza le bozze', async ({
   );
 });
 
+test('dice che i paragrafi delle schede 2022 sono stati scelti con soglia 0,2 e non con quella predefinita', async ({ page }) => {
+  await page.goto('/metodologia/');
+  const modelli = sezione(page, 'Modelli e prompt');
+  await expect(modelli).toContainText('soglia 0,1');
+  await expect(modelli).toContainText('Le schede 2022 fanno eccezione: i paragrafi sono stati scelti con soglia 0,2');
+});
+
 test('dice che le correzioni dopo la bozza le ha scritte Claude e il revisore decide quali pubblicare', async ({ page }) => {
   await page.goto('/metodologia/');
   const ruolo = sezione(page, 'Il ruolo del modello');
