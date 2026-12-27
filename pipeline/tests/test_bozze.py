@@ -3,7 +3,7 @@
 import datetime
 import json
 
-from conftest import FONTE, SENZA_CONTENUTO
+from conftest import FONTE, SENZA_CONTENUTO, TRONCATA
 
 from elezio_pipeline.__main__ import main
 from elezio_pipeline.llm import MAX_TOKEN_RISPOSTA
@@ -444,6 +444,44 @@ def test_risposta_senza_contenuto_due_volte_non_scrive_nessun_file(progetto, mod
     assert _bozze() == 1
     assert not progetto.scheda().exists()
     assert "non valida" in capsys.readouterr().out
+
+
+def test_il_secondo_tentativo_troncato_dal_tetto_dei_token_lo_dice(progetto, modello, capsys):
+    # AVS imprese nella misura di #102: 32.000 token, 31.999 di ragionamento, nessuna risposta (#169)
+    _classificati(progetto)
+    modello.risposte += [_dichiarata((2, INVENTATA)), TRONCATA] * 2
+    assert _bozze() == 1
+    assert len(modello.richieste) == 4  # la coppia riparte una volta sola
+    assert not progetto.scheda().exists()
+    uscita = capsys.readouterr().out
+    assert f"{FONTE}/sanita: risposta del modello troncata dal tetto di 32.000 token" in uscita
+    assert "anche dopo aver rilanciato la coppia" in uscita
+    assert "non è JSON valido" not in uscita
+
+
+def test_dopo_un_secondo_tentativo_troncato_la_coppia_riparte_da_capo(progetto, modello, capsys):
+    # rilanciata a mano, AVS imprese ha chiuso alla prima chiamata (#169)
+    _classificati(progetto)
+    modello.risposte += [_dichiarata((2, INVENTATA)), TRONCATA, _dichiarata((2, CITAZIONE_VERA))]
+    assert not _bozze()
+    assert len(modello.richieste) == 3
+    assert modello.richieste[2]["messages"] == modello.richieste[0]["messages"]  # da capo, senza la correzione
+    fronte, _ = progetto.leggi_scheda()
+    assert [c["testo"] for c in fronte["citazioni"]] == [CITAZIONE_VERA]
+    assert "note" not in fronte
+    assert (f"{FONTE}/sanita: risposta del modello troncata dal tetto di 32.000 token in uscita al secondo "
+            "tentativo, rilancio la coppia una volta") in capsys.readouterr().out
+
+
+def test_la_prima_risposta_troncata_si_ritenta_senza_ripartire_da_capo(progetto, modello):
+    _classificati(progetto)
+    modello.risposte += [TRONCATA, _dichiarata((2, CITAZIONE_VERA))]
+    assert not _bozze()
+    assert len(modello.richieste) == 2
+    assert len(modello.richieste[1]["messages"]) > len(modello.richieste[0]["messages"])  # con la correzione
+    log = list((progetto.fonti_dir / "lavoro" / "log").glob("*bozze*.jsonl"))[0]
+    fine = [json.loads(riga)["finish_reason"] for riga in log.read_text(encoding="utf-8").splitlines()]
+    assert fine == ["length", "stop"]
 
 
 def test_fonte_condivisa_scrive_la_stessa_bozza_per_ogni_partito(progetto, modello):
