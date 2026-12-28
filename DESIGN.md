@@ -354,9 +354,10 @@ Il componente distintivo: sotto-questioni in riga, partiti in colonna.
 - **Telefono (sotto 900px):** foglio che sale dal basso, a tutta larghezza, alto al massimo l'86% dello schermo; entra con una salita del 40% in 0.34s.
 - **Schermi larghi:** finestra centrata, larga fino a 560px; entra con 18px di salita e dissolvenza.
 - **Struttura:** testa fissa (contrassegno 40px, sigla, sotto-questione in Headline, bottone tondo di chiusura 44px a destra) separata da un filetto; corpo con riquadri di citazione; piede con "Vai alla scheda completa". Si chiude con il bottone, con Esc o toccando il velo.
+- **Tocco anticipato:** un punto toccato prima che lo script arrivi è un link alla riga; appena lo script c'è, la riga si richiude e si apre il pop-up.
 
 ### Testata
-- **Stile:** marchio in Cinzel a sinistra, percorso in meta maiuscolo a destra con il primo livello come link; filetto sotto, padding 18px.
+- **Stile:** marchio in Cinzel a sinistra, percorso in meta maiuscolo a destra con il primo livello come link; filetto sotto, padding 18px. Con il testo ingrandito, se non stanno affiancati nemmeno andando a capo tra le parole, il percorso scende sotto il marchio.
 
 ### Movimento
 Una sola curva, `cubic-bezier(.16,1,.3,1)`: rotazione del "più" (0.25-0.3s) ed entrata del pop-up (0.34s). Con `prefers-reduced-motion` le transizioni si spengono.

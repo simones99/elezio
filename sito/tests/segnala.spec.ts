@@ -48,6 +48,8 @@ test('l’indirizzo si legge in pagina, per chi non ha un’app di posta, e GitH
   const indirizzo = main.getByText('elezio.contatti@proton.me', { exact: true });
   await expect(indirizzo).toHaveCSS('user-select', 'all');
   await expect(main.locator('a[href="mailto:elezio.contatti@proton.me"]')).toHaveCount(0);
+  // Chi copia non vede le domande dell'email: qui trova le stesse che servono a cercare la scheda.
+  await expect(main).toContainText("dicci in quale pagina hai visto l'errore e cosa non va. Se l'errore è in una scheda, scrivi anche partito e tema.");
   await expect(main.getByRole('link', { name: 'aprire una segnalazione su GitHub' })).toHaveAttribute('href', MODULO);
 });
 

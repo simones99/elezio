@@ -162,6 +162,42 @@ test.describe('con JavaScript', () => {
     }
   });
 
+  // Lo script è un modulo: su una rete lenta arriva dopo i punti, che nel frattempo sono link alla riga.
+  test.describe('un punto toccato prima che arrivi lo script', () => {
+    test.beforeEach(async ({ page }) => {
+      let arriva = () => {};
+      const attesa = new Promise<void>((r) => (arriva = r));
+      await page.route('**/_astro/*.js', async (r) => {
+        await attesa;
+        await r.continue();
+      });
+      await page.goto('/temi/sanita/?da=prova', { waitUntil: 'commit' });
+      await page.getByRole('link', { name: 'Alfa, Medicina territoriale: ne parla. Apri' }).click();
+      await expect(page).toHaveURL(/#mappa-/);
+      await expect(page.getByRole('dialog')).toBeHidden();
+      arriva();
+    });
+
+    test('apre lo stesso il pop-up, e alla chiusura la pagina è come prima del tocco', async ({ page }) => {
+      const popUp = page.getByRole('dialog', { name: 'Medicina territoriale' });
+      await expect(popUp).toBeVisible();
+      await expect(popUp.getByRole('figure')).toContainText(CASA_DELLA_SALUTE);
+      await expect(page, 'ricaricare non riapre il pop-up').toHaveURL('/temi/sanita/?da=prova');
+      await page.keyboard.press('Escape');
+      const punto = page.getByRole('link', { name: 'Alfa, Medicina territoriale: ne parla. Apri' });
+      await expect(punto, 'la riga sotto resta chiusa').toBeVisible();
+      await expect(punto).toBeInViewport();
+      await expect(punto).toBeFocused();
+    });
+
+    test('"Vai alla scheda completa" porta alla scheda e ci resta', async ({ page }) => {
+      await page.getByRole('link', { name: 'Vai alla scheda completa' }).click();
+      await expect(page.getByRole('dialog')).toBeHidden();
+      await page.waitForLoadState();
+      await expect(page.getByRole('article').filter({ hasText: 'Alfa' }).getByRole('heading', { level: 2 })).toBeInViewport();
+    });
+  });
+
   test('un tocco dentro il pop-up non lo chiude', async ({ page }) => {
     await page.getByRole('link', { name: 'Alfa, Medicina territoriale: ne parla. Apri' }).click();
     await page.getByRole('dialog').getByText(CASA_DELLA_SALUTE).click();

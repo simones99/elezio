@@ -269,6 +269,14 @@ export const conPiuSpaziatura = (page: Page) =>
     document.adoptedStyleSheets = [stile];
   });
 
+/** Il testo ingrandito al 200% che WCAG 2.2 (1.4.4) chiede di reggere, come fa un browser che ingrandisce solo il testo. */
+export const conTestoDoppio = (page: Page) =>
+  page.evaluate(() => {
+    const elementi = [...document.body.querySelectorAll<HTMLElement>('*')];
+    const corpi = elementi.map((e) => parseFloat(getComputedStyle(e).fontSize));
+    elementi.forEach((e, i) => (e.style.fontSize = `${corpi[i]! * 2}px`));
+  });
+
 /** Le lettere del titolo che escono dal riquadro dato, per esempio la fascia della copertina. */
 export const lettereFuoriDa = (page: Page, riquadro: string) =>
   page.locator('h1').evaluate((e, riquadro) => {
