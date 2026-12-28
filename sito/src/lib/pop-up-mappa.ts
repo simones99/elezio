@@ -18,14 +18,7 @@ for (const mappa of document.querySelectorAll<HTMLElement>('[data-mappa]')) {
   const corpo = trova<HTMLElement>(popUp, '[data-corpo]');
   const vaiAllaScheda = trova<HTMLAnchorElement>(popUp, '[data-vai]');
 
-  annunciaPopUp(mappa);
-  // Un ascolto solo sulla mappa: vale anche per le righe messe dopo dal terzo
-  // partito del confronto (src/lib/terzo-partito.ts).
-  mappa.addEventListener('click', (evento) => {
-    const punto = (evento.target as Element).closest<HTMLAnchorElement>('a[data-questione]');
-    // Ctrl, Cmd e Maiusc aprono il link altrove, come ogni link.
-    if (!punto || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
-    evento.preventDefault();
+  const apri = (punto: HTMLAnchorElement) => {
     const parole = trova<HTMLElement>(mappa, punto.hash);
     contrassegno.src = trova<HTMLImageElement>(parole, 'img').src;
     sigla.textContent = trova(parole, '[data-sigla]').textContent;
@@ -35,6 +28,17 @@ for (const mappa of document.querySelectorAll<HTMLElement>('[data-mappa]')) {
     vaiAllaScheda.setAttribute('href', `#${punto.dataset['scheda'] ?? ''}`);
     popUp.showModal();
     scorre.scrollTop = 0;
+  };
+
+  annunciaPopUp(mappa);
+  // Un ascolto solo sulla mappa: vale anche per le righe messe dopo dal terzo
+  // partito del confronto (src/lib/terzo-partito.ts).
+  mappa.addEventListener('click', (evento) => {
+    const punto = (evento.target as Element).closest<HTMLAnchorElement>('a[data-questione]');
+    // Ctrl, Cmd e Maiusc aprono il link altrove, come ogni link.
+    if (!punto || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+    evento.preventDefault();
+    apri(punto);
   });
 
   trova(popUp, '[data-chiudi]').addEventListener('click', () => popUp.close());
@@ -49,4 +53,17 @@ for (const mappa of document.querySelectorAll<HTMLElement>('[data-mappa]')) {
     if (evento.target === popUp && iniziatoSulVelo) popUp.close();
   });
   vaiAllaScheda.addEventListener('click', () => popUp.close());
+
+  // Un punto toccato prima di questo script ha seguito il suo link: la riga è
+  // aperta e l'indirizzo la nomina. Si torna a prima del tocco e si apre il pop-up.
+  const giaToccato = [...mappa.querySelectorAll<HTMLAnchorElement>('a[data-questione]')].find((p) => p.hash === location.hash);
+  if (giaToccato) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+    trova<HTMLElement>(mappa, giaToccato.hash).closest('details')!.open = false;
+    giaToccato.focus();
+    apri(giaToccato);
+    // Alla chiusura e non ora: finché la pagina si carica il browser la sposta
+    // ancora. Con un # nell'indirizzo si è scelto di andare alla scheda.
+    popUp.addEventListener('close', () => location.hash || giaToccato.scrollIntoView({ block: 'center' }), { once: true });
+  }
 }
