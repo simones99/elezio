@@ -43,9 +43,17 @@ test('dice che cosa contiene l’email di una segnalazione e dove si apre il mod
   await expect(messaggi).toContainText("ha già l'indirizzo della pagina di elezio da cui arrivi");
   await expect(messaggi).toContainText('il modulo per le segnalazioni pubbliche si apre su GitHub');
   // la pagina delle segnalazioni promette lo stesso uso dell'indirizzo
-  await expect(messaggi).toContainText('servono solo a risponderti');
+  await expect(messaggi).toContainText('servono solo a controllare quello che segnali e a risponderti');
   await page.goto('/segnala/');
   await expect(page.getByRole('main')).toContainText('Il tuo indirizzo email serve solo a risponderti');
+});
+
+// Le email restano nella casella: «non conserva dati» vale solo per le visite.
+test('sui diritti distingue le visite dalle email ricevute', async ({ page }) => {
+  await page.goto('/privacy/');
+  const diritti = page.locator('section', { has: page.getByRole('heading', { name: 'I tuoi diritti' }) });
+  await expect(diritti).toContainText('Se ci hai scritto, puoi chiederci di cancellare i tuoi messaggi');
+  await expect(diritti).toContainText('Delle visite elezio non conserva dati con cui riconoscerti');
 });
 
 test('dice che le risposte del quiz non lasciano il dispositivo', async ({ page }) => {

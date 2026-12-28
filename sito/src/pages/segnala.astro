@@ -18,23 +18,23 @@ import { emailDiSegnalazione } from '../lib/segnalazione';
   </div>
   <p>
     Si apre la tua app di posta, con le domande già scritte. Se non si apre, scrivi a{' '}
-    <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a> e dicci in quale pagina hai visto l'errore e cosa non va. Se il
-    problema è come si vede il sito, aggiungi che telefono o che browser usi.
+    <span class="indirizzo">{CONTATTO}</span> e dicci in quale pagina hai visto l'errore e cosa non va. Se il problema è
+    come si vede il sito, aggiungi che telefono o che browser usi.
   </p>
 
   <section>
     <h2>Se hai un account GitHub</h2>
     <p>
-      Puoi <a href={SEGNALAZIONE}>aprire una segnalazione su GitHub</a>. È pubblica: chiunque la legge, con il tuo nome
-      utente.
+      Per un errore in una scheda puoi <a href={SEGNALAZIONE}>aprire una segnalazione su GitHub</a>. È pubblica:
+      chiunque la legge, con il tuo nome utente.
     </p>
   </section>
 
   <section>
     <h2>Cosa succede dopo</h2>
     <p>
-      Una persona confronta la scheda con il documento del partito, e intanto la scheda resta online con un avviso. Se è
-      sbagliata la correggiamo, e la modifica finisce nel <a href="/correzioni/">registro delle correzioni</a> con la data e il motivo.
+      Una persona confronta la scheda con il documento del partito. Se la scheda è sbagliata la correggiamo, e la
+      modifica finisce nel <a href="/correzioni/">registro delle correzioni</a> con la data e il motivo.
     </p>
     <p>
       Il tuo indirizzo email serve solo a risponderti: i dettagli sono nella pagina <a href="/privacy/">Privacy</a>.
@@ -42,16 +42,28 @@ import { emailDiSegnalazione } from '../lib/segnalazione';
   </section>
 </Testo>
 
+<style>
+  /* Per copiarlo basta un tocco: nel browser dentro un'altra app il bottone può non aprire niente. */
+  .indirizzo {
+    font-weight: 700;
+    -webkit-user-select: all;
+    user-select: all;
+    overflow-wrap: anywhere;
+  }
+</style>
+
 <script>
   // La pagina da cui si arriva finisce nell'email: senza, la domanda resta da
-  // riempire. Il referrer resta nel browser, che ce lo dà intero solo tra
-  // pagine del sito (Referrer-Policy in public/_headers).
+  // riempire. Dell'indirizzo restano il percorso e il terzo partito del
+  // confronto: il resto, come `fbclid`, può riconoscere chi scrive.
   import { emailDiSegnalazione } from '../lib/segnalazione';
   import { trova } from '../lib/trova';
 
   // vuoto, oppure un indirizzo valido
   const da = document.referrer ? new URL(document.referrer) : undefined;
   if (da && da.origin === location.origin && da.pathname !== location.pathname) {
-    trova<HTMLAnchorElement>(document, '#scrivi a').href = emailDiSegnalazione(da.href);
+    const terzo = da.searchParams.get('terzo');
+    const pagina = da.origin + da.pathname + (terzo ? `?terzo=${encodeURIComponent(terzo)}` : '');
+    trova<HTMLAnchorElement>(document, '#scrivi a').href = emailDiSegnalazione(pagina);
   }
 </script>

@@ -99,6 +99,7 @@ test('pubblica il costo di generazione del 2022, OCR e totale compresi, senza se
 
 test('indica la casella di contatto del progetto', async ({ page }) => {
   await page.goto('/metodologia/');
+  await expect(sezione(page, 'Segnalazioni e correzioni').getByRole('link', { name: 'segnalacelo' })).toHaveAttribute('href', '/segnala/');
   await expect(sezione(page, 'Segnalazioni e correzioni').getByRole('link', { name: 'elezio.contatti@proton.me' })).toHaveAttribute(
     'href',
     'mailto:elezio.contatti@proton.me',

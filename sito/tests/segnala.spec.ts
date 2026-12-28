@@ -34,7 +34,11 @@ test('senza JavaScript il bottone apre un’email alla casella del progetto con 
 test('l’indirizzo si legge in pagina, per chi non ha un’app di posta, e GitHub è la seconda strada', async ({ page }) => {
   await page.goto('/segnala/');
   const main = page.getByRole('main');
-  await expect(main.getByRole('link', { name: 'elezio.contatti@proton.me' })).toHaveAttribute('href', 'mailto:elezio.contatti@proton.me');
+  // Non un link: il bottone è già il mailto, qui chi non può aprirlo copia. Un
+  // tocco seleziona tutto l'indirizzo, anche nel browser dentro un'altra app.
+  const indirizzo = main.getByText('elezio.contatti@proton.me', { exact: true });
+  await expect(indirizzo).toHaveCSS('user-select', 'all');
+  await expect(main.locator('a[href="mailto:elezio.contatti@proton.me"]')).toHaveCount(0);
   await expect(main.getByRole('link', { name: 'aprire una segnalazione su GitHub' })).toHaveAttribute('href', MODULO);
 });
 
@@ -62,6 +66,15 @@ test.describe('con JavaScript', () => {
     await expect.poll(() => pagina(page)).toBe(`Pagina: ${baseURL}/confronto/sanita/alfa-beta/`);
     // il resto delle domande non cambia
     expect((await emailDelBottone(page)).righe).toHaveLength(6);
+  });
+
+  // Chi arriva da un post social ha nell'indirizzo un codice che lo riconosce:
+  // nell'email non ci va. `terzo` invece dice quale confronto si vede.
+  test('dell’indirizzo l’email tiene solo la pagina e il terzo partito', async ({ page, baseURL }) => {
+    await page.goto('/temi/sanita/?fbclid=abc123&terzo=pd#scheda-2022-alfa-sanita');
+    await page.getByRole('contentinfo').getByRole('link', { name: 'Segnala un errore' }).click();
+    await expect(page).toHaveURL('/segnala/');
+    await expect.poll(() => pagina(page)).toBe(`Pagina: ${baseURL}/temi/sanita/?terzo=pd`);
   });
 
   test('da un link rotto l’email ha l’indirizzo che non esiste', async ({ page, baseURL }) => {

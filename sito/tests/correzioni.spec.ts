@@ -144,6 +144,11 @@ test.describe('pagina /correzioni/', () => {
     await expect(page.locator('#scheda-2022-alfa-sanita')).toBeVisible();
   });
 
+  test('chi trova un errore va alla pagina che non chiede un account', async ({ page }) => {
+    await page.goto('/correzioni/');
+    await expect(page.getByRole('main').getByRole('link', { name: 'segnalacelo' })).toHaveAttribute('href', '/segnala/');
+  });
+
   test('si legge da telefono senza scorrimento orizzontale', async ({ page }) => {
     await page.goto('/correzioni/');
     await senzaScorrimentoOrizzontale(page);

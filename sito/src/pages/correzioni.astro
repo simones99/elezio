@@ -8,7 +8,6 @@ import Testo from '../layouts/Testo.astro';
 import type { Correzione } from '../lib/correzioni.mjs';
 import { ELEZIONE } from '../lib/dati';
 import { giorno } from '../lib/date';
-import { CONTATTO, SEGNALAZIONE } from '../lib/progetto';
 
 /** Il registro, letto e controllato da astro.config.mjs. */
 declare const __CORREZIONI__: Correzione[];
@@ -47,8 +46,8 @@ const registro = voci
     Qui c'è ogni modifica fatta a una scheda dopo la pubblicazione, con la data e il motivo.
   </p>
   <p>
-    Se trovi un errore, <a href={SEGNALAZIONE}>apri una segnalazione</a> su GitHub o scrivi a{' '}
-    <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a>. Finché la segnalazione è aperta la scheda resta online con un avviso.
+    Se trovi un errore, <a href="/segnala/">segnalacelo</a>: basta una email. Finché la segnalazione è aperta la scheda
+    resta online con un avviso.
   </p>
 
   {

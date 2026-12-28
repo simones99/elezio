@@ -10,7 +10,7 @@ import Inclusione from '../components/Inclusione.astro';
 import { ELEZIONE, partitiInOrdine } from '../lib/dati';
 import { FORMULA } from '../lib/quiz/genera';
 import { REGOLE_QUIZ } from '../lib/quiz/regole';
-import { CONTATTO, REPOSITORY, SEGNALAZIONE, fileNelRepository } from '../lib/progetto';
+import { CONTATTO, REPOSITORY, fileNelRepository } from '../lib/progetto';
 
 const [schede, partiti] = await Promise.all([getCollection('schede', (s) => s.data.stato !== 'bozza'), partitiInOrdine()]);
 
@@ -318,7 +318,7 @@ const prompt = (nome: string) => fileNelRepository(`pipeline/prompts/${nome}`);
     <h2>Segnalazioni e correzioni</h2>
     <p>
       Se una scheda attribuisce a un partito qualcosa che il suo documento non dice, o lo dice in modo diverso,{' '}
-      <a href={SEGNALAZIONE}>apri una segnalazione</a> su GitHub o scrivi a{' '}
+      <a href="/segnala/">segnalacelo</a> o scrivi a{' '}
       <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a>. Vale per chiunque: lettori, giornalisti, partiti. Ogni correzione
       pubblicata finisce nel <a href="/correzioni/">registro delle correzioni</a>, con la data e il motivo.
     </p>
