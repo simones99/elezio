@@ -32,10 +32,10 @@ test('senza JavaScript il bottone apre un’email alla casella del progetto con 
       'Cosa non va: ',
       '',
       "Se l'errore è in una scheda",
-      'Partito: ',
+      'Partito e tema: ',
       'Cosa dice il programma, e a che pagina (se lo sai): ',
       '',
-      'Se il sito si vede male',
+      'Se è un problema del sito',
       'Telefono e browser: ',
     ],
   });

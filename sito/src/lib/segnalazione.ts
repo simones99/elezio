@@ -10,10 +10,10 @@ export function emailDiSegnalazione(pagina = ''): string {
     'Cosa non va: ',
     '',
     "Se l'errore è in una scheda",
-    'Partito: ',
+    'Partito e tema: ',
     'Cosa dice il programma, e a che pagina (se lo sai): ',
     '',
-    'Se il sito si vede male',
+    'Se è un problema del sito',
     'Telefono e browser: ',
   ].join('\r\n');
   // encodeURIComponent e non URLSearchParams: in un mailto gli spazi sono %20 (RFC 6068)

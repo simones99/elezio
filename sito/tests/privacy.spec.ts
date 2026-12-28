@@ -89,7 +89,7 @@ test('dice che cosa riceve GoatCounter, l’unico altro sito chiamato, e che del
   // https://www.goatcounter.com/help/privacy, «What GoatCounter stores»
   await expect(sezione('Statistiche di visita')).toContainText("tiene in memoria, fino a 8 ore, il sito, l'indirizzo IP e il browser");
   await expect(sezione('Statistiche di visita')).toContainText("l'indirizzo IP non viene mai salvato");
-  for (const dato of ['browser', 'sistema operativo', 'larghezza dello schermo', 'Paese']) {
+  for (const dato of ['browser', 'sistema operativo', 'larghezza dello schermo', 'Paese', 'regione']) {
     await expect(sezione('Statistiche di visita').getByText('GoatCounter salva solo conteggi')).toContainText(dato);
   }
   await expect(sezione('Statistiche di visita')).toContainText('quanti quiz vengono completati');
