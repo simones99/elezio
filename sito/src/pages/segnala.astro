@@ -18,8 +18,7 @@ import { emailDiSegnalazione } from '../lib/segnalazione';
   </div>
   <p>
     Si apre la tua app di posta, con le domande già scritte. Se non si apre, scrivi a{' '}
-    <span class="indirizzo">{CONTATTO}</span> e dicci in quale pagina hai visto l'errore e cosa non va. Se il problema è
-    come si vede il sito, aggiungi che telefono o che browser usi.
+    <span class="indirizzo">{CONTATTO}</span> e dicci in quale pagina hai visto l'errore e cosa non va.
   </p>
 
   <section>
@@ -43,12 +42,11 @@ import { emailDiSegnalazione } from '../lib/segnalazione';
 </Testo>
 
 <style>
-  /* Per copiarlo basta un tocco: nel browser dentro un'altra app il bottone può non aprire niente. */
+  /* Si seleziona tutto insieme: nel browser dentro un'altra app il bottone può non aprire niente, e serve copiarlo. */
   .indirizzo {
     font-weight: 700;
     -webkit-user-select: all;
     user-select: all;
-    overflow-wrap: anywhere;
   }
 </style>
 

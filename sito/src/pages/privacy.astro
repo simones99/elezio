@@ -31,10 +31,13 @@ import { CONTATTO } from '../lib/progetto';
     <h2>Statistiche di visita</h2>
     <p>
       Per contare le visite elezio usa GoatCounter, nella versione ospitata da goatcounter.com, che funziona senza
-      cookie. GoatCounter combina il sito, l'indirizzo IP e il browser in un codice casuale, lo tiene in memoria al
-      massimo 8 ore e non salva né l'indirizzo né il browser. Riceve l'indirizzo della pagina, la pagina da cui arrivi,
-      il titolo e le dimensioni dello schermo. Le statistiche sono conteggi per giorno, non le visite di singole
-      persone.
+      cookie. Riceve l'indirizzo della pagina, la pagina da cui arrivi, il titolo e le dimensioni dello schermo. Per non
+      contare due volte la stessa visita combina il sito, l'indirizzo IP e il browser in un codice casuale, lo tiene in
+      memoria al massimo 8 ore e non salva l'indirizzo IP.
+    </p>
+    <p>
+      Salva solo conteggi, per ora o per giorno: le visite di ogni pagina, da dove arrivano e, senza collegarli tra loro,
+      browser, sistema operativo, lingua, larghezza dello schermo e Paese. Non sono le visite di singole persone.
     </p>
     <p>
       Contiamo anche quanti quiz vengono completati: quando compare il risultato parte un solo segnale, senza le
@@ -76,8 +79,9 @@ import { CONTATTO } from '../lib/progetto';
     </p>
     <p>
       Se scrivi alla casella del progetto, su Proton Mail, il tuo indirizzo e il messaggio restano nella casella e
-      servono solo a controllare quello che segnali e a risponderti. L'email che parte da <a href="/segnala/">Segnala un errore</a> ha già l'indirizzo della
-      pagina di elezio da cui arrivi: lo vedi prima di inviare, e puoi toglierlo.
+      servono solo a controllare quello che segnali e a risponderti. L'email che parte da{' '}
+      <a href="/segnala/">Segnala un errore</a> di solito contiene già il link alla pagina di elezio da cui arrivi: lo
+      vedi prima di inviare, e puoi toglierlo.
     </p>
   </section>
 
@@ -85,8 +89,8 @@ import { CONTATTO } from '../lib/progetto';
     <h2>I tuoi diritti</h2>
     <p>
       Puoi chiedere di vedere i dati che ti riguardano, di correggerli o di cancellarli, e puoi opporti al loro uso,
-      scrivendo a <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a>. Se ci hai scritto, puoi chiederci di cancellare i tuoi
-      messaggi. Delle visite elezio non conserva dati con cui riconoscerti: l'indirizzo IP lo ricevono Cloudflare, per
+      scrivendo a <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a>. Vale anche per le email che ci hai
+      mandato. Delle visite elezio non conserva dati con cui riconoscerti: l'indirizzo IP lo ricevono Cloudflare, per
       consegnare le pagine, e GoatCounter, che non lo salva.
     </p>
     <p>

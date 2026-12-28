@@ -6,12 +6,15 @@ import { CONTATTO } from './progetto';
 /** Il link che apre l'email alla casella del progetto, con le domande già scritte. */
 export function emailDiSegnalazione(pagina = ''): string {
   const testo = [
-    `Pagina: ${pagina}`,
+    `Pagina di elezio: ${pagina}`,
     'Cosa non va: ',
     '',
-    'Se riguarda un programma, anche:',
+    "Se l'errore è in una scheda",
     'Partito: ',
-    'Cosa dice il documento, e a che pagina: ',
+    'Cosa dice il programma, e a che pagina: ',
+    '',
+    'Se il sito si vede male',
+    'Telefono e browser: ',
   ].join('\r\n');
   // encodeURIComponent e non URLSearchParams: in un mailto gli spazi sono %20 (RFC 6068)
   return `mailto:${CONTATTO}?subject=${encodeURIComponent('Segnalazione su elezio')}&body=${encodeURIComponent(testo)}`;

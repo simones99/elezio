@@ -40,7 +40,7 @@ test('dice che cosa contiene l’email di una segnalazione e dove si apre il mod
   await page.goto('/privacy/');
   const messaggi = page.locator('section', { has: page.getByRole('heading', { name: 'Link esterni e messaggi' }) });
   await expect(messaggi.getByRole('link', { name: 'Segnala un errore' })).toHaveAttribute('href', '/segnala/');
-  await expect(messaggi).toContainText("ha già l'indirizzo della pagina di elezio da cui arrivi");
+  await expect(messaggi).toContainText("di solito contiene già il link alla pagina di elezio da cui arrivi");
   await expect(messaggi).toContainText('il modulo per le segnalazioni pubbliche si apre su GitHub');
   // la pagina delle segnalazioni promette lo stesso uso dell'indirizzo
   await expect(messaggi).toContainText('servono solo a controllare quello che segnali e a risponderti');
@@ -52,7 +52,7 @@ test('dice che cosa contiene l’email di una segnalazione e dove si apre il mod
 test('sui diritti distingue le visite dalle email ricevute', async ({ page }) => {
   await page.goto('/privacy/');
   const diritti = page.locator('section', { has: page.getByRole('heading', { name: 'I tuoi diritti' }) });
-  await expect(diritti).toContainText('Se ci hai scritto, puoi chiederci di cancellare i tuoi messaggi');
+  await expect(diritti).toContainText('Vale anche per le email che ci hai mandato');
   await expect(diritti).toContainText('Delle visite elezio non conserva dati con cui riconoscerti');
 });
 
@@ -82,6 +82,11 @@ test('dice che cosa riceve GoatCounter, l’unico altro sito chiamato, e che del
   await expect(sezione('Statistiche di visita')).toContainText('Lo script che conta sta su elezio.pages.dev');
   await expect(sezione('Statistiche di visita')).toContainText("l'indirizzo della pagina, la pagina da cui arrivi, il titolo e le dimensioni dello schermo");
   await expect(page.locator('main')).not.toContainText('gc.zgo.at');
+  // https://www.goatcounter.com/help/privacy, «What GoatCounter stores»
+  await expect(sezione('Statistiche di visita')).toContainText("non salva l'indirizzo IP");
+  for (const dato of ['browser', 'sistema operativo', 'lingua', 'larghezza dello schermo', 'Paese']) {
+    await expect(sezione('Statistiche di visita').getByText(/^Salva solo conteggi/)).toContainText(dato);
+  }
   await expect(sezione('Statistiche di visita')).toContainText('quanti quiz vengono completati');
   await expect(sezione('Statistiche di visita')).toContainText('senza le risposte e senza il risultato');
   await expect(sezione('Hosting')).toContainText('tranne il conteggio mandato a GoatCounter');

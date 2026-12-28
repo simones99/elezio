@@ -27,15 +27,24 @@ test('senza JavaScript il bottone apre un’email alla casella del progetto con 
   expect(await emailDelBottone(page)).toEqual({
     a: 'elezio.contatti@proton.me',
     oggetto: 'Segnalazione su elezio',
-    righe: ['Pagina: ', 'Cosa non va: ', '', 'Se riguarda un programma, anche:', 'Partito: ', 'Cosa dice il documento, e a che pagina: '],
+    righe: [
+      'Pagina di elezio: ',
+      'Cosa non va: ',
+      '',
+      "Se l'errore è in una scheda",
+      'Partito: ',
+      'Cosa dice il programma, e a che pagina: ',
+      '',
+      'Se il sito si vede male',
+      'Telefono e browser: ',
+    ],
   });
 });
 
 test('l’indirizzo si legge in pagina, per chi non ha un’app di posta, e GitHub è la seconda strada', async ({ page }) => {
   await page.goto('/segnala/');
   const main = page.getByRole('main');
-  // Non un link: il bottone è già il mailto, qui chi non può aprirlo copia. Un
-  // tocco seleziona tutto l'indirizzo, anche nel browser dentro un'altra app.
+  // Non un link: il bottone è già il mailto, qui chi non può aprirlo copia.
   const indirizzo = main.getByText('elezio.contatti@proton.me', { exact: true });
   await expect(indirizzo).toHaveCSS('user-select', 'all');
   await expect(main.locator('a[href="mailto:elezio.contatti@proton.me"]')).toHaveCount(0);
@@ -49,11 +58,6 @@ test('si legge e si tocca da telefono, senza scorrimento orizzontale', async ({ 
   await senzaScorrimentoOrizzontale(page);
 });
 
-test('la pagina non trovata porta alla segnalazione, non al modulo di GitHub', async ({ page }) => {
-  await page.goto('/404.html');
-  await expect(page.getByRole('main').getByRole('link', { name: 'segnalacelo' })).toHaveAttribute('href', '/segnala/');
-});
-
 test.describe('con JavaScript', () => {
   test.use({ javaScriptEnabled: true });
 
@@ -63,9 +67,9 @@ test.describe('con JavaScript', () => {
     await page.goto('/confronto/sanita/alfa-beta/');
     await page.getByRole('contentinfo').getByRole('link', { name: 'Segnala un errore' }).click();
     await expect(page).toHaveURL('/segnala/');
-    await expect.poll(() => pagina(page)).toBe(`Pagina: ${baseURL}/confronto/sanita/alfa-beta/`);
+    await expect.poll(() => pagina(page)).toBe(`Pagina di elezio: ${baseURL}/confronto/sanita/alfa-beta/`);
     // il resto delle domande non cambia
-    expect((await emailDelBottone(page)).righe).toHaveLength(6);
+    expect((await emailDelBottone(page)).righe).toHaveLength(9);
   });
 
   // Chi arriva da un post social ha nell'indirizzo un codice che lo riconosce:
@@ -74,21 +78,32 @@ test.describe('con JavaScript', () => {
     await page.goto('/temi/sanita/?fbclid=abc123&terzo=pd#scheda-2022-alfa-sanita');
     await page.getByRole('contentinfo').getByRole('link', { name: 'Segnala un errore' }).click();
     await expect(page).toHaveURL('/segnala/');
-    await expect.poll(() => pagina(page)).toBe(`Pagina: ${baseURL}/temi/sanita/?terzo=pd`);
+    await expect.poll(() => pagina(page)).toBe(`Pagina di elezio: ${baseURL}/temi/sanita/?terzo=pd`);
   });
+
+  // Lì si parla di errori nelle schede: l'errore non è nella pagina che ci porta qui.
+  for (const percorso of ['/metodologia/', '/correzioni/']) {
+    test(`da «segnalacelo» in ${percorso} la pagina resta da scrivere`, async ({ page }) => {
+      await page.goto(percorso);
+      await page.getByRole('main').getByRole('link', { name: 'segnalacelo' }).click();
+      await expect(page).toHaveURL('/segnala/');
+      await page.waitForLoadState();
+      expect(await pagina(page)).toBe('Pagina di elezio: ');
+    });
+  }
 
   test('da un link rotto l’email ha l’indirizzo che non esiste', async ({ page, baseURL }) => {
     await page.goto('/temi/sanit%C3%A0&body=x/');
     await page.getByRole('link', { name: 'segnalacelo' }).click();
     await expect(page).toHaveURL('/segnala/');
-    await expect.poll(() => pagina(page)).toBe(`Pagina: ${baseURL}/temi/sanit%C3%A0&body=x/`);
+    await expect.poll(() => pagina(page)).toBe(`Pagina di elezio: ${baseURL}/temi/sanit%C3%A0&body=x/`);
   });
 
   test('chi arriva da un altro sito, o ricarica dal piede della pagina stessa, trova la riga da riempire', async ({ page }) => {
     await page.goto('/segnala/', { referer: 'https://esempio.it/articolo' });
-    expect(await pagina(page)).toBe('Pagina: ');
+    expect(await pagina(page)).toBe('Pagina di elezio: ');
     await page.getByRole('contentinfo').getByRole('link', { name: 'Segnala un errore' }).click();
     await page.waitForLoadState();
-    expect(await pagina(page)).toBe('Pagina: ');
+    expect(await pagina(page)).toBe('Pagina di elezio: ');
   });
 });

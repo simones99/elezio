@@ -111,7 +111,7 @@ Regole per chi promuove:
 2. da T-44 al voto, sugli account usati per promuoverlo, niente contenuti di parte;
 3. su Reddit si posta solo dove le regole del subreddit lo permettono (thread dedicati, per esempio in r/italy), un post per subreddit, senza ripetizioni.
 
-Contatto: una casella gratuita a nome del progetto su Proton (server in UE), separata dall'email personale, indicata nelle pagine metodologia, crediti e `/segnala/`, dove porta «Segnala un errore» nel piede di ogni pagina; in più un template di issue "segnalazione" su GitHub. Ogni correzione che ne nasce va nel registro pubblico delle correzioni.
+Contatto: una casella gratuita a nome del progetto su Proton, separata dall'email personale, indicata nelle pagine metodologia, crediti e `/segnala/`, dove porta «Segnala un errore» nel piede di ogni pagina con il layout del sito; in più un template di issue "segnalazione" su GitHub. Ogni correzione che ne nasce va nel registro pubblico delle correzioni.
 
 ## Voto anticipato
 
