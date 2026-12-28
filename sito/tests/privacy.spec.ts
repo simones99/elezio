@@ -52,6 +52,23 @@ test('dice che cosa contiene l’email di una segnalazione e dove si apre il mod
   await expect(page.getByRole('main')).toContainText('Il tuo indirizzo email serve solo a risponderti');
 });
 
+// Articolo 13 del GDPR: durata, base giuridica e trasferimenti fuori dall'UE. I
+// 6 mesi li ha decisi il maintainer, che cancella le email a mano.
+test('dice per quanto tempo restano le email, perché si possono usare e quali dati escono dall’UE', async ({ page }) => {
+  await page.goto('/privacy/');
+  const sezione = (titolo: string) => page.locator('section', { has: page.getByRole('heading', { name: titolo }) });
+  const messaggi = sezione('Link esterni e messaggi');
+  await expect(messaggi).toContainText('Cancelliamo le email entro 6 mesi dalla chiusura della segnalazione.');
+  await expect(messaggi).toContainText('legittimo interesse a correggere gli errori (articolo 6.1.f del GDPR)');
+  await expect(messaggi).toContainText('Non serve dirci per chi voti.');
+  await expect(messaggi).toContainText('Proton ha sede in Svizzera');
+  await expect(messaggi.getByRole('link', { name: 'considera adeguato per la protezione dei dati' })).toHaveAttribute(
+    'href',
+    'https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en',
+  );
+  await expect(sezione('Hosting')).toContainText('Cloudflare può trasferire dati negli Stati Uniti, in base al Data Privacy Framework.');
+});
+
 // Le email restano nella casella: «non conserva dati» vale solo per le visite.
 test('sui diritti distingue le visite dalle email ricevute', async ({ page }) => {
   await page.goto('/privacy/');
