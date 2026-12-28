@@ -29,10 +29,35 @@ test('dice a chi scrivere e rimanda alle informative di Cloudflare e del Garante
     'href',
     'https://www.cloudflare.com/privacypolicy/',
   );
+  await expect(page.getByRole('link', { name: 'Informativa di Proton Mail' })).toHaveAttribute(
+    'href',
+    'https://proton.me/mail/privacy-policy',
+  );
   await expect(page.getByRole('link', { name: 'Garante per la protezione dei dati personali' })).toHaveAttribute(
     'href',
     'https://www.garanteprivacy.it/',
   );
+});
+
+// #55: chi segnala scrive una email, e il testo ha già la pagina da cui arriva.
+test('dice che cosa contiene l’email di una segnalazione e dove si apre il modulo pubblico', async ({ page }) => {
+  await page.goto('/privacy/');
+  const messaggi = page.locator('section', { has: page.getByRole('heading', { name: 'Link esterni e messaggi' }) });
+  await expect(messaggi.getByRole('link', { name: 'Segnala un errore' })).toHaveAttribute('href', '/segnala/');
+  await expect(messaggi).toContainText("di solito contiene già il link alla pagina di elezio da cui arrivi");
+  await expect(messaggi).toContainText('il modulo per le segnalazioni pubbliche si apre su GitHub');
+  // la pagina delle segnalazioni promette lo stesso uso dell'indirizzo
+  await expect(messaggi).toContainText('servono solo a controllare quello che segnali e a risponderti');
+  await page.goto('/segnala/');
+  await expect(page.getByRole('main')).toContainText('Il tuo indirizzo email serve solo a risponderti');
+});
+
+// Le email restano nella casella: «non conserva dati» vale solo per le visite.
+test('sui diritti distingue le visite dalle email ricevute', async ({ page }) => {
+  await page.goto('/privacy/');
+  const diritti = page.locator('section', { has: page.getByRole('heading', { name: 'I tuoi diritti' }) });
+  await expect(diritti).toContainText('Vale anche per le email che ci hai mandato');
+  await expect(diritti).toContainText('Delle visite elezio non conserva dati con cui riconoscerti');
 });
 
 test('dice che le risposte del quiz non lasciano il dispositivo', async ({ page }) => {
@@ -61,9 +86,17 @@ test('dice che cosa riceve GoatCounter, l’unico altro sito chiamato, e che del
   await expect(sezione('Statistiche di visita')).toContainText('Lo script che conta sta su elezio.pages.dev');
   await expect(sezione('Statistiche di visita')).toContainText("l'indirizzo della pagina, la pagina da cui arrivi, il titolo e le dimensioni dello schermo");
   await expect(page.locator('main')).not.toContainText('gc.zgo.at');
+  // https://www.goatcounter.com/help/privacy, «What GoatCounter stores»
+  await expect(sezione('Statistiche di visita')).toContainText("tiene in memoria, fino a 8 ore, il sito, l'indirizzo IP e il browser");
+  await expect(sezione('Statistiche di visita')).toContainText("l'indirizzo IP non viene mai salvato");
+  for (const dato of ['browser', 'sistema operativo', 'larghezza dello schermo', 'Paese', 'regione']) {
+    await expect(sezione('Statistiche di visita').getByText('GoatCounter salva solo conteggi')).toContainText(dato);
+  }
   await expect(sezione('Statistiche di visita')).toContainText('quanti quiz vengono completati');
   await expect(sezione('Statistiche di visita')).toContainText('senza le risposte e senza il risultato');
   await expect(sezione('Hosting')).toContainText('tranne il conteggio mandato a GoatCounter');
+  // l'header nel, che aggiunge Cloudflare
+  await expect(sezione('Hosting')).toContainText('un errore di rete');
   await expect(page.locator('main')).not.toContainText('non fanno richieste ad altri siti.');
 });
 

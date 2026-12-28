@@ -2,7 +2,7 @@
 import '../styles/tokens.css';
 import Testa from '../components/Testa.astro';
 import { ELEZIONE } from '../lib/dati';
-import { REPOSITORY, SEGNALAZIONE } from '../lib/progetto';
+import { REPOSITORY } from '../lib/progetto';
 
 interface Props {
   /** Titolo della pagina, senza il nome del sito. Vuoto per la home. */
@@ -37,7 +37,7 @@ const { titolo, descrizione, percorso, tema } = Astro.props;
         <ul class="link-caps">
           <li><a href="/metodologia/">Metodologia</a></li>
           <li><a href="/correzioni/">Registro delle correzioni</a></li>
-          <li><a href={SEGNALAZIONE}>Segnala un errore</a></li>
+          <li><a href="/segnala/">Segnala un errore</a></li>
           <li><a href="/crediti/">Crediti</a></li>
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href={REPOSITORY}>Codice sorgente</a></li>

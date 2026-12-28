@@ -5,7 +5,7 @@ export const CONTATTO = 'elezio.contatti@proton.me';
 
 export const REPOSITORY = 'https://github.com/simones99/elezio';
 
-/** Template "segnalazione" delle issue (CONTRIBUTING.md). */
+/** Template "segnalazione" delle issue (CONTRIBUTING.md). Chiede un account GitHub: per tutti c'è /segnala/ (#55). */
 export const SEGNALAZIONE = `${REPOSITORY}/issues/new?template=segnalazione.yml`;
 
 /** Un file del repository su GitHub, ramo main. */

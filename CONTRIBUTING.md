@@ -4,7 +4,7 @@ elezio è mantenuto da una persona sola, con circa 5 ore a settimana. I contribu
 
 ## Segnalare un errore
 
-Se una scheda attribuisce a un partito qualcosa che il suo programma non dice, o lo dice in modo diverso, apri una [segnalazione](https://github.com/simones99/elezio/issues/new?template=segnalazione.yml) indicando partito, tema, elezione e, se puoi, la pagina del documento fonte. Vale per chiunque: lettori, giornalisti, partiti. Ogni correzione pubblicata finisce nel registro pubblico delle correzioni.
+Se una scheda attribuisce a un partito qualcosa che il suo programma non dice, o lo dice in modo diverso, apri una [segnalazione](https://github.com/simones99/elezio/issues/new?template=segnalazione.yml) indicando partito, tema, elezione e, se puoi, la pagina del documento fonte. Senza un account GitHub puoi [scrivere una email](https://elezio.pages.dev/segnala/). Vale per chiunque: lettori, giornalisti, partiti. Ogni correzione pubblicata finisce nel registro pubblico delle correzioni.
 
 ## Contenuti
 

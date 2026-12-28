@@ -12,7 +12,7 @@ import { CONTATTO } from '../lib/progetto';
     elezio non ha account, non usa cookie e non raccoglie le risposte del quiz. Qui trovi i pochi dati che passano
     comunque quando visiti il sito, chi li tratta e come.
   </p>
-  <p class="nota">Ultimo aggiornamento: 26 dicembre 2026.</p>
+  <p class="nota">Ultimo aggiornamento: 28 dicembre 2026.</p>
 
   <section>
     <h2>Chi è il titolare</h2>
@@ -31,10 +31,14 @@ import { CONTATTO } from '../lib/progetto';
     <h2>Statistiche di visita</h2>
     <p>
       Per contare le visite elezio usa GoatCounter, nella versione ospitata da goatcounter.com, che funziona senza
-      cookie. GoatCounter combina il sito, l'indirizzo IP e il browser in un codice casuale, lo tiene in memoria al
-      massimo 8 ore e non salva né l'indirizzo né il browser. Riceve l'indirizzo della pagina, la pagina da cui arrivi,
-      il titolo e le dimensioni dello schermo. Le statistiche sono conteggi per giorno, non le visite di singole
-      persone.
+      cookie. GoatCounter riceve l'indirizzo della pagina, la pagina da cui arrivi, il titolo e le dimensioni dello
+      schermo. Per non contare due volte la stessa visita tiene in memoria, fino a 8 ore, il sito, l'indirizzo IP e il
+      browser, abbinati a un codice casuale. Secondo la sua informativa l'indirizzo IP non viene mai salvato.
+    </p>
+    <p>
+      GoatCounter salva solo conteggi, per ora o per giorno: le visite di ogni pagina, da dove arrivano e, senza
+      collegarli tra loro, browser, sistema operativo, larghezza dello schermo e Paese, per alcuni Paesi anche la
+      regione. Non sono le visite di singole persone.
     </p>
     <p>
       Contiamo anche quanti quiz vengono completati: quando compare il risultato parte un solo segnale, senza le
@@ -56,7 +60,8 @@ import { CONTATTO } from '../lib/progetto';
     </p>
     <p>
       I caratteri, le immagini e gli script del sito stanno tutti su <code>elezio.pages.dev</code>: le pagine non fanno
-      richieste ad altri siti, tranne il conteggio mandato a GoatCounter.
+      richieste ad altri siti, tranne il conteggio mandato a GoatCounter. Se c'è un errore di rete, alcuni browser lo
+      segnalano a Cloudflare.
     </p>
   </section>
 
@@ -71,12 +76,15 @@ import { CONTATTO } from '../lib/progetto';
   <section>
     <h2>Link esterni e messaggi</h2>
     <p>
-      I programmi dei partiti si aprono sul sito del Ministero dell'Interno o del partito, e le segnalazioni si aprono su
-      GitHub: lì valgono le regole di quei siti.
+      I programmi dei partiti si aprono sul sito del Ministero dell'Interno o del partito, e il modulo per
+      le segnalazioni pubbliche si apre su GitHub: lì valgono le regole di quei siti.
     </p>
     <p>
       Se scrivi alla casella del progetto, su Proton Mail, il tuo indirizzo e il messaggio restano nella casella e
-      servono solo a risponderti.
+      servono solo a controllare quello che segnali e a risponderti. L'email che parte da{' '}
+      <a href="/segnala/" referrerpolicy="no-referrer">Segnala un errore</a> di solito contiene già il link alla pagina
+      di elezio da cui arrivi: lo vedi prima di inviare, e puoi toglierlo.{' '}
+      <a href="https://proton.me/mail/privacy-policy">Informativa di Proton Mail</a>.
     </p>
   </section>
 
@@ -84,8 +92,9 @@ import { CONTATTO } from '../lib/progetto';
     <h2>I tuoi diritti</h2>
     <p>
       Puoi chiedere di vedere i dati che ti riguardano, di correggerli o di cancellarli, e puoi opporti al loro uso,
-      scrivendo a <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a>. elezio però non conserva dati con cui riconoscerti:
-      l'indirizzo IP lo ricevono Cloudflare, per consegnare le pagine, e GoatCounter, che non lo salva.
+      scrivendo a <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a>. Vale anche per le email che ci hai
+      mandato. Delle visite elezio non conserva dati con cui riconoscerti: l'indirizzo IP lo ricevono Cloudflare, per
+      consegnare le pagine, e GoatCounter, che non lo salva.
     </p>
     <p>
       Se pensi che i tuoi dati siano trattati in modo scorretto, puoi fare reclamo al{' '}

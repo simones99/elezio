@@ -32,7 +32,7 @@ Il quiz non è ancora attivo: si accende con almeno 10 affermazioni verificate, 
 
 ## Segnalazioni e contributi
 
-Hai trovato un errore in una scheda? Apri una [segnalazione](https://github.com/simones99/elezio/issues/new?template=segnalazione.yml). Per contribuire leggi [CONTRIBUTING.md](CONTRIBUTING.md) e il [codice di condotta](CODE_OF_CONDUCT.md).
+Hai trovato un errore in una scheda? Apri una [segnalazione](https://github.com/simones99/elezio/issues/new?template=segnalazione.yml) o, senza account GitHub, [scrivi una email](https://elezio.pages.dev/segnala/). Per contribuire leggi [CONTRIBUTING.md](CONTRIBUTING.md) e il [codice di condotta](CODE_OF_CONDUCT.md).
 
 ## Licenze
 
