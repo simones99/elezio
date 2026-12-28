@@ -147,8 +147,9 @@ test.describe('pagina /correzioni/', () => {
   test('chi trova un errore va alla pagina che non chiede un account', async ({ page }) => {
     await page.goto('/correzioni/');
     await expect(page.getByRole('main').getByRole('link', { name: 'segnalacelo' })).toHaveAttribute('href', '/segnala/');
-    // l'avviso lo mette il revisore (GLOSSARY.md, stato contestata), non parte da solo con la segnalazione
-    await expect(page.getByRole('main')).toContainText('Una scheda contestata resta online con un avviso');
+    // l'avviso lo mette il revisore (GLOSSARY.md, stato contestata): qui non lo si promette a chi scrive
+    await expect(page.getByRole('main')).toContainText('Se la scheda è sbagliata la correggiamo e lo scriviamo qui.');
+    await expect(page.getByRole('main')).not.toContainText('avviso');
   });
 
   test('si legge da telefono senza scorrimento orizzontale', async ({ page }) => {

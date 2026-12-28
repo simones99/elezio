@@ -29,6 +29,10 @@ test('dice a chi scrivere e rimanda alle informative di Cloudflare e del Garante
     'href',
     'https://www.cloudflare.com/privacypolicy/',
   );
+  await expect(page.getByRole('link', { name: 'Informativa di Proton Mail' })).toHaveAttribute(
+    'href',
+    'https://proton.me/mail/privacy-policy',
+  );
   await expect(page.getByRole('link', { name: 'Garante per la protezione dei dati personali' })).toHaveAttribute(
     'href',
     'https://www.garanteprivacy.it/',
@@ -83,13 +87,16 @@ test('dice che cosa riceve GoatCounter, l’unico altro sito chiamato, e che del
   await expect(sezione('Statistiche di visita')).toContainText("l'indirizzo della pagina, la pagina da cui arrivi, il titolo e le dimensioni dello schermo");
   await expect(page.locator('main')).not.toContainText('gc.zgo.at');
   // https://www.goatcounter.com/help/privacy, «What GoatCounter stores»
-  await expect(sezione('Statistiche di visita')).toContainText("non salva l'indirizzo IP");
-  for (const dato of ['browser', 'sistema operativo', 'lingua', 'larghezza dello schermo', 'Paese']) {
-    await expect(sezione('Statistiche di visita').getByText(/^Salva solo conteggi/)).toContainText(dato);
+  await expect(sezione('Statistiche di visita')).toContainText("tiene in memoria, fino a 8 ore, il sito, l'indirizzo IP e il browser");
+  await expect(sezione('Statistiche di visita')).toContainText("l'indirizzo IP non viene mai salvato");
+  for (const dato of ['browser', 'sistema operativo', 'larghezza dello schermo', 'Paese']) {
+    await expect(sezione('Statistiche di visita').getByText('GoatCounter salva solo conteggi')).toContainText(dato);
   }
   await expect(sezione('Statistiche di visita')).toContainText('quanti quiz vengono completati');
   await expect(sezione('Statistiche di visita')).toContainText('senza le risposte e senza il risultato');
   await expect(sezione('Hosting')).toContainText('tranne il conteggio mandato a GoatCounter');
+  // l'header nel, che aggiunge Cloudflare
+  await expect(sezione('Hosting')).toContainText('un errore di rete');
   await expect(page.locator('main')).not.toContainText('non fanno richieste ad altri siti.');
 });
 

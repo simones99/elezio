@@ -31,13 +31,14 @@ import { CONTATTO } from '../lib/progetto';
     <h2>Statistiche di visita</h2>
     <p>
       Per contare le visite elezio usa GoatCounter, nella versione ospitata da goatcounter.com, che funziona senza
-      cookie. Riceve l'indirizzo della pagina, la pagina da cui arrivi, il titolo e le dimensioni dello schermo. Per non
-      contare due volte la stessa visita combina il sito, l'indirizzo IP e il browser in un codice casuale, lo tiene in
-      memoria al massimo 8 ore e non salva l'indirizzo IP.
+      cookie. GoatCounter riceve l'indirizzo della pagina, la pagina da cui arrivi, il titolo e le dimensioni dello
+      schermo. Per non contare due volte la stessa visita tiene in memoria, fino a 8 ore, il sito, l'indirizzo IP e il
+      browser, abbinati a un codice casuale. Secondo la sua informativa l'indirizzo IP non viene mai salvato.
     </p>
     <p>
-      Salva solo conteggi, per ora o per giorno: le visite di ogni pagina, da dove arrivano e, senza collegarli tra loro,
-      browser, sistema operativo, lingua, larghezza dello schermo e Paese. Non sono le visite di singole persone.
+      GoatCounter salva solo conteggi, per ora o per giorno: le visite di ogni pagina, da dove arrivano e, senza
+      collegarli tra loro, browser, sistema operativo, larghezza dello schermo e Paese. Non sono le visite di singole
+      persone.
     </p>
     <p>
       Contiamo anche quanti quiz vengono completati: quando compare il risultato parte un solo segnale, senza le
@@ -59,7 +60,8 @@ import { CONTATTO } from '../lib/progetto';
     </p>
     <p>
       I caratteri, le immagini e gli script del sito stanno tutti su <code>elezio.pages.dev</code>: le pagine non fanno
-      richieste ad altri siti, tranne il conteggio mandato a GoatCounter.
+      richieste ad altri siti, tranne il conteggio mandato a GoatCounter. Se c'è un errore di rete, alcuni browser lo
+      segnalano a Cloudflare.
     </p>
   </section>
 
@@ -80,8 +82,9 @@ import { CONTATTO } from '../lib/progetto';
     <p>
       Se scrivi alla casella del progetto, su Proton Mail, il tuo indirizzo e il messaggio restano nella casella e
       servono solo a controllare quello che segnali e a risponderti. L'email che parte da{' '}
-      <a href="/segnala/">Segnala un errore</a> di solito contiene già il link alla pagina di elezio da cui arrivi: lo
-      vedi prima di inviare, e puoi toglierlo.
+      <a href="/segnala/" referrerpolicy="no-referrer">Segnala un errore</a> di solito contiene già il link alla pagina
+      di elezio da cui arrivi: lo vedi prima di inviare, e puoi toglierlo.{' '}
+      <a href="https://proton.me/mail/privacy-policy">Informativa di Proton Mail</a>.
     </p>
   </section>
 

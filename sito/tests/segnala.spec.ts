@@ -33,7 +33,7 @@ test('senza JavaScript il bottone apre un’email alla casella del progetto con 
       '',
       "Se l'errore è in una scheda",
       'Partito: ',
-      'Cosa dice il programma, e a che pagina: ',
+      'Cosa dice il programma, e a che pagina (se lo sai): ',
       '',
       'Se il sito si vede male',
       'Telefono e browser: ',
@@ -82,10 +82,14 @@ test.describe('con JavaScript', () => {
   });
 
   // Lì si parla di errori nelle schede: l'errore non è nella pagina che ci porta qui.
-  for (const percorso of ['/metodologia/', '/correzioni/']) {
-    test(`da «segnalacelo» in ${percorso} la pagina resta da scrivere`, async ({ page }) => {
+  for (const [percorso, nome] of [
+    ['/metodologia/', 'segnalacelo'],
+    ['/correzioni/', 'segnalacelo'],
+    ['/privacy/', 'Segnala un errore'],
+  ] as const) {
+    test(`da «${nome}» nel testo di ${percorso} la pagina resta da scrivere`, async ({ page }) => {
       await page.goto(percorso);
-      await page.getByRole('main').getByRole('link', { name: 'segnalacelo' }).click();
+      await page.getByRole('main').getByRole('link', { name: nome }).click();
       await expect(page).toHaveURL('/segnala/');
       await page.waitForLoadState();
       expect(await pagina(page)).toBe('Pagina di elezio: ');

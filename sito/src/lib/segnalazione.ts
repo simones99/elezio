@@ -11,7 +11,7 @@ export function emailDiSegnalazione(pagina = ''): string {
     '',
     "Se l'errore è in una scheda",
     'Partito: ',
-    'Cosa dice il programma, e a che pagina: ',
+    'Cosa dice il programma, e a che pagina (se lo sai): ',
     '',
     'Se il sito si vede male',
     'Telefono e browser: ',
