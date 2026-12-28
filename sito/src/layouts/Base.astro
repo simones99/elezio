@@ -51,9 +51,9 @@ const { titolo, descrizione, percorso, tema } = Astro.props;
 <style>
   .testata {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
+    column-gap: 16px;
     padding: 8px var(--gutter);
     border-bottom: 1px solid var(--linea);
   }
@@ -74,7 +74,10 @@ const { titolo, descrizione, percorso, tema } = Astro.props;
     text-decoration: none;
   }
 
+  /* Va sotto al marchio solo se non ci sta nemmeno a capo tra le parole (testo ingrandito). */
   .percorso {
+    flex: 1;
+    flex-basis: min-content;
     text-align: right;
   }
 
