@@ -1,0 +1,57 @@
+---
+// «Segnala un errore» (#55): un canale che non chiede un account. Il modulo di
+// GitHub resta come seconda strada, per chi vuole una segnalazione pubblica.
+import Azione from '../components/Azione.astro';
+import Testo from '../layouts/Testo.astro';
+import { CONTATTO, SEGNALAZIONE } from '../lib/progetto';
+import { emailDiSegnalazione } from '../lib/segnalazione';
+---
+
+<Testo titolo="Segnala un errore" descrizione="Come segnalare un errore in una scheda o un problema del sito: basta una email, senza account.">
+  <h1>Segnala un errore</h1>
+  <p class="apertura">
+    Una scheda dice qualcosa che il programma non dice? Qualcosa sul sito non funziona? Scrivici: basta una email, non
+    serve un account.
+  </p>
+  <div id="scrivi">
+    <Azione href={emailDiSegnalazione()}>Scrivi una email</Azione>
+  </div>
+  <p>
+    Si apre la tua app di posta, con le domande già scritte. Se non si apre, scrivi a{' '}
+    <a href={`mailto:${CONTATTO}`}>{CONTATTO}</a> e dicci in quale pagina hai visto l'errore e cosa non va. Se il
+    problema è come si vede il sito, aggiungi che telefono o che browser usi.
+  </p>
+
+  <section>
+    <h2>Se hai un account GitHub</h2>
+    <p>
+      Puoi <a href={SEGNALAZIONE}>aprire una segnalazione su GitHub</a>. È pubblica: chiunque la legge, con il tuo nome
+      utente.
+    </p>
+  </section>
+
+  <section>
+    <h2>Cosa succede dopo</h2>
+    <p>
+      Una persona confronta la scheda con il documento del partito, e intanto la scheda resta online con un avviso. Se è
+      sbagliata la correggiamo, e la modifica finisce nel <a href="/correzioni/">registro delle correzioni</a> con la data e il motivo.
+    </p>
+    <p>
+      Il tuo indirizzo email serve solo a risponderti: i dettagli sono nella pagina <a href="/privacy/">Privacy</a>.
+    </p>
+  </section>
+</Testo>
+
+<script>
+  // La pagina da cui si arriva finisce nell'email: senza, la domanda resta da
+  // riempire. Il referrer resta nel browser, che ce lo dà intero solo tra
+  // pagine del sito (Referrer-Policy in public/_headers).
+  import { emailDiSegnalazione } from '../lib/segnalazione';
+  import { trova } from '../lib/trova';
+
+  // vuoto, oppure un indirizzo valido
+  const da = document.referrer ? new URL(document.referrer) : undefined;
+  if (da && da.origin === location.origin && da.pathname !== location.pathname) {
+    trova<HTMLAnchorElement>(document, '#scrivi a').href = emailDiSegnalazione(da.href);
+  }
+</script>

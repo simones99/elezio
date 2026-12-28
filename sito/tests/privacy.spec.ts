@@ -35,6 +35,19 @@ test('dice a chi scrivere e rimanda alle informative di Cloudflare e del Garante
   );
 });
 
+// #55: chi segnala scrive una email, e il testo ha già la pagina da cui arriva.
+test('dice che cosa contiene l’email di una segnalazione e dove si apre il modulo pubblico', async ({ page }) => {
+  await page.goto('/privacy/');
+  const messaggi = page.locator('section', { has: page.getByRole('heading', { name: 'Link esterni e messaggi' }) });
+  await expect(messaggi.getByRole('link', { name: 'Segnala un errore' })).toHaveAttribute('href', '/segnala/');
+  await expect(messaggi).toContainText("ha già l'indirizzo della pagina di elezio da cui arrivi");
+  await expect(messaggi).toContainText('il modulo per le segnalazioni pubbliche si apre su GitHub');
+  // la pagina delle segnalazioni promette lo stesso uso dell'indirizzo
+  await expect(messaggi).toContainText('servono solo a risponderti');
+  await page.goto('/segnala/');
+  await expect(page.getByRole('main')).toContainText('Il tuo indirizzo email serve solo a risponderti');
+});
+
 test('dice che le risposte del quiz non lasciano il dispositivo', async ({ page }) => {
   await page.goto('/privacy/');
   const quiz = page.locator('section', { has: page.getByRole('heading', { name: 'Quiz' }) });

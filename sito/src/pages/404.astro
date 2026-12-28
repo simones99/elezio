@@ -3,7 +3,6 @@
 // Pages tratta il sito come un'app a pagina singola e risponde a ogni
 // indirizzo con la home e lo stato 200.
 import Testo from '../layouts/Testo.astro';
-import { SEGNALAZIONE } from '../lib/progetto';
 ---
 
 <Testo titolo="Pagina non trovata" descrizione="Questo indirizzo non corrisponde a nessuna pagina di elezio.">
@@ -11,6 +10,6 @@ import { SEGNALAZIONE } from '../lib/progetto';
   <p class="apertura">Questo indirizzo non corrisponde a nessuna pagina di elezio.</p>
   <p>
     Dalla <a href="/">pagina iniziale</a> trovi i temi e i programmi dei partiti. Se il link che ti ha portato qui è su
-    elezio, <a href={SEGNALAZIONE}>segnalacelo</a>: lo correggiamo.
+    elezio, <a href="/segnala/">segnalacelo</a>: lo correggiamo.
   </p>
 </Testo>

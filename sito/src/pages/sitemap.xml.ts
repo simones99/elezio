@@ -7,7 +7,7 @@ import { partitiInOrdine, schedeDelTema } from '../lib/dati';
 import { quiz } from '../lib/quiz/dati';
 import { temiInOrdine } from '../lib/temi';
 
-const FISSE = ['/', '/partiti/', '/metodologia/', '/correzioni/', '/crediti/', '/privacy/'];
+const FISSE = ['/', '/partiti/', '/metodologia/', '/correzioni/', '/crediti/', '/privacy/', '/segnala/'];
 
 /** Gli indirizzi di un tema: la pagina, la scelta dei partiti e un confronto per coppia. */
 async function indirizziDelTema(tema: string): Promise<string[]> {
