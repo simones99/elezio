@@ -15,7 +15,7 @@ import yaml
 from . import classifica, config, fonti, schede, sostegno
 from .citazioni import pagine_del_testo, verifica_citazione
 from .config import PIPELINE
-from .llm import ClienteLLM
+from .llm import MAX_TOKEN_RISPOSTA, ClienteLLM, RispostaTroncata
 
 PROMPT = "bozza-v4.md"
 CORPO_ASSENTE = "Il documento fonte di questo partito non tratta il tema."
@@ -48,6 +48,10 @@ def _schema(tema):
 
 class BozzaImpossibile(RuntimeError):
     pass
+
+
+class SecondoTentativoTroncato(BozzaImpossibile):
+    """Il secondo tentativo ha esaurito il tetto dei token in uscita senza scrivere la risposta (#169)."""
 
 
 def _descrivi_tema(t):
@@ -123,12 +127,15 @@ def _esclusi(tema):
 
 
 def _chiedi(llm, messaggi, tema):
-    """(risposta, da registrare): se non è JSON la risposta è None e si registra il testo grezzo."""
+    """(risposta, da registrare, troncata): se non è JSON la risposta è None e si registra il testo grezzo.
+
+    Troncata vuol dire fermata dal tetto dei token in uscita prima di una risposta leggibile."""
     try:
         risposta = llm.completa(messaggi, "bozza", _schema(tema))
     except json.JSONDecodeError as e:
-        return None, e.doc  # "" se il contenuto era nullo (rifiuto, risposta troncata)
-    return risposta, risposta
+        # "" se il contenuto era nullo (rifiuto, risposta troncata)
+        return None, e.doc, isinstance(e, RispostaTroncata)
+    return risposta, risposta, False
 
 
 def _correzione(risposta, difetti):
@@ -150,18 +157,38 @@ def _esamina(risposta, pagine, esclusi):
     return problemi + ([sintesi] if sintesi else []), valide
 
 
-def _genera(llm, tema, passaggi, pagine):
-    """(risposta finale, risposta scartata o None, citazioni valide, note): con un solo nuovo tentativo.
+def _genera(llm, tema, passaggi, pagine, coppia):
+    """(risposta finale, risposta scartata o None, citazioni valide, note).
+
+    Se il secondo tentativo viene troncato dal tetto dei token la coppia riparte da capo, una
+    volta sola: nei due casi visti il modello aveva speso tutto in ragionamento, e rilanciata
+    a mano la coppia ha chiuso (#169). La prima risposta di un giro troncato si perde."""
+    try:
+        return _tenta(llm, tema, passaggi, pagine)
+    except SecondoTentativoTroncato as e:
+        print(f"{coppia}: {e}, rilancio la coppia una volta")
+    try:
+        return _tenta(llm, tema, passaggi, pagine)
+    except SecondoTentativoTroncato as e:
+        raise BozzaImpossibile(f"{e}, anche dopo aver rilanciato la coppia") from e
+
+
+def _tenta(llm, tema, passaggi, pagine):
+    """Come `_genera`, con un solo nuovo tentativo dopo una risposta con difetti.
 
     La risposta scartata è il JSON della prima risposta, o il suo testo grezzo se non era JSON."""
     messaggi = _messaggi(tema, passaggi)
     esclusi = _esclusi(tema)
-    risposta, scartata = _chiedi(llm, messaggi, tema)
+    risposta, scartata, _ = _chiedi(llm, messaggi, tema)
     difetti, valide = _esamina(risposta, pagine, esclusi)
     if not difetti:
         return risposta, None, valide, []
-    risposta, _ = _chiedi(llm, messaggi + _correzione(risposta, difetti), tema)
+    risposta, _, troncata = _chiedi(llm, messaggi + _correzione(risposta, difetti), tema)
     difetti, valide = _esamina(risposta, pagine, esclusi)
+    if troncata:
+        tetto = f"{MAX_TOKEN_RISPOSTA:,}".replace(",", ".")
+        raise SecondoTentativoTroncato(f"risposta del modello troncata dal tetto di {tetto} token in uscita "
+                                       "al secondo tentativo")
     if risposta is None or _difetto_struttura(risposta):
         raise BozzaImpossibile(f"risposta del modello non valida anche al secondo tentativo: {difetti[0]}")
     note = list(difetti)
@@ -357,7 +384,7 @@ def genera(lancio, fonte, tema_id, passaggi, rigenera=False):
         return "assente"
     pagine = pagine_del_testo((base / y["testo_estratto"]).read_text(encoding="utf-8"))
     llm = lancio.llm
-    risposta, scartata, valide, note = _genera(llm, tema, del_tema, pagine)
+    risposta, scartata, valide, note = _genera(llm, tema, del_tema, pagine, f"{fonte}/{tema_id}")
     valide, note_sq = _sotto_questioni(valide, tema)
     note += note_sq
     if id_senza_punteggio:

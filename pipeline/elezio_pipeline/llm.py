@@ -13,13 +13,19 @@ from openai import OpenAI, RateLimitError
 
 # Tetto ai token in uscita, ragionamento compreso. Senza, un ciclo di ragionamento arriva al
 # massimo del modello (131.072 token, 0,28 dollari) senza risposta; troncata, la risposta vale
-# come JSON rotto. Il massimo misurato su una bozza normale è 19.494, sulla classificazione 6.745:
-# 20.000 lasciava troppo poco margine (#46).
+# come JSON rotto. Il massimo misurato su una bozza normale è 22.742 (#169), sulla classificazione
+# 6.745: 20.000 lasciava troppo poco margine (#46).
 MAX_TOKEN_RISPOSTA = 32_000
 
 
 class TettoSuperato(RuntimeError):
     pass
+
+
+class RispostaTroncata(json.JSONDecodeError):
+    """La risposta si è fermata al tetto dei token in uscita e non è JSON (#169).
+
+    È un JSONDecodeError: chi ritenta sul JSON rotto ritenta anche qui, chi vuole dire la causa la riconosce."""
 
 
 class ClienteLLM:
@@ -72,6 +78,13 @@ class ClienteLLM:
             print(f"{self.modello}: l'endpoint non restituisce il costo, il tetto di spesa non è attivo "
                   "e il costo riportato non conta queste chiamate")
         self.costo += uso.get("cost") or 0.0
-        self.log.append({"modello": self.modello, **da_registrare, "usage": uso})
+        scelta = risposta.choices[0]
+        self.log.append({"modello": self.modello, **da_registrare, "usage": uso,
+                         "finish_reason": scelta.finish_reason})
         # contenuto nullo (rifiuto, risposta troncata): vale come JSON rotto, i chiamanti lo gestiscono già
-        return json.loads(risposta.choices[0].message.content or "")
+        try:
+            return json.loads(scelta.message.content or "")
+        except json.JSONDecodeError as e:
+            if scelta.finish_reason == "length":
+                raise RispostaTroncata(e.msg, e.doc, e.pos) from e
+            raise

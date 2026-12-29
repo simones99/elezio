@@ -11,6 +11,7 @@ import yaml
 
 FONTE = "2022-prova-programma"
 SENZA_CONTENUTO = object()  # in coda alle risposte: il modello risponde con `content` nullo
+TRONCATA = object()  # in coda alle risposte: il tetto dei token ferma il modello prima della risposta
 
 TEMI = [
     {"id": "sanita", "nome": "Sanità", "definizione": "Servizio sanitario nazionale.",
@@ -58,7 +59,8 @@ class ModelloFinto:
                 corpo = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 finto.richieste.append(corpo)
                 contenuto = finto.risposte.pop(0)
-                if contenuto is SENZA_CONTENUTO:
+                fine = "length" if contenuto is TRONCATA else "stop"
+                if contenuto is SENZA_CONTENUTO or contenuto is TRONCATA:
                     contenuto = None
                 elif not isinstance(contenuto, str):
                     contenuto = json.dumps(contenuto, ensure_ascii=False)
@@ -67,7 +69,7 @@ class ModelloFinto:
                     uso["cost"] = finto.costo
                 dati = json.dumps({
                     "id": "finta", "object": "chat.completion", "created": 0, "model": corpo["model"],
-                    "choices": [{"index": 0, "finish_reason": "stop",
+                    "choices": [{"index": 0, "finish_reason": fine,
                                  "message": {"role": "assistant", "content": contenuto}}],
                     "usage": uso,
                 }).encode()
